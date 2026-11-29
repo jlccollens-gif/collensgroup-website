@@ -15,6 +15,7 @@ CONFIG = {
     "email": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contact.json")))["email"],  # contactadres staat in contact.json
     "whatsapp": "",         # bv. 31612345678
     "gsc_verificatie": "",  # Google Search Console HTML-tag content-waarde
+    "pinterest_verificatie": "c61d56a6c23ae7636164775ca8de1df8",  # Pinterest domeinclaim (29-11-2026)
     "goatcounter": "",      # bv. lanceerbaan  -> https://lanceerbaan.goatcounter.com (cookieloos, gratis)
     "kvk": "",              # KvK-nummer, tonen in footer zodra bekend
 }
@@ -192,6 +193,8 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
         head.append(f'<link rel="alternate" hreflang="nl" href="{abs_url(nl_p)}"><link rel="alternate" hreflang="en" href="{abs_url(en_p)}"><link rel="alternate" hreflang="x-default" href="{abs_url(en_p)}">')
     if CONFIG["gsc_verificatie"]:
         head.append(f'<meta name="google-site-verification" content="{e(CONFIG["gsc_verificatie"])}">')
+    if CONFIG.get("pinterest_verificatie"):
+        head.append(f'<meta name="p:domain_verify" content="{e(CONFIG["pinterest_verificatie"])}"/>')
     head.append(FONTS + f'<link rel="stylesheet" href="site.css?v={CSS_V}">' + extra_head)
     graph = [dict(ORG, **({"url": CONFIG["base_url"]} if CONFIG["base_url"] else {}))]
     if crumbs:
