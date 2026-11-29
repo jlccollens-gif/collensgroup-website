@@ -10,6 +10,8 @@ const OFFLINE = new Set([]);
 const BRON = "/concept/suismuis";
 const VOORVERTONING = "/live-suismuis";
 const PAGINAS = ["index.html", "shop.html", "over.html", "journal.html", "klantenservice.html", "winkelmand.html", "favorieten.html", "bestelling.html"];
+// losse, uitgebreide journal-artikelen (eigen vindbare pagina's) voor de sitemap
+const JOURNAL = ["journal-warm-minimalisme-woontrends-2027.html"];
 
 class Weg { element(e) { e.remove(); } }
 class Titel { text(t) { if (t.text.includes(" (concept)")) t.replace(t.text.replace(" (concept)", "")); } }
@@ -65,7 +67,7 @@ export async function onRequest(ctx) {
     const S = await seo(env, url);
     const catl = [];
     (S.cats || []).forEach((c) => { catl.push("/shop.html?cat=" + c[0]); c[2].forEach((x) => catl.push("/shop.html?cat=" + c[0] + "&sub=" + x[0])); });
-    const locs = ["/", ...PAGINAS.slice(1, 5).map((p) => "/" + p), ...catl, ...ids.map((id) => "/product.html?p=" + encodeURIComponent(id))];
+    const locs = ["/", ...PAGINAS.slice(1, 5).map((p) => "/" + p), ...JOURNAL.map((p) => "/" + p), ...catl, ...ids.map((id) => "/product.html?p=" + encodeURIComponent(id))];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs.map((l) => `<url><loc>${url.origin}${l.replace(/&/g, "&amp;")}</loc></url>`).join("\n")}\n</urlset>\n`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }

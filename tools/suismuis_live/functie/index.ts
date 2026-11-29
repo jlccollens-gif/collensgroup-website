@@ -13,6 +13,9 @@ const PP_LIVE = env("SUISMUIS_PAYPAL_ENV", "sandbox") === "live";
 const PP_API = PP_LIVE ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com";
 const PP_ID = env("SUISMUIS_PAYPAL_CLIENT_ID"), PP_GEHEIM = env("SUISMUIS_PAYPAL_SECRET");
 const ppAan = () => !!(PP_ID && PP_GEHEIM);
+// De shop verkoopt live (betaling via bankoverschrijving op de IBAN). Een bestelling telt als 'test' alleen
+// als de klant/browser dat expliciet meestuurt, of als de hele shop op test wordt gezet via SUISMUIS_LIVE=nee.
+const LIVE = env("SUISMUIS_LIVE", "ja") !== "nee";
 
 const enc = new TextEncoder();
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -281,7 +284,7 @@ Deno.serve(async (req) => {
     const nr = "SH" + String(d.getUTCFullYear()).slice(2) + String(d.getUTCMonth() + 1).padStart(2, "0") + String(d.getUTCDate()).padStart(2, "0") + "-" + willekeurig(2).toUpperCase();
     const herkomst = tekst(b.site, 200);
     const site = /^https:\/\/[a-z0-9.-]+(\/[a-z0-9\/_-]*)?$/i.test(herkomst) ? herkomst.replace(/\/$/, "") : null;
-    const rij = { nr, test: !PP_LIVE || !!b.test, klant_naam: naam, klant_email: email, klant_tel: tel, adres, regels, subtotaal: sub, verzending: verz, cadeau: cad, totaal: rond(sub + verz + cad), status_token_hash: await sha(token), site, log: [{ status: "open", tijd: d.toISOString(), door: "klant" }] };
+    const rij = { nr, test: !LIVE || !!b.test, klant_naam: naam, klant_email: email, klant_tel: tel, adres, regels, subtotaal: sub, verzending: verz, cadeau: cad, totaal: rond(sub + verz + cad), status_token_hash: await sha(token), site, log: [{ status: "open", tijd: d.toISOString(), door: "klant" }] };
     const { error } = await sb.from("suismuis_orders").insert(rij);
     if (error) return antwoord({ fout: "Je bestelling kon niet worden opgeslagen. Probeer het opnieuw." }, 500);
     return antwoord({ nr, token, totaal: rij.totaal, regels, subtotaal: sub, verzending: verz, cadeau: cad });
