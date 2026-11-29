@@ -1,79 +1,27 @@
 {
  "fout": null,
- "gemaakt": "2026-11-28T14:09:23Z",
+ "gemaakt": "2026-11-29T14:11:55Z",
  "per_concept": {
-  "collensgroup-v2": {
-   "apparaten": {
-    "mobile": 3
-   },
-   "bezoeken": 2,
-   "dagen": {
-    "2026-11-22": 3
-   },
-   "landen": {
-    "TH": 3
-   },
-   "verwijzers": {
-    "collensgroup.com": 1
-   },
-   "weergaven": 3
-  },
-  "collensgroup-v3": {
-   "apparaten": {
-    "desktop": 1,
-    "mobile": 1
-   },
-   "bezoeken": 1,
-   "dagen": {
-    "2026-11-22": 2
-   },
-   "landen": {
-    "SG": 1,
-    "TH": 1
-   },
-   "verwijzers": {
-    "collensgroup.com": 1
-   },
-   "weergaven": 2
-  },
-  "quickstart-auto": {
-   "apparaten": {
-    "mobile": 3
-   },
-   "bezoeken": 1,
-   "dagen": {
-    "2026-11-22": 3
-   },
-   "landen": {
-    "TH": 3
-   },
-   "verwijzers": {
-    "collensgroup.com": 2,
-    "www.google.com": 1
-   },
-   "weergaven": 3
-  },
   "suismuis": {
    "apparaten": {
-    "desktop": 93,
-    "mobile": 138
+    "desktop": 90,
+    "mobile": 12
    },
-   "bezoeken": 104,
+   "bezoeken": 94,
    "dagen": {
-    "2026-11-22": 131,
+    "2026-11-22": 2,
     "2026-11-23": 97,
     "2026-11-24": 1,
     "2026-11-26": 2
    },
    "landen": {
-    "NL": 7,
-    "TH": 133,
+    "TH": 11,
     "US": 91
    },
    "verwijzers": {
-    "collensgroup.com": 127
+    "collensgroup.com": 8
    },
-   "weergaven": 231
+   "weergaven": 102
   },
   "v2-roof-smart": {
    "apparaten": {
@@ -90,6 +38,6 @@
    "weergaven": 1
   }
  },
- "tot": "2026-11-28T14:09:23Z",
- "van": "2026-11-21T14:09:23Z"
+ "tot": "2026-11-29T14:11:55Z",
+ "van": "2026-11-22T14:11:55Z"
 }
