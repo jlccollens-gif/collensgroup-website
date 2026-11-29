@@ -4,6 +4,9 @@
 // - elk ander domein dat aan dit project is gekoppeld (Kims eigen domein): de webshop van Suismuis Home,
 //   zonder conceptwatermerk, met canonical, robots.txt en sitemap op dat domein.
 const EIGEN = /(^|\.)collensgroup\.com$|\.pages\.dev$|^localhost$|^127\.0\.0\.1$/;
+// Tijdelijk offline gezet (omkeerbaar): deze hosts krijgen een "binnenkort weer online"-pagina
+// i.p.v. de webshop. De shop, database en bestellingen blijven ongemoeid. Leeg maken = weer online.
+const OFFLINE = new Set(["suismuishome.com", "www.suismuishome.com"]);
 const BRON = "/concept/suismuis";
 const VOORVERTONING = "/live-suismuis";
 const PAGINAS = ["index.html", "shop.html", "over.html", "journal.html", "klantenservice.html", "winkelmand.html", "favorieten.html", "bestelling.html"];
@@ -28,6 +31,18 @@ async function seo(env, url) {
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
+  if (OFFLINE.has(url.hostname.toLowerCase())) {
+    const pagina = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Suismuis Home — binnenkort weer online</title><style>:root{color-scheme:light}*{margin:0;box-sizing:border-box}body{min-height:100vh;display:grid;place-items:center;padding:2rem;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4efe9;color:#3a332c}main{max-width:30rem;text-align:center}h1{font-size:1.7rem;font-weight:600;letter-spacing:.01em;margin-bottom:.9rem}p{font-size:1.02rem;line-height:1.6;color:#6b6157}.m{margin-top:1.6rem;font-size:.86rem;color:#9a8f82}</style></head><body><main><h1>Suismuis&nbsp;Home</h1><p>Onze webshop krijgt op dit moment een flinke opfrisbeurt. We zijn binnenkort weer online met een vernieuwde winkel.</p><p class="m">Vragen? Mail naar info@suismuishome.com</p></main></body></html>`;
+    return new Response(pagina, {
+      status: 503,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "retry-after": "604800",
+        "cache-control": "no-store",
+      },
+    });
+  }
   const eigen = EIGEN.test(url.hostname);
   let basis;
   if (eigen) {
