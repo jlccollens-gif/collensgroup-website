@@ -12,6 +12,18 @@ class Weg { element(e) { e.remove(); } }
 class Titel { text(t) { if (t.text.includes(" (concept)")) t.replace(t.text.replace(" (concept)", "")); } }
 class Inhoud { constructor(van, naar) { this.van = van; this.naar = naar; } element(e) { const c = e.getAttribute("content"); if (c && c.includes(this.van)) e.setAttribute("content", c.replace(this.van, this.naar)); } }
 class Kop { constructor(html) { this.html = html; } element(e) { e.append(this.html, { html: true }); } }
+class Zet { constructor(tekst) { this.tekst = tekst; } element(e) { e.setInnerContent(this.tekst); } }
+class Attr { constructor(naam, waarde) { this.naam = naam; this.waarde = waarde; } element(e) { e.setAttribute(this.naam, this.waarde); } }
+class Binnen { constructor(html) { this.html = html; } element(e) { e.setInnerContent(this.html, { html: true }); } }
+const esc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const kort = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); if (t.length <= n) return t; t = t.slice(0, n - 1); return t.slice(0, t.lastIndexOf(" ")) + "…"; };
+const eur = (p) => "€ " + Number(p).toFixed(2).replace(".", ",");
+let SEO = null, SEO_T = 0;
+async function seo(env, url) {
+  if (SEO && Date.now() - SEO_T < 300000) return SEO;
+  try { const r = await env.ASSETS.fetch(new Request(new URL(BRON + "/assets/seo.json", url))); if (r.ok) { SEO = await r.json(); SEO_T = Date.now(); } } catch (e) {}
+  return SEO || { producten: {}, cats: [] };
+}
 
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
@@ -35,7 +47,10 @@ export async function onRequest(ctx) {
   if (live && rest === "/sitemap.xml") {
     const c = await env.ASSETS.fetch(new Request(new URL(BRON + "/assets/catalogus.json", url)));
     const ids = c.ok ? Object.keys((await c.json()).producten || {}) : [];
-    const locs = ["/", ...PAGINAS.slice(1, 5).map((p) => "/" + p), ...ids.map((id) => "/product.html?p=" + encodeURIComponent(id))];
+    const S = await seo(env, url);
+    const catl = [];
+    (S.cats || []).forEach((c) => { catl.push("/shop.html?cat=" + c[0]); c[2].forEach((x) => catl.push("/shop.html?cat=" + c[0] + "&sub=" + x[0])); });
+    const locs = ["/", ...PAGINAS.slice(1, 5).map((p) => "/" + p), ...catl, ...ids.map((id) => "/product.html?p=" + encodeURIComponent(id))];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs.map((l) => `<url><loc>${url.origin}${l.replace(/&/g, "&amp;")}</loc></url>`).join("\n")}\n</urlset>\n`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }
@@ -67,7 +82,14 @@ export async function onRequest(ctx) {
   let pad = rest === "/" ? "/" : rest;
   if (pad === "/index.html") pad = "/";
   const p = url.searchParams.get("p");
-  const canon = url.origin + basis + pad + (pad === "/product.html" && p ? "?p=" + encodeURIComponent(p) : "");
+  const S = (pad === "/product.html" || pad === "/shop.html" || pad === "/") ? await seo(env, url) : null;
+  const prod = pad === "/product.html" && p && S ? S.producten[p] : null;
+  let cat = pad === "/shop.html" && S ? (S.cats || []).find((c) => c[0] === url.searchParams.get("cat")) : null;
+  const sub = cat ? cat[2].find((x) => x[0] === url.searchParams.get("sub")) : null;
+  let zoek = "";
+  if (pad === "/product.html" && p) zoek = "?p=" + encodeURIComponent(p);
+  if (cat) zoek = "?cat=" + cat[0] + (sub ? "&sub=" + sub[0] : "");
+  const canon = url.origin + basis + pad + zoek;
   let rw = new HTMLRewriter()
     .on(".alleen-concept", new Weg())
     .on('meta[name="generator"]', new Weg())
@@ -76,5 +98,27 @@ export async function onRequest(ctx) {
     .on('meta[property="og:image"]', new Inhoud("https://collensgroup.com" + BRON, url.origin + basis))
     .on("head", new Kop(`<link rel="canonical" href="${canon.replace(/"/g, "&quot;")}"><meta property="og:url" content="${canon.replace(/"/g, "&quot;")}">`));
   if (live) rw = rw.on('meta[name="robots"]', new Weg());
+  const abs = (pad2) => url.origin + basis + "/" + pad2;
+  if (prod) {
+    const titel = prod.n + " – " + eur(prod.p) + " | Suismuis Home";
+    const oms = kort(prod.t + " " + prod.m, 155);
+    const ld = [{ "@context": "https://schema.org", "@type": "Product", name: prod.n, image: [abs(prod.img)], description: kort(prod.t + " " + prod.m, 500), brand: { "@type": "Brand", name: "Suismuis Home" }, category: prod.cn + (prod.sn ? " > " + prod.sn : ""),
+      offers: { "@type": "Offer", url: canon, priceCurrency: "EUR", price: prod.p.toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Suismuis Home" } } },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: prod.cn, item: abs("shop.html?cat=" + prod.c) }].concat(prod.sn ? [{ "@type": "ListItem", position: 3, name: prod.sn, item: abs("shop.html?cat=" + prod.c + "&sub=" + prod.s) }] : []) }];
+    rw = rw.on("title", new Zet(titel)).on('meta[name="description"]', new Attr("content", oms)).on('meta[property="og:title"]', new Attr("content", titel))
+      .on('meta[property="og:description"]', new Attr("content", oms)).on('meta[property="og:image"]', new Attr("content", abs(prod.img)))
+      .on("head", new Kop('<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>"))
+      .on("#pdp", new Binnen('<div class="galerij"><div class="hoofd"><img src="' + esc(prod.img) + '" alt="' + esc(prod.n) + '" width="1200" height="1500"></div></div><div class="pdp-info"><nav class="kruimel" aria-label="Kruimelpad"><a href="index.html">Home</a><span>/</span><a href="shop.html?cat=' + esc(prod.c) + '">' + esc(prod.cn) + "</a></nav><h1>" + esc(prod.n) + '</h1><div class="prijs">' + (prod.ma ? "vanaf " : "") + esc(eur(prod.p)) + "</div><p>" + esc(prod.t) + "</p><p>" + esc(prod.m) + "</p></div>"));
+  } else if (cat) {
+    const naam = sub ? sub[1] : cat[1];
+    const titel = naam + (sub ? " – " + cat[1] : "") + " | Suismuis Home";
+    const oms = kort(naam + " in warme, natuurlijke tinten bij Suismuis Home. Rustige, tijdloze stukken voor een sfeervol interieur, met gratis verzending vanaf € 75.", 155);
+    rw = rw.on("title", new Zet(titel)).on('meta[name="description"]', new Attr("content", oms)).on('meta[property="og:title"]', new Attr("content", titel)).on('meta[property="og:description"]', new Attr("content", oms))
+      .on("#shop-titel", new Zet(naam));
+  } else if (pad === "/" && live) {
+    const org = { "@context": "https://schema.org", "@type": "Organization", name: "Suismuis Home", url: abs(""), logo: abs("img/logo-mono.png"), identifier: { "@type": "PropertyValue", propertyID: "KvK", value: "81799470" } };
+    const site = { "@context": "https://schema.org", "@type": "WebSite", name: "Suismuis Home", url: abs("") };
+    rw = rw.on("head", new Kop('<script type="application/ld+json">' + JSON.stringify([org, site]) + "</script>"));
+  }
   return rw.transform(uit);
 }

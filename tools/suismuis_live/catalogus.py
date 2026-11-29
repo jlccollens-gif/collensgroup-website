@@ -19,6 +19,24 @@ def maak(map_assets):
     uit = {"versie": 1, "gratis": float(k.group(1)), "verzend": float(k.group(2)), "cadeau": float(k.group(3)), "producten": cat}
     with open(os.path.join(map_assets, "catalogus.json"), "w", encoding="utf-8") as f:
         json.dump(uit, f, ensure_ascii=False, separators=(",", ":"))
+    # SEO-gegevens voor de server (functions/_middleware.js): titel, omschrijving, foto en schema per product
+    t = re.search(r"var TAX = (\[.*?\]);\n", js, re.S)
+    tax = json.loads(t.group(1)) if t else []
+    cn = {x[0]: x[1] for x in tax}; sn = {s[0]: s[1] for x in tax for s in x[2]}
+    vol = {}
+    seo = {}
+    for p in d:
+        if p.get("nr") in weg:
+            continue
+        vol[p["c"]] = 1
+        if p.get("s"): vol[p["s"]] = 1
+        img = (p.get("u") or ["img/" + p.get("img", "") + ".jpg"])[0]
+        seo[p["id"]] = {"n": p["n"], "p": round(float(p["p"]), 2), "t": p.get("t", ""), "m": p.get("m", ""), "img": img,
+                        "c": p["c"], "cn": cn.get(p["c"], ""), "s": p.get("s", ""), "sn": sn.get(p.get("s", ""), ""),
+                        "ma": len(p.get("maten", [])) > 1}
+    cats = [[x[0], x[1], [s for s in x[2] if vol.get(s[0])]] for x in tax if vol.get(x[0])]
+    with open(os.path.join(map_assets, "seo.json"), "w", encoding="utf-8") as f:
+        json.dump({"producten": seo, "cats": cats}, f, ensure_ascii=False, separators=(",", ":"))
     return len(cat)
 
 if __name__ == "__main__":

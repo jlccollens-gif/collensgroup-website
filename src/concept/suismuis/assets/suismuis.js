@@ -125,7 +125,7 @@ function suisStart() {
     var fav = favs().indexOf(p.id) > -1;
     return '<article class="product">' +
       '<a class="beeld" href="product.html?p=' + p.id + '">' + (p.l ? '<span class="label">' + esc(p.l) + "</span>" : "") +
-      '<img ' + (p.u || p.f ? 'src="' + foto(p) + '"' : mb(p.img)) + ' alt=""' + esc(p.n) + '" loading="lazy" width="1200" height="1500"></a>' +
+      '<img ' + (p.u || p.f ? 'src="' + foto(p) + '"' : mb(p.img)) + ' alt="' + esc(p.n) + '" loading="lazy" width="1200" height="1500"></a>' +
       '<button class="hart" type="button" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="' + esc(p.n) + ' bewaren als favoriet">' + HART + "</button>" +
       '<div class="snel"><button class="knop" type="button" data-koop="' + p.id + '">In winkelmand</button></div>' +
       '<a href="product.html?p=' + p.id + '"><h3>' + esc(p.n) + '</h3><span class="prijs">' + euro(p.p) + "</span></a></article>";
@@ -251,7 +251,7 @@ function suisStart() {
     var beelden = p.u ? p.u.slice() : [foto(p, true)].concat(p.f ? [] : extra.slice(0, 2).map(function (x) { return foto(x, true); }));
     var lever = p.lt ? "Levertijd " + p.lt : "Levertijd 8–15 werkdagen";
     $("#pdp").innerHTML =
-      '<div class="galerij"><div class="hoofd"><img id="hoofdbeeld" src="' + beelden[0] + '" alt=""' + esc(p.n) + '" width="1200" height="1500"></div>' +
+      '<div class="galerij"><div class="hoofd"><img id="hoofdbeeld" src="' + beelden[0] + '" alt="' + esc(p.n) + '" width="1200" height="1500"></div>' +
       (beelden.length > 1 ? '<div class="duim">' + beelden.map(function (b, i) { return '<button type="button" data-beeld="' + b + '" aria-current="' + (i === 0) + '" aria-label="Toon afbeelding ' + (i + 1) + '"><img src="' + b + '" alt=""></button>'; }).join("") + "</div>" : "") +
       (p.ok ? '<p class="noot" style="margin-top:6px">Eerste foto: het werk vrijstaand. Daarna alle foto’s van de maker, ook sfeer- en detailfoto’s.</p>' : '<p class="noot" style="margin-top:6px">' + "Voorbeeldbeelden; bij lancering komen hier je eigen productfoto’s." + '</p>') + '</div>' +
       '<div class="pdp-info"><nav class="kruimel" aria-label="Kruimelpad"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><a href="shop.html?cat=' + p.c + '">' + CATS[p.c] + '</a>' + (p.s ? '<span>/</span><a href="shop.html?cat=' + p.c + '&amp;sub=' + p.s + '">' + SUBCAT[p.s][1] + '</a>' : '') + '</nav>' +
