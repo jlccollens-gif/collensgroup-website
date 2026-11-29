@@ -246,7 +246,7 @@ function suisStart() {
 
   if (pag === "product") {
     var p = vind(url.get("p")) || P[0];
-    document.title = p.n + " | Suismuis Home" + (location.pathname.indexOf("/concept/") === 0 ? " (concept)" : "");
+    document.title = p.n + " – " + euro(p.p) + " | Suismuis Home" + (location.pathname.indexOf("/concept/") === 0 ? " (concept)" : "");
     var extra = P.filter(function (x) { return x.c === p.c && x.id !== p.id; }).concat(P.filter(function (x) { return x.c !== p.c; })).slice(0, 4);
     var beelden = p.u ? p.u.slice() : [foto(p, true)].concat(p.f ? [] : extra.slice(0, 2).map(function (x) { return foto(x, true); }));
     var lever = p.lt ? "Levertijd " + p.lt : "Levertijd 8–15 werkdagen";
