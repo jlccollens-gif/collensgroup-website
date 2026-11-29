@@ -116,15 +116,41 @@ async function vraagClaude(env, system, messages) {
 
 const geldigEmail = s => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(String(s || "").trim());
 
-async function stuurAanvraag(env, invoer, gesprek, pagina) {
+// Aanvragen gaan naar dezelfde lijst als het websiteformulier (Supabase website_aanvragen).
+// De publieke sleutel staat ook in de website zelf (build.py); de tabel staat alleen INSERT met status 'nieuw' toe.
+const SB_URL = "https://eyrfizayagcwaxbxyeuh.supabase.co";
+const SB_KEY = "sb_publishable_OXoe3_8uenkdDoeuCq4G9A_MXOTuWjb";
+
+async function slaAanvraagOp(invoer, tekst, taal, pagina) {
+  const rij = {
+    naam: String(invoer.naam || "Onbekend (chat)").slice(0, 200),
+    email: String(invoer.email).trim().slice(0, 200),
+    bedrijf: invoer.bedrijf ? String(invoer.bedrijf).slice(0, 200) : null,
+    pakket: "chat-adviseur",
+    idee: tekst.slice(0, 20000),
+    taal: taal || null,
+    pagina: ("chat: " + (pagina || "-")).slice(0, 200),
+    status: "nieuw",
+  };
+  const r = await fetch(SB_URL + "/rest/v1/website_aanvragen", {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(rij),
+  });
+  if (!r.ok) console.log("Supabase", r.status, (await r.text()).slice(0, 300));
+  return r.ok;
+}
+
+async function stuurAanvraag(env, invoer, gesprek, pagina, taal) {
   if (!geldigEmail(invoer.email)) return { ok: false, reden: "Het e-mailadres lijkt niet te kloppen. Vraag de klant het te controleren." };
-  if (!env.BREVO_API_KEY) return { ok: false, reden: "Doorsturen is nog niet ingesteld. Vraag de klant om zelf te mailen naar info@collensgroup.com." };
   const v = k => String(invoer[k] || "-").slice(0, 3000);
   const verloop = gesprek.map(b => (b.role === "user" ? "Klant: " : "Adviseur: ") + b.content).join("\n\n").slice(0, 20000);
   const tekst = `Nieuwe aanvraag via de chat-adviseur op collensgroup.com\n\n` +
     `Naam: ${v("naam")}\nE-mail: ${v("email")}\nTelefoon: ${v("telefoon")}\nBedrijf: ${v("bedrijf")}\nPagina: ${pagina || "-"}\n\n` +
     `SAMENVATTING\n${v("samenvatting")}\n\nADVIES VAN DE CHATBOT\n${v("advies")}\n\nBUDGET EN PLANNING\n${v("budget_en_planning")}\n\n` +
     `VOLLEDIG GESPREK\n${verloop}\n\nBeantwoord deze mail om de klant direct te mailen.`;
+  const opgeslagen = await slaAanvraagOp(invoer, tekst, taal, pagina);
+  if (!env.BREVO_API_KEY) return opgeslagen ? { ok: true } : { ok: false, reden: "Doorsturen mislukte. Vraag de klant om zelf te mailen naar info@collensgroup.com." };
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
@@ -136,7 +162,7 @@ async function stuurAanvraag(env, invoer, gesprek, pagina) {
       textContent: tekst,
     }),
   });
-  if (!r.ok) { console.log("Brevo", r.status, (await r.text()).slice(0, 300)); return { ok: false, reden: "Doorsturen mislukte. Vraag de klant om zelf te mailen naar info@collensgroup.com." }; }
+  if (!r.ok) { console.log("Brevo", r.status, (await r.text()).slice(0, 300)); return opgeslagen ? { ok: true } : { ok: false, reden: "Doorsturen mislukte. Vraag de klant om zelf te mailen naar info@collensgroup.com." }; }
   return { ok: true };
 }
 
@@ -171,7 +197,7 @@ export async function onRequestPost({ request, env }) {
       for (const t of tools) {
         let res = { ok: false, reden: "Onbekende tool." };
         if (t.name === "aanvraag_doorsturen" && !doorgestuurd) {
-          res = await stuurAanvraag(env, t.input || {}, gesprek, pagina);
+          res = await stuurAanvraag(env, t.input || {}, gesprek, pagina, taal);
           if (res.ok) doorgestuurd = true;
         } else if (t.name === "aanvraag_doorsturen") res = { ok: true, opmerking: "Al doorgestuurd in dit gesprek." };
         resultaten.push({ type: "tool_result", tool_use_id: t.id, content: JSON.stringify(res) });
