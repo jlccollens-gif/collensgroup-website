@@ -97,6 +97,7 @@ APPS = [
         "status": "In productie",
         "categorie": "", "schema": "CreativeWorkSeries",
         "appstore": "", "playstore": "",
+        "social": [("YouTube", "https://youtube.com/@manuenkhanun"), ("Instagram", "https://www.instagram.com/manukhanun")],
         "privacy": "",
     },
 ]
@@ -1179,6 +1180,7 @@ def build():
         winkels = ""
         if a["appstore"]: winkels += f'<a class="knop" href="{a["appstore"]}">Download in de App Store</a> '
         if a["playstore"]: winkels += f'<a class="knop" href="{a["playstore"]}">Download in Google Play</a>'
+        if a.get("social"): winkels += "".join(f'<a class="knop knop-licht" href="{u}" target="_blank" rel="noopener">Volg op {e(n)}</a> ' for n, u in a["social"])
         privacy = f'<h2 id="privacy" style="margin-top:40px">Privacybeleid {e(a["naam"])}</h2>{a["privacy"]}' if a["privacy"] else ""
         app_ld = {"@type": a["schema"], "name": a["naam"], "inLanguage": "nl", "author": {"@id": "#org"}, "description": a["kort"]}
         if a["schema"] in ("MobileApplication", "VideoGame"):
