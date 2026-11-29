@@ -133,7 +133,7 @@ EN_NAAR_NL = {"en-website-design.html": "website-laten-maken.html", "en-app-deve
 FOOT = {
  "nl": {"tag": "Websites, apps, games en AI-automatisering voor ondernemers in Nederland, België en wereldwijd. Vaste prijs vooraf.",
         "kol": [("Diensten", [("website-laten-maken.html", "Website laten maken"), ("webshop-laten-maken.html", "Webshop laten maken"), ("app-laten-maken-kosten.html", "App laten maken"), ("game-laten-maken.html", "Game laten maken"), ("ai-automatisering.html", "AI & automatisering"), ("chatbot-laten-maken.html", "AI-chatbot")]),
-                ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken"), ("artikelen.html", "Artikelen en gidsen"), ("privacy.html", "Privacy")]),
+                ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken"), ("artikelen.html", "Artikelen en gidsen"), ("privacy.html", "Privacy"), ("actievoorwaarden.html", "Actievoorwaarden")]),
                 ("Contact", [("index.html#contact", "Offerte aanvragen"), ("mailto:" + CONFIG["email"], CONFIG["email"])] + ([("https://wa.me/" + CONFIG["whatsapp"], "WhatsApp")] if CONFIG["whatsapp"] else []))],
         "copy": "Alle prijzen zijn eindprijzen: we rekenen geen btw."},
  "en": {"tag": "Websites, apps, games and AI automation for businesses worldwide. Fixed price up front.",
@@ -1234,6 +1234,55 @@ def build():
 <h2>Je rechten</h2><p>Je kunt ons altijd vragen welke gegevens we van je hebben, en vragen om ze aan te passen of te verwijderen. Ook kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
 <h2>Apps van Collens Group</h2><p>Elke app heeft een eigen privacybeleid op zijn eigen pagina, zie <a href="apps.html">onze apps</a>.</p></article>''',
         crumbs=[("Home", "index.html"), ("Privacy", "privacy.html")]))
+
+    pages.append(page("actievoorwaarden.html", "Actievoorwaarden testersactie | Collens Group", "De officiële actievoorwaarden van de Collens Group testersactie: 1 jaar gratis Premium en kans op € 1.000. Looptijd, deelname, trekking en spelregels.",
+        '''<article class="tekst"><h1>Actievoorwaarden testersactie</h1>
+<p>Laatst bijgewerkt: 29-11-2026. Deze voorwaarden horen bij de testersactie van Collens Group waarin je onze Android-apps test en kans maakt op een beloning.</p>
+
+<h2>1. Organisator</h2>
+<p>De actie wordt georganiseerd door Collens Group, te bereiken via <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>. Collens Group handelt bij deze actie volgens de Nederlandse Gedragscode Promotionele Kansspelen.</p>
+
+<h2>2. Looptijd</h2>
+<p>De actieperiode loopt van 1 november 2026 tot en met 31 januari 2027 (drie maanden). Alleen deelnames binnen deze periode tellen mee.</p>
+
+<h2>3. Wie mag meedoen</h2>
+<ul>
+<li>Je bent 18 jaar of ouder.</li>
+<li>Voor de geldprijs (loting): je bent inwoner van Nederland.</li>
+<li>Je hebt een Android-toestel en een Google-account.</li>
+<li>Medewerkers van Collens Group en direct bij de actie betrokken personen zijn uitgesloten van de loting.</li>
+</ul>
+
+<h2>4. Zo doe je mee</h2>
+<ol>
+<li>Word tester via onze testersgroep en open de testlink van de app op je Android-toestel.</li>
+<li>Installeer de app (LubbyC en/of Koffer Vol!) via de Play Store.</li>
+<li>Houd de app minimaal 14 aaneengesloten dagen op je toestel en open hem in die periode af en toe.</li>
+</ol>
+<p>Deelname is gratis; je betaalt alleen je eigen eventuele internetkosten. Per persoon doe je één keer mee aan de loting.</p>
+
+<h2>5. De beloningen</h2>
+<ul>
+<li><strong>Gegarandeerd – 1 jaar gratis Premium:</strong> elke tester die de app 14 dagen test, krijgt één jaar gratis Premium-toegang in de app die je test, voor zover die app een Premium-versie heeft (zoals LubbyC).</li>
+<li><strong>Kans op € 1.000:</strong> onder alle geldige deelnemers verloten we één geldprijs van € 1.000.</li>
+</ul>
+
+<h2>6. Trekking en bekendmaking</h2>
+<p>De winnaar van de € 1.000 wordt binnen 14 dagen na afloop van de actie (dus uiterlijk 14 februari 2027) op onafhankelijke en willekeurige wijze getrokken. De winnaar krijgt binnen 7 dagen na de trekking persoonlijk bericht op het e-mailadres waarmee is deelgenomen. Reageert de winnaar niet binnen 14 dagen, dan vervalt het recht op de prijs en trekken we een nieuwe winnaar.</p>
+
+<h2>7. Kansspelbelasting</h2>
+<p>Omdat de geldprijs hoger is dan € 449, is er kansspelbelasting van toepassing. Collens Group draagt deze kansspelbelasting af, zodat de winnaar het volledige bedrag ontvangt.</p>
+
+<h2>8. Je gegevens</h2>
+<p>We gebruiken je e-mailadres en deelnamegegevens uitsluitend om de actie uit te voeren: om te bepalen of je meedoet, om de beloning te verstrekken en om de winnaar te bereiken. We verwerken deze gegevens volgens de AVG en verwijderen ze na afloop van de actie, tenzij we ze langer moeten bewaren (bijvoorbeeld voor de administratie van de prijs). Zie ook onze <a href="privacy.html">privacyverklaring</a>.</p>
+
+<h2>9. Geen verband met Meta of Google</h2>
+<p>Deze actie is op geen enkele wijze verbonden aan, gesponsord, goedgekeurd of georganiseerd door Meta (Facebook, Instagram) of Google. Vragen over de actie stel je uitsluitend aan Collens Group.</p>
+
+<h2>10. Overige bepalingen</h2>
+<p>Collens Group mag de actie bij overmacht of onvoorziene omstandigheden aanpassen, opschorten of beëindigen, zonder dat daar een recht op schadevergoeding uit voortvloeit. Op deze actievoorwaarden is Nederlands recht van toepassing. Heb je een klacht over de actie, mail dan <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>; je kunt je ook wenden tot de Kansspelautoriteit.</p>
+</article>''',
+        crumbs=[("Home", "index.html"), ("Actievoorwaarden", "actievoorwaarden.html")]))
 
     en_pages(pages)
     taal_paginas(page, e, faq_html, faq_ld, contact_section, pages, icoon)

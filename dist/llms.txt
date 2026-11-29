@@ -63,6 +63,7 @@
 - [app-eiland-express.html](https://collensgroup.com/app-eiland-express)
 - [app-manu-en-khanun.html](https://collensgroup.com/app-manu-en-khanun)
 - [privacy.html](https://collensgroup.com/privacy)
+- [actievoorwaarden.html](https://collensgroup.com/actievoorwaarden)
 - [en.html](https://collensgroup.com/en)
 - [en-projects.html](https://collensgroup.com/en-projects)
 - [en-lubbyc-privacy.html](https://collensgroup.com/en-lubbyc-privacy)
