@@ -6,7 +6,7 @@
 const EIGEN = /(^|\.)collensgroup\.com$|\.pages\.dev$|^localhost$|^127\.0\.0\.1$/;
 // Tijdelijk offline gezet (omkeerbaar): deze hosts krijgen een "binnenkort weer online"-pagina
 // i.p.v. de webshop. De shop, database en bestellingen blijven ongemoeid. Leeg maken = weer online.
-const OFFLINE = new Set(["suismuishome.com", "www.suismuishome.com"]);
+const OFFLINE = new Set([]);
 const BRON = "/concept/suismuis";
 const VOORVERTONING = "/live-suismuis";
 const PAGINAS = ["index.html", "shop.html", "over.html", "journal.html", "klantenservice.html", "winkelmand.html", "favorieten.html", "bestelling.html"];
