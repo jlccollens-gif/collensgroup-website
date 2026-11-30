@@ -265,7 +265,7 @@ BOEK_PAGINAS = [
     "<tr><td>Per hoofdstuk</td><td>Een oefening, een samenvatting en een afvinklijst</td></tr>"
     "<tr><td>Prijs</td><td>€29,99, persoonlijk exemplaar</td></tr></table></div>"
     "<p>Dit is een onafhankelijke gids, niet verbonden aan Anthropic, het bedrijf achter Claude.</p>"
-    "<p class='knoppen' style='margin-top:18px'>" + _koop("deel1", "Koop deel 1 met iDEAL") + "</p>"
+    "<p id=\"koop-deel1\" class='knoppen' style='margin-top:18px'>" + _koop("deel1", "Koop deel 1 met iDEAL") + "</p>"
     "<p style='font-size:13px;color:#6b7280;margin-top:8px'>Veilig betalen met iDEAL · je ontvangt het e-book (PDF + EPUB) per e-mail.</p>" + KOOP_BLOK),
    ("Wie schreef het?",
     "<p>Jeffrey Collens, oprichter van Collens Group. Hij bouwt websites, apps en AI-automatiseringen en gebruikt Claude daar elke dag voor. Wat in het boek staat, past hij zelf toe in zijn bedrijf. Meer over hem lees je op <a href='over-ons.html'>Over ons</a>.</p>"
