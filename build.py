@@ -1119,7 +1119,7 @@ def build():
 <tr><td>Schermen</td><td>Tot 5</td></tr><tr><td>Navigatie en content</td><td>Eenvoudig en duidelijk</td></tr>
 <tr><td>Ontwerp</td><td>Strak, met standaard componenten</td></tr><tr><td>Platform</td><td>Publicatieklaar voor iOS of Android</td></tr>
 <tr><td>Prijs</td><td>vanaf €3.150, eindprijs, geen btw erbij</td></tr><tr><td>Doorlooptijd</td><td>3 – 5 weken</td></tr></table>
-<p>Accounts, een database of betalingen nodig? Dan past het <a href="app-laten-maken-kosten.html">Standaard-pakket vanaf €6.750</a> beter.</p>
+<p>Accounts, een database of betalingen nodig? Dan past het <a href="app-laten-maken-kosten.html">Standaard-pakket vanaf €6.750</a> beter. Is de app voor je eigen klanten of team, kijk dan bij <a href="bedrijfsapp-laten-maken.html">een bedrijfsapp laten maken</a>.</p>
 
 <h2>Zo verloopt het</h2>
 <ol><li>Gratis intake per mail: een paar korte vragen.</li><li>Voorstel met vaste prijs en schermoverzicht.</li><li>Ontwerp ter goedkeuring.</li><li>Bouwen, met elke week een testversie op je telefoon.</li><li>Oplevering en hulp bij publicatie.</li></ol>
