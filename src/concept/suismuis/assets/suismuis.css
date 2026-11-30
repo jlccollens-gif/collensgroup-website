@@ -75,7 +75,7 @@ section{padding:96px 0}
 .nieuw{background:var(--wit)}
 .producten{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 28px}
 .product{position:relative}
-.product .beeld{background:var(--zand);aspect-ratio:4/5;overflow:hidden;position:relative;display:block}
+.product .beeld{background:#EFE8DE;aspect-ratio:4/5;overflow:hidden;position:relative;display:block}
 .product .beeld img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.product:hover .beeld img{transform:scale(1.03)}
 .label{position:absolute;left:14px;top:14px;background:var(--creme);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;z-index:1}
 .hart{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(245,240,232,.85);border:0;cursor:pointer;display:grid;place-items:center}
