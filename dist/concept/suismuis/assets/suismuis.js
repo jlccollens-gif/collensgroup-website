@@ -255,9 +255,9 @@ function suisStart() {
       (beelden.length > 1 ? '<div class="duim">' + beelden.map(function (b, i) { return '<button type="button" data-beeld="' + b + '" aria-current="' + (i === 0) + '" aria-label="Toon afbeelding ' + (i + 1) + '"><img src="' + b + '" alt=""></button>'; }).join("") + "</div>" : "") +
       (p.ok ? '' : '<p class="noot" style="margin-top:6px">' + "Voorbeeldbeelden; bij lancering komen hier je eigen productfoto’s." + '</p>') + '</div>' +
       '<div class="pdp-info"><nav class="kruimel" aria-label="Kruimelpad"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><a href="shop.html?cat=' + p.c + '">' + CATS[p.c] + '</a>' + (p.s ? '<span>/</span><a href="shop.html?cat=' + p.c + '&amp;sub=' + p.s + '">' + SUBCAT[p.s][1] + '</a>' : '') + '</nav>' +
-      '<span class="klein">' + (p.s ? SUBCAT[p.s][1] : CATS[p.c]) + '</span><h1>' + esc(p.n) + '</h1><div class="prijs">' + (p.maten && p.maten.length > 1 ? '<span class="vanaf">vanaf</span> ' : '') + euro(p.p) + '</div>' +
+      '<span class="klein">' + (p.s ? SUBCAT[p.s][1] : CATS[p.c]) + '</span><h1>' + esc(p.n) + '</h1><div class="prijs">' + euro(p.p) + '</div>' +
       (p.var && p.var.length > 1 ? '<div class="opties"><p class="optie-kop">Uitvoering: <b id="var-naam">' + esc(p.var[0].n) + '</b></p><div class="stalen">' + p.var.map(function (v, i) { return '<button type="button" class="staal" data-var="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Uitvoering ' + esc(v.n) + '">' + (v.b ? '<img src="' + v.b + '" alt="">' : '<span style="font-size:11px;padding:0 4px">' + esc(v.n) + '</span>') + '</button>'; }).join("") + '</div></div>' : '') +
-      (p.maten && p.maten.length ? '<div class="opties"><label class="optie-kop" for="maat">Maat (cm)</label><select id="maat">' + p.maten.map(function (m) { return "<option>" + m + " cm</option>"; }).join("") + '</select>' + (p.maten.length > 1 ? '<p class="optie-noot" id="maat-noot">De prijs geldt voor de maat ' + esc(p.maten[0]) + ' cm. Wil je een andere maat? Dan vragen we de prijs voor je op.</p>' : '') + '</div>' : '') +
+      (p.maten && p.maten.length ? '<div class="opties"><p class="optie-kop">Maat: <b>' + esc(p.maten[0]) + ' cm</b></p></div>' : '') +
       '<p>' + esc(p.t) + '</p><p class="voorraad">' + lever + '</p>' +
       '<div class="koop"><div class="stapper"><button type="button" data-stap="-1" aria-label="Minder">−</button><input id="aantal-p" type="number" min="1" max="20" value="1" aria-label="Aantal"><button type="button" data-stap="1" aria-label="Meer">+</button></div>' +
       '<button class="knop" type="button" id="koop-p">In winkelmand</button></div>' +
@@ -267,12 +267,6 @@ function suisStart() {
       '<details><summary>Onderhoud</summary><p>Afnemen met een droge of licht vochtige doek. Natuurlijke materialen kunnen kleine kleurverschillen hebben; dat maakt elk stuk uniek.</p></details>' +
       '<details><summary>Verzenden en retourneren</summary><p>' + (p.lt ? "Levertijd " + p.lt + ", in Nederland en België." : "Je bestelling is in 8–15 werkdagen in huis, in Nederland en België.") + ' Niet tevreden? Je hebt 14 dagen bedenktijd. Lees meer bij <a class="link" href="klantenservice.html#retour">retourneren</a>.</p></details></div>';
     $("#gerelateerd").innerHTML = extra.map(kaart).join("");
-    var msel = $("#maat");
-    if (msel && p.maten.length > 1) msel.addEventListener("change", function () {
-      var k = $("#koop-p"), pr = $(".pdp-info .prijs");
-      k.textContent = msel.selectedIndex > 0 ? "Vraag de prijs aan" : "In winkelmand";
-      pr.innerHTML = msel.selectedIndex > 0 ? '<span class="vanaf">prijs op aanvraag</span>' : euro(p.p);
-    });
     $("#pdp").addEventListener("click", function (e) {
       var b = e.target.closest("[data-beeld]");
       if (b) { $("#hoofdbeeld").src = b.getAttribute("data-beeld"); $$("[data-beeld]").forEach(function (x) { x.setAttribute("aria-current", x === b); }); }
@@ -281,8 +275,6 @@ function suisStart() {
       var s = e.target.closest("[data-stap]");
       if (s) { var i = $("#aantal-p"); i.value = Math.max(1, Math.min(20, (+i.value || 1) + (+s.getAttribute("data-stap")))); }
       if (e.target.closest("#koop-p")) {
-        var ms = $("#maat");
-        if (ms && ms.selectedIndex > 0) { vraagMaat(p, ms.value); return; }
         var vn = $("#var-naam");
         voegToe(p.id, Math.max(1, Math.min(20, +$("#aantal-p").value || 1)), p.var && p.var.length > 1 && vn ? vn.textContent : "");
       }
