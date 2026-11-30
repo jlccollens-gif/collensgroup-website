@@ -73,7 +73,7 @@ APPS = [
         "privacy": "",
     },
     {
-        "slug": "eiland-express", "naam": "Eiland Express", "soort": "Game", "kleur": "#0F766E", "letter": "E", "icoon": "img/eiland-icon.jpg", "publiceer": True,
+        "slug": "eiland-express", "naam": "Eiland Express", "soort": "Game", "kleur": "#0F766E", "letter": "E", "icoon": "img/eiland-icon.jpg", "publiceer": True, "tester": "com.collensgroup.eilandexpress",
         "kort": "Rij je songthaew over een tropisch eiland en breng passagiers heelhuids naar hun halte.",
         "titel": "Eiland Express – 3D-rijgame door een tropisch eiland",
         "kop": "Rij je songthaew over het eiland.",
@@ -81,7 +81,7 @@ APPS = [
         "kenmerken": ["3D-rijden over een tropisch eiland", "Passagiers ophalen en afzetten bij haltes", "Munten verdienen en je beste dienst verbeteren", "Kies de kleur van je songthaew"],
         "beelden": [("img/eiland-menu.jpg", "Startscherm"), ("img/eiland-rood.jpg", "Langs de kust"), ("img/eiland-groen.jpg", "Door de heuvels"), ("img/eiland-weg.jpg", "Bij de halte")],
         "video": ("img/eiland-express.mp4", "img/eiland-poster.jpg"),
-        "status": "In ontwikkeling",
+        "status": "Test in Google Play",
         "categorie": "GameApplication", "schema": "VideoGame",
         "appstore": "", "playstore": "",
         "privacy": "",
@@ -243,7 +243,10 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     if lang == "nl" and "noindex" not in extra_head:
         wa = f'<a class="knop" href="https://wa.me/{CONFIG["whatsapp"]}">WhatsApp</a>' if CONFIG["whatsapp"] else ""
         vast = f'<div class="vastecta" id="vastecta" hidden>{wa}<a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></div><script>(()=>{{const b=document.getElementById("vastecta");if(!b)return;const c=document.getElementById("contact");const t=()=>{{const h=c&&c.getBoundingClientRect().top<innerHeight;b.hidden=window.scrollY<400||h}};addEventListener("scroll",t,{{passive:true}});t()}})();</script>'
-    out = "".join(head) + header + bc + f'<main id="inhoud">{body}</main>' + footer + vast + SNEL_JS + "</body></html>"
+    extra = ""
+    if lang == "nl" and "noindex" not in extra_head and path not in APPS_BANNER_UIT and not path.startswith(("app-", "tester/", "concept/")):
+        extra = partner_blok(path) + apps_banner()
+    out = "".join(head) + header + bc + f'<main id="inhoud">{body}{extra}</main>' + footer + vast + SNEL_JS + "</body></html>"
     with open(os.path.join(DIST, path), "w", encoding="utf-8") as f: f.write(out)
     return path
 
@@ -558,6 +561,34 @@ def app_rijen():
 <div><span class="soort">{e(a["soort"])} · {e(a["status"])}</span><h3>{e(a["naam"])}</h3><p style="margin:6px 0 0;color:var(--zacht)">{e(a["kort"])}</p></div>
 <a class="knop" href="app-{a["slug"]}.html">Bekijk {e(a["naam"])}</a></div>'''
     return rows
+
+# Banner "Probeer onze eigen apps" onder NL-dienst- en artikelpagina's: levert testers op (12 per app nodig voor Google Play).
+APPS_BANNER_UIT = ("index.html", "apps.html", "privacy.html", "actievoorwaarden.html", "prijzen.html", "pakketkiezer.html")
+def apps_banner():
+    kaarten = ""
+    for a in APPS:
+        if not a.get("publiceer") or not a.get("tester"): continue
+        ico = f'<img src="{a["icoon"]}" alt="" width="56" height="56" loading="lazy">' if a.get("icoon") else ""
+        kaarten += (f'<a class="appb-kaart" href="app-{a["slug"]}.html#tester">{ico}<span><strong>{e(a["naam"])}</strong>'
+                    f'<small>{e(a["soort"])} · {e(a["kort"])}</small><em>Word gratis tester ›</em></span></a>')
+    if not kaarten: return ""
+    return ('<section class="appb" aria-labelledby="appb-kop"><div class="wrap"><h2 id="appb-kop">Probeer onze eigen apps</h2>'
+            '<p>Dit maken we zelf. Test gratis mee op Android en help ons de laatste puntjes op de i te zetten.</p>'
+            f'<div class="appb-rij">{kaarten}</div></div></section>')
+
+# Doorverwijslinks (affiliate). Alleen partners MET eigen partnercode worden getoond, met label "advertentielink".
+# Partnercode invullen zodra de eigenaar is aangemeld (Hostinger, Shopify). Zonder code: blok blijft weg.
+PARTNERS = [
+    {"naam": "Hostinger", "wat": "Hosting en domeinnaam voor je website", "url": "https://www.hostinger.nl/", "code": "", "voor": ("goedkope-website-laten-maken.html", "website-laten-maken.html")},
+    {"naam": "Shopify", "wat": "Webshopplatform met betalingen en voorraad", "url": "https://www.shopify.com/nl", "code": "", "voor": ("webshop-laten-maken.html",)},
+]
+def partner_blok(path):
+    rij = [p for p in PARTNERS if p["code"] and path in p["voor"]]
+    if not rij: return ""
+    li = "".join(f'<li><a href="{e(p["url"] + p["code"])}" rel="sponsored noopener" target="_blank">{e(p["naam"])}</a> – {e(p["wat"])} <small>(advertentielink)</small></li>' for p in rij)
+    return ('<section class="partners"><div class="wrap"><h2>Handige tools</h2><p>Liever zelf aan de slag? Deze diensten gebruiken we ook. '
+            'Via een advertentielink krijgen wij een kleine vergoeding; jij betaalt niets extra.</p>'
+            f'<ul>{li}</ul></div></section>')
 
 # ---------- English (worldwide) ----------
 EN_CONTACT_MAP = [
