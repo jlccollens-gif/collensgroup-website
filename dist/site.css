@@ -754,3 +754,15 @@ section.art-groep{padding:0;background:none}
 .gids-rij strong{font-family:var(--display);font-size:18px;color:var(--nacht);line-height:1.25}
 .gids-rij span{font-size:15px;color:var(--zacht)}
 @media (max-width:900px){.gids-rij{grid-template-columns:1fr 1fr}}@media (max-width:520px){.gids-rij{grid-template-columns:1fr}}
+
+/* Banner eigen apps + doorverwijslinks */
+.appb{background:#F3F6FA;border-top:1px solid var(--lijn);padding:44px 0}
+.appb h2{margin:0 0 6px}.appb>div>p{color:var(--zacht);margin:0 0 20px}
+.appb-rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.appb-kaart{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--lijn);border-radius:16px;padding:14px;text-decoration:none;color:var(--tekst)}
+.appb-kaart:hover{border-color:var(--nacht)}
+.appb-kaart img{border-radius:14px;flex:none}
+.appb-kaart strong{display:block;font-size:17px}
+.appb-kaart small{display:block;color:var(--zacht);font-size:14px;line-height:1.4;margin-top:2px}
+.appb-kaart em{display:block;font-style:normal;font-weight:700;color:var(--nacht);margin-top:8px;font-size:15px}
+.partners{padding:36px 0}.partners p{color:var(--zacht)}.partners small{color:var(--zacht)}
