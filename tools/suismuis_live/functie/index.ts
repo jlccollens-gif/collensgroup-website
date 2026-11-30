@@ -17,6 +17,24 @@ const ppAan = () => !!(PP_ID && PP_GEHEIM);
 // als de klant/browser dat expliciet meestuurt, of als de hele shop op test wordt gezet via SUISMUIS_LIVE=nee.
 const LIVE = env("SUISMUIS_LIVE", "ja") !== "nee";
 
+// ---------- Mollie (iDEAL + creditcard; sleutel uit de secret MOLLIE_API_KEY, anders uit suismuis_beheer) ----------
+const MOLLIE_API = "https://api.mollie.com/v2";
+let _mkey: string | null = null;
+async function mollieKey(): Promise<string> {
+  const e = env("MOLLIE_API_KEY"); if (e) return e;
+  if (_mkey !== null) return _mkey;
+  const { data } = await sb.from("suismuis_beheer").select("mollie_key").eq("id", 1).maybeSingle();
+  _mkey = (data?.mollie_key as string) || "";
+  return _mkey;
+}
+async function mollieAan(): Promise<boolean> { return !!(await mollieKey()); }
+async function mollie(pad: string, init: RequestInit = {}) {
+  const key = await mollieKey();
+  const r = await fetch(MOLLIE_API + pad, { ...init, headers: { Authorization: "Bearer " + key, "Content-Type": "application/json", ...(init.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, j };
+}
+
 const enc = new TextEncoder();
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 const sha = async (s: string) => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
@@ -152,12 +170,27 @@ function publiek(o: any) {
   return { nr: o.nr, created_at: o.created_at, status: o.status, status_tekst: STAPPEN[o.status], regels: o.regels, subtotaal: o.subtotaal, verzending: o.verzending, cadeau: o.cadeau, totaal: o.totaal,
     betaalmethode: o.betaalmethode, vervoerder: o.vervoerder, track_trace: o.track_trace, iban: o.status === "wacht_op_betaling" ? IBAN : undefined };
 }
-async function markeerBetaald(o: any, captureId: string, methode: string) {
+async function markeerBetaald(o: any, captureId: string, methode: string, door = "PayPal") {
   if (["betaald", "besteld", "verzonden", "geleverd"].includes(o.status)) return o;
   const nu = new Date().toISOString();
-  const upd = { status: "betaald", paypal_capture_id: captureId, betaald_op: nu, betaalmethode: methode, log: [...(o.log as any[]), { status: "betaald", tijd: nu, door: "PayPal" }] };
+  const upd = { status: "betaald", paypal_capture_id: captureId, betaald_op: nu, betaalmethode: methode, log: [...(o.log as any[]), { status: "betaald", tijd: nu, door }] };
   const { data } = await sb.from("suismuis_orders").update(upd).eq("nr", o.nr).neq("status", "betaald").select("*").maybeSingle();
   return data;
+}
+// controleert een Mollie-betaling bij Mollie zelf en verwerkt hem (gebruikt door de klant én de webhook)
+async function verwerkMollie(o: any) {
+  if (!o.mollie_payment_id) return { wacht: true };
+  const r = await mollie("/payments/" + encodeURIComponent(o.mollie_payment_id));
+  if (!r.ok) return { fout: "Betaling niet gevonden bij Mollie." };
+  const p = r.j;
+  if (p.status !== "paid") return (p.status === "open" || p.status === "pending") ? { wacht: true } : { fout: "De betaling is niet gelukt of is geannuleerd.", opnieuw: true };
+  if (p.metadata?.nr && p.metadata.nr !== o.nr) return { fout: "Betaling hoort niet bij deze bestelling." };
+  if (bedrag(Number(o.totaal)) !== p.amount?.value) return { fout: "Het betaalde bedrag klopt niet. Neem contact met ons op." };
+  const methode = ({ ideal: "iDEAL", creditcard: "Creditcard", bancontact: "Bancontact", applepay: "Apple Pay", paypal: "PayPal", banktransfer: "Overschrijving" } as any)[p.method] || "iDEAL";
+  const voor = o.status;
+  const n = await markeerBetaald(o, p.id, methode, "Mollie");
+  if (n && voor !== "betaald") { const tok = willekeurig(16); await sb.from("suismuis_orders").update({ status_token_hash: await sha(tok) }).eq("nr", o.nr); await mailsBijBestelling(n, tok); return { ok: true, order: n, token: tok }; }
+  return { ok: true, order: n || o };
 }
 // controleert een PayPal-order bij PayPal zelf en verwerkt hem (gebruikt door de klant én de webhook)
 async function verwerkPayPal(o: any) {
@@ -239,6 +272,18 @@ Deno.serve(async (req) => {
     return antwoord({ ok: true });
   }
 
+  // Mollie-webhook: inhoud niet vertrouwd; we halen de betaling zelf op bij Mollie.
+  if (url.searchParams.get("bron") === "mollie") {
+    if (!(await mollieAan())) return antwoord({ ok: true });
+    const form = await req.text().catch(() => "");
+    const id = new URLSearchParams(form).get("id") || "";
+    if (/^tr_[A-Za-z0-9]+$/.test(id)) {
+      const { data: o } = await sb.from("suismuis_orders").select("*").eq("mollie_payment_id", id).maybeSingle();
+      if (o && o.status === "open") await verwerkMollie(o);
+    }
+    return antwoord({ ok: true });
+  }
+
   // dagelijkse voorraadcontrole (pg_cron), beveiligd met de eigen code SUISMUIS_CRONCODE
   if (url.searchParams.get("bron") === "voorraad") {
     // de code staat alleen in de database (suismuis_beheer.croncode) en wordt door pg_cron zelf meegestuurd
@@ -256,7 +301,7 @@ Deno.serve(async (req) => {
     return antwoord({ producten: (data || []).map((r) => r.data) });
   }
   if (actie === "voorraad") return antwoord({ uitverkocht: await uitverkocht() });
-  if (actie === "config") return antwoord({ paypal: ppAan() ? { clientId: PP_ID, live: PP_LIVE } : null, iban: IBAN });
+  if (actie === "config") return antwoord({ paypal: ppAan() ? { clientId: PP_ID, live: PP_LIVE } : null, mollie: await mollieAan(), iban: IBAN });
 
   if (actie === "start") {
     const k = b.klant || {};
@@ -315,6 +360,28 @@ Deno.serve(async (req) => {
     if (o.status !== "open") return antwoord({ ok: true, order: publiek(o) });
     const u: any = await verwerkPayPal(o);
     if (u.fout) return antwoord(u, 402);
+    return antwoord({ ok: true, order: publiek(u.order), token: u.token });
+  }
+
+  if (actie === "mollie_maak") {
+    if (!(await mollieAan())) return antwoord({ fout: "Direct betalen is nog niet actief. Probeer het later opnieuw." }, 503);
+    const o = await orderMetToken(b.nr, b.token); if (!o) return antwoord({ fout: "Bestelling niet gevonden." }, 404);
+    if (o.status !== "open") return antwoord({ fout: "Deze bestelling is al afgerond." }, 409);
+    const terug = (o.site || "https://suismuishome.com") + "/afrekenen.html?nr=" + encodeURIComponent(o.nr) + "&m=1";
+    const betaling: any = { amount: { currency: "EUR", value: bedrag(Number(o.totaal)) }, description: "Suismuis Home bestelling " + o.nr,
+      redirectUrl: terug, webhookUrl: url.origin + url.pathname + "?bron=mollie", metadata: { nr: o.nr }, locale: "nl_NL" };
+    const r = await mollie("/payments", { method: "POST", body: JSON.stringify(betaling) });
+    if (!r.ok || !r.j?._links?.checkout?.href) { console.log("mollie_maak", r.status, JSON.stringify(r.j).slice(0, 500)); return antwoord({ fout: "Betalen lukt nu even niet. Probeer het over een paar minuten opnieuw." }, 502); }
+    await sb.from("suismuis_orders").update({ mollie_payment_id: r.j.id, betaalmethode: "iDEAL" }).eq("nr", o.nr);
+    return antwoord({ checkout: r.j._links.checkout.href });
+  }
+
+  if (actie === "mollie_check") {
+    const o = await orderMetToken(b.nr, b.token); if (!o) return antwoord({ fout: "Bestelling niet gevonden." }, 404);
+    if (o.status !== "open") return antwoord({ ok: true, order: publiek(o) });
+    const u: any = await verwerkMollie(o);
+    if (u.fout) return antwoord(u, 402);
+    if (u.wacht) return antwoord({ ok: false, wacht: true });
     return antwoord({ ok: true, order: publiek(u.order), token: u.token });
   }
 

@@ -324,7 +324,34 @@ function suisStart() {
     toonMand();
   }
 
-  if (pag === "afrekenen") {
+  function mollieTerug() {
+    var box = $("#afreken"); if (!box) return;
+    var q = new URLSearchParams(location.search), saved = null;
+    try { saved = JSON.parse(localStorage.getItem("suis_mollie") || "null"); } catch (e) {}
+    var nr = q.get("nr") || (saved && saved.nr), tok = saved && saved.token;
+    box.innerHTML = '<div class="leegmand" style="max-width:660px"><h2 style="font-size:36px;margin-bottom:12px">Je betaling controleren…</h2><p>Een moment geduld, we bevestigen je betaling.</p></div>';
+    var gelukt = function (o) {
+      try { localStorage.removeItem("suis_mollie"); } catch (e) {}
+      zetMand([]); bewaar("cadeau", false);
+      box.innerHTML = '<div class="leegmand bedankt" style="max-width:660px"><span class="klein">Dank je wel</span><h2 style="font-size:44px;margin:10px 0 16px">Je betaling is gelukt</h2><p>Je ordernummer is <b>' + esc(o.nr) + '</b>. Je krijgt zo een bevestiging per e-mail. Zodra je bestelling onderweg is, sturen we je de track-and-tracecode.</p><a class="knop" href="shop.html">Verder winkelen</a></div>';
+      window.scrollTo(0, 0);
+    };
+    var mislukt = function (t) {
+      box.innerHTML = '<div class="leegmand" style="max-width:660px"><h2 style="font-size:36px;margin-bottom:12px">Betaling niet afgerond</h2><p>' + esc(t) + '</p><a class="knop" href="winkelmand.html">Terug naar je winkelmand</a></div>';
+      window.scrollTo(0, 0);
+    };
+    if (!nr || !tok) { mislukt("We konden je betaling niet automatisch terugvinden. Check je e-mail voor de bevestiging, of neem contact met ons op."); return; }
+    var probeer = function (keer) {
+      api({ actie: "mollie_check", nr: nr, token: tok }).then(function (j) {
+        if (j && j.ok && j.order) return gelukt(j.order);
+        if (j && j.wacht && keer < 6) { setTimeout(function () { probeer(keer + 1); }, 1500); return; }
+        mislukt((j && j.fout) ? j.fout : "Je betaling is nog niet afgerond of is geannuleerd. Je kunt het opnieuw proberen.");
+      }).catch(function () { mislukt("Er ging iets mis bij het controleren. Check je e-mail of probeer het opnieuw."); });
+    };
+    probeer(0);
+  }
+  if (pag === "afrekenen" && new URLSearchParams(location.search).get("m") === "1") { mollieTerug(); }
+  else if (pag === "afrekenen") {
     var m2 = mand().filter(function (r) { return vind(r.id); });
     if (!m2.length) { $("#afreken").innerHTML = '<div class="leegmand"><h2 style="font-size:36px;margin-bottom:12px">Je winkelmand is leeg</h2><a class="knop" href="shop.html">Naar de shop</a></div>'; }
     else {
@@ -368,7 +395,8 @@ function suisStart() {
       var fout = function (e) { bezig(false); bf.textContent = (e && e.message && !/^[A-Z_]+$/.test(e.message) && e.message.length < 200 ? e.message : "De betaling is niet gelukt. Controleer je kaartgegevens of probeer een andere kaart."); };
       var toonKaart = function () {
         if (!cfg) { setTimeout(toonKaart, 200); return; }
-        if (!cfg.paypal) { $("#kaartvelden").hidden = true; bk.hidden = true; $("#kaart-voor").textContent += " · betalen met PayPal, iDEAL en creditcard wordt binnenkort geactiveerd"; return; }
+        if (cfg.mollie) { var mv = $("#mollie-vak"); if (mv) mv.hidden = false; }
+        if (!cfg.paypal) { $("#kaartvelden").hidden = true; bk.hidden = true; if (!cfg.mollie) $("#kaart-voor").textContent += " · betalen met PayPal, iDEAL en creditcard wordt binnenkort geactiveerd"; return; }
         laadSdk(function () {
           [["PAYPAL", "PayPal", "gold"], ["IDEAL", "iDEAL", "white"], ["BANCONTACT", "Bancontact", "white"]].forEach(function (x) {
             var fs = window.paypal.FUNDING[x[0]]; if (!fs) return;
@@ -400,6 +428,16 @@ function suisStart() {
             '<p>Maak <b>' + euro(o.totaal) + '</b> over naar <b>' + esc(o.iban || "") + '</b> t.n.v. Suismuis Home, onder vermelding van <b>' + esc(o.nr) + '</b>. Je krijgt deze gegevens ook per e-mail. Zodra je betaling binnen is, gaan we voor je aan de slag.</p>' +
             '<div class="samenvatting">' + regelsHtml(o) + '</div><a class="knop" href="shop.html">Verder winkelen</a></div>';
           window.scrollTo(0, 0);
+        });
+      });
+      var mollieKnop = $("#mollie-knop");
+      if (mollieKnop) mollieKnop.addEventListener("click", function () {
+        if (!order) return;
+        mollieKnop.disabled = true; mollieKnop.textContent = "Bezig…"; bf.textContent = "";
+        api({ actie: "mollie_maak", nr: order.nr, token: order.token }).then(function (j) {
+          if (!j || j.fout || !j.checkout) { mollieKnop.disabled = false; mollieKnop.textContent = "Betaal met iDEAL of creditcard"; bf.textContent = (j && j.fout) || "Betalen lukt nu even niet. Probeer het opnieuw."; return; }
+          try { localStorage.setItem("suis_mollie", JSON.stringify({ nr: order.nr, token: order.token })); } catch (e) {}
+          window.location.href = j.checkout;
         });
       });
       bk.addEventListener("click", function () {
