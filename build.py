@@ -17,7 +17,7 @@ CONFIG = {
     "gsc_verificatie": "",  # Google Search Console HTML-tag content-waarde
     "pinterest_verificatie": "c61d56a6c23ae7636164775ca8de1df8",  # Pinterest domeinclaim (29-11-2026)
     "goatcounter": "",      # bv. lanceerbaan  -> https://lanceerbaan.goatcounter.com (cookieloos, gratis)
-    "kvk": "",              # KvK-nummer, tonen in footer zodra bekend
+    "kvk": "81799470",      # KvK-nummer (Kim Suister); Collensgroup werkt onder deze KvK — besluit Jeffrey 30-11-2026
 }
 VANDAAG = datetime.date.today().isoformat()
 import hashlib

@@ -4,6 +4,7 @@
 Feiten deel 1 (Gumroad, bijgewerkt 22-11-2026): €29,99, 106 pagina's, PDF + EPUB, 18 hoofdstukken, 17 figuren, 40 vragen, 7-dagenplan.
 Deel 2 en 3 zijn gepubliceerd op Gumroad (22-11-2026).
 """
+import json as _json
 from boek import BOEK_URL
 
 GUMROAD = BOEK_URL
@@ -11,27 +12,117 @@ WINKEL = "https://collens3.gumroad.com"
 BOEK2_URL = "https://collens3.gumroad.com/l/programmeren-met-claude-ai"
 BOEK3_URL = "https://collens3.gumroad.com/l/ondernemen-met-claude-ai"
 
+# --- iDEAL-checkout (Mollie via de server-functie "collensgroup") ---
+CG_API = "https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/collensgroup"
 
-def _kaart(img, deel, titel, sub, tekst, prijs, knoppen):
+# product-id -> (weergavenaam, prijs) voor de betaalpop-up
+_KOOP_PROD = {
+ "deel1": ("Deel 1 — Claude voor beginners", "29,99"),
+ "deel2": ("Deel 2 — Programmeren met Claude AI", "39,99"),
+ "deel3": ("Deel 3 — Ondernemen met Claude AI", "44,99"),
+ "bundel-compleet": ("Claude AI Compleet (deel 1 + 2 + 3)", "84,95"),
+ "bundel-starter": ("AI Starter (deel 1 + 100 slimme AI-vragen)", "32,95"),
+}
+
+
+def _koop(pid, label):
+    """Knop die de iDEAL-betaalpop-up opent voor een product."""
+    return f'<button type="button" class="knop geel" data-koop="{pid}">{label}</button>'
+
+
+_KOOP_MAP_JS = _json.dumps({k: {"naam": v[0], "prijs": v[1]} for k, v in _KOOP_PROD.items()}, ensure_ascii=False)
+
+_KOOP_CSS = (
+ "<style>"
+ ".koop-overlay{position:fixed;inset:0;background:rgba(20,22,30,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:1000}"
+ ".koop-overlay[hidden]{display:none}"
+ ".koop-box{background:#fff;max-width:440px;width:100%;border-radius:16px;padding:26px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,.28);position:relative;max-height:92vh;overflow:auto}"
+ ".koop-x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:27px;line-height:1;cursor:pointer;color:#8a8f99}"
+ ".koop-eyebrow{margin:0 0 2px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a7b2e;font-weight:700}"
+ ".koop-box h3{margin:0 0 14px;font-size:21px}"
+ ".koop-regel{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;background:#f7f4ec;border-radius:10px;margin-bottom:16px}"
+ ".koop-regel strong{font-size:19px;white-space:nowrap}"
+ "#koop-form label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}"
+ "#koop-form input[type=text],#koop-form input[type=email]{width:100%;margin-top:5px;padding:11px 12px;border:1px solid #d7d2c4;border-radius:9px;font-size:15px;font-weight:400;box-sizing:border-box;font-family:inherit}"
+ "#koop-form input:focus{outline:2px solid #1f2430;outline-offset:0;border-color:#1f2430}"
+ ".koop-lever{font-size:13px;color:#555;margin:-4px 0 14px}"
+ ".koop-check{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:400;line-height:1.45}"
+ ".koop-check input{margin-top:3px;flex:none}"
+ ".koop-fout{background:#fde8e8;color:#9b1c1c;padding:9px 12px;border-radius:8px;font-size:14px;margin:6px 0 0}"
+ ".koop-betaal{width:100%;margin-top:14px;font-size:16px;padding:13px}"
+ ".koop-veilig{text-align:center;font-size:12px;color:#8a8f99;margin:10px 0 0}"
+ ".koop-bedankt{position:fixed;left:0;right:0;bottom:0;z-index:1001;background:#143a2a;color:#fff;padding:14px 16px}"
+ ".koop-bedankt-in{max-width:680px;margin:0 auto;position:relative;padding-right:28px;font-size:14px;line-height:1.5}"
+ ".koop-bedankt a{color:#cdeadd}"
+ ".koop-bedankt button{position:absolute;top:-4px;right:0;border:0;background:none;color:#fff;font-size:22px;cursor:pointer;line-height:1}"
+ "</style>"
+)
+
+_KOOP_HTML = (
+ '<div id="koop-modal" class="koop-overlay" hidden>'
+ '<div class="koop-box" role="dialog" aria-modal="true" aria-labelledby="koop-titel">'
+ '<button type="button" class="koop-x" aria-label="Sluiten" data-koop-sluit>&times;</button>'
+ '<p class="koop-eyebrow">Bestellen</p><h3 id="koop-titel">Je bestelling</h3>'
+ '<div class="koop-regel"><span id="koop-naam"></span><strong id="koop-prijs"></strong></div>'
+ '<form id="koop-form" novalidate>'
+ '<label>Je naam<input type="text" name="naam" autocomplete="name" placeholder="Voor- en achternaam"></label>'
+ '<label>E-mailadres<input type="email" name="email" autocomplete="email" required placeholder="naam@voorbeeld.nl"></label>'
+ '<p class="koop-lever">Je e-book (PDF + EPUB) wordt naar dit e-mailadres gestuurd.</p>'
+ '<label class="koop-check"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord met de <a href="actievoorwaarden.html" target="_blank" rel="noopener">voorwaarden</a> en dat mijn e-book digitaal wordt geleverd.</span></label>'
+ '<p class="koop-fout" id="koop-fout" role="alert" hidden></p>'
+ '<button type="submit" class="knop geel koop-betaal">Betaal met iDEAL</button>'
+ '<p class="koop-veilig">Veilig betalen met iDEAL via Mollie. Geen account nodig.</p>'
+ '</form></div></div>'
+)
+
+_KOOP_SCRIPT = (
+ "<script>(function(){"
+ "var API=" + _json.dumps(CG_API) + ";var P=" + _KOOP_MAP_JS + ";"
+ "var m=document.getElementById('koop-modal');if(!m)return;"
+ "var form=document.getElementById('koop-form');var fout=document.getElementById('koop-fout');var huidig=null;"
+ "function open(id){var p=P[id];if(!p)return;huidig=id;document.getElementById('koop-naam').textContent=p.naam;document.getElementById('koop-prijs').textContent='\\u20ac '+p.prijs;fout.hidden=true;form.reset();m.hidden=false;document.body.style.overflow='hidden';var e=form.querySelector('[name=email]');setTimeout(function(){try{e.focus();}catch(x){}},60);}"
+ "function sluit(){m.hidden=true;document.body.style.overflow='';}"
+ "document.addEventListener('click',function(ev){"
+ "var b=ev.target.closest('[data-koop]');if(b){ev.preventDefault();open(b.getAttribute('data-koop'));return;}"
+ "var a=ev.target.closest('a[href^=\"#koop-\"]');if(a){ev.preventDefault();open(a.getAttribute('href').slice(6));return;}"
+ "if(ev.target.closest('[data-koop-sluit]')||ev.target===m){sluit();}});"
+ "document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!m.hidden)sluit();});"
+ "form.addEventListener('submit',function(ev){ev.preventDefault();fout.hidden=true;"
+ "var email=(form.email.value||'').trim();var naam=(form.naam.value||'').trim();"
+ "if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){fout.textContent='Vul een geldig e-mailadres in.';fout.hidden=false;return;}"
+ "if(!form.akkoord.checked){fout.textContent='Ga akkoord met de voorwaarden om te bestellen.';fout.hidden=false;return;}"
+ "var btn=form.querySelector('.koop-betaal');btn.disabled=true;var oud=btn.textContent;btn.textContent='Moment\\u2026';"
+ "fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actie:'bestel',items:[{id:huidig,aantal:1}],klant:{naam:naam,email:email},akkoord:true})})"
+ ".then(function(r){return r.json().catch(function(){return{};});})"
+ ".then(function(j){if(j&&j.checkout){window.location.href=j.checkout;}else{fout.textContent=(j&&j.fout)||'Betalen lukt nu even niet. Probeer het later opnieuw.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;}})"
+ ".catch(function(){fout.textContent='Geen verbinding. Probeer het opnieuw.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;});});"
+ "var q=new URLSearchParams(location.search);"
+ "if(q.get('betaald')==='1'){var nr=(q.get('nr')||'').replace(/[^A-Za-z0-9-]/g,'');var el=document.createElement('div');el.className='koop-bedankt';"
+ "el.innerHTML='<div class=\"koop-bedankt-in\"><strong>Bedankt voor je bestelling!</strong> Je betaling is gelukt'+(nr?' (nr. '+nr+')':'')+'. Je e-book(s) worden naar je e-mailadres gestuurd \\u2014 kijk ook even in je spam-map. <button type=\"button\" aria-label=\"Sluiten\" data-bedankt-x>&times;</button></div>';"
+ "document.body.appendChild(el);el.addEventListener('click',function(ev){if(ev.target.closest('[data-bedankt-x]'))el.remove();});}"
+ "})();</script>"
+)
+
+KOOP_BLOK = _KOOP_CSS + _KOOP_HTML + _KOOP_SCRIPT
+
+
+def _kaart(img, deel, titel, sub, tekst, prijs, knoppen, koop=""):
     kn = "".join(f'<a class="knop {cls}" href="{h}"{" rel=noopener target=_blank" if h.startswith("http") else ""}>{t}</a>' for t, h, cls in knoppen)
     return (f'<div class="boek-kaart"><img src="img/{img}" alt="Omslag van {titel}" width="240" height="360" loading="lazy">'
             f'<div class="boek-info"><p class="boek-deel">{deel}</p><h3>{titel}</h3><p class="boek-sub">{sub}</p><p>{tekst}</p>'
-            f'<p class="boek-prijs">{prijs}</p><p class="knoppen">{kn}</p></div></div>')
+            f'<p class="boek-prijs">{prijs}</p><p class="knoppen">{kn}{koop}</p></div></div>')
 
-
-_d2 = ([("Koop op Gumroad", BOEK2_URL, "geel")] if BOEK2_URL else [("Bekijk de webshop", WINKEL, "knop-rand")])
-_d3 = ([("Koop op Gumroad", BOEK3_URL, "geel")] if BOEK3_URL else [("Bekijk de webshop", WINKEL, "knop-rand")])
 
 BOEKEN_HTML = ('<div class="boeken-lijst">'
  + _kaart("boek-deel1.jpg", "Deel 1", "Claude voor beginners", "Van je eerste vraag tot je eigen AI-assistent",
           "Voor iedereen die AI wil gebruiken zonder technische kennis. In gewoon Nederlands leer je Claude zo inwerken dat het je werk, je bedrijf en je toon kent, en elke dag tijd voor je bespaart.",
-          "€29,99 · PDF en EPUB", [("Lees meer", "boek-claude-voor-beginners.html", "knop-rand"), ("Koop op Gumroad", GUMROAD, "geel")])
+          "€29,99 · PDF en EPUB", [("Lees meer", "boek-claude-voor-beginners.html", "knop-rand")], _koop("deel1", "Koop deel 1"))
  + _kaart("boek-deel2.jpg", "Deel 2", "Programmeren met Claude AI", "Van je eerste regel code tot meester in masterprompts",
           "Leer zelf websites en apps bouwen met AI als partner, en schrijf de instructies waarmee AI voorspelbaar en controleerbaar voor je werkt. Geen ervaring nodig.",
-          "€39,99 · 92 pagina's · PDF en EPUB" + ("" if BOEK2_URL else " · verschijnt binnenkort"), _d2)
+          "€39,99 · 92 pagina's · PDF en EPUB", [], _koop("deel2", "Koop deel 2"))
  + _kaart("boek-deel3.jpg", "Deel 3", "Ondernemen met Claude AI", "Bouw je eigen AI-team dat elke dag voor je bedrijf werkt",
           "Het praktijkboek voor ondernemers: hoe je marketing, klanten, vindbaarheid en administratie laat voorbereiden door een klein AI-team, terwijl jij goedkeurt en beslist. Met 30 masterprompts, 20 werkinstructies en 12 sjablonen.",
-          "€44,99 · 139 pagina's · PDF en EPUB" + ("" if BOEK3_URL else " · verschijnt binnenkort"), _d3)
+          "€44,99 · 139 pagina's · PDF en EPUB", [], _koop("deel3", "Koop deel 3"))
  + '</div>')
 
 _DETAIL = [
@@ -85,7 +176,7 @@ def _dialoog(n, titel, prijs, url, stats):
             f'<button class="dlg-x" type="button" aria-label="Sluiten" data-sluit>×</button>'
             f'<div class="dlg-kop"><img src="img/omslag-{n}.jpg" alt="Omslag van {titel}" width="400" height="600" loading="lazy">'
             f'<div><p class="boek-deel">Deel {n}</p><h3 id="dlg-t{n}">{titel}</h3><p>{besch}</p><ul class="boek-stats">{st}</ul>'
-            f'<div class="boek-koop"><div class="boek-prijs">{prijs}<small>PDF + EPUB · direct downloaden</small></div><p class="knoppen"><a class="knop geel" href="{url}" rel="noopener" target="_blank">Koop deel {n}</a></p></div></div></div>'
+            f'<div class="boek-koop"><div class="boek-prijs">{prijs}<small>PDF + EPUB · per e-mail</small></div><p class="knoppen">{_koop(f"deel{n}", f"Koop deel {n} met iDEAL")}</p></div></div></div>'
             f'<h4 class="dlg-sub">Wat er in staat</h4><div class="inh-grid">{blokken}</div>'
             f'<h4 class="dlg-sub">Een kijkje binnen</h4><div class="inkijk"><img src="img/inkijk-{n}a.jpg" alt="Binnenpagina uit {titel}" width="347" height="520" loading="lazy"><img src="img/inkijk-{n}b.jpg" alt="Tweede binnenpagina uit {titel}" width="347" height="520" loading="lazy"></div>'
             f'</div></dialog>')
@@ -102,8 +193,8 @@ def _detail(n, titel, kop, pitch, punten, stats, prijs, url):
     return (f'<article class="boek-paneel boek-p{n}" id="deel-{n}"><div class="boek-tekst">'
             f'<p class="boek-deel">Deel {n} · {titel}</p><h3>{kop}</h3><p class="boek-pitch">{pitch}</p>'
             f'<ul class="boek-punten">{li}</ul><ul class="boek-stats">{st}</ul>'
-            f'<div class="boek-koop"><div class="boek-prijs">{prijs}<small>PDF + EPUB · direct downloaden</small></div>'
-            f'<p class="knoppen"><a class="knop geel" href="{url}" rel="noopener" target="_blank">Koop deel {n}</a>{meer}</p></div></div>'
+            f'<div class="boek-koop"><div class="boek-prijs">{prijs}<small>PDF + EPUB · per e-mail</small></div>'
+            f'<p class="knoppen">{_koop(f"deel{n}", f"Koop deel {n} met iDEAL")}{meer}</p></div></div>'
             f'<a class="boek-beeld" href="#inhoud-{n}" data-open="inhoud-{n}" aria-label="Bekijk de inhoud van {titel}"><img src="img/boek-visual-deel{n}.png" alt="Omslag en binnenpagina\'s van {titel}" width="960" height="900" loading="lazy"><span class="beeld-hint">Bekijk de inhoud</span></a></article>' + _dialoog(n, titel, prijs, url, stats))
 
 
@@ -112,35 +203,38 @@ _BUNDELS = [
  ("ai-starter", "AI Starter", "Claude voor beginners plus 100 slimme AI-vragen voor zzp'ers. Direct aan de slag in je eigen werk.", "€32,95", "€39,94", "Bespaar €6,99", "https://collens3.gumroad.com/l/ai-starter", False),
 ]
 
+_BUNDEL_PID = {"claude-compleet": "bundel-compleet", "ai-starter": "bundel-starter"}
+
+
 def _bundel(slug, naam, txt, prijs, oud, bespaar, url, top):
     return (f'<article class="bundel{" bundel-top" if top else ""}"><img src="img/bundel-{slug}.jpg" alt="Bundel {naam}" width="960" height="540" loading="lazy">'
             f'<div class="bundel-tekst">{"<p class=\'bundel-tag\'>Meest gekozen</p>" if False else ""}<h3>{naam}</h3><p>{txt}</p>'
             f'<div class="bundel-prijs"><strong>{prijs}</strong><s>{oud}</s><span>{bespaar}</span></div>'
-            f'<a class="knop geel" href="{url}" rel="noopener" target="_blank">Koop de bundel</a></div></article>')
+            f'{_koop(_BUNDEL_PID[slug], "Koop de bundel met iDEAL")}</div></article>')
 
 BUNDEL_HTML = '<div class="bundels">' + "".join(_bundel(*b) for b in _BUNDELS) + '</div>'
 
-DETAIL_HTML = '<div class="boek-details">' + "".join(_detail(*d) for d in _DETAIL) + '</div>' + _DLG_JS
+DETAIL_HTML = '<div class="boek-details">' + "".join(_detail(*d) for d in _DETAIL) + '</div>' + _DLG_JS + KOOP_BLOK
 
 BOEK_PAGINAS = [
  {"slug": "boeken", "lang": "nl", "kort": "Boeken",
   "titel": "Boeken over Claude AI van Jeffrey Collens | Collens Group",
-  "desc": "De reeks Claude AI Compleet van Jeffrey Collens: praktische boeken in gewoon Nederlands over AI gebruiken, bouwen en ondernemen. Los verkrijgbaar via Gumroad.",
+  "desc": "De reeks Claude AI Compleet van Jeffrey Collens: praktische boeken in gewoon Nederlands over AI gebruiken, bouwen en ondernemen. Direct te bestellen, veilig betalen met iDEAL.",
   "h1": "Leer het jezelf: boeken over Claude AI",
-  "lead": "Praktische boeken in gewoon Nederlands, geschreven vanuit de dagelijkse praktijk van Collens Group. Elk deel is los verkrijgbaar en direct te downloaden.",
-  "knop": ("Naar de webshop", WINKEL),
+  "lead": "Praktische boeken in gewoon Nederlands, geschreven vanuit de dagelijkse praktijk van Collens Group. Elk deel is los te bestellen, je betaalt veilig met iDEAL en ontvangt je e-book per e-mail.",
+  "knop": ("Bekijk de boeken", "#deel-1"),
   "secties": [
    ("De boeken: welk deel past bij jou?", "<p>Drie boeken, drie stappen. Begin waar jij nu staat en koop alleen wat je nodig hebt. Elk deel staat vol figuren, praktijkvoorbeelden en opdrachten die je direct kunt toepassen.</p>" + DETAIL_HTML),
-   ("Voordeliger in een bundel", "<p>Wil je meer dan één deel? Met een bundel betaal je minder dan los. Je krijgt dezelfde bestanden, als PDF en EPUB, direct na aankoop.</p>" + BUNDEL_HTML),
+   ("Voordeliger in een bundel", "<p>Wil je meer dan één deel? Met een bundel betaal je minder dan los. Je krijgt dezelfde bestanden, als PDF en EPUB, per e-mail na je bestelling.</p>" + BUNDEL_HTML),
    ("Waarom deze reeks?",
     "<p>Alles wat in deze boeken staat, gebruiken we zelf: voor onze eigen website, onze apps en het dagelijkse werk van ons bedrijf. Ook wat misging staat erin, met de regels die het voortaan voorkomen. De boeken bouwen op elkaar voort: deel 1 leert je AI gebruiken, deel 2 leert je ermee bouwen en deel 3 leert je er je bedrijf mee runnen.</p>"),
    ("Hoe koop je een boek?",
-    "<p>Je koopt de boeken via <a href='https://collens3.gumroad.com' rel='noopener' target='_blank'>onze webshop op Gumroad</a>, een bekend platform voor digitale producten. Na het afrekenen download je het boek meteen. In de webshop vind je ook printbare producten, zoals planners en spellen voor het hele gezin.</p>")],
+    "<p>Je bestelt direct op deze pagina: klik op <strong>Koop</strong> bij het deel of de bundel die je wilt, vul je e-mailadres in en reken veilig af met <strong>iDEAL</strong>. Je hoeft geen account aan te maken. Je ontvangt je e-book (PDF én EPUB) per e-mail, met een betaalbevestiging erbij.</p>")],
   "faq": [
    ("Moet ik de boeken op volgorde lezen?", "Nee, elk boek is los te lezen en je koopt alleen het deel dat je nodig hebt. Ben je nieuw met AI, begin dan bij deel 1: daar leer je goede vragen stellen en een eigen assistent inrichten. Wil je zelf websites, apps of kleine programma's laten bouwen, dan is deel 2 de volgende stap; je hoeft daarvoor niet te kunnen programmeren. Deel 3 is voor ondernemers die Claude al gebruiken en werk structureel uit handen willen geven, met 30 masterprompts, 20 werkinstructies en 12 sjablonen."),
-   ("Hoe betaal ik en hoe krijg ik het boek?", "Je koopt elk boek apart via onze webshop op Gumroad, een internationaal platform voor digitale producten. Je betaalt daar veilig, bijvoorbeeld met je creditcard of PayPal, en je hoeft geen account aan te maken. Direct na het afrekenen download je het boek. Je krijgt ook een mail met de downloadlink en je betaalbewijs, zodat je het later opnieuw kunt downloaden."),
+   ("Hoe betaal ik en hoe krijg ik het boek?", "Je bestelt elk deel of elke bundel direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je je e-book (PDF én EPUB) per e-mail, samen met een betaalbevestiging, zodat je het later opnieuw kunt opslaan."),
    ("Mag ik de masterprompts en sjablonen gebruiken?", "Ja. Daar zijn ze voor gemaakt. Je mag de masterprompts, werkinstructies en sjablonen kopiëren, aanpassen aan je eigen bedrijf en gebruiken voor je eigen klanten en projecten, ook commercieel. Wat niet mag: het boek of de bestanden zelf doorsturen, delen in een groep of doorverkopen. Elk exemplaar is een persoonlijke licentie. Werk je met een team, dan koopt ieder teamlid een eigen exemplaar."),
-   ("In welk formaat krijg ik de boeken?", "Elk deel krijg je als PDF én als EPUB, zonder extra kosten. De PDF heeft de volledige opmaak met figuren en grafieken en leest prettig op een computer, tablet of telefoon. De EPUB past zich aan je scherm aan en is bedoeld voor e-readers zoals Kobo, of voor apps als Apple Boeken. Na het afrekenen download je de bestanden direct. Je krijgt ook een mail met de downloadlink, zodat je ze later opnieuw kunt downloaden. Er is geen gedrukte versie."),
+   ("In welk formaat krijg ik de boeken?", "Elk deel krijg je als PDF én als EPUB, zonder extra kosten. De PDF heeft de volledige opmaak met figuren en grafieken en leest prettig op een computer, tablet of telefoon. De EPUB past zich aan je scherm aan en is bedoeld voor e-readers zoals Kobo, of voor apps als Apple Boeken. Na je betaling ontvang je de bestanden per e-mail, zodat je ze altijd kunt bewaren. Er is geen gedrukte versie."),
    ("Heb ik een betaald Claude-abonnement nodig?", "Voor deel 1 kun je beginnen met de gratis versie van Claude. Sommige onderdelen, zoals koppelingen met je mail en agenda of geplande taken, vragen om een betaald abonnement. Voor deel 2 en deel 3 werk je het prettigst met een betaald abonnement, omdat je daar langere opdrachten en projecten laat uitvoeren. In elk boek staat per onderdeel wat je nodig hebt, zodat je niet voor niets betaalt."),
    ("Zijn de boeken van Anthropic?", "Nee. De boeken zijn geschreven door Jeffrey Collens, oprichter van Collens Group, en zijn niet verbonden aan Anthropic, het bedrijf dat Claude maakt. Ze zijn gebaseerd op wat hij dagelijks met Claude doet in zijn eigen bedrijf. Daardoor lees je hoe het in de praktijk werkt, inclusief wat misging, en niet alleen wat de handleiding belooft. Claude verandert snel; schermen en namen van knoppen kunnen dus afwijken van wat je in het boek ziet.")],
   "offers": [("Claude voor beginners", 29.99), ("Programmeren met Claude AI", 39.99), ("Ondernemen met Claude AI", 44.99)],
@@ -152,7 +246,7 @@ BOEK_PAGINAS = [
   "desc": "Claude voor beginners: in gewoon Nederlands van je eerste vraag tot je eigen AI-assistent. 106 pagina's, PDF en EPUB, €29,99. Geen techniek nodig.",
   "h1": "Claude voor beginners",
   "lead": "Van je eerste vraag tot je eigen AI-assistent. Een praktische gids in gewoon Nederlands, voor iedereen die AI wil gebruiken zonder technische kennis. Herziene editie november 2026: 106 pagina's, als PDF en EPUB, €29,99.",
-  "knop": ("Koop het boek op Gumroad", GUMROAD),
+  "knop": ("Koop deel 1 met iDEAL", "#koop-deel1"),
   "secties": [
    ("Voor wie is dit boek?",
     "<p><img src='img/boek-deel1.jpg' alt='Omslag van Claude voor beginners' width='200' height='300' loading='lazy' style='float:right;margin:0 0 16px 20px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18)'>Voor iedereen die wel eens over AI hoort, maar niet goed weet waar te beginnen. Ondernemers, zzp'ers, mensen in loondienst en iedereen die nieuwsgierig is. Je hebt geen technische kennis nodig: alles wordt stap voor stap uitgelegd, knop voor knop.</p>"
@@ -170,20 +264,22 @@ BOEK_PAGINAS = [
     "<tr><td>Extra's</td><td>17 figuren, een 7-dagenplan, een werkblad en 40 vragen om te kopiëren</td></tr>"
     "<tr><td>Per hoofdstuk</td><td>Een oefening, een samenvatting en een afvinklijst</td></tr>"
     "<tr><td>Prijs</td><td>€29,99, persoonlijk exemplaar</td></tr></table></div>"
-    "<p>Dit is een onafhankelijke gids, niet verbonden aan Anthropic, het bedrijf achter Claude.</p>"),
+    "<p>Dit is een onafhankelijke gids, niet verbonden aan Anthropic, het bedrijf achter Claude.</p>"
+    "<p class='knoppen' style='margin-top:18px'>" + _koop("deel1", "Koop deel 1 met iDEAL") + "</p>"
+    "<p style='font-size:13px;color:#6b7280;margin-top:8px'>Veilig betalen met iDEAL · je ontvangt het e-book (PDF + EPUB) per e-mail.</p>" + KOOP_BLOK),
    ("Wie schreef het?",
     "<p>Jeffrey Collens, oprichter van Collens Group. Hij bouwt websites, apps en AI-automatiseringen en gebruikt Claude daar elke dag voor. Wat in het boek staat, past hij zelf toe in zijn bedrijf. Meer over hem lees je op <a href='over-ons.html'>Over ons</a>.</p>"
     "<p>Dit boek is deel 1 van de reeks Claude AI Compleet. <a href='boeken.html'>Bekijk alle boeken</a>. Wil je AI liever laten inrichten dan het zelf te leren? Kijk dan bij <a href='ai-automatisering.html'>AI en automatisering</a>.</p>")],
   "faq": [
    ("Heb ik technische kennis nodig?", "Nee. Het boek is geschreven voor mensen die nog nooit met AI hebben gewerkt. Elke stap staat in gewoon Nederlands uitgelegd, met schermvoorbeelden en figuren. Je leert eerst een goede vraag stellen en bouwt daarna stap voor stap verder, tot je een eigen assistent hebt die je bedrijf kent. Kun je mailen en een website bezoeken, dan kun je dit boek volgen. Vaktermen worden uitgelegd zodra ze voorkomen."),
-   ("In welk formaat krijg ik het boek?", "Je krijgt het boek als PDF en als EPUB. De PDF lees je op je computer, tablet of telefoon; de EPUB is voor e-readers. Na het afrekenen download je beide bestanden direct via Gumroad."),
-   ("Hoe betaal ik?", "Je koopt het boek via Gumroad, een internationaal platform voor digitale producten. Je betaalt daar veilig, bijvoorbeeld met je creditcard of PayPal. Je hoeft geen account aan te maken. Direct na het afrekenen download je het boek, en je krijgt een mail met de downloadlink en je betaalbewijs. De prijs is €29,99."),
+   ("In welk formaat krijg ik het boek?", "Je krijgt het boek als PDF en als EPUB. De PDF lees je op je computer, tablet of telefoon; de EPUB is voor e-readers. Na je betaling ontvang je beide bestanden per e-mail."),
+   ("Hoe betaal ik?", "Je bestelt het boek direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je het boek per e-mail, samen met een betaalbevestiging. De prijs is €29,99."),
    ("Heb ik een betaald Claude-abonnement nodig?", "Je kunt beginnen met de gratis versie van Claude. Sommige functies die in het boek aan bod komen, zoals bepaalde koppelingen of geplande taken, vragen om een betaald abonnement. Het boek legt uit wat je waarvoor nodig hebt."),
    ("Is het boek van Anthropic?", "Nee. Dit is een onafhankelijke gids van Jeffrey Collens, oprichter van Collens Group. Het boek is niet verbonden aan Anthropic, het bedrijf dat Claude maakt. Alles wat erin staat, gebruikt hij zelf in zijn bedrijf. Claude krijgt regelmatig nieuwe functies; namen van knoppen en schermen kunnen daardoor wat afwijken van de voorbeelden, maar de werkwijze blijft hetzelfde.")],
   "offers": [("Claude voor beginners (PDF + EPUB)", 29.99)],
   "ld": {"@type": "Book", "name": "Claude voor beginners", "inLanguage": "nl", "bookFormat": "https://schema.org/EBook", "bookEdition": "Herziene editie, november 2026",
          "numberOfPages": 106, "author": {"@type": "Person", "name": "Jeffrey Collens"}, "publisher": {"@id": "#org"},
          "isPartOf": {"@type": "BookSeries", "name": "Claude AI Compleet"},
-         "offers": {"@type": "Offer", "price": "29.99", "priceCurrency": "EUR", "url": GUMROAD, "availability": "https://schema.org/InStock"}},
+         "offers": {"@type": "Offer", "price": "29.99", "priceCurrency": "EUR", "url": "https://collensgroup.com/boek-claude-voor-beginners.html", "availability": "https://schema.org/InStock"}},
   "rel": [("boeken.html", "Alle boeken"), ("over-ons.html", "Over ons"), ("ai-automatisering.html", "AI en automatisering")]},
 ]
