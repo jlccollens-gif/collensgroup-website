@@ -395,8 +395,9 @@ function suisStart() {
       var fout = function (e) { bezig(false); bf.textContent = (e && e.message && !/^[A-Z_]+$/.test(e.message) && e.message.length < 200 ? e.message : "De betaling is niet gelukt. Controleer je kaartgegevens of probeer een andere kaart."); };
       var toonKaart = function () {
         if (!cfg) { setTimeout(toonKaart, 200); return; }
-        if (cfg.mollie) { var mv = $("#mollie-vak"); if (mv) mv.hidden = false; }
-        if (!cfg.paypal) { $("#kaartvelden").hidden = true; bk.hidden = true; if (!cfg.mollie) $("#kaart-voor").textContent += " · betalen met PayPal, iDEAL en creditcard wordt binnenkort geactiveerd"; return; }
+        var mollieAan2 = cfg.mollie === "live" || (cfg.mollie && /[?&]testbetaling=1/.test(location.search));
+        if (mollieAan2) { var mv = $("#mollie-vak"); if (mv) mv.hidden = false; }
+        if (!cfg.paypal) { $("#kaartvelden").hidden = true; bk.hidden = true; if (!mollieAan2) $("#kaart-voor").textContent += " · betalen met iDEAL en creditcard wordt binnenkort geactiveerd"; return; }
         laadSdk(function () {
           [["PAYPAL", "PayPal", "gold"], ["IDEAL", "iDEAL", "white"], ["BANCONTACT", "Bancontact", "white"]].forEach(function (x) {
             var fs = window.paypal.FUNDING[x[0]]; if (!fs) return;
