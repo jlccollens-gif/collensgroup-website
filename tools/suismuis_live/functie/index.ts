@@ -28,6 +28,18 @@ async function mollieKey(): Promise<string> {
   return _mkey;
 }
 async function mollieAan(): Promise<boolean> { return !!(await mollieKey()); }
+// "live" alleen als er een live-sleutel is én Mollie minstens één betaalmethode actief heeft (anders geen dode knop tonen)
+let _mstatus: { t: number; v: string } | null = null;
+async function mollieModus(): Promise<string> {
+  const k = await mollieKey();
+  if (k.startsWith("test_")) return "test";
+  if (!k.startsWith("live_")) return "";
+  if (_mstatus && Date.now() - _mstatus.t < 300e3) return _mstatus.v;
+  let v = "";
+  try { const r = await mollie("/methods"); if (r.ok && (r.j?._embedded?.methods?.length || 0) > 0) v = "live"; } catch { v = ""; }
+  _mstatus = { t: v ? Date.now() : Date.now() - 240e3, v }; // nog niets actief: over ~60s opnieuw checken
+  return v;
+}
 async function mollie(pad: string, init: RequestInit = {}) {
   const key = await mollieKey();
   const r = await fetch(MOLLIE_API + pad, { ...init, headers: { Authorization: "Bearer " + key, "Content-Type": "application/json", ...(init.headers || {}) } });
@@ -301,7 +313,7 @@ Deno.serve(async (req) => {
     return antwoord({ producten: (data || []).map((r) => r.data) });
   }
   if (actie === "voorraad") return antwoord({ uitverkocht: await uitverkocht() });
-  if (actie === "config") return antwoord({ paypal: ppAan() ? { clientId: PP_ID, live: PP_LIVE } : null, mollie: await mollieAan(), iban: IBAN });
+  if (actie === "config") return antwoord({ paypal: ppAan() ? { clientId: PP_ID, live: PP_LIVE } : null, mollie: await mollieModus(), iban: IBAN });
 
   if (actie === "start") {
     const k = b.klant || {};
@@ -452,7 +464,7 @@ Deno.serve(async (req) => {
       const { data: orders } = await sb.from("suismuis_orders").select("nr,created_at,status,test,klant_naam,klant_email,klant_tel,adres,regels,subtotaal,verzending,cadeau,totaal,betaalmethode,paypal_capture_id,betaald_op,leverancier_ordernr,vervoerder,track_trace,notitie,log,mails").neq("status", "open").order("created_at", { ascending: false }).limit(200);
       const { data: berichten } = await sb.from("suismuis_berichten").select("*").order("created_at", { ascending: false }).limit(200);
       const nrs = [...new Set((orders ?? []).flatMap((o: any) => (o.regels || []).map((r: any) => Number(r.nr)).filter(Boolean)))];
-      return antwoord({ orders: orders ?? [], berichten: berichten ?? [], stappen: STAPPEN, paypal: ppAan() ? (PP_LIVE ? "live" : "test") : "uit", leveranciers: await leveranciers(nrs as number[]), notitie: NOTITIE });
+      return antwoord({ orders: orders ?? [], berichten: berichten ?? [], stappen: STAPPEN, paypal: ppAan() ? (PP_LIVE ? "live" : "test") : "uit", mollie: await mollieModus(), leveranciers: await leveranciers(nrs as number[]), notitie: NOTITIE });
     }
     if (actie === "producten_beheer") {
       const { data } = await sb.from("suismuis_producten").select("nr,data,leverancier,actief,created_at").order("nr", { ascending: false });
@@ -542,7 +554,7 @@ Deno.serve(async (req) => {
         betaald: ["We hebben je betaling ontvangen", `<p>Je overschrijving voor bestelling <b>${esc(nr)}</b> is binnen. We gaan je bestelling nu voor je klaarmaken.</p>`],
         verzonden: ["Je bestelling is onderweg", `<p>Goed nieuws: bestelling <b>${esc(nr)}</b> is verzonden.</p>${n.track_trace ? `<p><b>Track-and-trace</b><br>${esc(n.vervoerder || "")} ${/^https?:\/\//.test(String(n.track_trace)) ? `<a href="${esc(n.track_trace)}">${esc(n.track_trace)}</a>` : esc(n.track_trace)}</p>` : ""}`],
         geannuleerd: ["Je bestelling is geannuleerd", `<p>Bestelling <b>${esc(nr)}</b> is geannuleerd. Heb je al betaald, dan krijg je het volledige bedrag binnen 14 dagen terug.</p>`],
-        terugbetaald: ["We hebben je geld teruggestort", `<p>Het bedrag voor bestelling <b>${esc(nr)}</b> is teruggestort. Afhankelijk van je bank of PayPal staat het binnen enkele werkdagen op je rekening.</p>`],
+        terugbetaald: ["We hebben je geld teruggestort", `<p>Het bedrag voor bestelling <b>${esc(nr)}</b> is teruggestort. Afhankelijk van je bank of betaalmethode staat het binnen enkele werkdagen op je rekening.</p>`],
       };
       const [t, inh] = teksten[nieuw];
       await logMail(nr, "klant-" + nieuw, await mail(o.klant_email, `${t} (${nr})`, omlijst(t, `<p>Hoi ${esc(o.klant_naam.split(" ")[0])},</p>${inh}${knop(link, "Bekijk je bestelling")}`)));
