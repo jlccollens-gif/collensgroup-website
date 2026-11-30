@@ -398,7 +398,7 @@ DIENSTEN = [
         "pakketten": [
             ("One-page", 495, "3–5 dagen", ["1 pagina met alle info", "Contactformulier", "Mobielvriendelijk en snel", "Basis-SEO en Google-koppeling"]),
             ("Bedrijfswebsite", 995, "2–3 weken", ["Tot 6 pagina's", "Teksten op Google afgestemd", "Contact- en offerteformulier", "Snelheid en Core Web Vitals in orde", "Gratis hosting mogelijk"]),
-            ("Webshop", 1950, "3–5 weken", ["Tot 50 producten ingericht", "iDEAL en andere betaalmethoden", "Verzending en btw ingesteld", "Je beheert zelf je producten"]),
+            ("Webshop", 1950, "3–5 weken", ["Tot 50 producten ingericht", "Veilig afrekenen via iDEAL en andere betaalmethoden", "Verzending en btw ingesteld", "Je beheert zelf je producten"]),
         ],
         "extra": [("Website-onderhoud", "€29 / maand", "Updates, back-ups, kleine wijzigingen tot 30 min per maand"),
                   ("Extra pagina", "€95", "Per pagina, inclusief SEO-tekst")],
@@ -931,7 +931,7 @@ def build():
 <section id="prijzen-kort" class="wit" aria-labelledby="prijzen-kort-kop"><div class="wrap">
 <div class="intro"><h2 id="prijzen-kort-kop">Prijzen in het kort</h2><p>Alle prijzen zijn eindprijzen: er komt geen btw bij. Na een korte intake krijg je een definitieve prijsopgave op maat.</p></div>
 <table class="lijst"><tr><td><a href="website-laten-maken.html">Website</a><small>One-page of bedrijfswebsite</small></td><td>vanaf €495</td></tr>
-<tr><td><a href="webshop-laten-maken.html">Webshop</a><small>Tot 50 producten ingericht, iDEAL</small></td><td>vanaf €1.950</td></tr>
+<tr><td><a href="webshop-laten-maken.html">Webshop</a><small>Tot 50 producten, veilig afrekenen via iDEAL</small></td><td>vanaf €1.950</td></tr>
 <tr><td><a href="app-laten-maken-kosten.html">App voor iPhone en Android</a><small>Basis, Standaard en Maatwerk</small></td><td>vanaf €3.150</td></tr>
 <tr><td><a href="game-laten-maken.html">Game</a><small>Merkgame, casual game, 2D met levels</small></td><td>vanaf €1.950</td></tr>
 <tr><td><a href="ai-automatisering.html">AI en automatisering</a><small>Automatisering, chatbot, assistent</small></td><td>vanaf €395</td></tr></table>
