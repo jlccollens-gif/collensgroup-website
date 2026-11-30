@@ -16,6 +16,7 @@ CONFIG = {
     "whatsapp": "",         # bv. 31612345678
     "gsc_verificatie": "",  # Google Search Console HTML-tag content-waarde
     "pinterest_verificatie": "c61d56a6c23ae7636164775ca8de1df8",  # Pinterest domeinclaim (29-11-2026)
+    "adsense": "ca-pub-9818708135470865",  # Google AdSense publisher-ID (eigendomsverificatie via meta-tag + ads.txt, 30-11-2026). Geen advertenties op de site zelf; alleen verificatie.
     "goatcounter": "",      # bv. lanceerbaan  -> https://lanceerbaan.goatcounter.com (cookieloos, gratis)
     "kvk": "81799470",      # KvK-nummer (Kim Suister); Collensgroup werkt onder deze KvK — besluit Jeffrey 30-11-2026
 }
@@ -196,6 +197,8 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
         head.append(f'<meta name="google-site-verification" content="{e(CONFIG["gsc_verificatie"])}">')
     if CONFIG.get("pinterest_verificatie"):
         head.append(f'<meta name="p:domain_verify" content="{e(CONFIG["pinterest_verificatie"])}"/>')
+    if CONFIG.get("adsense"):
+        head.append(f'<meta name="google-adsense-account" content="{e(CONFIG["adsense"])}">')
     head.append(FONTS + f'<link rel="stylesheet" href="site.css?v={CSS_V}">' + extra_head)
     graph = [dict(ORG, **({"url": CONFIG["base_url"]} if CONFIG["base_url"] else {}))]
     if crumbs:
@@ -1308,6 +1311,11 @@ def build():
     # robots, sitemap, llms.txt
     with open(os.path.join(DIST, "robots.txt"), "w") as f:
         f.write("User-agent: *\nAllow: /\n" + (f"Sitemap: {CONFIG['base_url']}/sitemap.xml\n" if CONFIG["base_url"] else ""))
+    # ads.txt: machtigt Google AdSense om advertentieruimte te verkopen (nodig voor uitbetaling)
+    if CONFIG.get("adsense"):
+        _pub = CONFIG["adsense"].replace("ca-", "")
+        with open(os.path.join(DIST, "ads.txt"), "w") as f:
+            f.write(f"google.com, {_pub}, DIRECT, f08c47fec0942fa0\n")
     # noindex-pagina's (bv. bedankt) horen niet in sitemap en llms.txt
     def _noindex(pg):
         try: return re.search(r'name="robots"[^>]*noindex', open(os.path.join(DIST, pg), encoding="utf-8").read(40000)) is not None
