@@ -2,16 +2,19 @@
 (function () {
   "use strict";
   var API = "https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/suismuis-klant";
+  var ADVIES = "https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/suismuis-advies";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var euro = function (x) { return "€ " + Number(x).toFixed(2).replace(".", ","); };
   var basis = function () { return location.origin + location.pathname.replace(/\/[^\/]*$/, ""); };
   var opslag = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
-  function api(data) {
-    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+  function postJSON(url, data) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok && !j.fout) j.fout = "Er ging iets mis. Probeer het opnieuw."; j._status = r.status; return j; }); })
       .catch(function () { return { fout: "Geen verbinding. Controleer je internet en probeer het opnieuw." }; });
   }
+  function api(data) { return postJSON(API, data); }
+  function apiAdvies(data) { return postJSON(ADVIES, data); }
   var sessie = function () { return opslag("suis-ksessie") || ""; };
   var pag = document.body.dataset.pagina;
 
@@ -134,23 +137,33 @@
   var bewaarGesprek = function () { try { sessionStorage.setItem("suis-chat", JSON.stringify(gesprek.slice(-20))); } catch (e) { /* geen opslag */ } };
   var knopC = document.createElement("button");
   knopC.type = "button"; knopC.className = "advies-knop"; knopC.setAttribute("aria-haspopup", "dialog"); knopC.setAttribute("aria-expanded", "false");
-  knopC.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Interieuradvies</span>';
+  knopC.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Vraag de stylist</span>';
   var paneel = document.createElement("section");
-  paneel.className = "advies"; paneel.hidden = true; paneel.setAttribute("role", "dialog"); paneel.setAttribute("aria-label", "Interieuradvies");
-  paneel.innerHTML = '<div class="advies-kop"><div><b>Interieuradvies</b><small>Onze AI-adviseur kiest mee uit de collectie</small></div><button type="button" class="advies-sluit" aria-label="Sluiten">×</button></div>' +
+  paneel.className = "advies"; paneel.hidden = true; paneel.setAttribute("role", "dialog"); paneel.setAttribute("aria-label", "Interieurstyliste Suus");
+  paneel.innerHTML = '<div class="advies-kop"><div class="advies-wie"><span class="advies-avatar" aria-hidden="true">S</span><div><b>Suus</b><small>Persoonlijke interieurstyliste</small></div></div><button type="button" class="advies-sluit" aria-label="Sluiten">×</button></div>' +
     '<div class="advies-lijst" aria-live="polite"></div>' +
-    '<form class="advies-form"><label class="sr" for="advies-in">Je vraag</label><input id="advies-in" name="v" autocomplete="off" maxlength="1000" placeholder="Bijv. iets voor mijn salontafel in beige"><button type="submit" class="knop">Stuur</button></form>' +
-    '<p class="advies-noot">Advies door AI, op basis van onze collectie. Vragen over een bestelling? <a href="klantenservice.html#contact">Klantenservice</a></p>';
+    '<form class="advies-form">' +
+    '<div class="advies-voorbeeld" hidden><img alt="Jouw foto"><button type="button" class="advies-foto-weg" aria-label="Foto verwijderen">×</button></div>' +
+    '<div class="advies-invoer">' +
+    '<label class="advies-foto-knop" title="Stuur een foto van je ruimte"><input type="file" id="advies-foto" accept="image/*" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr">Foto toevoegen</span></label>' +
+    '<label class="sr" for="advies-in">Je vraag</label>' +
+    '<input id="advies-in" name="v" autocomplete="off" maxlength="1000" placeholder="Vertel wat je zoekt, of stuur een foto van je ruimte">' +
+    '<button type="submit" class="advies-stuur" aria-label="Versturen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l15-7-6 15-2-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>' +
+    '</div></form>' +
+    '<p class="advies-noot">Persoonlijk advies van Suus, onze AI-styliste, op basis van onze collectie. Een bestelling of retour? <a href="klantenservice.html#contact">Klantenservice</a></p>';
   document.body.appendChild(knopC); document.body.appendChild(paneel);
   var lijst = $(".advies-lijst", paneel), vorm = $(".advies-form", paneel), inv = $("#advies-in", paneel);
-  var bel = function (rol, t, prods) {
+  var bel = function (rol, t, prods, foto) {
     var d = document.createElement("div"); d.className = "advies-bel " + rol;
-    d.innerHTML = esc(t).replace(/\n/g, "<br>") + (prods && prods.length ? '<div class="advies-prods">' + prods.map(function (p) {
+    var html = (foto ? '<img class="advies-bel-foto" src="' + esc(foto) + '" alt="Foto van je ruimte">' : "");
+    if (t) html += esc(t).replace(/\n/g, "<br>");
+    html += (prods && prods.length ? '<div class="advies-prods">' + prods.map(function (p) {
       return '<a href="product.html?p=' + encodeURIComponent(p.id) + '">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : "") + '<span>' + esc(p.n) + '<b>' + euro(p.p) + '</b></span></a>';
     }).join("") + "</div>" : "");
+    d.innerHTML = html;
     lijst.appendChild(d); lijst.scrollTop = lijst.scrollHeight;
   };
-  var welkom = "Hoi! Waar ben je naar op zoek? Vertel me welke ruimte je inricht, welke kleuren je mooi vindt of wat je budget is, dan zoek ik passende stukken uit onze collectie.";
+  var welkom = "Welkom. Ik ben Suus, de styliste van Suismuis Home. Vertel me welke ruimte je inricht, welke kleuren en materialen er al zijn en wat je zoekt — of stuur een foto van de ruimte, dan kies ik passende stukken uit onze collectie.";
   var open = function (aan) {
     paneel.hidden = !aan; knopC.setAttribute("aria-expanded", String(aan)); knopC.hidden = aan;
     if (aan) { if (!lijst.children.length) { bel("bot", welkom); gesprek.forEach(function (m) { bel(m.rol === "klant" ? "klant" : "bot", m.t, m.p); }); } inv.focus(); } else knopC.focus();
@@ -158,16 +171,43 @@
   knopC.addEventListener("click", function () { open(true); });
   $(".advies-sluit", paneel).addEventListener("click", function () { open(false); });
   paneel.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+
+  /* foto van de ruimte: kiezen, verkleinen in de browser, tonen */
+  var fotoInput = $("#advies-foto", paneel), voorbeeld = $(".advies-voorbeeld", paneel), gekozenFoto = null;
+  var toonVoorbeeld = function (url) { gekozenFoto = url || null; if (url) { $("img", voorbeeld).src = url; voorbeeld.hidden = false; } else { voorbeeld.hidden = true; $("img", voorbeeld).removeAttribute("src"); } };
+  fotoInput.addEventListener("change", function () {
+    var file = fotoInput.files && fotoInput.files[0]; fotoInput.value = "";
+    if (!file || !/^image\//.test(file.type)) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1280, w = img.width, h = img.height;
+        if (w > max || h > max) { var s = Math.min(max / w, max / h); w = Math.round(w * s); h = Math.round(h * s); }
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        try { toonVoorbeeld(c.toDataURL("image/jpeg", 0.82)); } catch (err) { toonVoorbeeld(null); }
+      };
+      img.onerror = function () { toonVoorbeeld(null); }; img.src = rd.result;
+    };
+    rd.onerror = function () { toonVoorbeeld(null); }; rd.readAsDataURL(file);
+  });
+  $(".advies-foto-weg", paneel).addEventListener("click", function () { toonVoorbeeld(null); });
+
   vorm.addEventListener("submit", function (e) {
-    e.preventDefault(); var v = inv.value.trim(); if (!v) return;
-    inv.value = ""; bel("klant", v);
-    var wacht = document.createElement("div"); wacht.className = "advies-bel bot wacht"; wacht.textContent = "Even kijken…"; lijst.appendChild(wacht); lijst.scrollTop = lijst.scrollHeight;
-    var knopS = $("button", vorm); knopS.disabled = true;
+    e.preventDefault(); var v = inv.value.trim(); var foto = gekozenFoto;
+    if (!v && !foto) return;
+    inv.value = ""; toonVoorbeeld(null);
+    bel("klant", v, null, foto);
+    var wacht = document.createElement("div"); wacht.className = "advies-bel bot wacht"; wacht.textContent = foto ? "Suus bekijkt je foto…" : "Suus denkt mee…"; lijst.appendChild(wacht); lijst.scrollTop = lijst.scrollHeight;
+    var knopS = $(".advies-stuur", vorm); knopS.disabled = true;
     var prod = pag === "product" ? new URLSearchParams(location.search).get("p") : "";
-    api({ actie: "chat", bezoeker: bezoeker, bericht: v, product: prod || "", geschiedenis: gesprek.map(function (m) { return { rol: m.rol, t: m.t }; }) }).then(function (j) {
+    var data = { actie: "chat", bezoeker: bezoeker, bericht: v, product: prod || "", geschiedenis: gesprek.map(function (m) { return { rol: m.rol, t: m.t }; }) };
+    if (foto) data.foto = [foto];
+    apiAdvies(data).then(function (j) {
       wacht.remove(); knopS.disabled = false; inv.focus();
       if (j.fout) { bel("bot advies-fout", j.fout); return; }
-      gesprek.push({ rol: "klant", t: v }); gesprek.push({ rol: "bot", t: j.antwoord, p: j.producten });
+      gesprek.push({ rol: "klant", t: v || "[foto]" }); gesprek.push({ rol: "bot", t: j.antwoord, p: j.producten });
       bewaarGesprek(); bel("bot", j.antwoord, j.producten);
     });
   });
