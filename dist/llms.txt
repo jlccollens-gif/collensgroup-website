@@ -40,6 +40,7 @@
 - [bedrijf-automatiseren-met-ai.html](https://collensgroup.com/bedrijf-automatiseren-met-ai)
 - [website-laten-maken-autobedrijf.html](https://collensgroup.com/website-laten-maken-autobedrijf)
 - [website-laten-maken-personal-trainer.html](https://collensgroup.com/website-laten-maken-personal-trainer)
+- [lubbyc-reis-app.html](https://collensgroup.com/lubbyc-reis-app)
 - [en-pricing.html](https://collensgroup.com/en-pricing)
 - [en-web-shop.html](https://collensgroup.com/en-web-shop)
 - [en-game-development.html](https://collensgroup.com/en-game-development)
