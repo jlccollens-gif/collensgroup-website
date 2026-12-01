@@ -55,9 +55,10 @@ APPS = [
         "intro": "LubbyC verbindt reizigers die op dezelfde plek zijn en hetzelfde willen doen. Open de kaart, zie wat mensen in de buurt van plan zijn en sluit aan, of maak zelf een plan. We starten in Krabi en Ao Nang, Phuket, Pattaya en Bangkok.",
         "kenmerken": ["Plannen in de buurt op de kaart: eten, strand, dagtrips, tempels", "In een paar tikken zelf een plan maken", "Groepschat zodra je bent geaccepteerd", "Reisgids, weer en plekken in de buurt", "Noodhulp met één tik", "In 13 talen"],
         "beelden": [("img/lubbyc-kaart.jpg", "Kaart met plannen in de buurt"), ("img/lubbyc-evenementen.jpg", "Feesten en evenementen"), ("img/lubbyc-ontdekken.jpg", "Ontdekken"), ("img/lubbyc-noodhulp.jpg", "Noodhulp")],
-        "status": "Binnenkort in Google Play",
+        "status": "Nu te gebruiken in je browser",
         "categorie": "TravelApplication", "schema": "MobileApplication",
         "appstore": "", "playstore": "",
+        "website": "https://lubbyc.collensgroup.com", "speel": "https://lubbyc.collensgroup.com/games",
         "privacy": LUBBYC_PRIVACY,
     },
     {
@@ -1181,6 +1182,8 @@ def build():
     for a in APPS:
         if not a.get("publiceer"): continue
         winkels = ""
+        if a.get("website"): winkels += f'<a class="knop geel" href="{a["website"]}" target="_blank" rel="noopener">Open {e(a["naam"])} in je browser →</a> '
+        if a.get("speel"): winkels += f'<a class="knop" href="{a["speel"]}" target="_blank" rel="noopener">▶ Speel de gratis spelletjes</a> '
         if a["appstore"]: winkels += f'<a class="knop" href="{a["appstore"]}">Download in de App Store</a> '
         if a["playstore"]: winkels += f'<a class="knop" href="{a["playstore"]}">Download in Google Play</a>'
         if a.get("social"): winkels += "".join(f'<a class="knop knop-licht" href="{u}" target="_blank" rel="noopener">Volg op {e(n)}</a> ' for n, u in a["social"])
