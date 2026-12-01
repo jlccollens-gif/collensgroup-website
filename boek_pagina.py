@@ -55,6 +55,13 @@ _KOOP_CSS = (
  ".koop-bedankt-in{max-width:680px;margin:0 auto;position:relative;padding-right:28px;font-size:14px;line-height:1.5}"
  ".koop-bedankt a{color:#cdeadd}"
  ".koop-bedankt button{position:absolute;top:-4px;right:0;border:0;background:none;color:#fff;font-size:22px;cursor:pointer;line-height:1}"
+ ".koop-coderij{display:flex;gap:8px;align-items:flex-end;margin-bottom:12px}"
+ ".koop-coderij label{flex:1;margin-bottom:0}"
+ ".koop-coderij input{text-transform:uppercase}"
+ ".koop-codebtn{flex:none;padding:0 16px;border:1px solid #1f2430;background:#fff;color:#1f2430;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;height:44px}"
+ ".koop-codebtn:disabled{opacity:.5;cursor:default}"
+ ".koop-codeok{background:#e7f6ec;color:#1b6b3a;padding:9px 12px;border-radius:8px;font-size:14px;margin:0 0 12px;font-weight:600}"
+ ".koop-oud{color:#8a8f99;text-decoration:line-through;font-size:15px;font-weight:400;margin-right:8px}"
  "</style>"
 )
 
@@ -68,6 +75,8 @@ _KOOP_HTML = (
  '<label>Je naam<input type="text" name="naam" autocomplete="name" placeholder="Voor- en achternaam"></label>'
  '<label>E-mailadres<input type="email" name="email" autocomplete="email" required placeholder="naam@voorbeeld.nl"></label>'
  '<p class="koop-lever">Je e-book (PDF + EPUB) wordt naar dit e-mailadres gestuurd.</p>'
+ '<div class="koop-coderij"><label>Kortingscode (optioneel)<input type="text" name="code" autocomplete="off" placeholder="Bijv. GRATIS-DEEL1-XXXX"></label><button type="button" class="koop-codebtn" data-code-toepassen>Toepassen</button></div>'
+ '<p class="koop-codeok" id="koop-codeok" hidden></p>'
  '<label class="koop-check"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord met de <a href="actievoorwaarden.html" target="_blank" rel="noopener">voorwaarden</a> en dat mijn e-book digitaal wordt geleverd.</span></label>'
  '<p class="koop-fout" id="koop-fout" role="alert" hidden></p>'
  '<button type="submit" class="knop geel koop-betaal">Betaal met iDEAL</button>'
@@ -79,22 +88,31 @@ _KOOP_SCRIPT = (
  "<script>(function(){"
  "var API=" + _json.dumps(CG_API) + ";var P=" + _KOOP_MAP_JS + ";"
  "var m=document.getElementById('koop-modal');if(!m)return;"
- "var form=document.getElementById('koop-form');var fout=document.getElementById('koop-fout');var huidig=null;"
- "function open(id){var p=P[id];if(!p)return;huidig=id;document.getElementById('koop-naam').textContent=p.naam;document.getElementById('koop-prijs').textContent='\\u20ac '+p.prijs;fout.hidden=true;form.reset();m.hidden=false;document.body.style.overflow='hidden';var e=form.querySelector('[name=email]');setTimeout(function(){try{e.focus();}catch(x){}},60);}"
+ "var form=document.getElementById('koop-form');var fout=document.getElementById('koop-fout');var codeOk=document.getElementById('koop-codeok');var huidig=null;var toegepast=null;"
+ "function komma(s){return String(s).replace('.',',');}"
+ "function zetPrijs(prijs,oud){var el=document.getElementById('koop-prijs');el.innerHTML=(oud?'<span class=\"koop-oud\">\\u20ac '+komma(oud)+'</span>':'')+'\\u20ac '+komma(prijs);}"
+ "function betaalTekst(){var btn=form.querySelector('.koop-betaal');btn.textContent=(toegepast&&toegepast.gratis)?'Bestel gratis met code':'Betaal met iDEAL';}"
+ "function open(id){var p=P[id];if(!p)return;huidig=id;toegepast=null;document.getElementById('koop-naam').textContent=p.naam;zetPrijs(p.prijs);fout.hidden=true;codeOk.hidden=true;form.reset();betaalTekst();m.hidden=false;document.body.style.overflow='hidden';var e=form.querySelector('[name=email]');setTimeout(function(){try{e.focus();}catch(x){}},60);}"
  "function sluit(){m.hidden=true;document.body.style.overflow='';}"
  "document.addEventListener('click',function(ev){"
  "var b=ev.target.closest('[data-koop]');if(b){ev.preventDefault();open(b.getAttribute('data-koop'));return;}"
  "var a=ev.target.closest('a[href^=\"#koop-\"]');if(a){ev.preventDefault();open(a.getAttribute('href').slice(6));return;}"
  "if(ev.target.closest('[data-koop-sluit]')||ev.target===m){sluit();}});"
  "document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!m.hidden)sluit();});"
+ "form.addEventListener('input',function(ev){if(ev.target.name==='code'&&toegepast){toegepast=null;codeOk.hidden=true;zetPrijs(P[huidig].prijs);betaalTekst();}});"
+ "var cbtn=document.querySelector('[data-code-toepassen]');"
+ "if(cbtn)cbtn.addEventListener('click',function(){var inp=form.querySelector('[name=code]');var code=(inp.value||'').trim().toUpperCase();if(!code){inp.focus();return;}cbtn.disabled=true;var ocb=cbtn.textContent;cbtn.textContent='\\u2026';fout.hidden=true;"
+ "fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actie:'checkcode',code:code,items:[{id:huidig,aantal:1}]})}).then(function(r){return r.json().catch(function(){return{};});}).then(function(j){cbtn.disabled=false;cbtn.textContent=ocb;"
+ "if(j&&j.ok){toegepast={code:code,gratis:!!j.gratis};zetPrijs(j.nieuw_totaal,P[huidig].prijs);codeOk.textContent=(j.gratis?'\\u2705 Gratis met deze code! ':'\\u2705 Korting toegepast: \\u20ac '+komma(j.korting)+'. ')+(j.label||'');codeOk.hidden=false;betaalTekst();}"
+ "else{toegepast=null;codeOk.hidden=true;zetPrijs(P[huidig].prijs);betaalTekst();fout.textContent=(j&&j.fout)||'Deze code is niet geldig.';fout.hidden=false;}}).catch(function(){cbtn.disabled=false;cbtn.textContent=ocb;fout.textContent='Geen verbinding. Probeer het opnieuw.';fout.hidden=false;});});"
  "form.addEventListener('submit',function(ev){ev.preventDefault();fout.hidden=true;"
  "var email=(form.email.value||'').trim();var naam=(form.naam.value||'').trim();"
  "if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){fout.textContent='Vul een geldig e-mailadres in.';fout.hidden=false;return;}"
  "if(!form.akkoord.checked){fout.textContent='Ga akkoord met de voorwaarden om te bestellen.';fout.hidden=false;return;}"
  "var btn=form.querySelector('.koop-betaal');btn.disabled=true;var oud=btn.textContent;btn.textContent='Moment\\u2026';"
- "fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actie:'bestel',items:[{id:huidig,aantal:1}],klant:{naam:naam,email:email},akkoord:true})})"
+ "fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actie:'bestel',items:[{id:huidig,aantal:1}],klant:{naam:naam,email:email},akkoord:true,code:(toegepast?toegepast.code:'')})})"
  ".then(function(r){return r.json().catch(function(){return{};});})"
- ".then(function(j){if(j&&j.checkout){window.location.href=j.checkout;}else{fout.textContent=(j&&j.fout)||'Betalen lukt nu even niet. Probeer het later opnieuw.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;}})"
+ ".then(function(j){if(j&&j.gratis){window.location.href='boeken?betaald=1&nr='+encodeURIComponent(j.nr||'');}else if(j&&j.checkout){window.location.href=j.checkout;}else{fout.textContent=(j&&j.fout)||'Betalen lukt nu even niet. Probeer het later opnieuw.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;}})"
  ".catch(function(){fout.textContent='Geen verbinding. Probeer het opnieuw.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;});});"
  "var q=new URLSearchParams(location.search);"
  "if(q.get('betaald')==='1'){var nr=(q.get('nr')||'').replace(/[^A-Za-z0-9-]/g,'');var el=document.createElement('div');el.className='koop-bedankt';"
