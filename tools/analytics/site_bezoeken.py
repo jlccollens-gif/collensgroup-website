@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from concept_bezoeken import ACCOUNT, TOKEN, iso  # zelfde token en account
 
 DAGEN = int(os.environ.get("DAGEN", "28"))
-HOST = "collensgroup.com"
+HOST = os.environ.get("SITE_HOST", "collensgroup.com")
+SUF = "" if HOST == "collensgroup.com" else "-" + HOST.split(".")[0]
 ZOEK = ("google.", "bing.", "duckduckgo.", "yahoo.", "ecosia.", "yandex.", "baidu.", "startpage.", "qwant.")
 AI = ("chatgpt.", "openai.", "perplexity.", "claude.ai", "gemini.google", "copilot.microsoft")
 
@@ -90,9 +91,9 @@ def main():
                         "landen": srt(landen), "apparaten": srt(apparaten), "bronnen": srt(bronnen),
                         "zoekmachines": srt(zoekmachines), "verwijzers": srt(verwijzers)})
     os.makedirs("rapporten", exist_ok=True)
-    with open("rapporten/site-bezoeken.json", "w") as f:
+    with open(f"rapporten/site-bezoeken{SUF}.json", "w") as f:
         json.dump(uit, f, ensure_ascii=False, indent=1)
-    r = [f"# Bezoeken collensgroup.com (laatste {DAGEN} dagen)", f"Gemaakt: {uit['gemaakt']} (UTC). Bron: Cloudflare Web Analytics (cookieloos, zonder bots).", ""]
+    r = [f"# Bezoeken {HOST} (laatste {DAGEN} dagen)", f"Gemaakt: {uit['gemaakt']} (UTC). Bron: Cloudflare Web Analytics (cookieloos, zonder bots).", ""]
     if uit["fout"]:
         r.append(f"**Fout:** {uit['fout']}")
     else:
@@ -104,7 +105,7 @@ def main():
               "## Top 15 pagina's (weergaven)", *[f"- {k}: {v}" for k, v in list(uit["paginas"].items())[:15]], "",
               "## Landen", *[f"- {k}: {v}" for k, v in list(uit["landen"].items())[:10]], "",
               "## Per dag (bezoeken / via zoekmachine)", *[f"- {k}: {v['bezoeken']} / {v['zoekmachine']}" for k, v in uit["per_dag"].items()]]
-    with open("rapporten/site-bezoeken.md", "w") as f:
+    with open(f"rapporten/site-bezoeken{SUF}.md", "w") as f:
         f.write("\n".join(r) + "\n")
     print("\n".join(r))
     return 1 if uit["fout"] else 0

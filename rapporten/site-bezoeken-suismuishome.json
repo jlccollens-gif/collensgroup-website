@@ -1,0 +1,87 @@
+{
+ "gemaakt": "2026-12-01T08:56:27Z",
+ "van": "2026-11-03T08:56:27Z",
+ "tot": "2026-12-01T08:56:27Z",
+ "dagen_periode": 28,
+ "fout": null,
+ "rijen": 30,
+ "per_soort": {
+  "site": {
+   "weergaven": 900,
+   "bezoeken": 230
+  },
+  "concept": {
+   "weergaven": 0,
+   "bezoeken": 0
+  },
+  "tester": {
+   "weergaven": 0,
+   "bezoeken": 0
+  }
+ },
+ "per_dag": {
+  "2026-11-26": {
+   "weergaven": 30,
+   "bezoeken": 20,
+   "zoekmachine": 0
+  },
+  "2026-11-27": {
+   "weergaven": 20,
+   "bezoeken": 20,
+   "zoekmachine": 0
+  },
+  "2026-11-28": {
+   "weergaven": 310,
+   "bezoeken": 100,
+   "zoekmachine": 10
+  },
+  "2026-11-29": {
+   "weergaven": 190,
+   "bezoeken": 30,
+   "zoekmachine": 0
+  },
+  "2026-11-30": {
+   "weergaven": 300,
+   "bezoeken": 60,
+   "zoekmachine": 0
+  },
+  "2026-12-01": {
+   "weergaven": 50,
+   "bezoeken": 0,
+   "zoekmachine": 0
+  }
+ },
+ "paginas": {
+  "/product.html": 410,
+  "/": 250,
+  "/shop": 170,
+  "/shop.html": 30,
+  "/journal": 20,
+  "/account": 10,
+  "/afrekenen": 10
+ },
+ "landen": {
+  "US": 150,
+  "TH": 40,
+  "FR": 10,
+  "CA": 10,
+  "SE": 10,
+  "NL": 10
+ },
+ "apparaten": {
+  "desktop": 140,
+  "mobile": 90
+ },
+ "bronnen": {
+  "direct/intern": 190,
+  "andere site": 30,
+  "zoekmachine": 10
+ },
+ "zoekmachines": {
+  "bing.com": 10
+ },
+ "verwijzers": {
+  "m.facebook.com": 20,
+  "www.facebook.com": 10
+ }
+}
