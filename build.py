@@ -1150,7 +1150,7 @@ def build():
         if u.startswith(("boek", "boeken")): return "Boeken"
         if "game" in u: return "Games"
         if "chatbot" in u or "ai-" in u or u.startswith("ai"): return "AI en automatisering"
-        if u.startswith(("app", "mvp")): return "Apps"
+        if u.startswith(("app", "mvp")) or "lubbyc" in u: return "Apps"
         return "Websites en webshops"
     _ICO = {"Websites en webshops": "Websites", "Apps": "Apps", "Games": "Games", "AI en automatisering": "AI", "Boeken": "Websites"}
     _KL = {"Websites en webshops": "#2457D6", "Apps": "#14213D", "Games": "#7A3BD1", "AI en automatisering": "#0E7C86", "Boeken": "#E8590C"}
