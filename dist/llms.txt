@@ -40,6 +40,7 @@
 - [bedrijf-automatiseren-met-ai.html](https://collensgroup.com/bedrijf-automatiseren-met-ai)
 - [website-laten-maken-autobedrijf.html](https://collensgroup.com/website-laten-maken-autobedrijf)
 - [website-laten-maken-personal-trainer.html](https://collensgroup.com/website-laten-maken-personal-trainer)
+- [suismuis-home-webshop.html](https://collensgroup.com/suismuis-home-webshop)
 - [en-pricing.html](https://collensgroup.com/en-pricing)
 - [en-web-shop.html](https://collensgroup.com/en-web-shop)
 - [en-game-development.html](https://collensgroup.com/en-game-development)
