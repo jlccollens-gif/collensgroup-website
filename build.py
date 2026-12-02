@@ -1155,8 +1155,8 @@ def build():
         ("Neemt AI dan werk van mijn mensen over?", "In de praktijk neemt het vooral het saaie, herhalende werk over, zodat jij en je team tijd overhouden voor klanten en de dingen waar je goed in bent. De AI doet het voorwerk; een mens houdt de controle en keurt belangrijke stappen goed. Je bepaalt zelf welke taken wel en niet geautomatiseerd worden."),
         ("Blijven mijn gegevens veilig?", "Ja. We werken met beveiligde koppelingen en bewaren geen gevoelige gegevens op plekken waar ze niet horen. Bij alles wat met klantgegevens te maken heeft, houden we rekening met de AVG. We leggen vooraf uit welke gegevens door het systeem gaan en waar ze worden opgeslagen."),
     ]
-    pages.append(page("ai-voor-mkb-automatisering.html", "AI voor het MKB: zo bespaart automatisering je bedrijf tijd en geld | Collens Group",
-        "Praktische gids voor ondernemers: welke taken je met AI en automatisering uit handen geeft, wat het oplevert en wat het kost. Met concrete voorbeelden en een stappenplan om vandaag te beginnen.",
+    pages.append(page("ai-voor-mkb-automatisering.html", "AI voor het MKB: automatisering die tijd en geld bespaart",
+        "Praktische gids voor ondernemers: welke taken je met AI automatiseert, wat het oplevert en wat het kost — met voorbeelden en een stappenplan.",
         f'''<article class="tekst breed">
 <h1>AI voor het MKB: zo bespaart automatisering je bedrijf tijd en geld</h1>
 <p class="lead2">Je hoeft geen groot bedrijf te zijn om van AI te profiteren. De meeste winst zit niet in futuristische technologie, maar in het weghalen van saaie taken die elke week terugkomen. In deze gids lees je welke taken je vandaag kunt automatiseren, wat het oplevert en hoe je klein begint zonder risico.</p>
