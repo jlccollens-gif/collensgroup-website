@@ -888,6 +888,21 @@ def webp_varianten(dist):
             open(pad, "w", encoding="utf-8").write(h2)
 
 
+def beacon_inbouwen(dist):
+    """Zet op elke HTML-pagina een 1x1 bezoekteller-pixel. site=collensgroup, of suismuis
+    onder /concept/suismuis. Geen persoonsgegevens; faalt stil."""
+    import glob
+    snip = ("<script>try{var s=location.pathname.indexOf('/concept/suismuis')===0?'suismuis':'collensgroup';"
+            "new Image().src='https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/hit?site='+s"
+            "+'&p='+encodeURIComponent(location.pathname);}catch(e){}</script>")
+    for pad in glob.glob(os.path.join(dist, "**", "*.html"), recursive=True):
+        h = open(pad, encoding="utf-8").read()
+        if "functions/v1/hit" in h:
+            continue
+        h = h.replace("</body>", snip + "</body>", 1) if "</body>" in h else h + snip
+        open(pad, "w", encoding="utf-8").write(h)
+
+
 def build():
     schrijf_kennis()
     shutil.rmtree(DIST, ignore_errors=True); os.makedirs(DIST)
@@ -1308,6 +1323,7 @@ def build():
     thais_bijeen(DIST)
     chat_inbouwen()
     webp_varianten(DIST)
+    beacon_inbouwen(DIST)
     schone_links(DIST)
     datums = datums_vastzetten(DIST)
 
