@@ -380,7 +380,7 @@ Deno.serve(async (req) => {
     const o = await orderMetToken(b.nr, b.token); if (!o) return antwoord({ fout: "Bestelling niet gevonden." }, 404);
     if (o.status !== "open") return antwoord({ fout: "Deze bestelling is al afgerond." }, 409);
     const terug = (o.site || "https://suismuishome.com") + "/afrekenen.html?nr=" + encodeURIComponent(o.nr) + "&m=1";
-    const betaling: any = { amount: { currency: "EUR", value: bedrag(Number(o.totaal)) }, description: "Suismuis Home bestelling " + o.nr,
+    const betaling: any = { amount: { currency: "EUR", value: bedrag(Number(o.totaal)) }, description: "Suismuishome bestelling " + o.nr,
       redirectUrl: terug, webhookUrl: url.origin + url.pathname + "?bron=mollie", metadata: { nr: o.nr }, locale: "nl_NL" };
     const r = await mollie("/payments", { method: "POST", body: JSON.stringify(betaling) });
     if (!r.ok || !r.j?._links?.checkout?.href) { console.log("mollie_maak", r.status, JSON.stringify(r.j).slice(0, 500)); return antwoord({ fout: "Betalen lukt nu even niet. Probeer het over een paar minuten opnieuw." }, 502); }
