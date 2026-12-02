@@ -25,7 +25,7 @@ import hashlib
 CSS_V = hashlib.md5(open(os.path.join(ROOT, 'src', 'site.css'), 'rb').read()).hexdigest()[:8]
 
 # Eigen apps. Alleen apps met publiceer=True komen op de site.
-LUBBYC_PRIVACY = '''<p>Laatst bijgewerkt: 14-11-2026. Contact: <a href="mailto:collens-inc@outlook.com">collens-inc@outlook.com</a>.</p>
+LUBBYC_PRIVACY = '''<p>Laatst bijgewerkt: 14-11-2026. Contact: <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>.</p>
 <h3>Welke gegevens</h3>
 <ul>
 <li><strong>Account:</strong> naam, e-mailadres en gebruikers-ID (verplicht, voor je account).</li>
@@ -39,7 +39,7 @@ LUBBYC_PRIVACY = '''<p>Laatst bijgewerkt: 14-11-2026. Contact: <a href="mailto:c
 <h3>Met wie</h3>
 <p>Je gegevens staan bij onze databasedienst Supabase (verwerker). Vraag je plekken in de buurt op, dan gaat je locatie op dat moment naar openbare kaartdiensten (OpenFreeMap, Overpass) om die plekken op te halen. Andere gebruikers zien alleen wat jij in je profiel en plannen deelt; basisleden zien minder profielgegevens dan Premium-leden.</p>
 <h3>Bewaren en verwijderen</h3>
-<p>Gegevens worden versleuteld verstuurd. Je kunt je account en gegevens laten verwijderen in de app of via <a href="mailto:collens-inc@outlook.com">collens-inc@outlook.com</a>.</p>
+<p>Gegevens worden versleuteld verstuurd. Je kunt je account en gegevens laten verwijderen in de app of via <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>.</p>
 <h3>Leeftijd</h3>
 <p>LubbyC is alleen voor volwassenen (18+).</p>
 <h3>Je rechten</h3>
@@ -701,7 +701,7 @@ def en_pages(pages):
 
     pages.append(page("en-lubbyc-privacy.html", "LubbyC privacy policy", "How the LubbyC travel app handles your data: what we collect, why, who receives it and your rights.",
         '''<article class="tekst"><h1>LubbyC privacy policy</h1>
-<p>Last updated: 14 November 2026. Contact: <a href="mailto:collens-inc@outlook.com">collens-inc@outlook.com</a>.</p>
+<p>Last updated: 14 November 2026. Contact: <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>.</p>
 <h2>What we collect</h2><ul>
 <li><strong>Account:</strong> name, email address and user ID (required, for your account).</li>
 <li><strong>Profile (optional):</strong> birth year, country, bio, interests and profile photo.</li>
@@ -710,7 +710,7 @@ def en_pages(pages):
 <li><strong>Device ID:</strong> only to prevent abuse of the free trial.</li></ul>
 <h2>Why</h2><p>Only to make the app work: your account, creating and joining plans, chat, the map and the travel guide. We do not sell your data and we do not show ads.</p>
 <h2>Who receives it</h2><p>Your data is stored with our database provider Supabase (processor). When you look up places nearby, your location is sent at that moment to public map services (OpenFreeMap, Overpass) to fetch those places. Other users only see what you share in your profile and plans; basic members see fewer profile details than Premium members.</p>
-<h2>Storage and deletion</h2><p>Data is encrypted in transit. You can delete your account and data in the app or by emailing <a href="mailto:collens-inc@outlook.com">collens-inc@outlook.com</a>.</p>
+<h2>Storage and deletion</h2><p>Data is encrypted in transit. You can delete your account and data in the app or by emailing <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>.</p>
 <h2>Age</h2><p>LubbyC is for adults only (18+).</p>
 <h2>Your rights</h2><p>You can request access, correction or deletion via the email address above, and you can file a complaint with your data protection authority (in the Netherlands: the Autoriteit Persoonsgegevens).</p></article>''',
         crumbs=[("Home", "en.html"), ("LubbyC privacy", "en-lubbyc-privacy.html")], lang="en"))
