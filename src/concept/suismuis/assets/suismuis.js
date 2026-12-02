@@ -38,7 +38,7 @@ function suisStart() {
   var VOL = {}; P.forEach(function (p) { VOL[p.c] = 1; if (p.s) VOL[p.s] = 1; });
   var GRATIS = 75, VERZEND = 5.95, CADEAU = 3.95;
   var euro = function (x) { return "€ " + x.toFixed(2).replace(".", ","); };
-  var foto = function (p, groot) { if (p.u) return p.u[0]; if (p.f) return "img/" + p.img + ".jpg"; return "img/" + p.img + (groot ? "" : "-m") + ".jpg"; };
+  var IMG_V = "d2"; var _v = function (s) { return s + (s.indexOf("?") < 0 ? "?v=" + IMG_V : ""); }; var foto = function (p, groot) { if (p.u) return _v(p.u[0]); if (p.f) return _v("img/" + p.img + ".jpg"); return _v("img/" + p.img + (groot ? "" : "-m") + ".jpg"); };
   var vind = function (id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; };
   var mb = function (b) { return 'src="img/' + b + '-m.jpg" srcset="img/' + b + '-m.jpg 1080w, img/' + b + '.jpg 1800w" sizes="(max-width:700px) 50vw, 25vw"'; };
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -248,7 +248,7 @@ function suisStart() {
     var p = vind(url.get("p")) || P[0];
     document.title = p.n + " – " + euro(p.p) + " | Suismuis Home" + (location.pathname.indexOf("/concept/") === 0 ? " (concept)" : "");
     var extra = P.filter(function (x) { return x.c === p.c && x.id !== p.id; }).concat(P.filter(function (x) { return x.c !== p.c; })).slice(0, 4);
-    var beelden = p.u ? p.u.slice() : [foto(p, true)].concat(p.f ? [] : extra.slice(0, 2).map(function (x) { return foto(x, true); }));
+    var beelden = (p.u ? p.u.slice() : [foto(p, true)].concat(p.f ? [] : extra.slice(0, 2).map(function (x) { return foto(x, true); }))).map(_v);
     var lever = p.lt ? "Levertijd " + p.lt : "Levertijd 8–15 werkdagen";
     $("#pdp").innerHTML =
       '<div class="galerij"><div class="hoofd"><img id="hoofdbeeld" src="' + beelden[0] + '" alt="' + esc(p.n) + '" width="1200" height="1500"></div>' +
