@@ -16,6 +16,7 @@
 - [index.html](https://collensgroup.com/)
 - [app-laten-maken-kosten.html](https://collensgroup.com/app-laten-maken-kosten)
 - [mvp-app-laten-maken.html](https://collensgroup.com/mvp-app-laten-maken)
+- [ai-voor-mkb-automatisering.html](https://collensgroup.com/ai-voor-mkb-automatisering)
 - [website-laten-maken.html](https://collensgroup.com/website-laten-maken)
 - [game-laten-maken.html](https://collensgroup.com/game-laten-maken)
 - [ai-automatisering.html](https://collensgroup.com/ai-automatisering)

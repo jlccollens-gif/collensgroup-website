@@ -1148,6 +1148,55 @@ def build():
 </article>''', crumbs=[("Home", "index.html"), ("MVP", "mvp-app-laten-maken.html")],
         extra_ld=[dict(SERVICE, name="MVP app laten maken", offers=[OFFERS[0]]), faq_ld(mvp_faq)]))
 
+    # Artikel: AI-automatisering voor het MKB
+    ai_faq = [
+        ("Is AI-automatisering ook iets voor een klein bedrijf?", "Juist wel. Je hoeft niet groot te zijn om tijd te winnen. De meeste winst zit in taken die élke week terugkomen: e-mails beantwoorden, offertes maken, afspraken inplannen, facturen versturen en gegevens overtikken tussen systemen. Dat zijn precies de dingen die een kleine ondernemer zelf doet. We beginnen klein, met één taak die je het meeste tijd kost, en breiden pas uit als het werkt."),
+        ("Wat kost automatisering met AI?", "Dat hangt af van wat je wilt automatiseren. Een losse koppeling of een slimme chatbot begint lager dan een volledig op maat gebouwd systeem. Je krijgt altijd eerst een gratis analyse van je proces en daarna een vaste prijs, zodat je vooraf weet wat het kost en wat het oplevert. Zie onze pagina over <a href=\"ai-automatisering.html\">AI en automatisering</a> voor de mogelijkheden."),
+        ("Neemt AI dan werk van mijn mensen over?", "In de praktijk neemt het vooral het saaie, herhalende werk over, zodat jij en je team tijd overhouden voor klanten en de dingen waar je goed in bent. De AI doet het voorwerk; een mens houdt de controle en keurt belangrijke stappen goed. Je bepaalt zelf welke taken wel en niet geautomatiseerd worden."),
+        ("Blijven mijn gegevens veilig?", "Ja. We werken met beveiligde koppelingen en bewaren geen gevoelige gegevens op plekken waar ze niet horen. Bij alles wat met klantgegevens te maken heeft, houden we rekening met de AVG. We leggen vooraf uit welke gegevens door het systeem gaan en waar ze worden opgeslagen."),
+    ]
+    pages.append(page("ai-voor-mkb-automatisering.html", "AI voor het MKB: automatisering die tijd en geld bespaart",
+        "Praktische gids voor ondernemers: welke taken je met AI automatiseert, wat het oplevert en wat het kost — met voorbeelden en een stappenplan.",
+        f'''<article class="tekst breed">
+<h1>AI voor het MKB: zo bespaart automatisering je bedrijf tijd en geld</h1>
+<p class="lead2">Je hoeft geen groot bedrijf te zijn om van AI te profiteren. De meeste winst zit niet in futuristische technologie, maar in het weghalen van saaie taken die elke week terugkomen. In deze gids lees je welke taken je vandaag kunt automatiseren, wat het oplevert en hoe je klein begint zonder risico.</p>
+
+<h2>Wat is AI-automatisering voor een MKB-bedrijf?</h2>
+<p>Automatisering betekent dat een computer werk doet dat jij nu met de hand doet. AI voegt daar iets aan toe: het systeem kan tekst lezen en schrijven, vragen beantwoorden en keuzes maken op basis van wat het eerder heeft gezien. Voor een ondernemer betekent dat concreet: minder overtikken, minder herhaald typwerk en minder dingen die blijven liggen. Je hoeft er zelf geen verstand van te hebben; wij bouwen het, jij gebruikt het.</p>
+
+<h2>7 taken die je vandaag kunt automatiseren</h2>
+<ol>
+<li><strong>Klantvragen beantwoorden.</strong> Een <a href="chatbot-laten-maken.html">AI-chatbot</a> op je website beantwoordt veelgestelde vragen dag en nacht, in meerdere talen, en geeft een mens door wat hij niet weet.</li>
+<li><strong>Offertes en e-mails opstellen.</strong> Vul een paar gegevens in en de AI schrijft een nette, persoonlijke offerte of antwoordmail die jij alleen nog hoeft te controleren.</li>
+<li><strong>Afspraken en planning.</strong> Klanten boeken zelf een afspraak, krijgen automatisch een bevestiging en een herinnering, en jouw agenda blijft kloppen.</li>
+<li><strong>Gegevens overzetten tussen systemen.</strong> Een nieuwe bestelling, aanmelding of lead komt automatisch in je boekhouding, je CRM of een overzicht terecht, zonder overtikken.</li>
+<li><strong>Facturen en herinneringen.</strong> Facturen worden automatisch aangemaakt en verstuurd, en openstaande betalingen krijgen vanzelf een nette herinnering.</li>
+<li><strong>Reviews en berichten opvolgen.</strong> Na een aankoop krijgt de klant automatisch een vriendelijk verzoek om een review, op het juiste moment.</li>
+<li><strong>Rapportjes en overzichten.</strong> Elke maandagochtend een kort overzicht van je cijfers in je mailbox, zonder dat je iets hoeft te verzamelen.</li>
+</ol>
+
+<h2>Wat levert het op?</h2>
+<p>De winst zit op drie plekken. <strong>Tijd:</strong> taken die nu een halve dag per week kosten, lopen vanzelf. <strong>Rust:</strong> er blijft minder liggen, want het systeem vergeet niets en werkt ook 's avonds door. <strong>Omzet:</strong> je reageert sneller op klanten, en snelle reacties leveren meer opdrachten op. Voor veel ondernemers verdient één goed gekozen automatisering zichzelf binnen enkele maanden terug, simpelweg omdat er uren vrijkomen die je aan echt werk of aan klanten kunt besteden.</p>
+
+<h2>Wat kost het?</h2>
+<p>Je hoeft niet meteen alles om te gooien. Een losse koppeling of een slimme chatbot is een stuk voordeliger dan een compleet systeem op maat. Belangrijk is dat je vooraf weet wat het kost: bij ons krijg je eerst een gratis analyse van je proces en daarna een vaste prijs, zonder verrassingen achteraf. Externe kosten, zoals een abonnement op een koppeldienst, benoemen we altijd apart. Bekijk de mogelijkheden en prijzen op onze pagina over <a href="ai-automatisering.html">AI en automatisering</a> of <a href="bedrijf-automatiseren-met-ai.html">je bedrijf automatiseren met AI</a>.</p>
+
+<h2>Zo begin je, stap voor stap</h2>
+<ol>
+<li><strong>Kies de taak die je het meeste tijd kost.</strong> Niet alles tegelijk, maar het ene klusje dat elke week terugkomt.</li>
+<li><strong>Gratis analyse.</strong> We kijken samen naar dat proces en of automatiseren hier echt iets oplevert.</li>
+<li><strong>Vaste prijs en plan.</strong> Je weet vooraf wat het kost, wat het doet en wanneer het klaar is.</li>
+<li><strong>Bouwen en testen.</strong> We zetten het op, jij test het met echte voorbeelden, en we sturen bij tot het klopt.</li>
+<li><strong>Uitbreiden.</strong> Werkt het? Dan pakken we de volgende taak. Zo groeit de automatisering mee met je bedrijf.</li>
+</ol>
+
+<h2>Veelgestelde vragen over AI en automatisering</h2>
+{faq_html(ai_faq)}
+<p style="margin-top:32px"><a class="knop geel" href="index.html#contact">Vraag een gratis analyse aan</a></p>
+<p class="bron" style="margin-top:22px">Zie ook: <a href="ai-automatisering.html">AI en automatisering</a> · <a href="chatbot-laten-maken.html">AI-chatbot laten maken</a> · <a href="bedrijf-automatiseren-met-ai.html">Bedrijf automatiseren met AI</a> · <a href="app-laten-maken-kosten.html">Wat kost een app laten maken?</a></p>
+</article>''', crumbs=[("Home", "index.html"), ("AI voor het MKB", "ai-voor-mkb-automatisering.html")],
+        extra_ld=[{"@type": "Article", "headline": "AI voor het MKB: zo bespaart automatisering je bedrijf tijd en geld", "dateModified": "@@BIJGEWERKT_ISO@@", "inLanguage": "nl", "author": {"@type": "Person", "name": "Jeffrey Collens"}, "publisher": {"@id": "#org"}}, faq_ld(ai_faq)]))
+
     for d in DIENSTEN: pages.append(dienst_pagina(d))
     from landings import landing_pages, LANDINGS
     landing_pages(page, e, faq_html, faq_ld, pages)
@@ -1157,7 +1206,8 @@ def build():
 
     # Artikelen & gidsen: overzicht van alle NL-artikelen (nieuwe landingspagina's komen er vanzelf bij)
     items = [("app-laten-maken-kosten.html", "Wat kost een app laten maken?", "Prijzen, doorlooptijd en vaste kosten van een app, met wat de prijs bepaalt en hoe je bespaart."),
-             ("mvp-app-laten-maken.html", "MVP-app laten maken", "Test je app-idee eerst met een kleine versie: wat erin zit, wat het kost en hoe het verloopt.")]
+             ("mvp-app-laten-maken.html", "MVP-app laten maken", "Test je app-idee eerst met een kleine versie: wat erin zit, wat het kost en hoe het verloopt."),
+             ("ai-voor-mkb-automatisering.html", "AI voor het MKB: zo bespaart automatisering tijd en geld", "Welke taken je met AI en automatisering uit handen geeft, wat het oplevert en wat het kost — met voorbeelden en een stappenplan.")]
     items += [(f'{L["slug"]}.html', L["titel"].split(" | ")[0], L["desc"]) for L in LANDINGS if L["lang"] == "nl"]
     items += nieuwe_items
     items += [("en-ai-chatbot.html", "AI chatbot for small business (Engels)", "Engelstalige gids: wat een AI-chatbot voor je bedrijf doet, wat hij kost (vanaf €995) en hoe we de antwoorden betrouwbaar houden.")]
