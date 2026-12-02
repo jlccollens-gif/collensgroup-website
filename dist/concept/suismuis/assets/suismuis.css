@@ -453,3 +453,13 @@ ol.stappen li[aria-current]{color:var(--espresso);border-bottom:1px solid var(--
 .advies-noot{font-size:11.5px;padding:8px 12px 10px;margin:0;color:var(--mokka)}
 .advies-noot a{text-decoration:underline}
 @media (max-width:700px){.advies-knop span{display:none}.advies-knop{padding:15px}.advies{right:12px;bottom:12px}}
+
+/* Over Kim — founder story (branch suismuis-kim-30nov) */
+.verhaal-kim{background:var(--wit);border-top:1px solid var(--lijn)}
+.verhaal-kim .kim-kol{align-items:center;padding-bottom:40px}
+.verhaal-kim .kim-kol img{border-radius:2px}
+.kim-tekst{max-width:64ch;margin:0 auto;padding:0 32px 72px}
+.kim-tekst p{margin:0 0 18px;color:var(--inkt)}
+.kim-tekst .kim-slot{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.35;color:var(--espresso);margin:30px 0}
+.kim-tekst .kim-sign{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--mokka);margin-top:26px}
+@media (max-width:1000px){.kim-tekst{padding:0 22px 56px}.kim-tekst .kim-slot{font-size:22px}}
