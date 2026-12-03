@@ -81,9 +81,25 @@ async function catalogus() {
   // producten die Kim zelf in haar bestelbalie heeft toegevoegd
   const { data: eigen } = await sb.from("suismuis_producten").select("nr,data").eq("actief", true);
   for (const r of eigen || []) { const p = r.data || {}; if (p.id) d.producten[p.id] = { n: p.n, p: rond(Number(p.p)), nr: r.nr, maten: (p.maten || []).map((m: string) => m + " cm"), var: (p.var || []).map((v: any) => v.n), lt: p.lt || "" }; }
+  // aanpassingen die Kim via "Website" in haar bestelbalie doet (prijs, naam, verbergen)
+  const ov = (await siteData()).producten || {};
+  for (const id of Object.keys(ov)) {
+    const x = ov[id] || {}, p = d.producten[id];
+    if (!p) continue;
+    if (x.weg) { delete d.producten[id]; continue; }
+    if (Number(x.p) > 0) p.p = rond(Number(x.p));
+    if (x.n) p.n = String(x.n);
+  }
   cache = { t: Date.now(), d };
   return d;
 }
+// ---------- site-instellingen van Kim (teksten, foto's, productaanpassingen) ----------
+async function siteData(): Promise<any> {
+  const { data } = await sb.from("suismuis_site").select("data").eq("id", 1).maybeSingle();
+  const d = (data?.data as any) || {};
+  return { teksten: d.teksten || {}, fotos: d.fotos || {}, producten: d.producten || {} };
+}
+function schoon(v: unknown, max: number) { return typeof v === "string" ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, max) : ""; }
 // leverancierslinks: alleen zichtbaar voor Kim (bestelbalie en haar bestelmail)
 async function leveranciers(nrs: number[]) {
   const m: Record<number, string> = {};
@@ -137,7 +153,7 @@ const adresHtml = (o: any) => `${esc(o.klant_naam)}<br>${esc(o.adres.straat)} ${
 const knop = (href: string, t: string) => `<p style="margin:22px 0"><a href="${esc(href)}" style="background:#7A6553;color:#fff;text-decoration:none;padding:12px 22px;display:inline-block">${t}</a></p>`;
 
 async function mail(naar: string, onderwerp: string, html: string, antwoordAan?: string) {
-  const sleutel = env("BREVO_API_KEY");
+  const sleutel = env("BREVO_API_KEY") || env("BRAVO_API_KEY");
   if (!sleutel) return "geen-mailsleutel";
   const r = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST",
     headers: { "api-key": sleutel, "content-type": "application/json", accept: "application/json" },
@@ -310,7 +326,7 @@ Deno.serve(async (req) => {
 
   if (actie === "producten") {
     const { data } = await sb.from("suismuis_producten").select("data").eq("actief", true).order("nr");
-    return antwoord({ producten: (data || []).map((r) => r.data) });
+    return antwoord({ producten: (data || []).map((r) => r.data), site: await siteData() });
   }
   if (actie === "voorraad") return antwoord({ uitverkocht: await uitverkocht() });
   if (actie === "config") return antwoord({ paypal: ppAan() ? { clientId: PP_ID, live: PP_LIVE } : null, mollie: await mollieModus(), iban: IBAN });
@@ -457,7 +473,7 @@ Deno.serve(async (req) => {
     await sb.from("suismuis_sessies").insert({ token_hash: await sha(sessie), verloopt: new Date(Date.now() + 30 * 864e5).toISOString() });
     return antwoord({ sessie });
   }
-  if (["lijst", "update", "bericht_af", "uitloggen", "producten_beheer", "product_opslaan", "product_foto", "product_actief", "leverancier", "voorraad_zet", "voorraad_lijst"].includes(actie)) {
+  if (["lijst", "update", "bericht_af", "uitloggen", "producten_beheer", "product_opslaan", "product_foto", "product_actief", "leverancier", "voorraad_zet", "voorraad_lijst", "site_opslaan"].includes(actie)) {
     if (!(await sessieOk(b.sessie))) return antwoord({ fout: "Log opnieuw in." }, 401);
     if (actie === "uitloggen") { await sb.from("suismuis_sessies").delete().eq("token_hash", await sha(b.sessie)); return antwoord({ ok: true }); }
     if (actie === "lijst") {
@@ -536,6 +552,27 @@ Deno.serve(async (req) => {
       if (error) return antwoord({ fout: "Opslaan mislukt: " + error.message }, 500);
       cache = null;
       return antwoord({ ok: true, nr, id: data.id });
+    }
+    if (actie === "site_opslaan") {
+      // patch: { teksten: {sleutel: html|null}, fotos: {origineel: url|null}, producten: {id: {p,n,weg}|null} }
+      const pt = b.patch || {}, huidig = await siteData();
+      let n = 0;
+      for (const [k, v] of Object.entries(pt.teksten || {})) { const key = schoon(k, 200); if (!key || n++ > 400) continue; if (v === null) delete huidig.teksten[key]; else huidig.teksten[key] = schoon(v, 4000); }
+      for (const [k, v] of Object.entries(pt.fotos || {})) { const key = schoon(k, 500); if (!key || n++ > 400) continue; if (v === null) delete huidig.fotos[key]; else { const u = schoon(v, 500); if (/^https:\/\//.test(u)) huidig.fotos[key] = u; } }
+      for (const [k, v] of Object.entries(pt.producten || {})) {
+        const key = schoon(k, 80); if (!key || n++ > 600) continue;
+        if (v === null) { delete huidig.producten[key]; continue; }
+        const x: any = v || {}, o: any = {};
+        const prijs = rond(Number(String(x.p ?? "").replace(",", ".")));
+        if (prijs > 0 && prijs < 100000) o.p = prijs;
+        const nm = tekst(x.n, 120); if (nm) o.n = nm;
+        if (x.weg) o.weg = 1;
+        if (Object.keys(o).length) huidig.producten[key] = o; else delete huidig.producten[key];
+      }
+      const { error } = await sb.from("suismuis_site").upsert({ id: 1, data: huidig, bijgewerkt: new Date().toISOString() });
+      if (error) return antwoord({ fout: "Opslaan mislukt: " + error.message }, 500);
+      cache = null;
+      return antwoord({ ok: true, site: huidig });
     }
     if (actie === "bericht_af") { await sb.from("suismuis_berichten").update({ afgehandeld: !!b.af }).eq("id", Number(b.id)); return antwoord({ ok: true }); }
     const nr = tekst(b.nr, 24);

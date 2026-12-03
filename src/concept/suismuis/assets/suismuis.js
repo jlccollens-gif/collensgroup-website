@@ -543,7 +543,7 @@ function suisStart() {
     $("#bh-uit").addEventListener("click", function () { api({ actie: "uitloggen", sessie: sessie }); sessie = ""; bewaar("beheer-sessie", ""); toon("bh-login"); });
     $$(".bh-tabs button").forEach(function (t) { t.addEventListener("click", function () {
       $$(".bh-tabs button").forEach(function (x) { x.setAttribute("aria-selected", x === t); });
-      var tb = t.getAttribute("data-tab"); $("#bh-orders").hidden = tb !== "orders"; $("#bh-berichten").hidden = tb !== "berichten"; $("#bh-producten").hidden = tb !== "producten"; $("#bh-kpi").hidden = tb === "producten"; if (tb === "producten") laadProducten();
+      var tb = t.getAttribute("data-tab"); $("#bh-orders").hidden = tb !== "orders"; $("#bh-berichten").hidden = tb !== "berichten"; $("#bh-producten").hidden = tb !== "producten"; $("#bh-site").hidden = tb !== "site"; $("#bh-kpi").hidden = tb === "producten" || tb === "site"; if (tb === "producten") laadProducten(); if (tb === "site") tekenSite();
     }); });
     function laad() {
       api({ actie: "lijst", sessie: sessie }).then(function (j) {
@@ -587,6 +587,41 @@ function suisStart() {
     });
     var pdata = null, fotos = [];
     var SUBS = {}, CATN = {}; TAX.forEach(function (t) { CATN[t[0]] = t[1]; SUBS[t[0]] = t[2].length ? t[2] : [["", "(geen subcategorie)"]]; });
+    /* tab Website: pagina's bewerken + prijs/naam/zichtbaarheid van alle winkelproducten */
+    var siteW = {};
+    function tekenSite() {
+      var ov = (window.SUIS_SITE && window.SUIS_SITE.producten) || {};
+      var alle = (window.SUIS_ALLE || []).filter(function (p) { return p.id && p.id.charAt(0) !== "k" && WEG.indexOf(p.nr) < 0; }).sort(function (a, b) { return a.nr - b.nr; });
+      var pg = [["index.html", "Homepage"], ["shop.html", "Shop (intro)"], ["over.html", "Over Suismuis"], ["klantenservice.html", "Klantenservice & contact"], ["journal.html", "Journal"]];
+      $("#bh-site").innerHTML = '<div class="bh-uitleg"><h3>Je website aanpassen</h3><p>Open een pagina hieronder. Je ziet dan een balk onderin: klik op een tekst om die te typen, of op <b>📷 Foto wijzigen</b>. Klik daarna op <b>Opslaan</b>. Teksten in de bovenbalk, het menu en de onderkant van de site gelden voor alle pagina\'s.</p><p class="bh-links">' +
+        pg.map(function (x) { return '<a class="knop licht" target="_blank" href="' + x[0] + '?bewerk=1">✏️ ' + x[1] + '</a>'; }).join(" ") + '</p><p class="klein">Zolang je hier ingelogd bent, zie je op elke pagina ook een knop ‘Deze pagina bewerken’.</p></div>' +
+        '<div class="bh-uitleg"><h3>Prijzen, namen en zichtbaarheid</h3><p>Pas aan en klik op <b>Wijzigingen opslaan</b>. Prijzen zijn inclusief btw. Een uitgevinkt product is niet meer te zien of te bestellen (je kunt het later weer aanzetten). Je eigen toegevoegde producten bewerk je bij <b>Producten</b>.</p>' +
+        '<div class="twee"><label>Zoeken<input id="bh-szoek" placeholder="Naam of nummer"></label><span></span></div>' +
+        '<div class="bh-tabel"><table class="bh-st"><thead><tr><th></th><th>Nr</th><th>Naam</th><th>Prijs €</th><th>Zichtbaar</th></tr></thead><tbody>' +
+        alle.map(function (p) { var o = ov[p.id] || {}, img = p.u && p.u[0] ? p.u[0] : (p.img ? "img/" + p.img + ".jpg" : "");
+          return '<tr data-id="' + esc(p.id) + '" data-zoek="' + esc((p.nr + " " + (o.n || p.n)).toLowerCase()) + '"><td>' + (img ? '<img src="' + esc(img) + '" alt="" width="44" height="44" loading="lazy" style="object-fit:cover;border-radius:6px">' : "") + '</td><td>' + p.nr + '</td><td><input data-v="n" value="' + esc(o.n || p.n) + '" data-org="' + esc(p.n) + '"></td><td><input data-v="p" inputmode="decimal" style="width:90px" value="' + String(o.p || p.p).replace(".", ",") + '" data-org="' + p.p + '"></td><td><input type="checkbox" data-v="z"' + (o.weg ? "" : " checked") + '></td></tr>'; }).join("") +
+        '</tbody></table></div><p><button class="knop" id="bh-sop" type="button">Wijzigingen opslaan</button> <span class="fout" id="bh-sst"></span></p></div>';
+      siteW = {};
+      $("#bh-szoek").addEventListener("input", function () { var q = this.value.toLowerCase().trim(); [].forEach.call($("#bh-site").querySelectorAll("tbody tr"), function (r) { r.hidden = q && r.getAttribute("data-zoek").indexOf(q) < 0; }); });
+      $("#bh-site").addEventListener("input", function (e) { var r = e.target.closest("tr[data-id]"); if (r) { siteW[r.getAttribute("data-id")] = r; r.style.background = "#f3ece2"; $("#bh-sst").textContent = "Niet opgeslagen"; } });
+      $("#bh-site").addEventListener("change", function (e) { var r = e.target.closest("tr[data-id]"); if (r) { siteW[r.getAttribute("data-id")] = r; r.style.background = "#f3ece2"; } });
+      $("#bh-sop").addEventListener("click", function () {
+        var patch = {}, fout = "";
+        Object.keys(siteW).forEach(function (id) { var r = siteW[id], n = r.querySelector('[data-v="n"]'), pr = r.querySelector('[data-v="p"]'), z = r.querySelector('[data-v="z"]').checked;
+          var prijs = Math.round(parseFloat(pr.value.replace(",", ".")) * 100) / 100; if (!(prijs > 0)) { fout = "Controleer de prijs bij " + n.value; return; }
+          var o = {}; if (n.value.trim() && n.value.trim() !== n.getAttribute("data-org")) o.n = n.value.trim(); if (prijs !== +pr.getAttribute("data-org")) o.p = prijs; if (!z) o.weg = 1;
+          patch[id] = Object.keys(o).length ? o : null; });
+        if (fout) { $("#bh-sst").textContent = fout; return; }
+        if (!Object.keys(patch).length) { $("#bh-sst").textContent = "Er is nog niets gewijzigd."; return; }
+        $("#bh-sst").textContent = "Opslaan…";
+        api({ actie: "site_opslaan", sessie: sessie, patch: { producten: patch } }).then(function (j) {
+          if (j.fout) { $("#bh-sst").textContent = j.fout; return; }
+          window.SUIS_SITE = j.site; try { sessionStorage.removeItem("suis-eigen2"); } catch (x) {}
+          Object.keys(siteW).forEach(function (id) { siteW[id].style.background = ""; }); siteW = {};
+          $("#bh-sst").textContent = "Opgeslagen ✓ Je winkel toont dit binnen een paar minuten.";
+        });
+      });
+    }
     function laadProducten() {
       $("#bh-producten").innerHTML = '<p class="leeg-bh">Bezig met laden…</p>';
       api({ actie: "producten_beheer", sessie: sessie }).then(function (j) { if (j.fout) { $("#bh-producten").innerHTML = '<p class="fout">' + esc(j.fout) + '</p>'; return; } pdata = j;
@@ -661,7 +696,7 @@ function suisStart() {
       bv.textContent = "Bezig met opslaan…";
       api({ actie: "product_opslaan", sessie: sessie, product: prod, leverancier: el.lev.value.trim() }).then(function (j) {
         if (j.fout) { bv.textContent = j.fout; return; }
-        try { sessionStorage.removeItem("suis-eigen"); } catch (x) {}
+        try { sessionStorage.removeItem("suis-eigen2"); } catch (x) {}
         bv.textContent = "Opgeslagen. Het product staat binnen een paar minuten in je winkel.";
         setTimeout(laadProducten, 900);
       });
@@ -674,20 +709,83 @@ function suisStart() {
 
   tellers();
 }
+/* Websitebeheer door Kim: teksten, foto's en productaanpassingen (prijs, naam, verbergen) komen van de server */
+var SuisCMS = (function () {
+  var lijst = [], pagina = (document.body && document.body.getAttribute("data-pagina")) || "";
+  var MAG = ["home", "shop", "over", "service", "journal", "favorieten"];
+  function hash(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function norm(h) { return String(h || "").replace(/\s+/g, " ").trim(); }
+  function veilig(html) {
+    var d = new DOMParser().parseFromString("<div>" + html + "</div>", "text/html").body.firstChild, uit = document.createElement("div");
+    (function kopieer(van, naar) {
+      [].forEach.call(van.childNodes, function (n) {
+        if (n.nodeType === 3) { naar.appendChild(document.createTextNode(n.nodeValue)); return; }
+        if (n.nodeType !== 1) return;
+        var tag = n.tagName.toLowerCase();
+        if (["b", "strong", "i", "em", "br", "a", "span"].indexOf(tag) < 0) { kopieer(n, naar); return; }
+        var e = document.createElement(tag);
+        if (tag === "a") { var h = n.getAttribute("href") || ""; if (/^(https?:|mailto:|tel:|[a-z0-9#?\/._-])/i.test(h) && !/^javascript:/i.test(h)) e.setAttribute("href", h); if (n.getAttribute("class")) e.setAttribute("class", n.getAttribute("class")); }
+        if (tag === "span" && n.getAttribute("class")) e.setAttribute("class", n.getAttribute("class"));
+        if (n.getAttribute("aria-hidden")) e.setAttribute("aria-hidden", "true");
+        kopieer(n, e); naar.appendChild(e);
+      });
+    })(d, uit);
+    return uit.innerHTML;
+  }
+  function verzamel() {
+    if (lijst.length || MAG.indexOf(pagina) < 0 && pagina.indexOf("journal") < 0) return lijst;
+    var sel = "h1,h2,h3,h4,p,li,blockquote,figcaption,dt,dd,.klein,.knop,.balk,nav a,footer a,.cat span";
+    [].forEach.call(document.querySelectorAll(sel), function (el) {
+      if (el.closest("form,script,#bh-app,.zoek,[contenteditable]") || el.id) return;
+      for (var a = el.parentElement; a; a = a.parentElement) { if (a.id && a.id !== "inhoud" && a.id !== "look" && a.id !== "lade" && a.id !== "brief") return; if (a.matches(sel)) return; }
+      if (!norm(el.textContent)) return;
+      var glob = !!el.closest("header,footer,.balk,.lade,.zeker");
+      var org = norm(el.innerHTML);
+      lijst.push({ el: el, org: org, key: (glob ? "*" : pagina + location.pathname.replace(/^.*\//, "")) + ":" + hash(org) });
+    });
+    return lijst;
+  }
+  function pas(site) {
+    if (!site) return;
+    var t = site.teksten || {}, f = site.fotos || {};
+    verzamel().forEach(function (x) { if (t[x.key] != null) x.el.innerHTML = veilig(t[x.key]); });
+    [].forEach.call(document.querySelectorAll("img"), function (im) {
+      var o = im.getAttribute("data-cms-org") || im.getAttribute("src"); if (!o) return;
+      if (f[o]) { im.setAttribute("data-cms-org", o); im.removeAttribute("srcset"); im.src = f[o]; }
+    });
+  }
+  function producten(site) {
+    var x = window.SUIS_EXTRA = window.SUIS_EXTRA || [], ov = (site && site.producten) || {};
+    if (!window.SUIS_ALLE) window.SUIS_ALLE = x.map(function (p) { return { id: p.id, nr: p.nr, n: p.n, p: p.p, u: p.u, img: p.img }; });
+    for (var i = x.length - 1; i >= 0; i--) {
+      var o = ov[x[i].id]; if (!o) continue;
+      if (o.weg) { x.splice(i, 1); continue; }
+      if (o.p > 0) x[i].p = o.p; if (o.n) x[i].n = o.n;
+    }
+  }
+  return { pas: pas, producten: producten, lijst: verzamel, veilig: veilig, pagina: pagina };
+})();
 /* eigen producten van Kim (toegevoegd via de bestelbalie) eerst ophalen, dan de winkel tonen */
 (function () {
-  var klaar = false, voeg = function (lijst) {
+  var klaar = false, site = null, voeg = function (lijst) {
     var x = window.SUIS_EXTRA = window.SUIS_EXTRA || [], ids = {};
     x.forEach(function (p) { ids[p.id] = 1; });
     (lijst || []).forEach(function (p) { if (p && p.id && !ids[p.id]) { x.push(p); ids[p.id] = 1; } });
   };
-  var start = function () { if (klaar) return; klaar = true; suisStart(); };
-  var cache = null; try { cache = JSON.parse(sessionStorage.getItem("suis-eigen") || "null"); } catch (e) {}
-  if (cache && Date.now() - cache.t < 300000) { voeg(cache.p); start(); return; }
+  var start = function () {
+    if (klaar) return; klaar = true;
+    try { SuisCMS.producten(site); SuisCMS.pas(site); window.SUIS_SITE = site; } catch (e) {}
+    suisStart();
+    var bw = /[?&]bewerk=1/.test(location.search), ses = ""; try { ses = JSON.parse(localStorage.getItem("suismuis-beheer-sessie") || '""'); } catch (e) {}
+    if (ses && SuisCMS.pagina !== "beheer") { var s = document.createElement("script"); s.src = "assets/suiscms.js?v=0312"; s.defer = true; s.setAttribute("data-bewerk", bw ? "1" : ""); document.head.appendChild(s); }
+  };
+  var cache = null; try { cache = JSON.parse(sessionStorage.getItem("suis-eigen2") || "null"); } catch (e) {}
+  var vers = /[?&]bewerk=1/.test(location.search);
+  if (cache && !vers && Date.now() - cache.t < 120000) { site = cache.s; voeg(cache.p); start(); return; }
   if (!API) { start(); return; }
   setTimeout(start, 2500);
   fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"actie":"producten"}' })
     .then(function (r) { return r.json(); })
-    .then(function (j) { var l = j.producten || []; try { sessionStorage.setItem("suis-eigen", JSON.stringify({ t: Date.now(), p: l })); } catch (e) {} if (!klaar) voeg(l); start(); })
+    .then(function (j) { var l = j.producten || []; try { sessionStorage.setItem("suis-eigen2", JSON.stringify({ t: Date.now(), p: l, s: j.site || null })); } catch (e) {} if (!klaar) { site = j.site || null; voeg(l); } start(); })
     .catch(start);
 })();
