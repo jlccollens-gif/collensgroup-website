@@ -1,14 +1,14 @@
 {
- "gemaakt": "2026-12-03T04:55:39Z",
- "van": "2026-11-05T04:55:39Z",
- "tot": "2026-12-03T04:55:39Z",
+ "gemaakt": "2026-12-04T05:54:04Z",
+ "van": "2026-11-06T05:54:04Z",
+ "tot": "2026-12-04T05:54:04Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 89,
+ "rijen": 93,
  "per_soort": {
   "site": {
-   "weergaven": 660,
-   "bezoeken": 370
+   "weergaven": 700,
+   "bezoeken": 390
   },
   "concept": {
    "weergaven": 610,
@@ -96,19 +96,19 @@
    "zoekmachine": 0
   },
   "2026-12-03": {
-   "weergaven": 10,
-   "bezoeken": 0,
+   "weergaven": 50,
+   "bezoeken": 20,
    "zoekmachine": 0
   }
  },
  "paginas": {
-  "/": 330,
-  "/website-laten-maken": 40,
+  "/": 340,
+  "/website-laten-maken": 50,
   "/over-ons": 40,
+  "/app-laten-maken-kosten": 40,
+  "/prijzen": 40,
   "/artikelen": 30,
   "/boeken": 30,
-  "/prijzen": 30,
-  "/app-laten-maken-kosten": 30,
   "/en": 20,
   "/ai-automatisering": 20,
   "/en-app-development": 10,
@@ -116,35 +116,35 @@
   "/apps": 10,
   "/en-website-roofing-company": 10,
   "/game-laten-maken": 10,
-  "/app-koffer-vol": 10,
   "/app-eiland-express": 10,
+  "/app-koffer-vol": 10,
   "/actievoorwaarden": 10,
   "/kostencalculator": 10
  },
  "landen": {
   "US": 230,
-  "TH": 70,
+  "TH": 80,
   "CA": 20,
   "CN": 20,
   "NL": 20,
-  "SE": 10,
+  "SE": 20,
   "SG": 0
  },
  "apparaten": {
-  "mobile": 210,
+  "mobile": 230,
   "desktop": 150,
   "tablet": 10
  },
  "bronnen": {
-  "direct/intern": 240,
-  "andere site": 120,
+  "direct/intern": 250,
+  "andere site": 130,
   "zoekmachine": 10
  },
  "zoekmachines": {
   "www.google.com": 10
  },
  "verwijzers": {
-  "m.facebook.com": 80,
+  "m.facebook.com": 90,
   "www.facebook.com": 40
  }
 }
