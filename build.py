@@ -1092,7 +1092,7 @@ def build():
 
 <h2 id="bedrijfsapp">Wat kost een zakelijke app of bedrijfsapp?</h2>
 <p>Een bedrijfsapp is een app voor je eigen team of je klanten: denk aan werkbonnen invullen, uren registreren, een klantportaal of een spaarkaart. Zulke apps hebben bijna altijd accounts, een database en vaak een koppeling met een systeem dat je al gebruikt. Daarom vallen ze meestal in ons <strong>Standaard-pakket (vanaf €6.750)</strong> of in <strong>Maatwerk (vanaf €13.050)</strong> als er meerdere gebruikersrollen en een beheerdashboard bij komen.</p>
-<p>Een interne app hoeft niet altijd in de openbare stores. Voor een klein team kan een webapp, die je opent in de browser en op je beginscherm zet, goedkoper zijn. In het gratis concept adviseren we welke vorm het best past. Alles over prijzen en voorbeelden lees je op <a href="bedrijfsapp-laten-maken.html">bedrijfsapp laten maken</a>.</p>
+<p>Een interne app hoeft niet altijd in de openbare stores. Voor een klein team kan een webapp, die je opent in de browser en op je beginscherm zet, goedkoper zijn. In het gratis concept adviseren we welke vorm het best past. Voorbeelden per branche en alles over prijzen lees je op <a href="bedrijfsapp-laten-maken.html">een zakelijke app of bedrijfsapp laten maken</a>.</p>
 
 <h2 id="offerte">Offertes vergelijken: zo weet je of een prijs klopt</h2>
 <p>Heb je meerdere offertes? Vraag bij elke offerte naar deze punten:</p>
