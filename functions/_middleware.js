@@ -72,6 +72,34 @@ export async function onRequest(ctx) {
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }
 
+  // Google Merchant Center-productfeed (gratis Shopping-vermeldingen); prijzen en zichtbaarheid zoals in de winkel, inclusief Kims aanpassingen
+  if (live && rest === "/google-feed.xml") {
+    const API = "https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/suismuis";
+    const post = (actie) => fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ actie }) }).then((r) => r.json()).catch(() => ({}));
+    const [cat, sc, prod, vr] = await Promise.all([
+      env.ASSETS.fetch(new Request(new URL(BRON + "/assets/catalogus.json", url))).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      env.ASSETS.fetch(new Request(new URL(BRON + "/assets/scouting.js", url))).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
+      post("producten"), post("voorraad"),
+    ]);
+    let lijst = []; try { lijst = JSON.parse(sc.slice(sc.indexOf("["), sc.lastIndexOf("]") + 1)); } catch (e) {}
+    const toegestaan = new Set(Object.keys(cat.producten || {}));
+    const ov = (prod.site && prod.site.producten) || {}, uit = new Set((vr.uitverkocht || []).map(Number));
+    const alle = lijst.filter((p) => toegestaan.has(p.id)).concat(prod.producten || []);
+    const x = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const abs = (u) => (/^https?:/.test(u) ? u : url.origin + "/" + String(u).replace(/^\//, ""));
+    const items = [];
+    for (const p of alle) {
+      const o = ov[p.id] || {};
+      if (o.weg || !p.id) continue;
+      const prijs = Number(o.p || p.p), naam = o.n || p.n, fotos = (p.u || []).filter(Boolean);
+      if (!(prijs > 0) || !naam || !fotos.length) continue;
+      const besch = [p.t, p.m, p.d].filter(Boolean).join(" ").slice(0, 4900) || naam;
+      items.push(`<item><g:id>${x(p.id)}</g:id><title>${x(naam.slice(0, 150))}</title><description>${x(besch)}</description><link>${x(url.origin + "/product.html?p=" + encodeURIComponent(p.id))}</link><g:image_link>${x(abs(fotos[0]))}</g:image_link>${fotos.slice(1, 10).map((u) => `<g:additional_image_link>${x(abs(u))}</g:additional_image_link>`).join("")}<g:price>${prijs.toFixed(2)} EUR</g:price><g:availability>${uit.has(Number(p.nr)) ? "out_of_stock" : "in_stock"}</g:availability><g:condition>new</g:condition><g:brand>Suismuis Home</g:brand><g:identifier_exists>no</g:identifier_exists>${p.s ? `<g:product_type>${x((p.c || "") + " > " + p.s)}</g:product_type>` : ""}</item>`);
+    }
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Suismuis Home</title><link>${url.origin}</link><description>Warme, tijdloze woonaccessoires</description>\n${items.join("\n")}\n</channel></rss>\n`;
+    return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=1800" } });
+  }
+
   let doel = BRON + rest;
   if (doel.endsWith("/index.html")) doel = doel.slice(0, -10);
   else if (doel.endsWith(".html")) doel = doel.slice(0, -5);
