@@ -88,6 +88,7 @@ function suisStart() {
     if (r) r.a = Math.min(r.a + aantal, 20); else m.push({ id: id, a: aantal, u: uitvoering || "" });
     zetMand(m);
     var p = vind(id);
+    if (p) suisEvent("add_to_cart", { currency: "EUR", value: +p.p * aantal, items: [{ item_id: id, item_name: p.n, price: +p.p, quantity: aantal }] });
     toast(esc(p.n) + " is toegevoegd aan je winkelmand", '<a href="winkelmand.html">Bekijk winkelmand</a>');
   }
   function subtotaal() { return mand().reduce(function (s, r) { var p = vind(r.id); return s + (p ? p.p * r.a : 0); }, 0); }
@@ -246,6 +247,7 @@ function suisStart() {
 
   if (pag === "product") {
     var p = vind(url.get("p")) || P[0];
+    suisEvent("view_item", { currency: "EUR", value: +p.p, items: [{ item_id: p.id, item_name: p.n, price: +p.p }] });
     document.title = p.n + " – " + euro(p.p) + " | Suismuis Home" + (location.pathname.indexOf("/concept/") === 0 ? " (concept)" : "");
     var extra = P.filter(function (x) { return x.c === p.c && x.id !== p.id; }).concat(P.filter(function (x) { return x.c !== p.c; })).slice(0, 4);
     var beelden = (p.u ? p.u.slice() : [foto(p, true)].concat(p.f ? [] : extra.slice(0, 2).map(function (x) { return foto(x, true); }))).map(_v);
@@ -361,6 +363,7 @@ function suisStart() {
       var bezig = function (aan, t) { bk.disabled = aan; bk.textContent = aan ? (t || "Bezig…") : "Betaal " + euro(order.totaal) + " veilig"; };
       api({ actie: "config" }).then(function (j) { cfg = j || {}; });
       var bedankt = function (o) {
+        try { if (o && o.nr && !sessionStorage.getItem("ga-" + o.nr)) { sessionStorage.setItem("ga-" + o.nr, 1); suisEvent("purchase", { transaction_id: o.nr, currency: "EUR", value: +o.totaal, shipping: +o.verzending || 0 }); } } catch (e) {}
         zetMand([]); bewaar("cadeau", false); stap(3);
         $("#afreken").innerHTML = '<div class="leegmand bedankt" style="max-width:660px"><span class="klein">Dank je wel</span><h2 style="font-size:44px;margin:10px 0 16px">Je betaling is gelukt</h2>' +
           '<p>Je ordernummer is <b>' + esc(o.nr) + '</b>. Je krijgt zo een bevestiging per e-mail. Zodra je bestelling onderweg is, sturen we je de track-and-tracecode.</p>' +
@@ -453,7 +456,7 @@ function suisStart() {
         }).then(function (j) {
           knop.disabled = false; knop.textContent = "Verder naar betalen";
           if (j.fout) { $("#fout").textContent = j.fout; return; }
-          order = j; $("#overzicht").innerHTML = regelsHtml(j); if (window.suisNaStart) window.suisNaStart(j);
+          order = j; suisEvent("begin_checkout", { currency: "EUR", value: +j.totaal }); $("#overzicht").innerHTML = regelsHtml(j); if (window.suisNaStart) window.suisNaStart(j);
           $("#gegevens").hidden = true; $("#betalen").hidden = false; stap(2);
           $("#kaart-voor").textContent = "Totaal " + euro(j.totaal) + " · ordernummer " + j.nr;
           bk.textContent = "Betaal " + euro(j.totaal) + " veilig"; bk.disabled = true;
@@ -709,6 +712,9 @@ function suisStart() {
 
   tellers();
 }
+/* Bezoekersmeting (GA4, met cookietoestemming) alleen op het eigen domein */
+(function () { if (!/(^|\.)suismuishome\.com$/.test(location.hostname)) return; var m = document.createElement("script"); m.src = "assets/meten.js"; m.setAttribute("data-ga", "G-R9TCCSTFYR"); m.async = true; document.head.appendChild(m); })();
+function suisEvent(n, p) { if (window.cgEvent) window.cgEvent(n, p); else setTimeout(function () { window.cgEvent && window.cgEvent(n, p); }, 1500); }
 /* Websitebeheer door Kim: teksten, foto's en productaanpassingen (prijs, naam, verbergen) komen van de server */
 var SuisCMS = (function () {
   var lijst = [], pagina = (document.body && document.body.getAttribute("data-pagina")) || "";

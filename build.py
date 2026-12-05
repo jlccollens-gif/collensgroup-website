@@ -208,6 +208,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
             for i, (n, p) in enumerate(crumbs)]})
     graph += extra_ld or []
     head.append(ld({"@context": "https://schema.org", "@graph": graph}))
+    head.append('<script async src="meten.js" data-ga="G-DX5779QZ5V"></script>')
     if CONFIG["goatcounter"]:
         head.append(f'<script data-goatcounter="https://{CONFIG["goatcounter"]}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
     if lang in TALEN:
@@ -370,6 +371,7 @@ document.getElementById("aanvraag").addEventListener("submit", async e => {
   try {
     await verstuurOnline(d);
     if (window.goatcounter && goatcounter.count) goatcounter.count({path: "aanvraag-verstuurd", event: true});
+    if (window.cgEvent) { cgEvent("contact_form_submit", {form: "aanvraag"}); cgEvent("generate_lead", {form: "aanvraag"}); }
     f.reset(); fotos = []; toonFotos();
     location.href = "bedankt?n=" + encodeURIComponent(d.naam.split(" ")[0]);
     return;
@@ -906,7 +908,7 @@ def beacon_inbouwen(dist):
 def build():
     schrijf_kennis()
     shutil.rmtree(DIST, ignore_errors=True); os.makedirs(DIST)
-    for n in ("site.css", "og.png", "_headers", "aceaa1aae33f492c9fc3bb575567f4a2.txt"): shutil.copy(os.path.join(ROOT, "src", n), os.path.join(DIST, n))
+    for n in ("site.css", "meten.js", "og.png", "_headers", "aceaa1aae33f492c9fc3bb575567f4a2.txt"): shutil.copy(os.path.join(ROOT, "src", n), os.path.join(DIST, n))
     shutil.copytree(os.path.join(ROOT, "src", "img"), os.path.join(DIST, "img"))
     if os.path.isdir(os.path.join(ROOT, "src", "concept")): shutil.copytree(os.path.join(ROOT, "src", "concept"), os.path.join(DIST, "concept"))
     if os.path.isdir(os.path.join(DIST, "concept", "suismuis")):  # prijslijst voor de betaalserver van Suismuis
