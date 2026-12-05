@@ -1,13 +1,13 @@
 {
- "gemaakt": "2026-12-04T05:54:04Z",
- "van": "2026-11-06T05:54:04Z",
- "tot": "2026-12-04T05:54:04Z",
+ "gemaakt": "2026-12-05T14:17:00Z",
+ "van": "2026-11-07T14:17:00Z",
+ "tot": "2026-12-05T14:17:00Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 93,
+ "rijen": 94,
  "per_soort": {
   "site": {
-   "weergaven": 700,
+   "weergaven": 710,
    "bezoeken": 390
   },
   "concept": {
@@ -99,6 +99,11 @@
    "weergaven": 50,
    "bezoeken": 20,
    "zoekmachine": 0
+  },
+  "2026-12-04": {
+   "weergaven": 10,
+   "bezoeken": 0,
+   "zoekmachine": 0
   }
  },
  "paginas": {
@@ -112,14 +117,15 @@
   "/en": 20,
   "/ai-automatisering": 20,
   "/en-app-development": 10,
-  "/privacy": 10,
   "/apps": 10,
-  "/en-website-roofing-company": 10,
+  "/privacy": 10,
   "/game-laten-maken": 10,
+  "/en-website-roofing-company": 10,
   "/app-eiland-express": 10,
   "/app-koffer-vol": 10,
   "/actievoorwaarden": 10,
-  "/kostencalculator": 10
+  "/kostencalculator": 10,
+  "/app-manu-en-khanun": 10
  },
  "landen": {
   "US": 230,
