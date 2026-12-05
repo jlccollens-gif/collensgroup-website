@@ -93,8 +93,13 @@ export async function onRequest(ctx) {
       if (o.weg || !p.id) continue;
       const prijs = Number(o.p || p.p), naam = o.n || p.n, fotos = (p.u || []).filter(Boolean);
       if (!(prijs > 0) || !naam || !fotos.length) continue;
-      const besch = [p.t, p.m, p.d].filter(Boolean).join(" ").slice(0, 4900) || naam;
-      items.push(`<item><g:id>${x(p.id)}</g:id><title>${x(naam.slice(0, 150))}</title><description>${x(besch)}</description><link>${x(url.origin + "/product.html?p=" + encodeURIComponent(p.id))}</link><g:image_link>${x(abs(fotos[0]))}</g:image_link>${fotos.slice(1, 10).map((u) => `<g:additional_image_link>${x(abs(u))}</g:additional_image_link>`).join("")}<g:price>${prijs.toFixed(2)} EUR</g:price><g:availability>${uit.has(Number(p.nr)) ? "out_of_stock" : "in_stock"}</g:availability><g:condition>new</g:condition><g:brand>Suismuis Home</g:brand><g:identifier_exists>no</g:identifier_exists>${p.s ? `<g:product_type>${x((p.c || "") + " > " + p.s)}</g:product_type>` : ""}</item>`);
+      // alleen de kleinste maat is direct te bestellen (andere maten op aanvraag): feed toont precies die maat en prijs
+      const maat = (p.maten && p.maten.length) ? String(p.maten[0]).replace(/\s*cm$/i, "") + " cm" : "";
+      const titel = (maat ? naam + " – " + maat : naam).slice(0, 150);
+      const besch = ([p.t, p.m].filter(Boolean).join(" ") + (maat ? " Afmeting: " + maat + ". Andere maten op aanvraag." : (p.d ? " " + p.d : ""))).trim().slice(0, 4900) || naam;
+      const verzend = prijs >= Number(cat.gratis || 75) ? 0 : Number(cat.verzend || 5.95);
+      const ship = ["NL", "BE"].map((l) => `<g:shipping><g:country>${l}</g:country><g:service>Standaard</g:service><g:price>${verzend.toFixed(2)} EUR</g:price></g:shipping>`).join("");
+      items.push(`<item><g:id>${x(p.id)}</g:id><title>${x(titel)}</title>`+(maat ? `<g:size>${x(maat)}</g:size>` : "")+ship+`<description>${x(besch)}</description><link>${x(url.origin + "/product.html?p=" + encodeURIComponent(p.id))}</link><g:image_link>${x(abs(fotos[0]))}</g:image_link>${fotos.slice(1, 10).map((u) => `<g:additional_image_link>${x(abs(u))}</g:additional_image_link>`).join("")}<g:price>${prijs.toFixed(2)} EUR</g:price><g:availability>${uit.has(Number(p.nr)) ? "out_of_stock" : "in_stock"}</g:availability><g:condition>new</g:condition><g:brand>Suismuis Home</g:brand><g:identifier_exists>no</g:identifier_exists>${p.s ? `<g:product_type>${x((p.c || "") + " > " + p.s)}</g:product_type>` : ""}</item>`);
     }
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Suismuis Home</title><link>${url.origin}</link><description>Warme, tijdloze woonaccessoires</description>\n${items.join("\n")}\n</channel></rss>\n`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=1800" } });
