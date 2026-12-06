@@ -44,7 +44,7 @@
         $("#acc-email").textContent = "Ingelogd als " + k.email;
         f.elements.naam.value = k.naam || ""; f.elements.tel.value = k.tel || ""; f.elements.postcode.value = a.postcode || ""; f.elements.huisnummer.value = a.huisnummer || "";
         f.elements.straat.value = a.straat || ""; f.elements.plaats.value = a.plaats || ""; if (a.land) f.elements.land.value = a.land; f.elements.nieuwsbrief.checked = !!k.nieuwsbrief;
-        $("#acc-orders").innerHTML = j.orders.length ? j.orders.map(orderHtml).join("") : '<p>Je hebt nog geen bestellingen met dit account.</p><a class="knop" href="shop.html">Naar de shop</a>';
+        $("#acc-orders").innerHTML = j.orders.length ? j.orders.map(orderHtml).join("") : '<p>Je hebt nog geen bestellingen met dit account.</p><a class="knop" href="shop">Naar de shop</a>';
         toon("acc-in");
       });
     };
@@ -150,7 +150,7 @@
     '<input id="advies-in" name="v" autocomplete="off" maxlength="1000" placeholder="Vertel wat je zoekt, of stuur een foto van je ruimte">' +
     '<button type="submit" class="advies-stuur" aria-label="Versturen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l15-7-6 15-2-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>' +
     '</div></form>' +
-    '<p class="advies-noot">Persoonlijk advies van Suus, onze AI-styliste, op basis van onze collectie. Een bestelling of retour? <a href="klantenservice.html#contact">Klantenservice</a></p>';
+    '<p class="advies-noot">Persoonlijk advies van Suus, onze AI-styliste, op basis van onze collectie. Een bestelling of retour? <a href="klantenservice#contact">Klantenservice</a></p>';
   document.body.appendChild(knopC); document.body.appendChild(paneel);
   var lijst = $(".advies-lijst", paneel), vorm = $(".advies-form", paneel), inv = $("#advies-in", paneel);
   var bel = function (rol, t, prods, foto) {
@@ -158,7 +158,7 @@
     var html = (foto ? '<img class="advies-bel-foto" src="' + esc(foto) + '" alt="Foto van je ruimte">' : "");
     if (t) html += esc(t).replace(/\n/g, "<br>");
     html += (prods && prods.length ? '<div class="advies-prods">' + prods.map(function (p) {
-      return '<a href="product.html?p=' + encodeURIComponent(p.id) + '">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : "") + '<span>' + esc(p.n) + '<b>' + euro(p.p) + '</b></span></a>';
+      return '<a href="product?p=' + encodeURIComponent(p.id) + '">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : "") + '<span>' + esc(p.n) + '<b>' + euro(p.p) + '</b></span></a>';
     }).join("") + "</div>" : "");
     d.innerHTML = html;
     lijst.appendChild(d); lijst.scrollTop = lijst.scrollHeight;

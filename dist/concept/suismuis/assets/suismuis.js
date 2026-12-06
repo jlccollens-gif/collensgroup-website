@@ -92,7 +92,7 @@ function suisStart() {
     zetMand(m);
     var p = vind(id);
     if (p) suisEvent("add_to_cart", { currency: "EUR", value: +p.p * aantal, items: [{ item_id: id, item_name: p.n, price: +p.p, quantity: aantal }] });
-    toast(esc(p.n) + " is toegevoegd aan je winkelmand", '<a href="winkelmand.html">Bekijk winkelmand</a>');
+    toast(esc(p.n) + " is toegevoegd aan je winkelmand", '<a href="winkelmand">Bekijk winkelmand</a>');
   }
   function subtotaal() { return mand().reduce(function (s, r) { var p = vind(r.id); return s + (p ? p.p * r.a : 0); }, 0); }
 
@@ -103,7 +103,7 @@ function suisStart() {
     if (i > -1) f.splice(i, 1); else f.push(id);
     bewaar("favs", f); tellers();
     $$('[data-fav="' + id + '"]').forEach(function (b) { b.setAttribute("aria-pressed", f.indexOf(id) > -1); });
-    toast(i > -1 ? "Verwijderd uit je favorieten" : "Bewaard in je favorieten", i > -1 ? "" : '<a href="favorieten.html">Bekijk favorieten</a>');
+    toast(i > -1 ? "Verwijderd uit je favorieten" : "Bewaard in je favorieten", i > -1 ? "" : '<a href="favorieten">Bekijk favorieten</a>');
     if (document.body.dataset.pagina === "favorieten") toonFavorieten();
   }
 
@@ -128,11 +128,11 @@ function suisStart() {
   function kaart(p) {
     var fav = favs().indexOf(p.id) > -1;
     return '<article class="product">' +
-      '<a class="beeld" href="product.html?p=' + p.id + '">' + (p.l ? '<span class="label">' + esc(p.l) + "</span>" : "") +
+      '<a class="beeld" href="product?p=' + p.id + '">' + (p.l ? '<span class="label">' + esc(p.l) + "</span>" : "") +
       '<img ' + (p.u || p.f || povr(p) ? 'src="' + foto(p) + '"' : mb(p.img)) + ' alt="' + esc(p.n) + '" loading="lazy" width="1200" height="1500"></a>' +
       '<button class="hart" type="button" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="' + esc(p.n) + ' bewaren als favoriet">' + HART + "</button>" +
       '<div class="snel"><button class="knop" type="button" data-koop="' + p.id + '">In winkelmand</button></div>' +
-      '<a href="product.html?p=' + p.id + '"><h3>' + esc(p.n) + '</h3><span class="prijs">' + euro(p.p) + "</span></a></article>";
+      '<a href="product?p=' + p.id + '"><h3>' + esc(p.n) + '</h3><span class="prijs">' + euro(p.p) + "</span></a></article>";
   }
 
   /* klikken overal: koop / fav / lade / zoeken / stippen */
@@ -219,16 +219,16 @@ function suisStart() {
     var sort = "standaard";
     var subnav = $("#subnav");
     if (cat) {
-      subnav.innerHTML = '<a href="shop.html?cat=' + cat + '"' + (!sub ? ' aria-current="page"' : "") + '>Alles</a>' +
-        SUBS[cat].filter(function (x) { return VOL[x[0]]; }).map(function (x) { return '<a href="shop.html?cat=' + cat + '&amp;sub=' + x[0] + '"' + (sub === x[0] ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("");
+      subnav.innerHTML = '<a href="shop?cat=' + cat + '"' + (!sub ? ' aria-current="page"' : "") + '>Alles</a>' +
+        SUBS[cat].filter(function (x) { return VOL[x[0]]; }).map(function (x) { return '<a href="shop?cat=' + cat + '&amp;sub=' + x[0] + '"' + (sub === x[0] ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("");
     } else {
-      subnav.innerHTML = TAX.filter(function (t) { return VOL[t[0]]; }).map(function (t) { return '<a href="shop.html?cat=' + t[0] + '">' + t[1] + "</a>"; }).join("");
+      subnav.innerHTML = TAX.filter(function (t) { return VOL[t[0]]; }).map(function (t) { return '<a href="shop?cat=' + t[0] + '">' + t[1] + "</a>"; }).join("");
     }
     var titel = sub ? SUBCAT[sub][1] : (cat ? CATS[cat] : (mat ? MAT[mat][1] : "Alle producten"));
     var kr = $("#kruimel-cat");
-    if (sub) kr.outerHTML = '<a href="shop.html?cat=' + cat + '">' + CATS[cat] + '</a><span>/</span><span id="kruimel-cat">' + titel + "</span>"; else kr.textContent = titel;
+    if (sub) kr.outerHTML = '<a href="shop?cat=' + cat + '">' + CATS[cat] + '</a><span>/</span><span id="kruimel-cat">' + titel + "</span>"; else kr.textContent = titel;
     $("#shop-titel").textContent = titel;
-    if (mat && !cat) { $("#shop-intro").textContent = "Alles van " + MAT[mat][1].toLowerCase() + " uit de collectie."; subnav.innerHTML = Object.keys(MAT).map(function (k) { return '<a href="shop.html?mat=' + k + '"' + (k === mat ? ' aria-current="page"' : "") + ">" + MAT[k][1] + "</a>"; }).join(""); }
+    if (mat && !cat) { $("#shop-intro").textContent = "Alles van " + MAT[mat][1].toLowerCase() + " uit de collectie."; subnav.innerHTML = Object.keys(MAT).map(function (k) { return '<a href="shop?mat=' + k + '"' + (k === mat ? ' aria-current="page"' : "") + ">" + MAT[k][1] + "</a>"; }).join(""); }
     if (cat) $("#shop-intro").textContent = sub ? "Uit de collectie " + CATS[cat].toLowerCase() + ", in warme, natuurlijke tinten." : "Alles uit " + CATS[cat].toLowerCase() + ", in warme, natuurlijke tinten.";
     document.title = titel + " | Suismuis Home" + (location.pathname.indexOf("/concept/") === 0 ? " (concept)" : "");
     var teken = function () {
@@ -242,7 +242,7 @@ function suisStart() {
       var leeg = lijst.length === 0;
       $("#binnenkort").hidden = !leeg; $("#shop-grid").hidden = leeg;
       $("#sorteer").parentNode.style.visibility = leeg ? "hidden" : "";
-      if (leeg && cat) $("#bk-terug").setAttribute("href", "shop.html?cat=" + cat), $("#bk-terug").textContent = "Bekijk alles in " + CATS[cat].toLowerCase();
+      if (leeg && cat) $("#bk-terug").setAttribute("href", "shop?cat=" + cat), $("#bk-terug").textContent = "Bekijk alles in " + CATS[cat].toLowerCase();
     };
     $("#sorteer").addEventListener("change", function () { sort = this.value; teken(); });
     teken();
@@ -259,7 +259,7 @@ function suisStart() {
       '<div class="galerij"><div class="hoofd"><img id="hoofdbeeld" src="' + beelden[0] + '" alt="' + esc(p.n) + '" width="1200" height="1500"></div>' +
       (beelden.length > 1 ? '<div class="duim">' + beelden.map(function (b, i) { return '<button type="button" data-beeld="' + b + '" aria-current="' + (i === 0) + '" aria-label="Toon afbeelding ' + (i + 1) + '"><img src="' + b + '" alt=""></button>'; }).join("") + "</div>" : "") +
       ((p.ok || !/\/concept\//.test(location.pathname)) ? '' : '<p class="noot" style="margin-top:6px">' + "Voorbeeldbeelden; bij lancering komen hier je eigen productfoto’s." + '</p>') + '</div>' +
-      '<div class="pdp-info"><nav class="kruimel" aria-label="Kruimelpad"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><a href="shop.html?cat=' + p.c + '">' + CATS[p.c] + '</a>' + (p.s ? '<span>/</span><a href="shop.html?cat=' + p.c + '&amp;sub=' + p.s + '">' + SUBCAT[p.s][1] + '</a>' : '') + '</nav>' +
+      '<div class="pdp-info"><nav class="kruimel" aria-label="Kruimelpad"><a href="./">Home</a><span>/</span><a href="shop">Shop</a><span>/</span><a href="shop?cat=' + p.c + '">' + CATS[p.c] + '</a>' + (p.s ? '<span>/</span><a href="shop?cat=' + p.c + '&amp;sub=' + p.s + '">' + SUBCAT[p.s][1] + '</a>' : '') + '</nav>' +
       '<span class="klein">' + (p.s ? SUBCAT[p.s][1] : CATS[p.c]) + '</span><h1>' + esc(p.n) + '</h1><div class="prijs">' + euro(p.p) + '</div>' +
       (p.var && p.var.length > 1 ? '<div class="opties"><p class="optie-kop">Uitvoering: <b id="var-naam">' + esc(p.var[0].n) + '</b></p><div class="stalen">' + p.var.map(function (v, i) { return '<button type="button" class="staal" data-var="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Uitvoering ' + esc(v.n) + '">' + (v.b ? '<img src="' + v.b + '" alt="">' : '<span style="font-size:11px;padding:0 4px">' + esc(v.n) + '</span>') + '</button>'; }).join("") + '</div></div>' : '') +
       (p.maten && p.maten.length ? '<div class="opties"><p class="optie-kop">Maat: <b>' + esc(p.maten[0]) + ' cm</b></p></div>' : '') +
@@ -270,7 +270,7 @@ function suisStart() {
       '<ul class="usp"><li>Gratis verzending vanaf € 75</li><li>14 dagen bedenktijd, eenvoudig retourneren</li><li>Veilig betalen met PayPal, creditcard of overschrijving</li><li>Cadeauverpakking mogelijk bij het afrekenen</li></ul>' +
       '<details open><summary>Materiaal en afmetingen</summary>' + (p.spec ? '<dl class="spec">' + p.spec.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + '</dl>' + (function () { var norm = function (s) { return String(s || "").replace(/\s+/g, " ").replace(/[.\s]+$/, "").trim().toLowerCase(); }; var dd = norm(p.d); var dup = !dd || p.spec.some(function (r) { return norm(r[1]) === dd; }); return dup ? "" : '<p class="spec-maten">' + esc(p.d) + '</p>'; })() : '<p>' + esc(p.m) + "<br>" + esc(p.d) + '</p>') + '</details>' +
       '<details><summary>Onderhoud</summary><p>Afnemen met een droge of licht vochtige doek. Natuurlijke materialen kunnen kleine kleurverschillen hebben; dat maakt elk stuk uniek.</p></details>' +
-      '<details><summary>Verzenden en retourneren</summary><p>' + (p.lt ? "Levertijd " + p.lt + ", in Nederland en België." : "Je bestelling is in 8–15 werkdagen in huis, in Nederland en België.") + ' Niet tevreden? Je hebt 14 dagen bedenktijd. Lees meer bij <a class="link" href="klantenservice.html#retour">retourneren</a>.</p></details></div>';
+      '<details><summary>Verzenden en retourneren</summary><p>' + (p.lt ? "Levertijd " + p.lt + ", in Nederland en België." : "Je bestelling is in 8–15 werkdagen in huis, in Nederland en België.") + ' Niet tevreden? Je hebt 14 dagen bedenktijd. Lees meer bij <a class="link" href="klantenservice#retour">retourneren</a>.</p></details></div>';
     $("#gerelateerd").innerHTML = extra.map(kaart).join("");
     $("#pdp").addEventListener("click", function (e) {
       var b = e.target.closest("[data-beeld]");
@@ -289,13 +289,13 @@ function suisStart() {
   function toonMand() {
     var m = mand(), doel = $("#mand-regels");
     if (!m.length) {
-      $("#mand").innerHTML = '<div class="leegmand"><h2 style="font-size:36px;margin-bottom:12px">Je winkelmand is nog leeg</h2><p>Laat je inspireren door onze collectie.</p><a class="knop" href="shop.html">Naar de shop</a></div>';
+      $("#mand").innerHTML = '<div class="leegmand"><h2 style="font-size:36px;margin-bottom:12px">Je winkelmand is nog leeg</h2><p>Laat je inspireren door onze collectie.</p><a class="knop" href="shop">Naar de shop</a></div>';
       return;
     }
     doel.innerHTML = m.map(function (r) {
       var p = vind(r.id); if (!p) return "";
-      return '<div class="regel"><a href="product.html?p=' + p.id + '"><img src="' + foto(p) + '" alt="' + esc(p.n) + '"></a>' +
-        '<div><a href="product.html?p=' + p.id + '"><h3>' + esc(p.n) + '</h3></a><div style="font-size:14px;color:var(--mokka)">' + euro(p.p) + (p.maten && p.maten.length ? ' · ' + esc(p.maten[0]) + ' cm' : '') + (r.u ? ' · uitvoering ' + esc(r.u) : '') + '</div>' +
+      return '<div class="regel"><a href="product?p=' + p.id + '"><img src="' + foto(p) + '" alt="' + esc(p.n) + '"></a>' +
+        '<div><a href="product?p=' + p.id + '"><h3>' + esc(p.n) + '</h3></a><div style="font-size:14px;color:var(--mokka)">' + euro(p.p) + (p.maten && p.maten.length ? ' · ' + esc(p.maten[0]) + ' cm' : '') + (r.u ? ' · uitvoering ' + esc(r.u) : '') + '</div>' +
         '<div class="stapper"><button type="button" data-mstap="-1" data-id="' + p.id + '" aria-label="Minder">−</button><input value="' + r.a + '" readonly aria-label="Aantal"><button type="button" data-mstap="1" data-id="' + p.id + '" aria-label="Meer">+</button></div>' +
         '<button class="weg" type="button" data-weg="' + p.id + '">Verwijderen</button></div><div class="rprijs">' + euro(p.p * r.a) + "</div></div>";
     }).join("");
@@ -330,11 +330,11 @@ function suisStart() {
     var gelukt = function (o) {
       try { localStorage.removeItem("suis_mollie"); } catch (e) {}
       zetMand([]); bewaar("cadeau", false);
-      box.innerHTML = '<div class="leegmand bedankt" style="max-width:660px"><span class="klein">Dank je wel</span><h2 style="font-size:44px;margin:10px 0 16px">Je betaling is gelukt</h2><p>Je ordernummer is <b>' + esc(o.nr) + '</b>. Je krijgt zo een bevestiging per e-mail. Zodra je bestelling onderweg is, sturen we je de track-and-tracecode.</p><a class="knop" href="shop.html">Verder winkelen</a></div>';
+      box.innerHTML = '<div class="leegmand bedankt" style="max-width:660px"><span class="klein">Dank je wel</span><h2 style="font-size:44px;margin:10px 0 16px">Je betaling is gelukt</h2><p>Je ordernummer is <b>' + esc(o.nr) + '</b>. Je krijgt zo een bevestiging per e-mail. Zodra je bestelling onderweg is, sturen we je de track-and-tracecode.</p><a class="knop" href="shop">Verder winkelen</a></div>';
       window.scrollTo(0, 0);
     };
     var mislukt = function (t) {
-      box.innerHTML = '<div class="leegmand" style="max-width:660px"><h2 style="font-size:36px;margin-bottom:12px">Betaling niet afgerond</h2><p>' + esc(t) + '</p><a class="knop" href="winkelmand.html">Terug naar je winkelmand</a></div>';
+      box.innerHTML = '<div class="leegmand" style="max-width:660px"><h2 style="font-size:36px;margin-bottom:12px">Betaling niet afgerond</h2><p>' + esc(t) + '</p><a class="knop" href="winkelmand">Terug naar je winkelmand</a></div>';
       window.scrollTo(0, 0);
     };
     if (!nr || !tok) { mislukt("We konden je betaling niet automatisch terugvinden. Check je e-mail voor de bevestiging, of neem contact met ons op."); return; }
@@ -350,7 +350,7 @@ function suisStart() {
   if (pag === "afrekenen" && new URLSearchParams(location.search).get("m") === "1") { mollieTerug(); }
   else if (pag === "afrekenen") {
     var m2 = mand().filter(function (r) { return vind(r.id); });
-    if (!m2.length) { $("#afreken").innerHTML = '<div class="leegmand"><h2 style="font-size:36px;margin-bottom:12px">Je winkelmand is leeg</h2><a class="knop" href="shop.html">Naar de shop</a></div>'; }
+    if (!m2.length) { $("#afreken").innerHTML = '<div class="leegmand"><h2 style="font-size:36px;margin-bottom:12px">Je winkelmand is leeg</h2><a class="knop" href="shop">Naar de shop</a></div>'; }
     else {
       var cad2 = lees("cadeau", false), order = null, cfg = null, kaart = null;
       var regelsHtml = function (o) {
@@ -371,7 +371,7 @@ function suisStart() {
         $("#afreken").innerHTML = '<div class="leegmand bedankt" style="max-width:660px"><span class="klein">Dank je wel</span><h2 style="font-size:44px;margin:10px 0 16px">Je betaling is gelukt</h2>' +
           '<p>Je ordernummer is <b>' + esc(o.nr) + '</b>. Je krijgt zo een bevestiging per e-mail. Zodra je bestelling onderweg is, sturen we je de track-and-tracecode.</p>' +
           '<div class="samenvatting">' + regelsHtml(o) + '</div>' +
-          '<a class="knop" href="shop.html">Verder winkelen</a></div>';
+          '<a class="knop" href="shop">Verder winkelen</a></div>';
         window.scrollTo(0, 0);
       };
       var laadSdk = function (cb) {
@@ -425,7 +425,7 @@ function suisStart() {
           var o = j.order; zetMand([]); bewaar("cadeau", false); stap(3);
           $("#afreken").innerHTML = '<div class="leegmand bedankt" style="max-width:660px"><span class="klein">Dank je wel</span><h2 style="font-size:44px;margin:10px 0 16px">Je bestelling staat klaar</h2>' +
             '<p>Maak <b>' + euro(o.totaal) + '</b> over naar <b>' + esc(o.iban || "") + '</b> t.n.v. Suismuis Home, onder vermelding van <b>' + esc(o.nr) + '</b>. Je krijgt deze gegevens ook per e-mail. Zodra je betaling binnen is, gaan we voor je aan de slag.</p>' +
-            '<div class="samenvatting">' + regelsHtml(o) + '</div><a class="knop" href="shop.html">Verder winkelen</a></div>';
+            '<div class="samenvatting">' + regelsHtml(o) + '</div><a class="knop" href="shop">Verder winkelen</a></div>';
           window.scrollTo(0, 0);
         });
       });
@@ -609,7 +609,7 @@ function suisStart() {
       var ov = (window.SUIS_SITE && window.SUIS_SITE.producten) || {};
       var sfotos = (window.SUIS_SITE && window.SUIS_SITE.fotos) || {};
       var alle = (window.SUIS_ALLE || []).filter(function (p) { return p.id && p.id.charAt(0) !== "k" && WEG.indexOf(p.nr) < 0; }).sort(function (a, b) { return a.nr - b.nr; });
-      var pg = [["index.html", "Homepage"], ["shop.html", "Shop (intro)"], ["over.html", "Over Suismuis"], ["klantenservice.html", "Klantenservice & contact"], ["journal.html", "Journal"]];
+      var pg = [["./", "Homepage"], ["shop", "Shop (intro)"], ["over", "Over Suismuis"], ["klantenservice", "Klantenservice & contact"], ["journal", "Journal"]];
       $("#bh-site").innerHTML = '<div class="bh-uitleg"><h3>Je website aanpassen</h3><p>Open een pagina hieronder. Je ziet dan een balk onderin: klik op een tekst om die te typen, of op <b>📷 Foto wijzigen</b>. Klik daarna op <b>Opslaan</b>. Teksten in de bovenbalk, het menu en de onderkant van de site gelden voor alle pagina\'s.</p><p class="bh-links">' +
         pg.map(function (x) { return '<a class="knop licht" target="_blank" href="' + x[0] + '?bewerk=1">✏️ ' + x[1] + '</a>'; }).join(" ") + '</p><p class="klein">Zolang je hier ingelogd bent, zie je op elke pagina ook een knop ‘Deze pagina bewerken’.</p></div>' +
         '<div class="bh-uitleg"><h3>Foto’s, prijzen, namen en zichtbaarheid</h3><p>Klik op de <b>foto</b> van een product om er een andere voor te kiezen (vanaf je telefoon of computer). Pas verder naam, prijs of zichtbaarheid aan en klik op <b>Wijzigingen opslaan</b>. Prijzen zijn inclusief btw. Een uitgevinkt product is niet meer te zien of te bestellen (je kunt het later weer aanzetten). Je eigen toegevoegde producten bewerk je bij <b>Producten</b>.</p>' +
@@ -775,7 +775,7 @@ var SuisCMS = (function () {
       if (!norm(el.textContent)) return;
       var glob = !!el.closest("header,footer,.balk,.lade,.zeker");
       var org = norm(el.innerHTML);
-      lijst.push({ el: el, org: org, key: (glob ? "*" : pagina + location.pathname.replace(/^.*\//, "")) + ":" + hash(org) });
+      lijst.push({ el: el, org: org, key: (glob ? "*" : pagina + location.pathname.replace(/^.*\//, "").replace(/\.html$/, "").replace(/^index$/, "")) + ":" + hash(org) });
     });
     return lijst;
   }

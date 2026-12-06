@@ -86,14 +86,14 @@ export async function onRequest(ctx) {
   if (rest.startsWith("/api/") || rest.startsWith("/concept/") || rest.startsWith("/functions/")) return new Response("Niet gevonden", { status: 404 });
 
   if (live && rest === "/robots.txt")
-    return new Response(`User-agent: *\nAllow: /\nDisallow: /beheer.html\nDisallow: /afrekenen.html\nDisallow: /winkelmand.html\nDisallow: /bestelling.html\nDisallow: /account.html\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+    return new Response(`User-agent: *\nAllow: /\nDisallow: /beheer\nDisallow: /afrekenen\nDisallow: /winkelmand\nDisallow: /bestelling\nDisallow: /account\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
   if (live && rest === "/sitemap.xml") {
     const c = await env.ASSETS.fetch(new Request(new URL(BRON + "/assets/catalogus.json", url)));
     const ids = c.ok ? Object.keys((await c.json()).producten || {}) : [];
     const S = await seo(env, url);
     const catl = [];
-    (S.cats || []).forEach((c) => { catl.push("/shop.html?cat=" + c[0]); c[2].forEach((x) => catl.push("/shop.html?cat=" + c[0] + "&sub=" + x[0])); });
-    const locs = ["/", ...PAGINAS.slice(1, 5).map((p) => "/" + p), ...JOURNAL.map((p) => "/" + p), ...catl, ...ids.map((id) => "/product.html?p=" + encodeURIComponent(id))];
+    (S.cats || []).forEach((c) => { catl.push("/shop?cat=" + c[0]); c[2].forEach((x) => catl.push("/shop?cat=" + c[0] + "&sub=" + x[0])); });
+    const locs = ["/", ...PAGINAS.slice(1, 5).map((p) => "/" + p.slice(0, -5)), ...JOURNAL.map((p) => "/" + p.slice(0, -5)), ...catl, ...ids.map((id) => "/product?p=" + encodeURIComponent(id))];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs.map((l) => `<url><loc>${url.origin}${l.replace(/&/g, "&amp;")}</loc></url>`).join("\n")}\n</urlset>\n`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }
@@ -125,12 +125,17 @@ export async function onRequest(ctx) {
       const besch = ([p.t, p.m].filter(Boolean).join(" ") + (maat ? " Afmeting: " + maat + ". Andere maten op aanvraag." : (p.d ? " " + p.d : ""))).trim().slice(0, 4900) || naam;
       const verzend = prijs >= Number(cat.gratis || 75) ? 0 : Number(cat.verzend || 5.95);
       const ship = ["NL", "BE"].map((l) => `<g:shipping><g:country>${l}</g:country><g:service>Standaard</g:service><g:price>${verzend.toFixed(2)} EUR</g:price></g:shipping>`).join("");
-      items.push(`<item><g:id>${x(p.id)}</g:id><title>${x(titel)}</title>`+(maat ? `<g:size>${x(maat)}</g:size>` : "")+ship+`<description>${x(besch)}</description><link>${x(url.origin + "/product.html?p=" + encodeURIComponent(p.id))}</link><g:image_link>${x(abs(fotos[0]))}</g:image_link>${fotos.slice(1, 10).map((u) => `<g:additional_image_link>${x(abs(u))}</g:additional_image_link>`).join("")}<g:price>${prijs.toFixed(2)} EUR</g:price><g:availability>${uit.has(Number(p.nr)) ? "out_of_stock" : "in_stock"}</g:availability><g:condition>new</g:condition><g:brand>Suismuis Home</g:brand><g:identifier_exists>no</g:identifier_exists>${p.s ? `<g:product_type>${x((p.c || "") + " > " + p.s)}</g:product_type>` : ""}</item>`);
+      items.push(`<item><g:id>${x(p.id)}</g:id><title>${x(titel)}</title>`+(maat ? `<g:size>${x(maat)}</g:size>` : "")+ship+`<description>${x(besch)}</description><link>${x(url.origin + "/product?p=" + encodeURIComponent(p.id))}</link><g:image_link>${x(abs(fotos[0]))}</g:image_link>${fotos.slice(1, 10).map((u) => `<g:additional_image_link>${x(abs(u))}</g:additional_image_link>`).join("")}<g:price>${prijs.toFixed(2)} EUR</g:price><g:availability>${uit.has(Number(p.nr)) ? "out_of_stock" : "in_stock"}</g:availability><g:condition>new</g:condition><g:brand>Suismuis Home</g:brand><g:identifier_exists>no</g:identifier_exists>${p.s ? `<g:product_type>${x((p.c || "") + " > " + p.s)}</g:product_type>` : ""}</item>`);
     }
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Suismuis Home</title><link>${url.origin}</link><description>Warme, tijdloze woonaccessoires</description>\n${items.join("\n")}\n</channel></rss>\n`;
     return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=1800" } });
   }
 
+  // Eén url per pagina: de site linkt zonder .html (zoals Cloudflare Pages); .html-varianten sturen we permanent door
+  if (live && (request.method === "GET" || request.method === "HEAD") && rest.endsWith(".html")) {
+    const schoon = rest === "/index.html" ? "/" : rest.slice(0, -5);
+    return new Response(null, { status: 301, headers: { location: basis + schoon + url.search } });
+  }
   let doel = BRON + rest;
   if (doel.endsWith("/index.html")) doel = doel.slice(0, -10);
   else if (doel.endsWith(".html")) doel = doel.slice(0, -5);
@@ -150,13 +155,14 @@ export async function onRequest(ctx) {
   if (live) {
     h.delete("x-robots-tag");
     if (/^\/(img|assets)\//.test(rest)) h.set("cache-control", url.search.includes("v=") || rest.startsWith("/img/") ? "public, max-age=604800" : "public, max-age=300");
-    if (rest === "/beheer.html" || rest === "/afrekenen.html" || rest === "/bestelling.html") h.set("x-robots-tag", "noindex");
+    if (/^\/(beheer|afrekenen|bestelling|winkelmand|account)(\.html)?$/.test(rest)) h.set("x-robots-tag", "noindex");
   } else h.set("x-robots-tag", "noindex, nofollow");
   const uit = new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
   if (!(h.get("content-type") || "").includes("text/html")) return uit;
 
   let pad = rest === "/" ? "/" : rest;
-  if (pad === "/index.html") pad = "/";
+  if (pad === "/index.html" || pad === "/index") pad = "/";
+  else if (pad !== "/" && !/\.[a-z0-9]+$/i.test(pad)) pad += ".html";
   const p = url.searchParams.get("p");
   const S = (pad === "/product.html" || pad === "/shop.html" || pad === "/") ? await seo(env, url) : null;
   let prod = pad === "/product.html" && p && S ? S.producten[p] : null;
@@ -173,7 +179,7 @@ export async function onRequest(ctx) {
   let zoek = "";
   if (pad === "/product.html" && p) zoek = "?p=" + encodeURIComponent(p);
   if (cat) zoek = "?cat=" + cat[0] + (sub ? "&sub=" + sub[0] : "");
-  const canon = url.origin + basis + pad + zoek;
+  const canon = url.origin + basis + (live ? pad.replace(/\.html$/, "") : pad) + zoek;
   let rw = new HTMLRewriter()
     .on(".alleen-concept", new Weg())
     .on('meta[name="generator"]', new Weg())
@@ -188,11 +194,11 @@ export async function onRequest(ctx) {
     const oms = kort(prod.t + " " + prod.m, 155);
     const ld = [{ "@context": "https://schema.org", "@type": "Product", name: prod.n, image: [abs(prod.img)], description: kort(prod.t + " " + prod.m, 500), brand: { "@type": "Brand", name: "Suismuis Home" }, category: prod.cn + (prod.sn ? " > " + prod.sn : ""),
       offers: { "@type": "Offer", url: canon, priceCurrency: "EUR", price: prod.p.toFixed(2), availability: opVoorraad ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Suismuis Home" } } },
-      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: prod.cn, item: abs("shop.html?cat=" + prod.c) }].concat(prod.sn ? [{ "@type": "ListItem", position: 3, name: prod.sn, item: abs("shop.html?cat=" + prod.c + "&sub=" + prod.s) }] : []) }];
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: prod.cn, item: abs("shop?cat=" + prod.c) }].concat(prod.sn ? [{ "@type": "ListItem", position: 3, name: prod.sn, item: abs("shop?cat=" + prod.c + "&sub=" + prod.s) }] : []) }];
     rw = rw.on("title", new Zet(titel)).on('meta[name="description"]', new Attr("content", oms)).on('meta[property="og:title"]', new Attr("content", titel))
       .on('meta[property="og:description"]', new Attr("content", oms)).on('meta[property="og:image"]', new Attr("content", abs(prod.img)))
       .on("head", new Kop('<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>"))
-      .on("#pdp", new Binnen('<div class="galerij"><div class="hoofd"><img src="' + esc(prod.img) + '" alt="' + esc(prod.n) + '" width="1200" height="1500"></div></div><div class="pdp-info"><nav class="kruimel" aria-label="Kruimelpad"><a href="index.html">Home</a><span>/</span><a href="shop.html?cat=' + esc(prod.c) + '">' + esc(prod.cn) + "</a></nav><h1>" + esc(prod.n) + '</h1><div class="prijs">' + (prod.ma ? "vanaf " : "") + esc(eur(prod.p)) + "</div><p>" + esc(prod.t) + "</p><p>" + esc(prod.m) + "</p></div>"));
+      .on("#pdp", new Binnen('<div class="galerij"><div class="hoofd"><img src="' + esc(prod.img) + '" alt="' + esc(prod.n) + '" width="1200" height="1500"></div></div><div class="pdp-info"><nav class="kruimel" aria-label="Kruimelpad"><a href="./">Home</a><span>/</span><a href="shop?cat=' + esc(prod.c) + '">' + esc(prod.cn) + "</a></nav><h1>" + esc(prod.n) + '</h1><div class="prijs">' + (prod.ma ? "vanaf " : "") + esc(eur(prod.p)) + "</div><p>" + esc(prod.t) + "</p><p>" + esc(prod.m) + "</p></div>"));
   } else if (cat) {
     const naam = sub ? sub[1] : cat[1];
     const titel = naam + (sub ? " – " + cat[1] : "") + " | Suismuis Home";
@@ -201,9 +207,13 @@ export async function onRequest(ctx) {
       .on("#shop-titel", new Zet(naam));
     const ct = CAT_TEKST[cat[0]];
     if (ct) rw = rw.on("#binnenkort", new Na('<div class="tekst" style="padding:48px 0 0;max-width:760px"><h2>' + esc(sub ? sub[1] + " – " + ct[0].toLowerCase() : ct[0]) + "</h2>" + ct[1] + SLOT + "</div>"));
-    const kruim = [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: cat[1], item: abs("shop.html?cat=" + cat[0]) }].concat(sub ? [{ "@type": "ListItem", position: 3, name: sub[1], item: canon }] : []);
+    const kruim = [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: cat[1], item: abs("shop?cat=" + cat[0]) }].concat(sub ? [{ "@type": "ListItem", position: 3, name: sub[1], item: canon }] : []);
     const ldc = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: titel.replace(" | Suismuis Home", ""), url: canon, description: oms, isPartOf: { "@type": "WebSite", name: "Suismuis Home", url: abs("") } }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: kruim }];
     rw = rw.on("head", new Kop('<script type="application/ld+json">' + JSON.stringify(ldc).replace(/</g, "\\u003c") + "</script>"));
+  } else if (live && { "/shop.html": 1, "/over.html": 1, "/journal.html": 1, "/klantenservice.html": 1 }[pad]) {
+    const naam = { "/shop.html": "Shop", "/over.html": "Over ons", "/journal.html": "Journal", "/klantenservice.html": "Klantenservice" }[pad];
+    const bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: naam, item: canon }] };
+    rw = rw.on("head", new Kop('<script type="application/ld+json">' + JSON.stringify(bc) + "</script>"));
   } else if (pad === "/" && live) {
     const org = { "@context": "https://schema.org", "@type": "Organization", name: "Suismuis Home", url: abs(""), logo: abs("img/logo-mono.png"), identifier: { "@type": "PropertyValue", propertyID: "KvK", value: "81799470" } };
     const site = { "@context": "https://schema.org", "@type": "WebSite", name: "Suismuis Home", url: abs("") };
