@@ -223,6 +223,8 @@ def landing_pages(page, e, faq_html, faq_ld, pages):
 
 from landings_nieuw import NIEUW as _NIEUW
 LANDINGS += _NIEUW
+from landings_niche import NICHE as _NICHE
+LANDINGS += _NICHE
 from landings_en import EN_EXTRA as _EN
 LANDINGS += _EN
 from boek_pagina import BOEK_PAGINAS as _BOEK
