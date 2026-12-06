@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Z Plumbing | Master plumbers North Shore &amp; West Auckland (concept by Collens Group)</title>
+<meta name="description" content="Concept homepage for Z Plumbing, Auckland: one path for homeowners, one for builders and developers, each straight to the right quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"Z Plumbing","address":{"@type":"PostalAddress","postOfficeBoxNumber":"31","addressLocality":"Waitakere, Auckland","postalCode":"0781","addressCountry":"NZ"},"email":"info@zplumbing.co.nz","foundingDate":"2016","areaServed":["North Shore","West Auckland","Auckland"],"url":"https://zplumbing.co.nz"}</script>
+<style>
+:root{--diep:#0c2433;--diep2:#123447;--lime:#c8f169;--lime-d:#b3dd52;--water:#3aa6d9;--mist:#eef4f6;--wit:#fff;--ink:#0e1d27;--grijs:#5a6b75;--lijn:#dbe5ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.04;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.concept{background:#06131b;color:#9fb3bf;font-size:13px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+header{background:var(--diep);color:#fff;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Space Grotesk",sans-serif}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--lime);color:var(--diep);font-size:22px}
+nav{display:flex;gap:26px;font-size:15px}nav a{text-decoration:none;color:#a9bfcb}nav a:hover{color:#fff}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;background:var(--lime);color:var(--diep);font:700 16px "Space Grotesk",sans-serif;border:0;border-radius:10px;text-decoration:none;cursor:pointer;transition:background .2s;white-space:nowrap}
+.knop:hover{background:var(--lime-d)}
+.knop.donker{background:var(--diep);color:#fff}.knop.donker:hover{background:var(--diep2)}
+.knop.lijn{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+
+.hero{background:var(--diep);color:#dce8ee;padding:62px 0 0}
+.hero h1{font-size:clamp(44px,6.4vw,86px);color:#fff;max-width:13ch}
+.hero h1 span{color:var(--lime)}
+.hero p.lead{font-size:19px;color:#b3c7d2;max-width:52ch;margin:18px 0 0}
+.paden{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0 -70px;position:relative;z-index:2}
+.pad{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:var(--wit);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.18);cursor:pointer;border:3px solid transparent;transition:border-color .2s,transform .2s;text-align:left;font:inherit}
+.pad:hover{transform:translateY(-3px)}
+.pad[aria-pressed=true]{border-color:var(--lime)}
+.pad .tag{display:inline-block;font:700 13px "Space Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--water)}
+.pad h2{font-size:clamp(26px,3vw,36px);color:var(--diep);margin:8px 0 10px}
+.pad p{margin:0 0 16px;color:var(--grijs)}
+.pad ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.pad li{background:var(--mist);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:500}
+
+section{padding:84px 0}
+.na-hero{padding-top:120px}
+.sk{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sk h2{font-size:clamp(32px,3.8vw,52px);color:var(--diep);max-width:15ch}
+.sk p{color:var(--grijs);max-width:46ch;margin:0}
+.paneel{display:none}.paneel.aan{display:block}
+.diensten{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dienst{background:var(--wit);border:1px solid var(--lijn);border-radius:16px;padding:22px}
+.dienst h3{font-size:22px;color:var(--diep);margin:0 0 8px}
+.dienst p{margin:0;font-size:15.5px;color:var(--grijs)}
+
+.projecten{background:var(--diep);color:#dce8ee}
+.projecten .sk h2{color:#fff}.projecten .sk p{color:#a9bfcb}
+.proj{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pk{border-radius:16px;overflow:hidden;background:var(--diep2);border:1px solid #1f4a62}
+.pk svg{display:block;width:100%;height:auto}
+.pk div{padding:16px}
+.pk b{display:block;color:#fff;font:600 18px "Space Grotesk",sans-serif}
+.pk span{font-size:14px;color:#a9bfcb}
+
+.feiten{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feit{background:var(--wit);border:1px solid var(--lijn);border-radius:16px;padding:22px}
+.feit b{display:block;font:700 40px "Space Grotesk",sans-serif;color:var(--diep)}
+.feit span{color:var(--grijs);font-size:15.5px}
+
+.offerte .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px}
+.offerte h2{font-size:clamp(32px,3.8vw,48px);color:var(--diep)}
+form{background:var(--wit);border:1px solid var(--lijn);border-radius:18px;padding:26px;display:grid;gap:14px}
+label{font-size:14px;font-weight:600;color:var(--diep);display:grid;gap:6px}
+input,select,textarea{font:400 16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--lijn);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.alleen-dev{display:none}form.dev .alleen-dev{display:grid}form.dev .alleen-thuis{display:none}
+#melding{display:none;margin:4px 0 0;padding:12px 14px;background:#f2fbe1;border-left:4px solid var(--lime-d);font-size:15.5px}
+
+.verbeter{background:#fff7ea;border-top:1px solid #f1dfb9;border-bottom:1px solid #f1dfb9}
+.verbeter .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.verbeter h2{font-size:clamp(24px,2.8vw,34px);color:var(--diep);margin-bottom:12px}
+.verbeter ul{margin:0;padding-left:20px}.verbeter li{margin:0 0 8px}
+footer{background:#06131b;color:#9fb3bf;font-size:14.5px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#fff}
+.watermerk{position:fixed;right:14px;bottom:14px;background:rgba(12,36,51,.95);color:#fff;font-size:12px;padding:7px 11px;border-radius:8px;z-index:30}
+.watermerk b{color:var(--lime)}
+
+@media (max-width:980px){
+ nav{display:none}
+ .paden,.offerte .grid,.verbeter .grid{grid-template-columns:1fr}
+ .diensten,.feiten{grid-template-columns:1fr 1fr}
+ .proj{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+ .wrap{padding:0 18px}
+ .top{height:62px}.logo{font-size:19px}
+ header .knop{min-height:42px;padding:0 14px;font-size:15px}
+ .hero{padding-top:40px}
+ .pad{padding:22px}
+ section{padding:60px 0}.na-hero{padding-top:90px}
+ .diensten,.feiten,.proj,.twee{grid-template-columns:1fr}
+ .watermerk{bottom:12px;right:10px;font-size:11px;padding:5px 9px}
+}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept</b> made for Z Plumbing by Collens Group. Not live, not linked to your current site.</div>
+<header><div class="wrap top">
+ <a class="logo" href="#"><b>Z</b>Z Plumbing</a>
+ <nav aria-label="Main"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#quote">Get a quote</a></nav>
+ <a class="knop" href="#quote">Get a quote</a>
+</div></header>
+
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+ <h1>Master plumbers for <span>North Shore</span> &amp; West Auckland.</h1>
+ <p class="lead">Residential and commercial plumbing and drainage since 2016. From a leaking tap at home to a full townhouse development. Who are we helping today?</p>
+ <div class="paden" role="group" aria-label="Choose your path">
+  <button class="pad" data-p="thuis" aria-pressed="true"><span class="tag">For homeowners</span><h2>Something at home needs fixing</h2><p>Plumbing and drainage repairs and replacements for your home.</p><ul><li>Leaks &amp; taps</li><li>Blocked drains</li><li>Rainwater systems</li><li>Renovations</li></ul></button>
+  <button class="pad" data-p="dev" aria-pressed="false"><span class="tag">For builders &amp; developers</span><h2>Plumbing for your next project</h2><p>Commercial plumbing and drainage, from shop fit-outs to townhouse developments.</p><ul><li>Townhouses</li><li>Apartments</li><li>Shop fit-outs</li><li>Drainage</li></ul></button>
+ </div>
+</div></section>
+
+<section class="na-hero" id="services"><div class="wrap">
+ <div class="paneel aan" id="p-thuis">
+  <div class="sk"><h2>Residential plumbing &amp; drainage</h2><p>Qualified plumbers for homes across North Shore and West Auckland.</p></div>
+  <div class="diensten">
+   <div class="dienst"><h3>Leaks &amp; taps</h3><p>A leaking tap or toilet wastes water and money. We fix it.</p></div>
+   <div class="dienst"><h3>Clogged drains</h3><p>Blocked drains cleared and drainage repaired.</p></div>
+   <div class="dienst"><h3>Rainwater systems</h3><p>Rainwater systems installed for your home.</p></div>
+   <div class="dienst"><h3>New builds &amp; renovations</h3><p>Plumbing for new homes and renovations.</p></div>
+   <div class="dienst"><h3>We work with your trades</h3><p>We coordinate with your electrician or tiler so the job stays on schedule.</p></div>
+   <div class="dienst"><h3>Not sure?</h3><p>Describe the problem and we tell you what it needs.</p></div>
+  </div>
+ </div>
+ <div class="paneel" id="p-dev">
+  <div class="sk"><h2>Commercial plumbing &amp; drainage</h2><p>A team that works on projects from shop fit-outs to large townhouse developments.</p></div>
+  <div class="diensten">
+   <div class="dienst"><h3>Residential developments</h3><p>Townhouses and multi-unit housing projects.</p></div>
+   <div class="dienst"><h3>Apartments &amp; refurbishments</h3><p>Plumbing for apartment buildings and refurbishments.</p></div>
+   <div class="dienst"><h3>Bus depots &amp; larger sites</h3><p>Single large commercial projects, delivered on time.</p></div>
+   <div class="dienst"><h3>Commercial drainage</h3><p>Drainage services for commercial and residential sites.</p></div>
+   <div class="dienst"><h3>Pricing for tenders</h3><p>Send your plans and we price the plumbing and drainage.</p></div>
+   <div class="dienst"><h3>Coordinated with your trades</h3><p>We work around your roofers and electricians to keep the programme on track.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="projecten" id="projects"><div class="wrap">
+ <div class="sk"><h2>Recent projects</h2><p>Real projects from the current Z Plumbing website.</p></div>
+ <div class="proj">
+  <div class="pk"><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#123447"/><g fill="#1f4a62"><rect x="30" y="60" width="70" height="100"/><rect x="115" y="40" width="70" height="120"/><rect x="200" y="70" width="70" height="90"/></g><path d="M20 160h260" stroke="#c8f169" stroke-width="4"/></svg><div><b>Hukanui, Stage 2</b><span>Housing development</span></div></div>
+  <div class="pk"><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#123447"/><rect x="80" y="30" width="140" height="130" fill="#1f4a62"/><g fill="#3aa6d9" opacity=".6"><rect x="95" y="45" width="25" height="18"/><rect x="138" y="45" width="25" height="18"/><rect x="180" y="45" width="25" height="18"/><rect x="95" y="80" width="25" height="18"/><rect x="138" y="80" width="25" height="18"/><rect x="180" y="80" width="25" height="18"/></g><path d="M20 160h260" stroke="#c8f169" stroke-width="4"/></svg><div><b>Parkwood Apartments</b><span>Refurbishment</span></div></div>
+  <div class="pk"><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#123447"/><g fill="#1f4a62"><path d="M40 160V80l40-30 40 30v80z"/><path d="M130 160V80l40-30 40 30v80z"/><path d="M220 160V90l30-25 30 25v70z"/></g><path d="M20 160h260" stroke="#c8f169" stroke-width="4"/></svg><div><b>Parnell Development</b><span>Development</span></div></div>
+  <div class="pk"><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#123447"/><g fill="#1f4a62"><rect x="25" y="90" width="50" height="70"/><rect x="85" y="90" width="50" height="70"/><rect x="145" y="90" width="50" height="70"/><rect x="205" y="90" width="50" height="70"/></g><g fill="#c8f169"><path d="M25 90l25-20 25 20zM85 90l25-20 25 20zM145 90l25-20 25 20zM205 90l25-20 25 20z" opacity=".7"/></g><path d="M20 160h260" stroke="#c8f169" stroke-width="4"/></svg><div><b>Alamein Housing Project</b><span>Housing project</span></div></div>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+ <div class="sk"><h2>About Z Plumbing</h2><p>Established in 2016: a team of qualified plumbers working on residential and commercial projects around Auckland, especially North Shore and West Auckland.</p></div>
+ <div class="feiten">
+  <div class="feit"><b>2016</b><span>Established</span></div>
+  <div class="feit"><b>2 sides</b><span>Residential and commercial, plumbing and drainage</span></div>
+  <div class="feit"><b>Waitakere</b><span>Serving West Auckland, North Shore and Auckland CBD</span></div>
+ </div>
+</div></section>
+
+<section class="offerte" id="quote" style="padding-top:10px"><div class="wrap grid">
+ <div>
+  <h2 id="q-kop">Tell us what needs fixing</h2>
+  <p id="q-tekst">A short description is enough. We get back to you with the next step.</p>
+  <p>Call 0508 ZPLUMB or email <a href="mailto:info@zplumbing.co.nz">info@zplumbing.co.nz</a>.</p>
+ </div>
+ <form id="form" novalidate>
+  <div class="twee"><label>Name<input autocomplete="name"></label><label>Phone<input autocomplete="tel"></label></div>
+  <div class="twee alleen-thuis"><label>Suburb<input placeholder="e.g. Takapuna"></label><label>What is it about?<select><option>Leak or tap</option><option>Blocked drain</option><option>Rainwater system</option><option>Renovation or new build</option><option>Something else</option></select></label></div>
+  <div class="twee alleen-dev"><label>Company<input autocomplete="organization"></label><label>Project type<select><option>Townhouse development</option><option>Apartments</option><option>Shop fit-out</option><option>Commercial drainage</option></select></label></div>
+  <label class="alleen-dev">Plans or tender documents<input type="file"></label>
+  <label>Details<textarea placeholder="Tell us a bit more"></textarea></label>
+  <button class="knop donker" type="submit">Send</button>
+  <p id="melding">Thanks. This is a concept, so nothing was sent. On the live site this goes straight to the Z Plumbing inbox.</p>
+ </form>
+</div></section>
+
+<section class="verbeter"><div class="wrap grid">
+ <div><h2>What this concept fixes</h2><ul>
+  <li>The video testimonial block on your homepage is still template text: "Lorem ipsum dolor sit amet…" with the names "Abdullah Ansary" and "Elisabeth Adam" and the label "Designation".</li>
+  <li>The intro says "We're west coast change-makers… The brands we support…", which reads like a marketing agency, not a plumber.</li>
+  <li>Typos like "1500 Porjects" and "What are you lookking for?", and two different copyright years (2023 and 2024).</li>
+ </ul></div>
+ <div><h2>What it does better</h2><ul>
+  <li>Homeowners and builders each get their own path, services and quote form.</li>
+  <li>Your real projects (Hukanui, Parkwood, Parnell, Alamein) do the convincing.</li>
+  <li>Developers can send plans straight with their request.</li>
+ </ul></div>
+</div></section>
+
+<footer><div class="wrap"><div><b>Z Plumbing</b><br>PO Box 31, Waitakere, Auckland 0781<br>0508 ZPLUMB · info@zplumbing.co.nz</div><div>Master plumbers since 2016<br>North Shore · West Auckland<br>Concept by Collens Group, © 2026</div></div></footer>
+<div class="watermerk">Concept · <b>Collens Group</b></div>
+<script>
+(function(){
+ function $(i){return document.getElementById(i)}
+ var paden=document.querySelectorAll('.pad');
+ function kies(p){
+  paden.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p?'true':'false')});
+  $('p-thuis').classList.toggle('aan',p==='thuis');$('p-dev').classList.toggle('aan',p==='dev');
+  $('form').classList.toggle('dev',p==='dev');
+  $('q-kop').textContent=p==='dev'?'Price your next project':'Tell us what needs fixing';
+  $('q-tekst').textContent=p==='dev'?'Send your plans and programme. We price the plumbing and drainage.':'A short description is enough. We get back to you with the next step.';
+ }
+ paden.forEach(function(b){b.type='button';b.addEventListener('click',function(){kies(b.dataset.p);document.getElementById('services').scrollIntoView({behavior:'smooth'})})});
+ $('form').addEventListener('submit',function(e){e.preventDefault();$('melding').style.display='block'});
+})();
+</script>
+</body>
+</html>
