@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Noble Painting | Painters Brisbane &amp; Gold Coast (concept by Collens Group)</title>
+<meta name="description" content="Concept homepage for Noble Painting, Marsden QLD: try colours on a Queenslander, then send the job straight to Russ for a quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HousePainter","name":"Noble Painting","address":{"@type":"PostalAddress","streetAddress":"11 Macintyre Street","addressLocality":"Marsden","addressRegion":"QLD","postalCode":"4132","addressCountry":"AU"},"telephone":"+61426700712","email":"info@noblepainting.com.au","areaServed":["Brisbane","Gold Coast"],"url":"https://noblepainting.com.au"}</script>
+<style>
+:root{--bos:#1e3a31;--bos2:#2a4d41;--oker:#d99a2b;--oker-d:#bf8420;--kalk:#faf7f1;--wit:#fff;--ink:#1b2420;--grijs:#5d6862;--lijn:#e6dfd2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--kalk);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oker);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.concept{background:#111a16;color:#b8c4be;font-size:13px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+header{background:var(--kalk);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--lijn)}
+.top{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 26px "DM Serif Display",serif;color:var(--bos)}
+.logo svg{width:40px;height:40px;flex:none}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500}nav a{text-decoration:none;color:var(--grijs)}nav a:hover{color:var(--bos)}
+.bel{display:flex;align-items:center;gap:14px}
+.tel{font-weight:700;text-decoration:none;color:var(--bos);white-space:nowrap}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--bos);color:#fff;font:700 16px Manrope,sans-serif;border:0;border-radius:6px;text-decoration:none;cursor:pointer;transition:background .2s;white-space:nowrap}
+.knop:hover{background:var(--bos2)}
+.knop.oker{background:var(--oker);color:#1b1306}.knop.oker:hover{background:var(--oker-d)}
+.knop.lijn{background:transparent;color:var(--bos);box-shadow:inset 0 0 0 2px var(--bos)}
+
+.hero{padding:56px 0 70px}
+.hero .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--wit);border:1px solid var(--lijn);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--bos)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--oker);display:block}
+.hero h1{font-size:clamp(44px,6vw,80px);color:var(--bos);margin:18px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(217,154,43,.45) 62%)}
+.hero p.lead{font-size:19px;color:#34413b;margin:0 0 26px;max-width:46ch}
+.acties{display:flex;gap:12px;flex-wrap:wrap}
+.vertrouw{display:flex;gap:22px;flex-wrap:wrap;margin:26px 0 0;padding:0;list-style:none;font-size:15px;font-weight:600;color:var(--bos)}
+.vertrouw li{display:flex;align-items:center;gap:8px}
+.vertrouw svg{width:20px;height:20px;color:var(--oker)}
+
+/* kleurenproef */
+.proef{background:var(--wit);border-radius:20px;box-shadow:0 20px 50px rgba(30,58,49,.13);padding:22px;position:relative}
+.proef .kop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.proef .kop b{font:400 22px "DM Serif Display",serif;color:var(--bos)}
+.proef .kop span{font-size:13px;color:var(--grijs)}
+.huis{width:100%;height:auto;display:block;border-radius:12px;background:linear-gradient(#dbeef3,#f5efe2)}
+.huis [data-deel]{cursor:pointer;transition:fill .35s}
+.huis [data-deel]:hover{filter:brightness(1.06)}
+.delen{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.deel{border:1.5px solid var(--lijn);background:var(--kalk);border-radius:999px;padding:7px 14px;font:600 14px Manrope,sans-serif;cursor:pointer;color:var(--ink)}
+.deel[aria-pressed=true]{background:var(--bos);border-color:var(--bos);color:#fff}
+.kleuren{display:flex;gap:10px;flex-wrap:wrap}
+.kleur{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--lijn);cursor:pointer;padding:0}
+.kleur[aria-pressed=true]{box-shadow:0 0 0 3px var(--bos)}
+.gekozen{font-size:14px;color:var(--grijs);margin:12px 0 14px}
+.gekozen b{color:var(--ink)}
+
+section{padding:84px 0}
+.sectiekop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sectiekop h2{font-size:clamp(34px,4vw,54px);color:var(--bos);max-width:15ch}
+.sectiekop p{color:var(--grijs);max-width:44ch;margin:0}
+.diensten{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dienst{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.dienst::before{content:"";position:absolute;left:0;top:0;width:100%;height:6px;background:var(--kleur,var(--oker))}
+.dienst h3{font-size:24px;color:var(--bos);margin:6px 0 8px}
+.dienst p{font-size:15px;color:var(--grijs);margin:0}
+
+.queens{background:var(--bos);color:#e3ece7}
+.queens .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.queens h2{font-size:clamp(34px,4vw,54px);color:#fff}
+.queens p{color:#c4d3cb}
+.stappen{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;counter-reset:s}
+.stappen li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px}
+.stappen li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--oker);color:#1b1306;font-weight:700;display:grid;place-items:center}
+.stappen b{color:#fff;display:block}
+.plank{border-radius:18px;overflow:hidden;background:#173027}
+.plank svg{display:block;width:100%;height:auto}
+
+.reviews{display:grid;grid-template-columns:1fr 2fr;gap:30px;align-items:center}
+.score{background:var(--wit);border:1px solid var(--lijn);border-radius:18px;padding:28px;text-align:center}
+.score .g{font:400 60px "DM Serif Display",serif;color:var(--bos);line-height:1}
+.score .s{color:var(--oker);font-size:24px;letter-spacing:4px}
+.score p{margin:8px 0 0;color:var(--grijs);font-size:15px}
+.waarom{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.waarom div{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:18px}
+.waarom b{display:block;color:var(--bos);font-size:17px}.waarom span{font-size:15px;color:var(--grijs)}
+
+.offerte .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px}
+.offerte h2{font-size:clamp(34px,4vw,52px);color:var(--bos)}
+form{background:var(--wit);border:1px solid var(--lijn);border-radius:18px;padding:26px;display:grid;gap:14px}
+label{font-size:14px;font-weight:700;color:var(--bos);display:grid;gap:6px}
+input,select,textarea{font:400 16px Manrope,sans-serif;padding:12px 14px;border:1.5px solid var(--lijn);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:100px;resize:vertical}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#melding{display:none;margin:4px 0 0;padding:12px 14px;background:#eef5f1;border-left:4px solid var(--bos);font-size:15.5px}
+
+.verbeter{background:#fff6e6;border-top:1px solid #f1dfb9;border-bottom:1px solid #f1dfb9}
+.verbeter .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.verbeter h2{font-size:clamp(26px,3vw,38px);color:var(--bos);margin-bottom:12px}
+.verbeter ul{margin:0;padding-left:20px}.verbeter li{margin:0 0 8px}
+footer{background:#111a16;color:#a9b7b0;font-size:14.5px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#fff}
+.watermerk{position:fixed;right:14px;bottom:14px;background:rgba(30,58,49,.94);color:#fff;font-size:12px;padding:7px 11px;border-radius:6px;z-index:30}
+.watermerk b{color:var(--oker)}
+
+@media (max-width:980px){
+ nav{display:none}
+ .hero .grid,.queens .grid,.offerte .grid,.verbeter .grid,.reviews{grid-template-columns:1fr}
+ .diensten{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+ .wrap{padding:0 18px}
+ .top{height:64px}.tel{display:none}.logo{font-size:22px}
+ header .knop{min-height:42px;padding:0 16px;font-size:15px}
+ .hero{padding:36px 0 50px}
+ section{padding:60px 0}
+ .diensten,.waarom,.twee{grid-template-columns:1fr}
+ .proef{padding:16px}
+ .kleur{width:36px;height:36px}
+ .watermerk{bottom:12px;right:10px;font-size:11px;padding:5px 9px}
+}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept</b> made for Noble Painting by Collens Group. Not live, not linked to your current site.</div>
+<header><div class="wrap top">
+ <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1e3a31"/><path d="M9 26c6-1 12-6 22-14" stroke="#d99a2b" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="24" y="22" width="8" height="10" rx="2" fill="#fff"/></svg>Noble Painting</a>
+ <nav aria-label="Main"><a href="#proef">Try colours</a><a href="#services">Services</a><a href="#queenslanders">Queenslanders</a><a href="#quote">Free quote</a></nav>
+ <div class="bel"><a class="tel" href="tel:+61426700712">0426 700 712</a><a class="knop oker" href="#quote">Free quote</a></div>
+</div></header>
+
+<section class="hero"><div class="wrap grid">
+ <div>
+  <span class="badge"><i></i>Brisbane · Gold Coast · South East Queensland</span>
+  <h1>See the colour <em>before</em> we paint it.</h1>
+  <p class="lead">Interior, exterior and roof painting, Queenslander restorations and body corporate work. Try a colour scheme on the house, then send it to Russ for a free quote.</p>
+  <div class="acties"><a class="knop" href="#proef">Try colours</a><a class="knop lijn" href="tel:+61426700712">Call Russ</a></div>
+  <ul class="vertrouw">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg>QBCC licensed</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg>Fully insured</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg>19+ years in the industry</li>
+  </ul>
+ </div>
+ <div class="proef" id="proef">
+  <div class="kop"><b>Try a colour scheme</b><span>Tap a part, then a colour</span></div>
+  <svg class="huis" viewBox="0 0 560 380" role="img" aria-label="Queenslander house you can recolour">
+   <rect x="0" y="330" width="560" height="50" fill="#9cbf7a"/>
+   <path data-deel="dak" d="M70 150 L280 54 L490 150 Z" fill="#8a9aa3"/>
+   <rect data-deel="muur" x="96" y="150" width="368" height="140" fill="#f1ece0"/>
+   <rect data-deel="veranda" x="80" y="282" width="400" height="14" fill="#ffffff"/>
+   <g data-deel="veranda" fill="#ffffff"><rect x="96" y="190" width="10" height="92"/><rect x="186" y="190" width="10" height="92"/><rect x="364" y="190" width="10" height="92"/><rect x="454" y="190" width="10" height="92"/><rect x="96" y="186" width="368" height="8"/></g>
+   <g data-deel="veranda" fill="#ffffff" opacity=".95"><rect x="110" y="250" width="70" height="4"/><rect x="200" y="250" width="160" height="4"/><rect x="378" y="250" width="70" height="4"/><rect x="110" y="266" width="70" height="4"/><rect x="200" y="266" width="160" height="4"/><rect x="378" y="266" width="70" height="4"/></g>
+   <rect data-deel="deur" x="258" y="210" width="44" height="72" rx="3" fill="#2d5a4c"/>
+   <g fill="#cfe3ea" stroke="#ffffff" stroke-width="4"><rect x="130" y="206" width="40" height="44"/><rect x="390" y="206" width="40" height="44"/></g>
+   <g fill="#e2d6bf"><rect x="96" y="296" width="12" height="34"/><rect x="186" y="296" width="12" height="34"/><rect x="364" y="296" width="12" height="34"/><rect x="452" y="296" width="12" height="34"/></g>
+   <g fill="#c9b897"><rect x="240" y="296" width="80" height="8"/><rect x="232" y="308" width="96" height="8"/><rect x="224" y="320" width="112" height="10"/></g>
+  </svg>
+  <div class="delen" role="group" aria-label="Part of the house">
+   <button class="deel" data-d="muur" aria-pressed="true">Walls</button>
+   <button class="deel" data-d="veranda">Trim &amp; verandah</button>
+   <button class="deel" data-d="dak">Roof</button>
+   <button class="deel" data-d="deur">Front door</button>
+  </div>
+  <div class="kleuren" id="kleuren" role="group" aria-label="Colour"></div>
+  <p class="gekozen" id="gekozen"></p>
+  <a class="knop oker" href="#quote" id="naar-offerte" style="width:100%">Get a quote for this scheme</a>
+ </div>
+</div></section>
+
+<section id="services" style="padding-top:20px"><div class="wrap">
+ <div class="sectiekop"><h2>Everything we paint</h2><p>Residential and commercial, inside and out, all over South East Queensland.</p></div>
+ <div class="diensten">
+  <div class="dienst" style="--kleur:#d99a2b"><h3>Interior</h3><p>Walls, ceilings, doors and trim, for homes and businesses.</p></div>
+  <div class="dienst" style="--kleur:#2d5a4c"><h3>Exterior</h3><p>The outside of your home or building, ready for the Queensland sun.</p></div>
+  <div class="dienst" style="--kleur:#8a9aa3"><h3>Roof painting</h3><p>A fresh coat for your roof.</p></div>
+  <div class="dienst" style="--kleur:#b5603c"><h3>Queenslander restorations</h3><p>Lattice, verandahs and timber detail brought back to life.</p></div>
+  <div class="dienst" style="--kleur:#6c8b5e"><h3>Body corporate</h3><p>Painting for units and complexes.</p></div>
+  <div class="dienst" style="--kleur:#a77b4f"><h3>Timber rejuvenation</h3><p>Bring tired decks and timber back to life.</p></div>
+  <div class="dienst" style="--kleur:#5b6d78"><h3>Epoxy flooring</h3><p>Hard-wearing floors for garages, workshops and commercial spaces.</p></div>
+  <div class="dienst" style="--kleur:#c9a35a"><h3>Maintenance &amp; repairs</h3><p>Property maintenance and repair services.</p></div>
+ </div>
+</div></section>
+
+<section class="queens" id="queenslanders"><div class="wrap grid">
+ <div>
+  <h2>A Queenslander deserves more than a quick coat.</h2>
+  <p>Old timber, lattice and verandahs need the right preparation. That is where a restoration either lasts or peels within a few summers.</p>
+  <ol class="stappen">
+   <li><div><b>Free quote</b>Tell us about the house and the colour scheme you have in mind.</div></li>
+   <li><div><b>Preparation and repairs</b>Where the timber needs it, before any paint goes on.</div></li>
+   <li><div><b>Paint and detail</b>Your colour scheme, with lattice and trim picked out.</div></li>
+   <li><div><b>Finished</b>A restored Queenslander you are proud of.</div></li>
+  </ol>
+ </div>
+ <div class="plank" aria-hidden="true"><svg viewBox="0 0 480 420">
+  <rect width="480" height="420" fill="#173027"/>
+  <g transform="translate(40 60)">
+   <path d="M0 110 L200 10 L400 110Z" fill="#d99a2b"/><rect x="24" y="110" width="352" height="170" fill="#f6f0e2"/>
+   <g fill="#fff"><rect x="24" y="150" width="352" height="8"/><rect x="24" y="270" width="352" height="10"/></g>
+   <g stroke="#fff" stroke-width="3" opacity=".9">
+    <path d="M40 200 L80 240 M80 200 L40 240 M120 200 L160 240 M160 200 L120 240 M240 200 L280 240 M280 200 L240 240 M320 200 L360 240 M360 200 L320 240"/>
+   </g>
+   <rect x="180" y="170" width="40" height="100" fill="#1e3a31"/>
+  </g>
+  <text x="240" y="390" text-anchor="middle" fill="#9fb4aa" font-family="Manrope" font-size="14">Lattice and verandah, picked out in your colours</text>
+ </svg></div>
+</div></section>
+
+<section><div class="wrap reviews">
+ <div class="score"><div class="g">22</div><div class="s" style="letter-spacing:1px;font-size:18px;font-weight:700">EXCELLENT</div><p>Google rating, based on 22 reviews</p></div>
+ <div class="waarom">
+  <div><b>QBCC licensed and fully insured</b><span>Licensed painters, so you are covered.</span></div>
+  <div><b>19+ years in the industry</b><span>Experience with homes, units and commercial work.</span></div>
+  <div><b>Brisbane and the Gold Coast</b><span>Based in Marsden, working all over South East Queensland.</span></div>
+  <div><b>Talk to Russ</b><span>Call 0426 700 712 for your free quote.</span></div>
+ </div>
+</div></section>
+
+<section class="offerte" id="quote" style="padding-top:20px"><div class="wrap grid">
+ <div>
+  <h2>Free quote, no obligation</h2>
+  <p>Tell us what needs painting. Your colour scheme from the house above is already filled in.</p>
+  <p>Prefer to talk? Call Russ on <a href="tel:+61426700712">0426 700 712</a> or email <a href="mailto:info@noblepainting.com.au">info@noblepainting.com.au</a>.</p>
+ </div>
+ <form id="form" novalidate>
+  <div class="twee"><label>Job type<select name="soort"><option>Exterior</option><option>Interior</option><option>Roof painting</option><option>Queenslander restoration</option><option>Body corporate</option><option>Timber rejuvenation</option><option>Epoxy flooring</option><option>Commercial</option></select></label><label>Suburb<input name="plaats" placeholder="e.g. Marsden"></label></div>
+  <label>Colour scheme<input name="kleur" id="f-kleur" readonly></label>
+  <div class="twee"><label>Name<input name="naam" autocomplete="name"></label><label>Phone<input name="tel" autocomplete="tel"></label></div>
+  <label>Tell us about the job<textarea name="info" placeholder="Size of the house, condition, when you would like it done"></textarea></label>
+  <button class="knop" type="submit">Send my quote request</button>
+  <p id="melding">Thanks. This is a concept, so nothing was sent. On the live site your request and colour scheme go straight to Russ.</p>
+ </form>
+</div></section>
+
+<section class="verbeter"><div class="wrap grid">
+ <div><h2>What this concept fixes</h2><ul>
+  <li>Your current homepage still shows template text: "Lorem ipsum dolor sit amet…" under What Our Clients Say and under What Makes Us Different?</li>
+  <li>The counters show "0 K+", "0 +" and "0 %" instead of real numbers.</li>
+  <li>The footer still says © 2022.</li>
+ </ul></div>
+ <div><h2>What it does better</h2><ul>
+  <li>Visitors try colours on a Queenslander and send that scheme with their quote request.</li>
+  <li>Your strongest proof (QBCC licence, insurance, 19+ years, 22 Google reviews) is visible straight away.</li>
+  <li>One tap to call Russ on every screen size.</li>
+ </ul></div>
+</div></section>
+
+<footer><div class="wrap"><div><b>Noble Painting</b><br>11 Macintyre Street, Marsden QLD 4132<br>0426 700 712 (Russ) · info@noblepainting.com.au</div><div>QBCC licensed &amp; fully insured<br>Brisbane · Gold Coast<br>Concept by Collens Group, © 2026</div></div></footer>
+<div class="watermerk">Concept · <b>Collens Group</b></div>
+<script>
+(function(){
+ var PAL={muur:[['Natural White','#f1ece0'],['Soft Sage','#c9d4bf'],['Warm Sand','#e4d3b4'],['Harbour Blue','#b9cfd8'],['Heritage Cream','#efe0bf']],
+  veranda:[['White','#ffffff'],['Deep Green','#2d5a4c'],['Charcoal','#3b4246'],['Cream','#f3e7cc'],['Red Oxide','#8a3b2a']],
+  dak:[['Windspray Grey','#8a9aa3'],['Deep Green','#35574a'],['Charcoal','#45494d'],['Red','#9a3d2e'],['Off White','#d9d6cc']],
+  deur:[['Bottle Green','#2d5a4c'],['Ochre','#d99a2b'],['Navy','#23384f'],['Red Oxide','#8a3b2a'],['Black','#202224']]};
+ var NAAM={muur:'Walls',veranda:'Trim & verandah',dak:'Roof',deur:'Front door'};
+ var keuze={muur:0,veranda:0,dak:0,deur:0},actief='muur';
+ function $(i){return document.getElementById(i)}
+ function kleurDeel(d){document.querySelectorAll('[data-deel="'+d+'"]').forEach(function(el){
+   if(el.tagName==='g')el.setAttribute('fill',PAL[d][keuze[d]][1]);else el.setAttribute('fill',PAL[d][keuze[d]][1]);});}
+ function samenvatting(){return Object.keys(NAAM).map(function(d){return NAAM[d]+': '+PAL[d][keuze[d]][0]}).join(' · ')}
+ function toonKleuren(){
+  $('kleuren').innerHTML=PAL[actief].map(function(k,i){return '<button class="kleur" type="button" data-k="'+i+'" style="background:'+k[1]+'" aria-label="'+k[0]+'" aria-pressed="'+(keuze[actief]===i)+'"></button>'}).join('');
+  $('gekozen').innerHTML='<b>'+samenvatting()+'</b>';$('f-kleur').value=samenvatting();
+ }
+ function kies(d){actief=d;document.querySelectorAll('.deel').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===d?'true':'false')});toonKleuren();}
+ document.querySelectorAll('.deel').forEach(function(b){b.type='button';b.addEventListener('click',function(){kies(b.dataset.d)})});
+ document.querySelectorAll('.huis [data-deel]').forEach(function(el){el.addEventListener('click',function(){kies(el.getAttribute('data-deel'))})});
+ $('kleuren').addEventListener('click',function(e){var b=e.target.closest('.kleur');if(!b)return;keuze[actief]=+b.dataset.k;kleurDeel(actief);toonKleuren();});
+ Object.keys(PAL).forEach(kleurDeel);toonKleuren();
+ $('form').addEventListener('submit',function(e){e.preventDefault();$('melding').style.display='block'});
+})();
+</script>
+<script>try{var s=location.pathname.indexOf('/concept/suismuis')===0?'suismuis':'collensgroup';new Image().src='https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/hit?site='+s+'&p='+encodeURIComponent(location.pathname);}catch(e){}</script></body>
+</html>
