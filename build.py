@@ -136,7 +136,7 @@ EN_NAAR_NL = {"en-website-design.html": "website-laten-maken.html", "en-app-deve
 FOOT = {
  "nl": {"tag": "Websites, apps, games en AI-automatisering voor ondernemers in Nederland, België en wereldwijd. Vaste prijs vooraf.",
         "kol": [("Diensten", [("website-laten-maken.html", "Website laten maken"), ("webshop-laten-maken.html", "Webshop laten maken"), ("app-laten-maken-kosten.html", "App laten maken"), ("game-laten-maken.html", "Game laten maken"), ("ai-automatisering.html", "AI & automatisering"), ("chatbot-laten-maken.html", "AI-chatbot")]),
-                ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken"), ("artikelen.html", "Artikelen en gidsen"), ("privacy.html", "Privacy"), ("actievoorwaarden.html", "Actievoorwaarden")]),
+                ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken"), ("artikelen.html", "Collens Newspaper"), ("privacy.html", "Privacy"), ("actievoorwaarden.html", "Actievoorwaarden")]),
                 ("Contact", [("index.html#contact", "Offerte aanvragen"), ("mailto:" + CONFIG["email"], CONFIG["email"])] + ([("https://wa.me/" + CONFIG["whatsapp"], "WhatsApp")] if CONFIG["whatsapp"] else []))],
         "copy": "Alle prijzen zijn eindprijzen: we rekenen geen btw."},
  "en": {"tag": "Websites, apps, games and AI automation for businesses worldwide. Fixed price up front.",
@@ -229,7 +229,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     else:
         head.append('</head><body><a class="skip" href="#inhoud">Naar de inhoud</a>')
         header = f'''<header class="top"><div class="wrap">
-<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="index.html">Home</a><a href="boeken.html">Boeken: leer het jezelf</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="over-ons.html">Over ons</a><a href="artikelen.html">Artikelen en gidsen</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a></div>
+<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="artikelen.html">Collens Newspaper</a><a href="index.html">Home</a><a href="boeken.html">Boeken: leer het jezelf</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="over-ons.html">Over ons</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a></div>
 <nav class="menu" aria-label="Hoofdmenu"><a href="boeken.html">Boeken</a><a href="website-laten-maken.html">Websites</a><a href="app-laten-maken-kosten.html">Apps</a><a href="game-laten-maken.html">Games</a><a href="ai-automatisering.html">AI</a><a href="prijzen.html">Prijzen</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
 </div></header>'''
     bc = ""
@@ -1216,12 +1216,12 @@ def build():
              + f'<div class="kr-kop"><span class="kr-nieuw">Nieuwste artikel · {e(top["c"])}</span><a href="{top["u"]}">{e(top["t"])}</a><p>{e(top["d"])}</p></div>'
              + "".join(f'<span id="{_slug(c)}" class="kr-anker"></span>' for c in _volg if tel[c]) + '<ul class="kr-lijst" id="alle">' + "".join(rij(x) for x in lijst[1:]) + '</ul><p class="kr-leeg">Nog geen artikelen in deze categorie.</p></div></div>'
              + '<script>' + KR_JS + '</script>')
-    body = ('<article class="tekst breed"><h1>Artikelen en gidsen</h1>'
-            '<p class="lead2">Eerlijke uitleg over websites, apps en AI. Kies een categorie; het nieuwste artikel staat altijd bovenaan.</p>' + krant + '</article>')
-    pages.append(page("artikelen.html", "Artikelen en gidsen over websites, apps en AI | Collens Group",
+    body = ('<article class="tekst breed"><h1>Collens Newspaper</h1>'
+            '<p class="lead2">Eerlijke uitleg over websites, apps en AI. Kies een categorie; het nieuwste stuk staat altijd bovenaan.</p>' + krant + '</article>')
+    pages.append(page("artikelen.html", "Collens Newspaper: uitleg over websites, apps en AI",
         "Alle artikelen en gidsen over wat een website, webshop, app of AI-oplossing kost en hoe je het slim aanpakt. Per categorie, nieuwste bovenaan.",
-        body, crumbs=[("Home", "index.html"), ("Artikelen", "artikelen.html")],
-        extra_ld=[{"@type": "ItemList", "name": "Artikelen en gidsen", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": CONFIG["base_url"] + "/" + x["u"].replace(".html", ""), "name": x["t"]} for n, x in enumerate(lijst)]}]))
+        body, crumbs=[("Home", "index.html"), ("Collens Newspaper", "artikelen.html")],
+        extra_ld=[{"@type": "ItemList", "name": "Collens Newspaper", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": CONFIG["base_url"] + "/" + x["u"].replace(".html", ""), "name": x["t"]} for n, x in enumerate(lijst)]}]))
 
     # APPS-OVERZICHT
     pages.append(page("apps.html", "Eigen apps, games en series | Collens Group",
