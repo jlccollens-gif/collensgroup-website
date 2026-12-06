@@ -1,22 +1,22 @@
 {
- "gemaakt": "2026-12-05T14:17:00Z",
- "van": "2026-11-07T14:17:00Z",
- "tot": "2026-12-05T14:17:00Z",
+ "gemaakt": "2026-12-06T14:21:31Z",
+ "van": "2026-11-08T14:21:31Z",
+ "tot": "2026-12-06T14:21:31Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 94,
+ "rijen": 104,
  "per_soort": {
   "site": {
-   "weergaven": 710,
-   "bezoeken": 390
+   "weergaven": 840,
+   "bezoeken": 500
   },
   "concept": {
    "weergaven": 610,
    "bezoeken": 200
   },
   "tester": {
-   "weergaven": 10,
-   "bezoeken": 10
+   "weergaven": 20,
+   "bezoeken": 20
   }
  },
  "per_dag": {
@@ -104,31 +104,44 @@
    "weergaven": 10,
    "bezoeken": 0,
    "zoekmachine": 0
+  },
+  "2026-12-05": {
+   "weergaven": 20,
+   "bezoeken": 20,
+   "zoekmachine": 0
+  },
+  "2026-12-06": {
+   "weergaven": 110,
+   "bezoeken": 90,
+   "zoekmachine": 0
   }
  },
  "paginas": {
-  "/": 340,
+  "/": 380,
   "/website-laten-maken": 50,
-  "/over-ons": 40,
+  "/over-ons": 50,
+  "/artikelen": 40,
+  "/boeken": 40,
   "/app-laten-maken-kosten": 40,
   "/prijzen": 40,
-  "/artikelen": 30,
-  "/boeken": 30,
-  "/en": 20,
+  "/en": 30,
+  "/privacy": 30,
   "/ai-automatisering": 20,
   "/en-app-development": 10,
   "/apps": 10,
-  "/privacy": 10,
   "/game-laten-maken": 10,
   "/en-website-roofing-company": 10,
-  "/app-eiland-express": 10,
   "/app-koffer-vol": 10,
-  "/actievoorwaarden": 10,
+  "/app-eiland-express": 10,
   "/kostencalculator": 10,
-  "/app-manu-en-khanun": 10
+  "/actievoorwaarden": 10,
+  "/app-manu-en-khanun": 10,
+  "/dropshipping-webshop-laten-maken": 10,
+  "/en-game-development": 10,
+  "/website-laten-maken-horeca": 10
  },
  "landen": {
-  "US": 230,
+  "US": 340,
   "TH": 80,
   "CA": 20,
   "CN": 20,
@@ -137,12 +150,12 @@
   "SG": 0
  },
  "apparaten": {
+  "desktop": 260,
   "mobile": 230,
-  "desktop": 150,
   "tablet": 10
  },
  "bronnen": {
-  "direct/intern": 250,
+  "direct/intern": 360,
   "andere site": 130,
   "zoekmachine": 10
  },
