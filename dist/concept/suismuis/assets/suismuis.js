@@ -51,6 +51,30 @@ function suisStart() {
   var basis = function () { return location.origin + location.pathname.replace(/\/[^\/]*$/, ""); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
+  /* Paginafoto's die Kim zelf kan vervangen in de bestelbalie (sleutel "pg:<bestandsnaam>"). */
+  var PG_SLOTS = ["s-held", "s-verhaal", "s-brief", "s-over", "kim-suister", "j-art-linnen", "j-rust", "j-kaarsen", "c-kaarsen", "j-art-rust"];
+  function pasPaginafotos(site) {
+    if (!site || !site.fotos) return;
+    var f = site.fotos;
+    $$("img").forEach(function (img) {
+      var s = img.getAttribute("src") || "", m = s.match(/(?:^|\/)img\/([a-z0-9-]+)\.jpg/i);
+      if (!m || PG_SLOTS.indexOf(m[1]) < 0) return;
+      var u = f["pg:" + m[1]];
+      if (u) { img.setAttribute("src", u); img.removeAttribute("srcset"); }
+    });
+  }
+  function pasPaginateksten(site) {
+    if (!site || !site.teksten) return;
+    var t = site.teksten;
+    $$("[data-tekst]").forEach(function (el) {
+      var k = el.getAttribute("data-tekst"), v = t["tx:" + k];
+      if (typeof v !== "string" || !v) return;
+      if (el.hasAttribute("data-tekst-blok")) {
+        el.innerHTML = v.split(/\n{2,}/).map(function (a) { return a.trim(); }).filter(Boolean).map(function (a) { return "<p>" + esc(a).replace(/\n/g, "<br>") + "</p>"; }).join("");
+      } else { el.textContent = v; }
+    });
+  }
+
   /* uitklapmenu onder Shop: hover/focus via CSS, tik en Escape via JS */
   $$(".mega-wrap").forEach(function (w) {
     var k = $(".mega-knop", w);
@@ -543,7 +567,7 @@ function suisStart() {
     $("#bh-uit").addEventListener("click", function () { api({ actie: "uitloggen", sessie: sessie }); sessie = ""; bewaar("beheer-sessie", ""); toon("bh-login"); });
     $$(".bh-tabs button").forEach(function (t) { t.addEventListener("click", function () {
       $$(".bh-tabs button").forEach(function (x) { x.setAttribute("aria-selected", x === t); });
-      var tb = t.getAttribute("data-tab"); $("#bh-orders").hidden = tb !== "orders"; $("#bh-berichten").hidden = tb !== "berichten"; $("#bh-producten").hidden = tb !== "producten"; $("#bh-kpi").hidden = tb === "producten"; if (tb === "producten") laadProducten();
+      var tb = t.getAttribute("data-tab"); $("#bh-orders").hidden = tb !== "orders"; $("#bh-berichten").hidden = tb !== "berichten"; $("#bh-producten").hidden = tb !== "producten"; $("#bh-paginas").hidden = tb !== "paginas"; $("#bh-teksten").hidden = tb !== "teksten"; $("#bh-kpi").hidden = tb === "producten" || tb === "paginas" || tb === "teksten"; if (tb === "producten") laadProducten(); if (tb === "paginas") laadPaginas(); if (tb === "teksten") laadTeksten();
     }); });
     function laad() {
       api({ actie: "lijst", sessie: sessie }).then(function (j) {
@@ -666,6 +690,139 @@ function suisStart() {
         setTimeout(laadProducten, 900);
       });
     });
+
+    /* ---------- Foto's op de pagina's (home, over, journal) ---------- */
+    var PG_CAT = [
+      ["Homepagina", [["s-held", "Grote foto bovenaan (de eerste die bezoekers zien)"], ["s-verhaal", "Foto bij ‘Ons verhaal’"], ["s-brief", "Foto bij de nieuwsbrief onderaan"]]],
+      ["Over ons", [["s-over", "Sfeerfoto op de pagina Over ons"], ["kim-suister", "Portretfoto van jou (Kim)"]]],
+      ["Journal (de artikelen)", [["j-art-linnen", "Artikel: Natuurlijke materialen"], ["j-rust", "Artikel: Warm minimalisme"], ["j-kaarsen", "Artikel: Hygge, een knus huis"], ["c-kaarsen", "Artikel: De kersttafel dekken"], ["j-art-rust", "Artikel: Vloerkleed op maat kiezen"]]]
+    ];
+    var pgFotos = {};
+    function pgBron(stem) { return pgFotos["pg:" + stem] || ("img/" + stem + ".jpg"); }
+    function laadPaginas() {
+      $("#bh-paginas").innerHTML = '<p class="leeg-bh">Bezig met laden…</p>';
+      api({ actie: "producten" }).then(function (j) {
+        pgFotos = (j.site && j.site.fotos) || {};
+        tekenPaginas();
+      });
+    }
+    function tekenPaginas() {
+      var h = '<div class="bh-pg-intro"><p>Hier vervang je de sfeerfoto’s op je website. Kies een foto van je telefoon of computer, of plak een link. De wijziging staat er binnen een paar minuten op. Productfoto’s beheer je bij <b>Producten</b>.</p></div>';
+      h += PG_CAT.map(function (groep) {
+        return '<section class="bh-pg-groep"><h3>' + esc(groep[0]) + '</h3>' + groep[1].map(function (s) {
+          var stem = s[0], eigen = !!pgFotos["pg:" + stem];
+          return '<div class="bh-pgslot" data-slot="' + stem + '">' +
+            '<img src="' + esc(pgBron(stem)) + '?t=' + Date.now() + '" alt="">' +
+            '<div class="bh-pgslot-tekst"><b>' + esc(s[1]) + '</b><small class="bh-pgstatus">' + (eigen ? "Jouw eigen foto staat er nu op." : "De standaardfoto staat er nu op.") + '</small>' +
+            '<div class="bh-pgknoppen"><label class="bh-pgupload">Foto kiezen<input type="file" accept="image/jpeg,image/png,image/webp" data-pgfile="' + stem + '"></label>' +
+            '<button type="button" class="link" data-pglink="' + stem + '">Of plak een link</button>' +
+            '<button type="button" class="link bh-pgterug" data-pgterug="' + stem + '"' + (eigen ? "" : " hidden") + '>Terug naar standaardfoto</button></div>' +
+            '<p class="bevestig" role="status"></p></div></div>';
+        }).join("") + '</section>';
+      }).join("");
+      $("#bh-paginas").innerHTML = h;
+    }
+    function pgBewaar(stem, url, slot, bv) {
+      var patch = {}; patch["pg:" + stem] = url; // url==null => terug naar standaard
+      api({ actie: "site_opslaan", sessie: sessie, patch: { fotos: patch } }).then(function (j) {
+        if (j.fout) { bv.textContent = j.fout; return; }
+        pgFotos = (j.site && j.site.fotos) || pgFotos;
+        $("img", slot).setAttribute("src", pgBron(stem) + "?t=" + Date.now());
+        $(".bh-pgstatus", slot).textContent = url ? "Jouw eigen foto staat er nu op." : "De standaardfoto staat er nu op.";
+        $(".bh-pgterug", slot).hidden = !url;
+        bv.textContent = url ? "Opgeslagen. Binnen een paar minuten op je website." : "Teruggezet naar de standaardfoto.";
+        try { sessionStorage.removeItem("suis-eigen"); } catch (x) {}
+      });
+    }
+    $("#bh-paginas").addEventListener("change", function (e) {
+      var inp = e.target.closest("[data-pgfile]"); if (!inp) return;
+      var stem = inp.getAttribute("data-pgfile"), file = inp.files[0]; inp.value = "";
+      if (!file) return;
+      var slot = inp.closest(".bh-pgslot"), bv = $(".bevestig", slot);
+      bv.textContent = "Foto uploaden…";
+      verklein(file, function (data) {
+        api({ actie: "product_foto", sessie: sessie, data: data }).then(function (j) {
+          if (j.fout) { bv.textContent = j.fout; return; }
+          pgBewaar(stem, j.url, slot, bv);
+        });
+      });
+    });
+    $("#bh-paginas").addEventListener("click", function (e) {
+      var l = e.target.closest("[data-pglink]");
+      if (l) {
+        var stem = l.getAttribute("data-pglink"), slot = l.closest(".bh-pgslot"), bv = $(".bevestig", slot);
+        var u = window.prompt("Plak hier de link naar de foto (begint met https:// en eindigt op .jpg, .png of .webp):", "");
+        if (!u) return; u = u.trim(); if (!/^https:\/\//.test(u)) { bv.textContent = "De link moet met https:// beginnen."; return; }
+        bv.textContent = "Foto ophalen…";
+        api({ actie: "product_foto", sessie: sessie, url: u }).then(function (j) { if (j.fout) { bv.textContent = j.fout; return; } pgBewaar(stem, j.url, slot, bv); });
+        return;
+      }
+      var t = e.target.closest("[data-pgterug]");
+      if (t) {
+        var stem2 = t.getAttribute("data-pgterug"), slot2 = t.closest(".bh-pgslot"), bv2 = $(".bevestig", slot2);
+        if (!window.confirm("De standaardfoto weer terugzetten op deze plek?")) return;
+        bv2.textContent = "Bezig…"; pgBewaar(stem2, null, slot2, bv2);
+      }
+    });
+
+    /* ---------- Teksten op de pagina's (home + over ons) ---------- */
+    var TX_CAT = [
+      ["Homepagina", "index.html", [["h-hero-titel", "Titel bovenaan de homepage", 0], ["h-hero-sub", "Zin onder de titel", 0], ["h-verhaal-titel", "Kopje bij ‘Het Suismuis-gevoel’", 0], ["h-verhaal-tekst", "Tekst bij ‘Het Suismuis-gevoel’", 0], ["h-brief-titel", "Kopje bij de nieuwsbrief", 0], ["h-brief-tekst", "Tekst bij de nieuwsbrief", 0]]],
+      ["Over ons — bovenaan", "over.html", [["o-intro-titel", "Kopje ‘De schoonheid van eenvoud’", 0], ["o-intro-p1", "Eerste alinea daaronder", 0], ["o-intro-p2", "Tweede alinea daaronder", 0]]],
+      ["Over ons — jouw eigen verhaal", "over.html", [["o-kim-titel", "Kopje ‘Het verhaal achter de naam’", 0], ["o-kim-p1", "Alinea 1 van je verhaal", 0], ["o-kim-p2", "Alinea 2 van je verhaal", 0], ["o-kim-verhaal", "De rest van je verhaal (laat een lege regel tussen alinea’s)", 1]]]
+    ];
+    var txDefault = {}, txNu = {};
+    function tekstUit(el, blok) {
+      if (blok) { var ps = el.querySelectorAll("p"); if (ps.length) return Array.prototype.map.call(ps, function (p) { return p.textContent.trim(); }).filter(Boolean).join("\n\n"); }
+      return (el.textContent || "").trim();
+    }
+    function laadTeksten() {
+      $("#bh-teksten").innerHTML = '<p class="leeg-bh">Bezig met laden…</p>';
+      var paginas = {}; TX_CAT.forEach(function (g) { paginas[g[1]] = 1; });
+      Promise.all(Object.keys(paginas).map(function (p) {
+        return fetch(p + "?t=" + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          TX_CAT.forEach(function (g) { if (g[1] !== p) return; g[2].forEach(function (s) { var el = doc.querySelector('[data-tekst="' + s[0] + '"]'); if (el) txDefault[s[0]] = tekstUit(el, s[2]); }); });
+        }).catch(function () {});
+      })).then(function () {
+        return api({ actie: "producten" }).then(function (j) { txNu = (j.site && j.site.teksten) || {}; tekenTeksten(); });
+      });
+    }
+    function txWaarde(key) { var o = txNu["tx:" + key]; return typeof o === "string" && o ? o : (txDefault[key] || ""); }
+    function tekenTeksten() {
+      var h = '<div class="bh-pg-intro"><p>Hier pas je de teksten op je website aan. Typ je tekst en klik op <b>Opslaan</b>; binnen een paar minuten staat het online. Weet je het even niet meer? Met <b>Terug naar de standaardtekst</b> zet je de oorspronkelijke tekst terug.</p></div>';
+      h += TX_CAT.map(function (g) {
+        return '<section class="bh-pg-groep"><h3>' + esc(g[0]) + '</h3>' + g[2].map(function (s) {
+          var eigen = typeof txNu["tx:" + s[0]] === "string" && txNu["tx:" + s[0]];
+          return '<form class="form bh-txslot" data-key="' + s[0] + '" data-blok="' + s[2] + '"><label>' + esc(s[1]) +
+            '<textarea rows="' + (s[2] ? 12 : 2) + '">' + esc(txWaarde(s[0])) + '</textarea></label>' +
+            '<div class="bh-pgknoppen"><button class="knop" type="submit">Opslaan</button><button type="button" class="link bh-txterug" data-txterug' + (eigen ? "" : " hidden") + '>Terug naar de standaardtekst</button></div><p class="bevestig" role="status">' + (eigen ? "Jouw eigen tekst staat er nu op." : "") + '</p></form>';
+        }).join("") + '</section>';
+      }).join("");
+      $("#bh-teksten").innerHTML = h;
+    }
+    function txBewaar(key, waarde, form, bv) {
+      var patch = {}; patch["tx:" + key] = waarde; // waarde==null => terug naar standaard
+      api({ actie: "site_opslaan", sessie: sessie, patch: { teksten: patch } }).then(function (j) {
+        if (j.fout) { bv.textContent = j.fout; return; }
+        txNu = (j.site && j.site.teksten) || txNu;
+        if (waarde === null) { $("textarea", form).value = txDefault[key] || ""; $(".bh-txterug", form).hidden = true; bv.textContent = "De standaardtekst staat er weer op."; }
+        else { $(".bh-txterug", form).hidden = false; bv.textContent = "Opgeslagen. Binnen een paar minuten op je website."; }
+        try { sessionStorage.removeItem("suis-eigen"); } catch (x) {}
+      });
+    }
+    $("#bh-teksten").addEventListener("submit", function (e) {
+      var f = e.target.closest(".bh-txslot"); if (!f) return; e.preventDefault();
+      var bv = $(".bevestig", f), waarde = $("textarea", f).value.trim();
+      if (!waarde) { bv.textContent = "Typ eerst een tekst, of kies ‘Terug naar de standaardtekst’."; return; }
+      bv.textContent = "Bezig met opslaan…"; txBewaar(f.getAttribute("data-key"), waarde, f, bv);
+    });
+    $("#bh-teksten").addEventListener("click", function (e) {
+      var t = e.target.closest("[data-txterug]"); if (!t) return;
+      var f = t.closest(".bh-txslot"), bv = $(".bevestig", f);
+      if (!window.confirm("De oorspronkelijke tekst weer terugzetten?")) return;
+      bv.textContent = "Bezig…"; txBewaar(f.getAttribute("data-key"), null, f, bv);
+    });
     $("#bh-berichten").addEventListener("change", function (e) {
       var c = e.target.closest("[data-af]"); if (!c) return;
       api({ actie: "bericht_af", sessie: sessie, id: +c.getAttribute("data-af"), af: c.checked }).then(function () { c.closest(".bh-bericht").classList.toggle("af", c.checked); });
@@ -683,11 +840,11 @@ function suisStart() {
   };
   var start = function () { if (klaar) return; klaar = true; suisStart(); };
   var cache = null; try { cache = JSON.parse(sessionStorage.getItem("suis-eigen") || "null"); } catch (e) {}
-  if (cache && Date.now() - cache.t < 300000) { voeg(cache.p); start(); return; }
+  if (cache && Date.now() - cache.t < 300000) { voeg(cache.p); pasPaginafotos(cache.site); pasPaginateksten(cache.site); start(); return; }
   if (!API) { start(); return; }
   setTimeout(start, 2500);
   fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"actie":"producten"}' })
     .then(function (r) { return r.json(); })
-    .then(function (j) { var l = j.producten || []; try { sessionStorage.setItem("suis-eigen", JSON.stringify({ t: Date.now(), p: l })); } catch (e) {} if (!klaar) voeg(l); start(); })
+    .then(function (j) { var l = j.producten || []; try { sessionStorage.setItem("suis-eigen", JSON.stringify({ t: Date.now(), p: l, site: j.site || null })); } catch (e) {} if (!klaar) voeg(l); pasPaginafotos(j.site); pasPaginateksten(j.site); start(); })
     .catch(start);
 })();
