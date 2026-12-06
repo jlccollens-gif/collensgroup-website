@@ -545,14 +545,19 @@ function suisStart() {
       });
     });
     $("#bh-login").addEventListener("submit", function (e) {
-      e.preventDefault(); var f = this, fo = $(".fout", f); fo.textContent = "Bezig…";
+      e.preventDefault(); var f = this, fo = $(".fout", f);
+      var email = (f.elements.email ? f.elements.email.value : "").trim().toLowerCase();
+      if (email !== "suisterkim@gmail.com") { fo.textContent = "Dit e-mailadres heeft geen toegang tot het beheer."; return; }
+      fo.textContent = "Bezig…";
       api({ actie: "login", wachtwoord: f.elements.pw.value }).then(function (j) {
         if (j.fout) { fo.textContent = j.fout; return; }
         sessie = j.sessie; bewaar("beheer-sessie", sessie); f.reset(); fo.textContent = ""; laad();
       });
     });
     $("#bh-uit").addEventListener("click", function () { api({ actie: "uitloggen", sessie: sessie }); sessie = ""; bewaar("beheer-sessie", ""); toon("bh-login"); });
+    var bhHamb = $(".bh-hamb"); if (bhHamb) bhHamb.addEventListener("click", function () { $("#bh-app").classList.toggle("menu-open"); });
     $$(".bh-tabs button").forEach(function (t) { t.addEventListener("click", function () {
+      var app = $("#bh-app"); if (app) app.classList.remove("menu-open");
       $$(".bh-tabs button").forEach(function (x) { x.setAttribute("aria-selected", x === t); });
       var tb = t.getAttribute("data-tab"); $("#bh-orders").hidden = tb !== "orders"; $("#bh-berichten").hidden = tb !== "berichten"; $("#bh-producten").hidden = tb !== "producten"; $("#bh-site").hidden = tb !== "site"; $("#bh-kpi").hidden = tb === "producten" || tb === "site"; if (tb === "producten") laadProducten(); if (tb === "site") tekenSite();
     }); });
