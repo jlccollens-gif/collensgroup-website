@@ -1163,25 +1163,65 @@ def build():
     items += [(f'{L["slug"]}.html', L["titel"].split(" | ")[0], L["desc"]) for L in LANDINGS if L["lang"] == "nl"]
     items += nieuwe_items
     items += [("en-ai-chatbot.html", "AI chatbot for small business (Engels)", "Engelstalige gids: wat een AI-chatbot voor je bedrijf doet, wat hij kost (vanaf €995) en hoe we de antwoorden betrouwbaar houden.")]
+    # Krant-indeling: categorieën links, alle artikelen als lijst, nieuwste bovenaan.
+    import subprocess
+    _ROOT = os.path.dirname(os.path.abspath(__file__))
+    try: _DAT = json.load(open(os.path.join(_ROOT, "datums.json")))
+    except Exception: _DAT = {}
+    def _eerst(u):
+        # datum waarop de pagina voor het eerst in de site kwam (git); nog niet vastgelegd = vandaag
+        try:
+            out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%as", "--", f"dist/{u}"], capture_output=True, text=True, timeout=10, cwd=_ROOT).stdout.split()
+        except Exception: out = []
+        if not out:
+            return (_DAT.get(u, {}).get("gepubliceerd") or "2026-11-30") if os.path.exists(os.path.join(_ROOT, "dist", u)) else VANDAAG
+        d = out[-1]
+        return d if d > "2026-12-02" else (_DAT.get(u, {}).get("gepubliceerd") or d)  # repo begon 02-12: oudere pagina's houden hun registratiedatum
+    _BEDRIJF = ("bedrijfsapp", "werkbon-app", "urenregistratie-app", "planning-app", "klantportaal", "personeelsapp")
+    _BRANCHE = ("horeca", "kapper", "schoonheidssalon", "fotograaf", "aannemer", "coach", "vakantiehuis", "autobedrijf", "personal-trainer", "afspraken", "belgie", "roofing", "removals", "plumbers")
     def _cat(u):
-        if u.startswith(("boek", "boeken")): return "Boeken"
+        if u.startswith("en-"): return "In het Engels"
+        if u.startswith("boek"): return "Boeken"
+        if any(b in u for b in _BEDRIJF): return "Bedrijfsapps"
         if "game" in u: return "Games"
-        if "chatbot" in u or "ai-" in u or u.startswith("ai"): return "AI en automatisering"
-        if u.startswith(("app", "mvp")) or "lubbyc" in u: return "Apps"
-        return "Websites en webshops"
-    _ICO = {"Websites en webshops": "Websites", "Apps": "Apps", "Games": "Games", "AI en automatisering": "AI", "Boeken": "Websites"}
-    _KL = {"Websites en webshops": "#2457D6", "Apps": "#14213D", "Games": "#7A3BD1", "AI en automatisering": "#0E7C86", "Boeken": "#E8590C"}
-    _volg = ["Websites en webshops", "Apps", "AI en automatisering", "Games", "Boeken"]
-    groepen = {c: [] for c in _volg}
-    for u, t, d in items: groepen[_cat(u)].append((u, t, d))
-    kaarten = "".join(f'<section class="art-groep"><h2>{c}</h2><div class="artikelen">' + "".join(
-        f'<a class="artikel" href="{u}" style="--k:{_KL[c]}">{icoon(_ICO[c])}<h3>{e(t)}</h3><p>{e(d)}</p><span class="lees">Lees het artikel</span></a>' for u, t, d in groepen[c]) + '</div></section>'
-        for c in _volg if groepen[c])
-    pages.append(page("artikelen.html", "Gidsen over websites, apps en AI | Collens Group",
-        "Praktische gidsen over wat een website, webshop, app of AI-chatbot kost en hoe je het slim aanpakt. Eerlijke prijzen en heldere uitleg.",
-        f'''<article class="tekst breed"><h1>Artikelen en gidsen</h1>
-<p class="lead2">Eerlijke uitleg over wat een website, app of AI-oplossing kost en hoe je het slim aanpakt.</p>
-{kaarten}</article>''', crumbs=[("Home", "index.html"), ("Artikelen", "artikelen.html")]))
+        if "chatbot" in u or "ai-" in u or u.startswith("ai") or "automatiseren" in u: return "AI en automatisering"
+        if "kost" in u or "goedkope" in u: return "Kosten en prijzen"
+        if "webshop" in u or "dropshipping" in u: return "Webshops"
+        if any(b in u for b in _BRANCHE): return "Per branche"
+        if u.startswith(("app", "mvp")) or "lubbyc" in u or "suismuis" in u: return "Apps en projecten"
+        return "Websites"
+    _volg = ["Kosten en prijzen", "Websites", "Webshops", "Apps en projecten", "Bedrijfsapps", "AI en automatisering", "Per branche", "Games", "Boeken", "In het Engels"]
+    _MND = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
+    def _nl(d):
+        try:
+            y, m, dd = map(int, d[:10].split("-")); return f"{dd} {_MND[m-1]} {y}"
+        except Exception: return ""
+    def _slug(c): return re.sub(r"[^a-z]+", "-", c.lower()).strip("-")
+    gezien, lijst = set(), []
+    for i, (u, t, d) in enumerate(items):
+        if u in gezien: continue
+        gezien.add(u)
+        lijst.append({"u": u, "t": t, "d": d, "c": _cat(u), "pub": _eerst(u), "upd": _DAT.get(u, {}).get("bijgewerkt") or VANDAAG, "i": -1 if u.startswith("en-") else i})
+    lijst.sort(key=lambda x: (x["pub"], x["i"]), reverse=True)
+    tel = {c: sum(1 for x in lijst if x["c"] == c) for c in _volg}
+    menu = '<a href="#alle" class="actief" data-cat="alle">Alle artikelen <span>' + str(len(lijst)) + '</span></a>' + "".join(
+        f'<a href="#{_slug(c)}" data-cat="{_slug(c)}">{e(c)} <span>{tel[c]}</span></a>' for c in _volg if tel[c])
+    top = lijst[0]
+    def rij(x):
+        return (f'<li class="kr-rij" data-cat="{_slug(x["c"])}"><div class="kr-meta"><span class="kr-cat">{e(x["c"])}</span><time datetime="{x["upd"]}">Bijgewerkt {_nl(x["upd"])}</time></div>'
+                f'<a href="{x["u"]}" class="kr-titel">{e(x["t"])}</a><p>{e(x["d"])}</p></li>')
+    KR_CSS = open(os.path.join(_ROOT, "krant.css")).read()
+    KR_JS = open(os.path.join(_ROOT, "krant.js")).read().replace("__TOPC__", _slug(top["c"]))
+    krant = ('<style>' + KR_CSS + '</style><div class="krant"><nav class="kr-menu" aria-label="Categorieën"><h2>Categorieën</h2>' + menu + '</nav><div>'
+             + f'<div class="kr-kop"><span class="kr-nieuw">Nieuwste artikel · {e(top["c"])}</span><a href="{top["u"]}">{e(top["t"])}</a><p>{e(top["d"])}</p></div>'
+             + "".join(f'<span id="{_slug(c)}" class="kr-anker"></span>' for c in _volg if tel[c]) + '<ul class="kr-lijst" id="alle">' + "".join(rij(x) for x in lijst[1:]) + '</ul><p class="kr-leeg">Nog geen artikelen in deze categorie.</p></div></div>'
+             + '<script>' + KR_JS + '</script>')
+    body = ('<article class="tekst breed"><h1>Artikelen en gidsen</h1>'
+            '<p class="lead2">Eerlijke uitleg over websites, apps en AI. Kies een categorie; het nieuwste artikel staat altijd bovenaan.</p>' + krant + '</article>')
+    pages.append(page("artikelen.html", "Artikelen en gidsen over websites, apps en AI | Collens Group",
+        "Alle artikelen en gidsen over wat een website, webshop, app of AI-oplossing kost en hoe je het slim aanpakt. Per categorie, nieuwste bovenaan.",
+        body, crumbs=[("Home", "index.html"), ("Artikelen", "artikelen.html")],
+        extra_ld=[{"@type": "ItemList", "name": "Artikelen en gidsen", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": CONFIG["base_url"] + "/" + x["u"].replace(".html", ""), "name": x["t"]} for n, x in enumerate(lijst)]}]))
 
     # APPS-OVERZICHT
     pages.append(page("apps.html", "Eigen apps, games en series | Collens Group",
