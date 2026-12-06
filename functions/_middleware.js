@@ -11,7 +11,7 @@ const BRON = "/concept/suismuis";
 const VOORVERTONING = "/live-suismuis";
 const PAGINAS = ["index.html", "shop.html", "over.html", "journal.html", "klantenservice.html", "winkelmand.html", "favorieten.html", "bestelling.html"];
 // losse, uitgebreide journal-artikelen (eigen vindbare pagina's) voor de sitemap
-const JOURNAL = ["journal-warm-minimalisme-woontrends-2027.html"];
+const JOURNAL = ["journal-warm-minimalisme-woontrends-2027.html", "journal-hygge-knus-huis-winter.html", "journal-kersttafel-dekken.html", "journal-vloerkleed-maat-kiezen.html"];
 
 class Weg { element(e) { e.remove(); } }
 class Titel { text(t) { if (t.text.includes(" (concept)")) t.replace(t.text.replace(" (concept)", "")); } }
@@ -23,6 +23,19 @@ class Binnen { constructor(html) { this.html = html; } element(e) { e.setInnerCo
 const esc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const kort = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); if (t.length <= n) return t; t = t.slice(0, n - 1); return t.slice(0, t.lastIndexOf(" ")) + "…"; };
 const eur = (p) => "€ " + Number(p).toFixed(2).replace(".", ",");
+// Vaste categorieteksten (SEO + koper-informatie), alleen feiten uit de collectie
+const SLOT = "<p>Gratis verzending vanaf € 75 naar Nederland en België. Betalen met iDEAL, Bancontact of creditcard, en je hebt 14 dagen bedenktijd.</p>";
+const CAT_TEKST = {
+  meubels: ["Rustige meubels in natuurlijke materialen", "<p>De meubels van Suismuis Home zijn tijdloze stukken in bouclé, linnen-look, rotan en massief hout. Je vindt hier eetkamerstoelen, fauteuils, banken, bankjes en tafels in crème, beige en warme houttinten.</p><p>Alles is uitgekozen om met elkaar te combineren. Zo bouw je stap voor stap een samenhangend interieur op, zonder dat het druk wordt.</p>"],
+  woonaccessoires: ["Woonaccessoires die rust brengen", "<p>Spiegels, vazen, bloempotten, kandelaars en wanddecoratie in zachte, aardse tinten. Denk aan vazen van travertin, keramiek en ruwe klei, rotan en houten spiegels en handgeschilderde structuurschilderijen.</p><p>Groepeer een paar stukken in oneven aantallen, bijvoorbeeld een vaas, een schaal en een kaars, voor een rustig en natuurlijk geheel.</p>"],
+  lampen: ["Lampen voor warm, zacht licht", "<p>Hanglampen van rotan, rijstpapier, hennep, travertin en keramiek, wandlampen van bamboe en een houten vloerlamp met stoffen kap. Natuurlijke materialen filteren het licht en geven een warme gloed in de woonkamer, eetkamer of slaapkamer.</p>"],
+  textiel: ["Textiel in zachte, natuurlijke stoffen", "<p>Sierkussens in chenille en linnen-look, plaids van katoenen mousseline, beddengoed van gewassen linnen en vitrage in een linnen-look. Textiel is de snelste manier om een kamer warmer en zachter te maken.</p>"],
+  servies: ["Servies en tafelgoed voor een mooie tafel", "<p>Stoneware servies in crème en beige, serveerplanken en schalen van acaciahout, linnen servetten en gevlochten placemats. Stukken die je elke dag gebruikt en die ook op een gedekte tafel mooi staan.</p>"],
+  vloerkleden: ["Vloerkleden", "<p>Vloerkleden in rustige, natuurlijke tinten die een ruimte meteen warmer en stiller maken.</p>"],
+  kerst: ["Kerst in warme, natuurlijke tinten", "<p>Kerstversiering die past bij een rustig interieur: natuurlijke materialen en zachte tinten in plaats van felle kleuren.</p>"],
+};
+class Na { constructor(html) { this.html = html; } element(e) { e.after(this.html, { html: true }); } }
+
 let SEO = null, SEO_T = 0;
 async function seo(env, url) {
   if (SEO && Date.now() - SEO_T < 300000) return SEO;
@@ -186,6 +199,11 @@ export async function onRequest(ctx) {
     const oms = kort(naam + " in warme, natuurlijke tinten bij Suismuis Home. Rustige, tijdloze stukken voor een sfeervol interieur, met gratis verzending vanaf € 75.", 155);
     rw = rw.on("title", new Zet(titel)).on('meta[name="description"]', new Attr("content", oms)).on('meta[property="og:title"]', new Attr("content", titel)).on('meta[property="og:description"]', new Attr("content", oms))
       .on("#shop-titel", new Zet(naam));
+    const ct = CAT_TEKST[cat[0]];
+    if (ct) rw = rw.on("#binnenkort", new Na('<div class="tekst" style="padding:48px 0 0;max-width:760px"><h2>' + esc(sub ? sub[1] + " – " + ct[0].toLowerCase() : ct[0]) + "</h2>" + ct[1] + SLOT + "</div>"));
+    const kruim = [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: cat[1], item: abs("shop.html?cat=" + cat[0]) }].concat(sub ? [{ "@type": "ListItem", position: 3, name: sub[1], item: canon }] : []);
+    const ldc = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: titel.replace(" | Suismuis Home", ""), url: canon, description: oms, isPartOf: { "@type": "WebSite", name: "Suismuis Home", url: abs("") } }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: kruim }];
+    rw = rw.on("head", new Kop('<script type="application/ld+json">' + JSON.stringify(ldc).replace(/</g, "\\u003c") + "</script>"));
   } else if (pad === "/" && live) {
     const org = { "@context": "https://schema.org", "@type": "Organization", name: "Suismuis Home", url: abs(""), logo: abs("img/logo-mono.png"), identifier: { "@type": "PropertyValue", propertyID: "KvK", value: "81799470" } };
     const site = { "@context": "https://schema.org", "@type": "WebSite", name: "Suismuis Home", url: abs("") };
