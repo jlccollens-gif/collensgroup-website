@@ -30,6 +30,19 @@ async function seo(env, url) {
   return SEO || { producten: {}, cats: [] };
 }
 
+// Live prijzen/namen (Kims aanpassingen) en voorraad, zodat productpagina's exact dezelfde prijs en beschikbaarheid tonen als de Google-feed
+let LIVE = null, LIVE_T = 0;
+async function liveData() {
+  if (LIVE && Date.now() - LIVE_T < 300000) return LIVE;
+  const API = "https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/suismuis";
+  const post = (actie) => fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ actie }) }).then((r) => r.json()).catch(() => null);
+  const [prod, vr] = await Promise.all([post("producten"), post("voorraad")]);
+  if (!prod && !vr) return LIVE || { ov: {}, uit: new Set() };
+  LIVE = { ov: (prod && prod.site && prod.site.producten) || {}, uit: new Set(((vr && vr.uitverkocht) || []).map(Number)) };
+  LIVE_T = Date.now();
+  return LIVE;
+}
+
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
@@ -133,7 +146,15 @@ export async function onRequest(ctx) {
   if (pad === "/index.html") pad = "/";
   const p = url.searchParams.get("p");
   const S = (pad === "/product.html" || pad === "/shop.html" || pad === "/") ? await seo(env, url) : null;
-  const prod = pad === "/product.html" && p && S ? S.producten[p] : null;
+  let prod = pad === "/product.html" && p && S ? S.producten[p] : null;
+  let opVoorraad = true;
+  if (prod) {
+    const L = await liveData();
+    const o = L.ov[p] || {};
+    prod = Object.assign({}, prod, o.p ? { p: Number(o.p) } : {}, o.n ? { n: o.n } : {});
+    const nr = Number((String(p).match(/^s(\d+)/) || [])[1]);
+    opVoorraad = !(nr && L.uit.has(nr));
+  }
   let cat = pad === "/shop.html" && S ? (S.cats || []).find((c) => c[0] === url.searchParams.get("cat")) : null;
   const sub = cat ? cat[2].find((x) => x[0] === url.searchParams.get("sub")) : null;
   let zoek = "";
@@ -153,7 +174,7 @@ export async function onRequest(ctx) {
     const titel = prod.n + " – " + eur(prod.p) + " | Suismuis Home";
     const oms = kort(prod.t + " " + prod.m, 155);
     const ld = [{ "@context": "https://schema.org", "@type": "Product", name: prod.n, image: [abs(prod.img)], description: kort(prod.t + " " + prod.m, 500), brand: { "@type": "Brand", name: "Suismuis Home" }, category: prod.cn + (prod.sn ? " > " + prod.sn : ""),
-      offers: { "@type": "Offer", url: canon, priceCurrency: "EUR", price: prod.p.toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Suismuis Home" } } },
+      offers: { "@type": "Offer", url: canon, priceCurrency: "EUR", price: prod.p.toFixed(2), availability: opVoorraad ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Suismuis Home" } } },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: prod.cn, item: abs("shop.html?cat=" + prod.c) }].concat(prod.sn ? [{ "@type": "ListItem", position: 3, name: prod.sn, item: abs("shop.html?cat=" + prod.c + "&sub=" + prod.s) }] : []) }];
     rw = rw.on("title", new Zet(titel)).on('meta[name="description"]', new Attr("content", oms)).on('meta[property="og:title"]', new Attr("content", titel))
       .on('meta[property="og:description"]', new Attr("content", oms)).on('meta[property="og:image"]', new Attr("content", abs(prod.img)))
