@@ -9,6 +9,12 @@
   gtag("js", new Date()); gtag("config", ID, { anonymize_ip: true });
   var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(g);
   window.cgEvent = function (n, p) { try { gtag("event", n, p || {}); } catch (e) {} };
+  // contact via mail of WhatsApp telt ook als aanvraag (nodig om advertenties te kunnen beoordelen)
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    var h = a.getAttribute("href") || "", m = /^mailto:/i.test(h) ? "mail" : (/wa\.me|whatsapp\.com/i.test(h) ? "whatsapp" : (/^tel:/i.test(h) ? "telefoon" : ""));
+    if (m) { window.cgEvent("contact_click", { method: m }); window.cgEvent("generate_lead", { form: m }); }
+  }, true);
   if (v) return;
   var en = !/^nl/i.test(document.documentElement.lang || "nl");
   var T = en ? ["We use analytics cookies to improve this site. Do you agree?", "Accept", "Only necessary"] : ["We gebruiken analytische cookies om de site te verbeteren. Is dat goed?", "Akkoord", "Alleen noodzakelijk"];
