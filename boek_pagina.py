@@ -237,7 +237,7 @@ DETAIL_HTML = '<div class="boek-details">' + "".join(_detail(*d) for d in _DETAI
 BOEK_PAGINAS = [
  {"slug": "boeken", "lang": "nl", "kort": "Boeken",
   "titel": "Boeken over Claude AI van Jeffrey Collens | Collens Group",
-  "desc": "De reeks Claude AI Compleet van Jeffrey Collens: praktische boeken in gewoon Nederlands over AI gebruiken, bouwen en ondernemen. Direct te bestellen, veilig betalen met iDEAL.",
+  "desc": "Claude AI Compleet van Jeffrey Collens: praktische boeken in gewoon Nederlands over AI gebruiken, bouwen en ondernemen. Direct bestellen, betalen met iDEAL.",
   "h1": "Leer het jezelf: boeken over Claude AI",
   "lead": "Praktische boeken in gewoon Nederlands, geschreven vanuit de dagelijkse praktijk van Collens Group. Elk deel is los te bestellen, je betaalt veilig met iDEAL en ontvangt je e-book per e-mail.",
   "knop": ("Bekijk de boeken", "#deel-1"),

@@ -57,7 +57,7 @@ LANDINGS = [
          ("Hoe snel staat de chatbot op mijn site?","Meestal binnen 1 week na de intake. In die week verzamelen we je informatie, richten we de chatbot in en testen we hem met echte vragen van jouw klanten. Daarna plaatsen we hem op je site met een klein stukje code, dat werkt op de meeste websitebouwers en maatwerksites. Jij ziet en test de chatbot voordat bezoekers hem te zien krijgen.")],
   "offers":[("AI-chatbot",995)], "rel":[("ai-automatisering.html","AI en automatisering"),("website-laten-maken.html","Website laten maken"),("bedrijfsapp-laten-maken.html","Bedrijfsapp laten maken")]},
  {"slug":"website-laten-maken-horeca","lang":"nl","kort":"Website horeca",
-  "titel":"Horeca of restaurant website laten maken vanaf €495 | Collens Group",
+  "titel":"Restaurantwebsite laten maken vanaf €495 | Collens Group",
   "desc":"Restaurant website of horeca website laten maken: menukaart, openingstijden, reserveren en route op de telefoon. Vaste prijs vanaf €495, klaar in 1–3 weken.",
   "h1":"Horeca website laten maken: een restaurant website die gasten binnenhaalt",
   "lead":"Een snelle restaurant website of horeca website voor je restaurant, café, bar of lunchroom, waarop gasten in een paar seconden je menukaart, openingstijden en reserveerknop vinden. Vanaf €495 (geen btw erbij), met een vaste prijs vooraf.",

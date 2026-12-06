@@ -149,7 +149,7 @@ EN_EXTRA = [
 
  {"slug": "en-website-removals-company", "lang": "en", "kort": "Removals websites",
   "titel": "Removals company website design from €495 | Collens Group",
-  "desc": "A website for removal and moving companies that turns searches into quote requests: services, areas, a simple quote form and click-to-call. From €495, fixed price.",
+  "desc": "A website for removal companies that turns searches into quote requests: services, areas, a simple quote form and click-to-call. From €495, fixed price.",
   "h1": "Website design for removal and moving companies",
   "lead": "People who need a mover are short on time and long on worries. They want to know quickly if you cover their route, what it will cost and whether they can trust you with their belongings. We build removals websites that answer those questions: from €495 for a one-page site, €995 for a business website. " + FINAL,
   "secties": [

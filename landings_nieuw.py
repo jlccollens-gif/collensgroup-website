@@ -103,7 +103,7 @@ NIEUW.append(BELGIE)
 
 # Bedrijfsapp / zakelijke app (22-11, uit Search Console: 'bedrijfsapp laten maken', 'zakelijke app laten maken' zonder eigen pagina)
 BEDRIJFSAPP = {"slug": "bedrijfsapp-laten-maken", "lang": "nl", "kort": "Bedrijfsapp",
-  "titel": "Bedrijfsapp of zakelijke app laten maken vanaf €3.150 | Collens Group",
+  "titel": "Bedrijfsapp laten maken vanaf €3.150 | Collens Group",
   "desc": "Een bedrijfsapp of zakelijke app laten maken voor je klanten of team: voorbeelden, zelf maken of laten maken, wat het kost en hoe het werkt. Vanaf €3.150.",
   "h1": "Bedrijfsapp laten maken: een zakelijke app voor je klanten of team",
   "lead": "Een eigen zakelijke app voor je klanten of je team, voor iPhone en Android tegelijk. Vaste eindprijs vooraf, vanaf €3.150, geen btw erbij, en eerst een gratis concept van de belangrijkste schermen.",
@@ -170,7 +170,7 @@ NIEUW.append(AI_GIDS)
 # 30-11: twee ontbrekende sectorpagina's (zelfde generieke website-structuur als fotograaf/aannemer)
 NIEUW.append(_maak("website-laten-maken-autobedrijf", "Website autobedrijf",
   "Website voor autobedrijf of garage vanaf €495 | Collens Group",
-  "Website laten maken voor je garage, autobedrijf of occasionhandel: diensten, afspraak maken en APK-herinnering. Vaste prijs vanaf €495, gratis concept binnen 48 uur.",
+  "Website voor je garage, autobedrijf of occasionhandel: diensten, afspraak maken en APK-herinnering. Vaste prijs vanaf €495, gratis concept binnen 48 uur.",
   "Website laten maken voor autobedrijven en garages",
   "Een duidelijke website voor je garage, autobedrijf of occasionhandel waarop klanten in je buurt meteen zien wat je doet en een afspraak of APK aanvragen. Vanaf €495, geen btw erbij, met een gratis concept binnen 48 uur.",
   "Wat moet er op de website van een autobedrijf?",
@@ -183,7 +183,7 @@ NIEUW.append(_maak("website-laten-maken-autobedrijf", "Website autobedrijf",
 
 NIEUW.append(_maak("website-laten-maken-personal-trainer", "Website personal trainer",
   "Website voor personal trainer vanaf €495 | Collens Group",
-  "Website laten maken voor personal trainers, sportscholen en PT-studio's: aanbod, proefles aanvragen en rooster. Vaste prijs vanaf €495, gratis concept binnen 48 uur.",
+  "Website voor personal trainers, sportscholen en PT-studio's: aanbod, proefles aanvragen en rooster. Vaste prijs vanaf €495, gratis concept binnen 48 uur.",
   "Website laten maken voor personal trainers en sportscholen",
   "Een motiverende website voor je PT-praktijk, sportschool of groepslessen waarop bezoekers snel zien wat je aanbiedt en een proefles of intake plannen. Vanaf €495, geen btw erbij, met een gratis concept binnen 48 uur.",
   "Wat moet er op de website van een personal trainer?",
