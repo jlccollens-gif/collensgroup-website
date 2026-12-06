@@ -19,7 +19,7 @@ _RELBASIS = [("bedrijfsapp-laten-maken.html", "Bedrijfsapp laten maken"), ("app-
 # 1. Werkbon-app ------------------------------------------------------------------------------
 WERKBON = {"slug": "werkbon-app-laten-maken", "lang": "nl", "kort": "Werkbon-app",
   "titel": "Werkbon-app laten maken: digitale werkbon op maat | Collens Group",
-  "desc": "Een eigen werkbon-app laten maken voor je monteurs: foto's, handtekening, materiaal en uren, direct op kantoor. Wat erin moet, wat de wet zegt en wat het kost.",
+  "desc": "Een eigen werkbon-app laten maken voor je monteurs: foto's, handtekening, materiaal en uren direct op kantoor. Wat erin moet, wat de wet zegt, wat het kost.",
   "h1": "Werkbon-app laten maken: de digitale werkbon op maat van jouw bedrijf",
   "lead": "Monteurs ronden een klus af op hun telefoon, met foto's, materiaal, uren en een handtekening van de klant. Kantoor ziet de bon meteen en kan dezelfde dag factureren. Vaste eindprijs vooraf, vanaf €3.150.",
   "secties": [
@@ -91,7 +91,7 @@ PLANNING = {"slug": "planning-app-buitendienst-laten-maken", "lang": "nl", "kort
      ("OR-privacyboekje – Autoriteit Persoonsgegevens (gps in auto's als voorbeeld)", "https://www.autoriteitpersoonsgegevens.nl/documenten/or-privacyboekje"),
      ("Wet op de ondernemingsraden, art. 27 lid 1 – wetten.overheid.nl", "https://wetten.overheid.nl/BWBR0002747/"),
      ("Beveilig persoonsgegevens (AVG art. 32) – EDPB-gids voor mkb", "https://www.edpb.europa.eu/sme/be-compliant/secure-personal-data_nl"),
-     ("Richtsnoeren 01/2020 verbonden voertuigen – EDPB", "https://www.edpb.europa.eu/system/files/2021-08/edpb_guidelines_202001_connected_vehicles_v2.0_adopted_nl.pdf")]))],
+     ("Richtsnoeren 01/2020 verbonden voertuigen en mobiliteit – EDPB", "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-012020-processing-personal-data-context_nl")]))],
   "faq": [("Wat kost een planning-app voor monteurs?", "Bij ons vanaf €3.150 voor een eenvoudige dagplanning op de telefoon. Met inloggen, status per klus, pushmeldingen en een planbord voor kantoor vanaf €6.750. Vaste eindprijzen zonder btw."),
           ("Mag ik de live locatie van monteurs volgen?", "Alleen met een gerechtvaardigd doel, beperkt tot wat nodig is en na het informeren van je medewerkers. Met een ondernemingsraad heb je instemming nodig, omdat het een personeelsvolgsysteem is (art. 27 lid 1 sub l WOR). Vaak is een status die de monteur zelf doorgeeft voldoende."),
           ("Kan de planning-app samen met een werkbon en uren?", "Ja. Juist dan wordt het efficiënt: de monteur opent de klus vanuit de planning, vult de werkbon in, laat tekenen en de uren gaan mee. Kantoor ziet alles op één plek."),
