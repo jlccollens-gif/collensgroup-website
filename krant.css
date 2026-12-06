@@ -1,3 +1,4 @@
+body{background:#fff}.paginabalk{background:#fff!important}.top{background:rgba(255,255,255,.95)}.tekst .lead2{background:#fff}
 .krant{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:start;margin-top:8px}
 .kr-menu{position:sticky;top:90px;border-right:1px solid #E5E7EB;padding-right:18px}
 .kr-menu h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin:0 0 10px;border:0;padding:0}
