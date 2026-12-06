@@ -38,7 +38,10 @@ function suisStart() {
   var VOL = {}; P.forEach(function (p) { VOL[p.c] = 1; if (p.s) VOL[p.s] = 1; });
   var GRATIS = 75, VERZEND = 5.95, CADEAU = 3.95;
   var euro = function (x) { return "€ " + x.toFixed(2).replace(".", ","); };
-  var IMG_V = "d2"; var _v = function (s) { return s + (s.indexOf("?") < 0 ? "?v=" + IMG_V : ""); }; var foto = function (p, groot) { if (p.u) return _v(p.u[0]); if (p.f) return _v("img/" + p.img + ".jpg"); return _v("img/" + p.img + (groot ? "" : "-m") + ".jpg"); };
+  var IMG_V = "d2"; var _v = function (s) { return s + (s.indexOf("?") < 0 ? "?v=" + IMG_V : ""); };
+  /* Kim kan de hoofdfoto van een bestaand winkelproduct vervangen via de bestelbalie (opgeslagen als site.fotos["prod:<origineel>"]) */
+  var povr = function (p) { var ov = window.SUIS_SITE && SUIS_SITE.fotos; if (!ov) return ""; var key = (p.u && p.u[0]) ? p.u[0] : (p.img ? "img/" + p.img + ".jpg" : ""); return key && ov["prod:" + key] ? ov["prod:" + key] : ""; };
+  var foto = function (p, groot) { var o = povr(p); if (o) return o; if (p.u) return _v(p.u[0]); if (p.f) return _v("img/" + p.img + ".jpg"); return _v("img/" + p.img + (groot ? "" : "-m") + ".jpg"); };
   var vind = function (id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; };
   var mb = function (b) { return 'src="img/' + b + '-m.jpg" srcset="img/' + b + '-m.jpg 1080w, img/' + b + '.jpg 1800w" sizes="(max-width:700px) 50vw, 25vw"'; };
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -126,7 +129,7 @@ function suisStart() {
     var fav = favs().indexOf(p.id) > -1;
     return '<article class="product">' +
       '<a class="beeld" href="product.html?p=' + p.id + '">' + (p.l ? '<span class="label">' + esc(p.l) + "</span>" : "") +
-      '<img ' + (p.u || p.f ? 'src="' + foto(p) + '"' : mb(p.img)) + ' alt="' + esc(p.n) + '" loading="lazy" width="1200" height="1500"></a>' +
+      '<img ' + (p.u || p.f || povr(p) ? 'src="' + foto(p) + '"' : mb(p.img)) + ' alt="' + esc(p.n) + '" loading="lazy" width="1200" height="1500"></a>' +
       '<button class="hart" type="button" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="' + esc(p.n) + ' bewaren als favoriet">' + HART + "</button>" +
       '<div class="snel"><button class="knop" type="button" data-koop="' + p.id + '">In winkelmand</button></div>' +
       '<a href="product.html?p=' + p.id + '"><h3>' + esc(p.n) + '</h3><span class="prijs">' + euro(p.p) + "</span></a></article>";
@@ -250,7 +253,7 @@ function suisStart() {
     suisEvent("view_item", { currency: "EUR", value: +p.p, items: [{ item_id: p.id, item_name: p.n, price: +p.p }] });
     document.title = p.n + " – " + euro(p.p) + " | Suismuis Home" + (location.pathname.indexOf("/concept/") === 0 ? " (concept)" : "");
     var extra = P.filter(function (x) { return x.c === p.c && x.id !== p.id; }).concat(P.filter(function (x) { return x.c !== p.c; })).slice(0, 4);
-    var beelden = (p.u ? p.u.slice() : [foto(p, true)].concat(p.f ? [] : extra.slice(0, 2).map(function (x) { return foto(x, true); }))).map(_v);
+    var beelden = (povr(p) ? [povr(p)] : (p.u ? p.u.slice() : [foto(p, true)].concat(p.f ? [] : extra.slice(0, 2).map(function (x) { return foto(x, true); })))).map(_v);
     var lever = p.lt ? "Levertijd " + p.lt : "Levertijd 8–15 werkdagen";
     $("#pdp").innerHTML =
       '<div class="galerij"><div class="hoofd"><img id="hoofdbeeld" src="' + beelden[0] + '" alt="' + esc(p.n) + '" width="1200" height="1500"></div>' +
@@ -594,33 +597,48 @@ function suisStart() {
     var siteW = {};
     function tekenSite() {
       var ov = (window.SUIS_SITE && window.SUIS_SITE.producten) || {};
+      var sfotos = (window.SUIS_SITE && window.SUIS_SITE.fotos) || {};
       var alle = (window.SUIS_ALLE || []).filter(function (p) { return p.id && p.id.charAt(0) !== "k" && WEG.indexOf(p.nr) < 0; }).sort(function (a, b) { return a.nr - b.nr; });
       var pg = [["index.html", "Homepage"], ["shop.html", "Shop (intro)"], ["over.html", "Over Suismuis"], ["klantenservice.html", "Klantenservice & contact"], ["journal.html", "Journal"]];
       $("#bh-site").innerHTML = '<div class="bh-uitleg"><h3>Je website aanpassen</h3><p>Open een pagina hieronder. Je ziet dan een balk onderin: klik op een tekst om die te typen, of op <b>📷 Foto wijzigen</b>. Klik daarna op <b>Opslaan</b>. Teksten in de bovenbalk, het menu en de onderkant van de site gelden voor alle pagina\'s.</p><p class="bh-links">' +
         pg.map(function (x) { return '<a class="knop licht" target="_blank" href="' + x[0] + '?bewerk=1">✏️ ' + x[1] + '</a>'; }).join(" ") + '</p><p class="klein">Zolang je hier ingelogd bent, zie je op elke pagina ook een knop ‘Deze pagina bewerken’.</p></div>' +
-        '<div class="bh-uitleg"><h3>Prijzen, namen en zichtbaarheid</h3><p>Pas aan en klik op <b>Wijzigingen opslaan</b>. Prijzen zijn inclusief btw. Een uitgevinkt product is niet meer te zien of te bestellen (je kunt het later weer aanzetten). Je eigen toegevoegde producten bewerk je bij <b>Producten</b>.</p>' +
+        '<div class="bh-uitleg"><h3>Foto’s, prijzen, namen en zichtbaarheid</h3><p>Klik op de <b>foto</b> van een product om er een andere voor te kiezen (vanaf je telefoon of computer). Pas verder naam, prijs of zichtbaarheid aan en klik op <b>Wijzigingen opslaan</b>. Prijzen zijn inclusief btw. Een uitgevinkt product is niet meer te zien of te bestellen (je kunt het later weer aanzetten). Je eigen toegevoegde producten bewerk je bij <b>Producten</b>.</p>' +
         '<div class="twee"><label>Zoeken<input id="bh-szoek" placeholder="Naam of nummer"></label><span></span></div>' +
         '<div class="bh-tabel"><table class="bh-st"><thead><tr><th></th><th>Nr</th><th>Naam</th><th>Prijs €</th><th>Zichtbaar</th></tr></thead><tbody>' +
-        alle.map(function (p) { var o = ov[p.id] || {}, img = p.u && p.u[0] ? p.u[0] : (p.img ? "img/" + p.img + ".jpg" : "");
-          return '<tr data-id="' + esc(p.id) + '" data-zoek="' + esc((p.nr + " " + (o.n || p.n)).toLowerCase()) + '"><td>' + (img ? '<img src="' + esc(img) + '" alt="" width="44" height="44" loading="lazy" style="object-fit:cover;border-radius:6px">' : "") + '</td><td>' + p.nr + '</td><td><input data-v="n" value="' + esc(o.n || p.n) + '" data-org="' + esc(p.n) + '"></td><td><input data-v="p" inputmode="decimal" style="width:90px" value="' + String(o.p || p.p).replace(".", ",") + '" data-org="' + p.p + '"></td><td><input type="checkbox" data-v="z"' + (o.weg ? "" : " checked") + '></td></tr>'; }).join("") +
+        alle.map(function (p) { var o = ov[p.id] || {}, bkey = p.u && p.u[0] ? p.u[0] : (p.img ? "img/" + p.img + ".jpg" : ""), img = sfotos["prod:" + bkey] || bkey;
+          return '<tr data-id="' + esc(p.id) + '" data-bkey="' + esc(bkey) + '" data-zoek="' + esc((p.nr + " " + (o.n || p.n)).toLowerCase()) + '"><td><button type="button" class="bh-stfoto" title="Foto wijzigen">' + (img ? '<img src="' + esc(img) + '" alt="" width="46" height="46" loading="lazy">' : "📷") + '<span>wijzig</span></button></td><td>' + p.nr + '</td><td><input data-v="n" aria-label="Naam" value="' + esc(o.n || p.n) + '" data-org="' + esc(p.n) + '"></td><td><input data-v="p" inputmode="decimal" aria-label="Prijs" style="width:90px" value="' + String(o.p || p.p).replace(".", ",") + '" data-org="' + p.p + '"></td><td><input type="checkbox" data-v="z" aria-label="Zichtbaar"' + (o.weg ? "" : " checked") + '></td></tr>'; }).join("") +
         '</tbody></table></div><p><button class="knop" id="bh-sop" type="button">Wijzigingen opslaan</button> <span class="fout" id="bh-sst"></span></p></div>';
       siteW = {};
       $("#bh-szoek").addEventListener("input", function () { var q = this.value.toLowerCase().trim(); [].forEach.call($("#bh-site").querySelectorAll("tbody tr"), function (r) { r.hidden = q && r.getAttribute("data-zoek").indexOf(q) < 0; }); });
       $("#bh-site").addEventListener("input", function (e) { var r = e.target.closest("tr[data-id]"); if (r) { siteW[r.getAttribute("data-id")] = r; r.style.background = "#f3ece2"; $("#bh-sst").textContent = "Niet opgeslagen"; } });
       $("#bh-site").addEventListener("change", function (e) { var r = e.target.closest("tr[data-id]"); if (r) { siteW[r.getAttribute("data-id")] = r; r.style.background = "#f3ece2"; } });
+      var prodFoto = {}, pfDoel = null, pfInput = document.createElement("input"); pfInput.type = "file"; pfInput.accept = "image/jpeg,image/png,image/webp"; pfInput.hidden = true; $("#bh-site").appendChild(pfInput);
+      $("#bh-site").addEventListener("click", function (e) { var b = e.target.closest(".bh-stfoto"); if (!b) return; pfDoel = b.closest("tr[data-id]"); pfInput.click(); });
+      pfInput.addEventListener("change", function () {
+        var f = pfInput.files[0], r = pfDoel; pfInput.value = ""; if (!f || !r) return;
+        var id = r.getAttribute("data-id"), bkey = r.getAttribute("data-bkey"), b = $(".bh-stfoto", r), oud = b.innerHTML;
+        b.textContent = "Uploaden…";
+        verklein(f, function (data) { api({ actie: "product_foto", sessie: sessie, data: data }).then(function (j) {
+          if (j.fout) { b.innerHTML = oud; $("#bh-sst").textContent = j.fout; return; }
+          prodFoto[id] = { key: bkey, url: j.url }; b.innerHTML = '<img src="' + esc(j.url) + '" alt="" width="46" height="46"><span>gewijzigd</span>';
+          siteW[id] = r; r.style.background = "#f3ece2"; $("#bh-sst").textContent = "Niet opgeslagen";
+        }); });
+      });
       $("#bh-sop").addEventListener("click", function () {
-        var patch = {}, fout = "";
+        var patch = {}, fotosP = {}, fout = "";
         Object.keys(siteW).forEach(function (id) { var r = siteW[id], n = r.querySelector('[data-v="n"]'), pr = r.querySelector('[data-v="p"]'), z = r.querySelector('[data-v="z"]').checked;
           var prijs = Math.round(parseFloat(pr.value.replace(",", ".")) * 100) / 100; if (!(prijs > 0)) { fout = "Controleer de prijs bij " + n.value; return; }
           var o = {}; if (n.value.trim() && n.value.trim() !== n.getAttribute("data-org")) o.n = n.value.trim(); if (prijs !== +pr.getAttribute("data-org")) o.p = prijs; if (!z) o.weg = 1;
-          patch[id] = Object.keys(o).length ? o : null; });
+          patch[id] = Object.keys(o).length ? o : null;
+          if (prodFoto[id]) fotosP["prod:" + prodFoto[id].key] = prodFoto[id].url; });
         if (fout) { $("#bh-sst").textContent = fout; return; }
-        if (!Object.keys(patch).length) { $("#bh-sst").textContent = "Er is nog niets gewijzigd."; return; }
+        var volle = {}; if (Object.keys(patch).length) volle.producten = patch; if (Object.keys(fotosP).length) volle.fotos = fotosP;
+        if (!Object.keys(volle).length) { $("#bh-sst").textContent = "Er is nog niets gewijzigd."; return; }
         $("#bh-sst").textContent = "Opslaan…";
-        api({ actie: "site_opslaan", sessie: sessie, patch: { producten: patch } }).then(function (j) {
+        api({ actie: "site_opslaan", sessie: sessie, patch: volle }).then(function (j) {
           if (j.fout) { $("#bh-sst").textContent = j.fout; return; }
           window.SUIS_SITE = j.site; try { sessionStorage.removeItem("suis-eigen2"); } catch (x) {}
-          Object.keys(siteW).forEach(function (id) { siteW[id].style.background = ""; }); siteW = {};
+          Object.keys(siteW).forEach(function (id) { siteW[id].style.background = ""; }); siteW = {}; prodFoto = {};
           $("#bh-sst").textContent = "Opgeslagen ✓ Je winkel toont dit binnen een paar minuten.";
         });
       });

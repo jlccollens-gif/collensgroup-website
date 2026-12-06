@@ -467,3 +467,64 @@ ol.stappen li[aria-current]{color:var(--espresso);border-bottom:1px solid var(--
 .verhaal-kim .kim-fig .kim-portret{width:min(360px,76%);aspect-ratio:1;border-radius:50%;object-fit:cover;margin:0 auto;display:block;box-shadow:0 18px 44px rgba(73,56,46,.18)}
 .verhaal-kim .kim-fig figcaption{font-family:var(--serif);font-size:24px;color:var(--espresso);margin-top:20px;line-height:1.2}
 .verhaal-kim .kim-fig figcaption span{display:block;font-family:var(--sans);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mokka);margin-top:7px}
+
+/* ============ Bestelbalie (beheer) — mooiere, gebruiksvriendelijke stijl (6 dec) ============ */
+#beheer .wrap, .wrap#beheer { }
+#bh-app { --rond: 14px; }
+/* Menu als nette segmented control */
+.bh-balk{gap:14px;margin-bottom:26px;align-items:center}
+.bh-tabs{gap:6px;background:var(--zand);padding:5px;border-radius:999px;flex-wrap:wrap}
+.bh-tabs button{background:transparent;border-radius:999px;padding:11px 20px;font-size:14.5px;color:var(--espresso);transition:background .15s,color .15s;white-space:nowrap}
+.bh-tabs button:hover{background:rgba(255,255,255,.6)}
+.bh-tabs button[aria-selected=true]{background:var(--espresso);color:var(--creme);box-shadow:0 3px 10px rgba(73,56,46,.22)}
+.bh-balk .link{color:var(--mokka)}
+#bh-pp{color:var(--mokka)}
+/* KPI-tegels zachter */
+#bh-kpi div{border:0;border-radius:var(--rond);background:var(--wit);box-shadow:0 4px 16px rgba(73,56,46,.07);padding:18px 22px}
+#bh-kpi b{font-size:34px}
+/* Kaarten (bestellingen, berichten, formulieren) */
+.bh-order,.bh-bericht,.bh-pform{border:0;border-radius:var(--rond);box-shadow:0 4px 16px rgba(73,56,46,.07)}
+.bh-order summary{border-radius:var(--rond)}
+.bh-order[open] summary{border-bottom:1px solid var(--lijn);border-radius:var(--rond) var(--rond) 0 0}
+.bh-status{border-radius:999px;font-weight:500}
+/* Uitlegblokken in de Website-tab */
+.bh-uitleg{background:var(--wit);border-radius:var(--rond);box-shadow:0 4px 16px rgba(73,56,46,.07);padding:20px 22px;margin-bottom:20px}
+.bh-uitleg h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--espresso);margin:0 0 8px}
+.bh-uitleg p{margin:0 0 6px;color:var(--inkt);font-size:15px;line-height:1.55}
+.bh-links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px!important}
+.bh-links .knop{padding:11px 16px;font-size:14px}
+/* Producttabel in de Website-tab */
+.bh-tabel{overflow-x:auto;border-radius:var(--rond);border:1px solid var(--lijn);background:var(--wit)}
+table.bh-st{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+table.bh-st th{position:sticky;top:0;background:var(--zand);color:var(--espresso);text-align:left;font-weight:500;padding:12px 12px;font-size:13px;letter-spacing:.03em}
+table.bh-st td{padding:10px 12px;border-top:1px solid var(--lijn);vertical-align:middle}
+table.bh-st tbody tr:hover{background:#faf6f0}
+table.bh-st input[type=text],table.bh-st input:not([type]){width:100%;border:1px solid var(--lijn);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px;background:#fff;color:var(--inkt)}
+table.bh-st input[data-v=p]{text-align:right}
+table.bh-st input[type=checkbox]{width:22px;height:22px;accent-color:var(--espresso)}
+/* Foto-wijzigknop per product */
+.bh-stfoto{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;cursor:pointer;padding:0;font:inherit;color:var(--mokka)}
+.bh-stfoto img{width:46px;height:46px;object-fit:cover;border-radius:9px;border:1px solid var(--lijn);display:block}
+.bh-stfoto span{font-size:11px;line-height:1}
+.bh-stfoto:hover img{outline:2px solid var(--taupe);outline-offset:1px}
+.bh-stfoto:hover span{color:var(--espresso)}
+#bh-szoek{max-width:320px}
+#bh-sop{padding:12px 24px}
+#bh-sst{margin-left:10px;font-size:13.5px}
+.leeg-bh{color:var(--mokka);background:var(--wit);border-radius:var(--rond);padding:22px;text-align:center}
+/* Eigen producten (Producten-tab) kaartjes */
+.bh-prod{border:0;border-radius:12px;box-shadow:0 3px 12px rgba(73,56,46,.06)}
+.bh-prod img{border-radius:9px}
+/* Mobiel */
+@media(max-width:700px){
+  #bh-app{--rond:12px}
+  .bh-tabs{width:100%;border-radius:16px}
+  .bh-tabs button{flex:1 1 auto;text-align:center;padding:11px 12px}
+  .bh-balk{gap:10px}
+  .bh-balk .link{margin-left:0}
+  .bh-order summary{grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+  .bh-uitleg{padding:16px 16px}
+  .bh-links .knop{flex:1 1 100%;text-align:center}
+  #bh-szoek{max-width:none}
+  #bh-sop{width:100%}
+}
