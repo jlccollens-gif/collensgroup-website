@@ -536,3 +536,28 @@ article.wrap.verhaal h2{font-size:clamp(30px,3vw,40px);margin:40px 0 14px}
 article.wrap.verhaal ul{margin:0 0 24px;padding-left:22px}article.wrap.verhaal li{margin:0 0 8px}
 article.wrap.verhaal .product .beeld img{height:100%}
 article.wrap.verhaal .product h3{font-size:20px}
+
+/* ===== Beheer: links uitklapbaar zijmenu (6 dec) ===== */
+.bh-hamb{display:none}
+.bh-layout{display:flex;gap:26px;align-items:flex-start;max-width:100%}
+.bh-zij{flex:0 0 214px;position:sticky;top:16px}
+.bh-zij .bh-tabs{flex-direction:column;background:var(--wit);padding:10px;border-radius:16px;box-shadow:0 4px 16px rgba(73,56,46,.07);gap:4px;width:100%}
+.bh-zij .bh-tabs button{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;text-align:left;border-radius:11px;padding:13px 14px;font-size:15px;color:var(--espresso);box-shadow:none;white-space:normal}
+.bh-zij .bh-tabs button:hover{background:var(--zand)}
+.bh-zij .bh-tabs button[aria-selected=true]{background:var(--espresso);color:var(--creme);box-shadow:0 3px 10px rgba(73,56,46,.22)}
+.bh-ico{font-size:17px;width:22px;text-align:center;flex:none}
+.bh-zij-voet{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 12px 0}
+.bh-zij-voet .link{color:var(--mokka);background:none;border:0;border-bottom:1px solid;cursor:pointer;font-family:inherit}
+.bh-zij-voet #bh-pp{color:var(--mokka)}
+.bh-inhoud{flex:1;min-width:0}
+.bh-inhoud #bh-kpi{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+#bh-login,#bh-setup{background:var(--wit);border-radius:16px;box-shadow:0 6px 22px rgba(73,56,46,.08);padding:26px 26px 28px;max-width:420px;margin:10px auto}
+#bh-login h2,#bh-setup h2{margin-top:0}
+@media(max-width:820px){
+  .bh-hamb{display:inline-flex;align-items:center;gap:8px;background:var(--espresso);color:var(--creme);border:0;border-radius:12px;padding:12px 18px;font:inherit;font-size:15px;cursor:pointer;margin-bottom:12px}
+  .bh-layout{flex-direction:column;gap:14px}
+  .bh-zij{position:static;width:100%;flex:none;display:none}
+  #bh-app.menu-open .bh-zij{display:block;animation:bhzij .18s ease}
+  .bh-zij .bh-tabs button{padding:14px 16px;font-size:16px}
+}
+@keyframes bhzij{from{opacity:.4;transform:translateY(-4px)}to{opacity:1;transform:none}}
