@@ -11,7 +11,7 @@ const BRON = "/concept/suismuis";
 const VOORVERTONING = "/live-suismuis";
 const PAGINAS = ["index.html", "shop.html", "over.html", "journal.html", "klantenservice.html", "winkelmand.html", "favorieten.html", "bestelling.html"];
 // losse, uitgebreide journal-artikelen (eigen vindbare pagina's) voor de sitemap
-const JOURNAL = ["journal-warm-minimalisme-woontrends-2027.html", "journal-hygge-knus-huis-winter.html", "journal-kersttafel-dekken.html", "journal-vloerkleed-maat-kiezen.html"];
+const JOURNAL = ["journal-kerstcadeaus-voor-in-huis.html", "journal-warm-minimalisme-woontrends-2027.html", "journal-hygge-knus-huis-winter.html", "journal-kersttafel-dekken.html", "journal-vloerkleed-maat-kiezen.html"];
 
 class Weg { element(e) { e.remove(); } }
 class Titel { text(t) { if (t.text.includes(" (concept)")) t.replace(t.text.replace(" (concept)", "")); } }

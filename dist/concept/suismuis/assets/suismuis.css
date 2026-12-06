@@ -528,3 +528,11 @@ table.bh-st input[type=checkbox]{width:22px;height:22px;accent-color:var(--espre
   #bh-szoek{max-width:none}
   #bh-sop{width:100%}
 }
+/* journalartikelen (article.wrap.verhaal): gewone leeskolom, niet het tweekoloms homepage-blok */
+article.wrap.verhaal{display:block;background:none;padding:48px 24px 72px;margin:0 auto}
+article.wrap.verhaal img{height:auto;min-height:0}
+article.wrap.verhaal p{max-width:none;margin:0 0 20px}
+article.wrap.verhaal h2{font-size:clamp(30px,3vw,40px);margin:40px 0 14px}
+article.wrap.verhaal ul{margin:0 0 24px;padding-left:22px}article.wrap.verhaal li{margin:0 0 8px}
+article.wrap.verhaal .product .beeld img{height:100%}
+article.wrap.verhaal .product h3{font-size:20px}

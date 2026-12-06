@@ -522,6 +522,11 @@ function suisStart() {
     $("#fav-leeg").hidden = !!f.length;
   }
   if (pag === "favorieten") toonFavorieten();
+  /* productkaarten in journalartikelen: <div class="producten" data-kaarten="id1,id2"> wordt gevuld met live naam, prijs en voorraad */
+  $$("[data-kaarten]").forEach(function (el) {
+    var l = el.getAttribute("data-kaarten").split(",").map(function (s) { return vind(s.trim()); }).filter(Boolean);
+    if (l.length) el.innerHTML = l.map(kaart).join("");
+  });
 
   /* bestelbalie voor Kim */
   if (pag === "beheer") {
