@@ -693,6 +693,8 @@ def en_pages(pages):
         f'''<section><div class="wrap"><div class="intro"><h1 style="font-size:clamp(36px,5vw,56px)">Our own apps, games and series</h1>
 <p style="margin-top:14px">What we build for ourselves, we build for you. We test our own way of working first.</p></div>
 {rows}
+<h2 style="margin-top:48px">Client work</h2>
+<p>Example: the web shop of <a href="https://suismuishome.com">Suismuis Home</a>, the home accessories shop of interior stylist Kim Suister, with basket, checkout and product management. The shop is live. Read the story behind it (in Dutch) on <a href="suismuis-home-webshop.html">our case page</a>.</p>
 <h2 style="margin-top:48px">LubbyC screenshots</h2>{gal}
 <h2 style="margin-top:48px">What this means for your project</h2>
 <p>Everything on this page was designed, built and published by us. That is why we know what an app, game or AI solution really costs and where the pitfalls are. You benefit from that experience.</p>
