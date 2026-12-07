@@ -38,7 +38,7 @@ function suisStart() {
   var VOL = {}; P.forEach(function (p) { VOL[p.c] = 1; if (p.s) VOL[p.s] = 1; });
   var GRATIS = 75, VERZEND = 5.95, CADEAU = 3.95;
   var euro = function (x) { return "€ " + x.toFixed(2).replace(".", ","); };
-  var IMG_V = "d2"; var _v = function (s) { return s + (s.indexOf("?") < 0 ? "?v=" + IMG_V : ""); };
+  var IMG_V = "d3"; var _v = function (s) { return s + (s.indexOf("?") < 0 ? "?v=" + IMG_V : ""); };
   /* Kim kan de hoofdfoto van een bestaand winkelproduct vervangen via de bestelbalie (opgeslagen als site.fotos["prod:<origineel>"]) */
   var povr = function (p) { var ov = window.SUIS_SITE && SUIS_SITE.fotos; if (!ov) return ""; var key = (p.u && p.u[0]) ? p.u[0] : (p.img ? "img/" + p.img + ".jpg" : ""); return key && ov["prod:" + key] ? ov["prod:" + key] : ""; };
   var foto = function (p, groot) { var o = povr(p); if (o) return o; if (p.u) return _v(p.u[0]); if (p.f) return _v("img/" + p.img + ".jpg"); return _v("img/" + p.img + (groot ? "" : "-m") + ".jpg"); };
