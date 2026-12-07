@@ -1,0 +1,12 @@
+# 301-omleidingen voor oude/hernoemde URL's → voorkomt 404's in Google Search Console.
+# Cloudflare Pages verwerkt van boven naar beneden; eerste match wint.
+
+# Concept "maison-forme" is hernoemd naar "atelier-ombre" (1-op-1).
+/concept/maison-forme/*        /concept/atelier-ombre/:splat   301
+
+# Verwijderde merk-pagina's binnen atelier-ombre → naar de concept-startpagina.
+/concept/atelier-ombre/merk-*  /concept/atelier-ombre/         301
+
+# Oude site-concepten (v2/v3) zijn weg → naar de homepage.
+/concept/collensgroup-v2/*     /                               301
+/concept/collensgroup-v3/*     /                               301
