@@ -50,8 +50,8 @@ async function liveData() {
   const API = "https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/suismuis";
   const post = (actie) => fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ actie }) }).then((r) => r.json()).catch(() => null);
   const [prod, vr] = await Promise.all([post("producten"), post("voorraad")]);
-  if (!prod && !vr) return LIVE || { ov: {}, uit: new Set() };
-  LIVE = { ov: (prod && prod.site && prod.site.producten) || {}, uit: new Set(((vr && vr.uitverkocht) || []).map(Number)) };
+  if (!prod && !vr) return LIVE || { ov: {}, uit: new Set(), extra: new Set(), ok: false };
+  LIVE = { ov: (prod && prod.site && prod.site.producten) || {}, uit: new Set(((vr && vr.uitverkocht) || []).map(Number)), extra: new Set(((prod && prod.producten) || []).map((x) => x && x.id).filter(Boolean)), ok: !!prod };
   LIVE_T = Date.now();
   return LIVE;
 }
@@ -89,7 +89,10 @@ export async function onRequest(ctx) {
     return new Response(`User-agent: *\nAllow: /\nDisallow: /beheer\nDisallow: /afrekenen\nDisallow: /winkelmand\nDisallow: /bestelling\nDisallow: /account\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
   if (live && rest === "/sitemap.xml") {
     const c = await env.ASSETS.fetch(new Request(new URL(BRON + "/assets/catalogus.json", url)));
-    const ids = c.ok ? Object.keys((await c.json()).producten || {}) : [];
+    const L = await liveData();
+    // Geen door Kim verwijderde producten in de sitemap (die geven 404); wel producten die zij via het beheer toevoegde
+    const ids = (c.ok ? Object.keys((await c.json()).producten || {}) : []).filter((id) => !(L.ov[id] || {}).weg);
+    for (const id of (L.extra || [])) if (!ids.includes(id) && !(L.ov[id] || {}).weg) ids.push(id);
     const S = await seo(env, url);
     const catl = [];
     (S.cats || []).forEach((c) => { catl.push("/shop?cat=" + c[0]); c[2].forEach((x) => catl.push("/shop?cat=" + c[0] + "&sub=" + x[0])); });
@@ -174,6 +177,14 @@ export async function onRequest(ctx) {
     const nr = Number((String(p).match(/^s(\d+)/) || [])[1]);
     opVoorraad = !(nr && L.uit.has(nr));
   }
+  // Onbekend of door Kim verwijderd product: echte 404 + noindex in plaats van een lege pagina met status 200 (Search Console: soft 404 / dubbele canonical).
+  // Producten die Kim via het beheer toevoegde staan niet in seo.json maar wel in de live lijst; die blijven 200. Bij een storing van de live data: niets veranderen.
+  let gone = false;
+  if (live && pad === "/product.html" && p) {
+    const L = await liveData();
+    if ((L.ov[p] || {}).weg) gone = true;
+    else if (!prod && L.ok && !L.extra.has(p)) gone = true;
+  }
   let cat = pad === "/shop.html" && S ? (S.cats || []).find((c) => c[0] === url.searchParams.get("cat")) : null;
   const sub = cat ? cat[2].find((x) => x[0] === url.searchParams.get("sub")) : null;
   let zoek = "";
@@ -225,5 +236,12 @@ export async function onRequest(ctx) {
     const site = { "@context": "https://schema.org", "@type": "WebSite", name: "Suismuis Home", url: abs("") };
     rw = rw.on("head", new Kop('<script type="application/ld+json">' + JSON.stringify([org, site]) + "</script>"));
   }
-  return rw.transform(uit);
+  const klaar = rw.transform(uit);
+  if (gone) {
+    const h404 = new Headers(klaar.headers);
+    h404.set("x-robots-tag", "noindex");
+    h404.set("cache-control", "public, max-age=300");
+    return new Response(klaar.body, { status: 404, statusText: "Not Found", headers: h404 });
+  }
+  return klaar;
 }
