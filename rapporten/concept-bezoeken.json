@@ -1,6 +1,6 @@
 {
  "fout": null,
- "gemaakt": "2026-12-06T14:21:30Z",
+ "gemaakt": "2026-12-07T16:55:32Z",
  "per_concept": {
   "suismuis": {
    "apparaten": {
@@ -8,9 +8,9 @@
    },
    "bezoeken": 6,
    "dagen": {
-    "2026-11-30": 1,
     "2026-12-02": 36,
-    "2026-12-03": 15
+    "2026-12-03": 15,
+    "2026-12-07": 1
    },
    "landen": {
     "TH": 51,
@@ -28,15 +28,29 @@
    },
    "bezoeken": 1,
    "dagen": {
-    "2026-11-30": 1
+    "2026-12-07": 1
    },
    "landen": {
     "US": 1
    },
    "verwijzers": {},
    "weergaven": 1
+  },
+  "v3-reginas-cleaning": {
+   "apparaten": {
+    "desktop": 1
+   },
+   "bezoeken": 1,
+   "dagen": {
+    "2026-12-07": 1
+   },
+   "landen": {
+    "AU": 1
+   },
+   "verwijzers": {},
+   "weergaven": 1
   }
  },
- "tot": "2026-12-06T14:21:30Z",
- "van": "2026-11-29T14:21:30Z"
+ "tot": "2026-12-07T16:55:32Z",
+ "van": "2026-11-30T16:55:32Z"
 }

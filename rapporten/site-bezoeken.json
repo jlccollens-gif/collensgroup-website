@@ -1,47 +1,47 @@
 {
- "gemaakt": "2026-12-06T14:21:31Z",
- "van": "2026-11-08T14:21:31Z",
- "tot": "2026-12-06T14:21:31Z",
+ "gemaakt": "2026-12-07T16:55:38Z",
+ "van": "2026-11-09T16:55:38Z",
+ "tot": "2026-12-07T16:55:38Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 104,
+ "rijen": 105,
  "per_soort": {
   "site": {
-   "weergaven": 840,
-   "bezoeken": 500
+   "weergaven": 930,
+   "bezoeken": 580
   },
   "concept": {
-   "weergaven": 610,
-   "bezoeken": 200
+   "weergaven": 730,
+   "bezoeken": 230
   },
   "tester": {
-   "weergaven": 20,
-   "bezoeken": 20
+   "weergaven": 30,
+   "bezoeken": 30
   }
  },
  "per_dag": {
   "2026-11-14": {
-   "weergaven": 110,
-   "bezoeken": 60,
+   "weergaven": 130,
+   "bezoeken": 90,
    "zoekmachine": 0
   },
   "2026-11-15": {
    "weergaven": 30,
    "bezoeken": 30,
-   "zoekmachine": 0
+   "zoekmachine": 10
   },
   "2026-11-16": {
-   "weergaven": 50,
-   "bezoeken": 20,
-   "zoekmachine": 0
+   "weergaven": 90,
+   "bezoeken": 50,
+   "zoekmachine": 10
   },
   "2026-11-17": {
-   "weergaven": 30,
+   "weergaven": 10,
    "bezoeken": 10,
    "zoekmachine": 0
   },
   "2026-11-18": {
-   "weergaven": 50,
+   "weergaven": 30,
    "bezoeken": 10,
    "zoekmachine": 0
   },
@@ -51,24 +51,29 @@
    "zoekmachine": 0
   },
   "2026-11-20": {
-   "weergaven": 40,
+   "weergaven": 20,
+   "bezoeken": 0,
+   "zoekmachine": 0
+  },
+  "2026-11-21": {
+   "weergaven": 10,
    "bezoeken": 0,
    "zoekmachine": 0
   },
   "2026-11-22": {
-   "weergaven": 80,
-   "bezoeken": 40,
+   "weergaven": 110,
+   "bezoeken": 80,
    "zoekmachine": 0
   },
   "2026-11-23": {
-   "weergaven": 10,
-   "bezoeken": 10,
+   "weergaven": 40,
+   "bezoeken": 20,
    "zoekmachine": 0
   },
   "2026-11-24": {
-   "weergaven": 10,
-   "bezoeken": 10,
-   "zoekmachine": 10
+   "weergaven": 40,
+   "bezoeken": 0,
+   "zoekmachine": 0
   },
   "2026-11-26": {
    "weergaven": 20,
@@ -76,19 +81,19 @@
    "zoekmachine": 0
   },
   "2026-11-29": {
+   "weergaven": 40,
+   "bezoeken": 30,
+   "zoekmachine": 0
+  },
+  "2026-11-30": {
    "weergaven": 100,
    "bezoeken": 90,
    "zoekmachine": 0
   },
-  "2026-11-30": {
-   "weergaven": 60,
-   "bezoeken": 50,
-   "zoekmachine": 0
-  },
   "2026-12-01": {
-   "weergaven": 20,
-   "bezoeken": 0,
-   "zoekmachine": 0
+   "weergaven": 50,
+   "bezoeken": 20,
+   "zoekmachine": 10
   },
   "2026-12-02": {
    "weergaven": 30,
@@ -96,74 +101,89 @@
    "zoekmachine": 0
   },
   "2026-12-03": {
-   "weergaven": 50,
+   "weergaven": 30,
    "bezoeken": 20,
-   "zoekmachine": 0
+   "zoekmachine": 10
   },
   "2026-12-04": {
-   "weergaven": 10,
-   "bezoeken": 0,
+   "weergaven": 30,
+   "bezoeken": 20,
    "zoekmachine": 0
   },
   "2026-12-05": {
    "weergaven": 20,
-   "bezoeken": 20,
+   "bezoeken": 10,
    "zoekmachine": 0
   },
   "2026-12-06": {
-   "weergaven": 110,
-   "bezoeken": 90,
+   "weergaven": 80,
+   "bezoeken": 50,
+   "zoekmachine": 0
+  },
+  "2026-12-07": {
+   "weergaven": 10,
+   "bezoeken": 10,
    "zoekmachine": 0
   }
  },
  "paginas": {
-  "/": 380,
-  "/website-laten-maken": 50,
+  "/": 430,
+  "/artikelen": 60,
   "/over-ons": 50,
-  "/artikelen": 40,
-  "/boeken": 40,
-  "/app-laten-maken-kosten": 40,
-  "/prijzen": 40,
-  "/en": 30,
-  "/privacy": 30,
-  "/ai-automatisering": 20,
-  "/en-app-development": 10,
-  "/apps": 10,
-  "/game-laten-maken": 10,
-  "/en-website-roofing-company": 10,
-  "/app-koffer-vol": 10,
-  "/app-eiland-express": 10,
-  "/kostencalculator": 10,
+  "/website-laten-maken": 40,
+  "/boek-claude-voor-beginners": 30,
+  "/ai-automatisering": 30,
+  "/boeken": 30,
+  "/app-laten-maken-kosten": 20,
+  "/app-koffer-vol": 20,
+  "/apps": 20,
+  "/app-lubbyc": 20,
+  "/live-suismuis/klantenservice.html": 20,
+  "/app-eiland-express": 20,
+  "/mvp-app-laten-maken": 10,
+  "/chatbot-laten-maken": 10,
+  "/zelf-website-bouwen-of-laten-maken": 10,
+  "/live-suismuis/afrekenen.html": 10,
+  "/live-suismuis/beheer.html": 10,
+  "/prijzen": 10,
+  "/webshop-laten-maken": 10,
   "/actievoorwaarden": 10,
   "/app-manu-en-khanun": 10,
-  "/dropshipping-webshop-laten-maken": 10,
-  "/en-game-development": 10,
-  "/website-laten-maken-horeca": 10
+  "/game-laten-maken": 10,
+  "/en-projects": 10,
+  "/en-ai-automation": 10,
+  "/fr": 10,
+  "/website-laten-maken-coach-zzp": 10
  },
  "landen": {
-  "US": 340,
-  "TH": 80,
-  "CA": 20,
-  "CN": 20,
-  "NL": 20,
-  "SE": 20,
-  "SG": 0
+  "TH": 210,
+  "US": 210,
+  "NL": 90,
+  "IE": 20,
+  "CA": 10,
+  "SE": 10,
+  "PL": 10,
+  "MY": 10,
+  "SG": 10
  },
  "apparaten": {
-  "desktop": 260,
-  "mobile": 230,
-  "tablet": 10
+  "mobile": 360,
+  "desktop": 220
  },
  "bronnen": {
-  "direct/intern": 360,
-  "andere site": 130,
-  "zoekmachine": 10
+  "direct/intern": 430,
+  "andere site": 110,
+  "zoekmachine": 40
  },
  "zoekmachines": {
-  "www.google.com": 10
+  "www.google.com": 30,
+  "mokka.corp.google.com": 10
  },
  "verwijzers": {
-  "m.facebook.com": 90,
-  "www.facebook.com": 40
+  "m.facebook.com": 40,
+  "l.instagram.com": 30,
+  "www.facebook.com": 20,
+  "instagram.com": 10,
+  "www.linkedin.com": 10
  }
 }
