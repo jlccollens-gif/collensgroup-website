@@ -192,8 +192,14 @@ export async function onRequest(ctx) {
   if (prod) {
     const titel = prod.n + " – " + eur(prod.p) + " | Suismuis Home";
     const oms = kort(prod.t + " " + prod.m, 155);
+    // Verzending en retour volgens de winkelvoorwaarden: € 5,95, gratis vanaf € 75 (NL en BE), levertijd 8–15 werkdagen, 14 dagen bedenktijd, retour per post
+    const lt = String(prod.lt || "").match(/(\d+)\D+(\d+)/), ltMin = lt ? Number(lt[1]) : 8, ltMax = lt ? Number(lt[2]) : 15;
+    const kosten = prod.p >= Number((S && S.gratis) || 75) ? 0 : Number((S && S.verzend) || 5.95);
+    const verzendLd = ["NL", "BE"].map((land) => ({ "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: kosten.toFixed(2), currency: "EUR" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: land },
+      deliveryTime: { "@type": "ShippingDeliveryTime", businessDays: { "@type": "OpeningHoursSpecification", dayOfWeek: ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"] }, handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: ltMin, maxValue: ltMax, unitCode: "DAY" } } }));
+    const retourLd = { "@type": "MerchantReturnPolicy", applicableCountry: ["NL", "BE"], returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 14, returnMethod: "https://schema.org/ReturnByMail" };
     const ld = [{ "@context": "https://schema.org", "@type": "Product", name: prod.n, image: [abs(prod.img)], description: kort(prod.t + " " + prod.m, 500), brand: { "@type": "Brand", name: "Suismuis Home" }, category: prod.cn + (prod.sn ? " > " + prod.sn : ""),
-      offers: { "@type": "Offer", url: canon, priceCurrency: "EUR", price: prod.p.toFixed(2), availability: opVoorraad ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Suismuis Home" } } },
+      offers: { "@type": "Offer", url: canon, priceCurrency: "EUR", price: prod.p.toFixed(2), availability: opVoorraad ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Suismuis Home" }, shippingDetails: verzendLd, hasMerchantReturnPolicy: retourLd } },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("") }, { "@type": "ListItem", position: 2, name: prod.cn, item: abs("shop?cat=" + prod.c) }].concat(prod.sn ? [{ "@type": "ListItem", position: 3, name: prod.sn, item: abs("shop?cat=" + prod.c + "&sub=" + prod.s) }] : []) }];
     rw = rw.on("title", new Zet(titel)).on('meta[name="description"]', new Attr("content", oms)).on('meta[property="og:title"]', new Attr("content", titel))
       .on('meta[property="og:description"]', new Attr("content", oms)).on('meta[property="og:image"]', new Attr("content", abs(prod.img)))
