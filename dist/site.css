@@ -763,3 +763,10 @@ section.art-groep{padding:0;background:none}
 .top .menu{margin-left:18px}
 @media (min-width:1001px) and (max-width:1180px){.top .menu a[href^="app-laten-maken"]{display:none}}
 @media (max-width:820px){.krantlink{display:none}}
+.privacy-blok{margin:40px 0 10px;border:1px solid var(--lijn,#DCE3EE);border-radius:16px;background:#fff;padding:0 22px}
+.privacy-blok>summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:17px;list-style:none}
+.privacy-blok>summary::-webkit-details-marker{display:none}
+.privacy-blok>summary::after{content:"+";float:right;font-weight:400;font-size:22px;line-height:1}
+.privacy-blok[open]>summary::after{content:"–"}
+.privacy-blok[open]{padding-bottom:12px}
+.privacy-blok h3{font-size:16px;margin:16px 0 4px}
