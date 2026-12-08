@@ -893,10 +893,11 @@ def webp_varianten(dist):
 
 
 def beacon_inbouwen(dist):
-    """Zet op elke HTML-pagina een 1x1 bezoekteller-pixel. site=collensgroup, of suismuis
-    onder /concept/suismuis. Geen persoonsgegevens; faalt stil."""
+    """Zet op elke HTML-pagina een 1x1 bezoekteller-pixel. site=suismuis (domein suismuishome.com of
+    /concept/suismuis), concept (/concept/...), collensgroup (collensgroup.com); andere hosts (tests,
+    previews) tellen niet mee. Geen persoonsgegevens; faalt stil."""
     import glob
-    snip = ("<script>try{var s=location.pathname.indexOf('/concept/suismuis')===0?'suismuis':'collensgroup';"
+    snip = ("<script>try{var h=location.hostname,q=location.pathname,s=(h.indexOf('suismuis')>=0||q.indexOf('/concept/suismuis')===0)?'suismuis':(q.indexOf('/concept/')===0?'concept':(/(^|\.)collensgroup\.com$/.test(h)?'collensgroup':''));if(s)"
             "new Image().src='https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/hit?site='+s"
             "+'&p='+encodeURIComponent(location.pathname);}catch(e){}</script>")
     for pad in glob.glob(os.path.join(dist, "**", "*.html"), recursive=True):
