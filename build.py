@@ -48,14 +48,14 @@ LUBBYC_PRIVACY = '''<p>Laatst bijgewerkt: 14-11-2026. Contact: <a href="mailto:i
 # Eigen apps, games en projecten. Alleen items met publiceer=True komen op de site.
 APPS = [
     {
-        "slug": "lubbyc", "naam": "LubbyC", "soort": "App", "kleur": "#0E4433", "letter": "L", "icoon": "img/lubbyc-icon.png", "publiceer": True, "tester": "com.lubbyc.app", "test_vrij": True,
-        "kort": "Reisgids met dagplannen, kaart en hidden gems voor 24 landen, en reizigers in de buurt om samen iets mee te doen.",
-        "titel": "LubbyC: reisgids met dagplannen en reizigers in de buurt",
-        "kop": "Alleen op reis, maar niet alleen eten vanavond.",
-        "intro": "LubbyC is een reisgids en een reismaatje in één. Plan je dag met de kaart, bezienswaardigheden en hidden gems, lees praktische reistips voor 24 landen, en zie wat reizigers in de buurt van plan zijn om aan te sluiten of zelf een plan te maken.",
-        "kenmerken": ["Reistips en reisgidsen voor 24 landen", "Plannen in de buurt op de kaart: eten, strand, dagtrips, tempels", "In een paar tikken zelf een plan maken", "Groepschat zodra je bent geaccepteerd", "Reisgids, weer en plekken in de buurt", "Noodhulp met één tik", "In 13 talen"],
+        "slug": "lubbyc", "naam": "LubbyC", "soort": "App", "kleur": "#0E4433", "letter": "L", "icoon": "img/lubbyc-icon.png", "publiceer": True,
+        "kort": "Reiswebsite en reisapp voor 24 landen: 206 reisartikelen, 3.266 plekken met hidden gems, dagplannen en reizigers in de buurt.",
+        "titel": "LubbyC: reisgids voor 24 landen, met reizigers in de buurt",
+        "kop": "Een complete reisgids, gebouwd door ons.",
+        "intro": "LubbyC is een volledig werkende reiswebsite die ook als app op je telefoon draait. Je kiest waar je heen gaat en krijgt meteen de gids van dat land: bezienswaardigheden, hidden gems, praktische reistips en wat je kunt doen met andere reizigers in de buurt. Gratis te gebruiken, met Premium voor de extra adressen en gidsen.",
+        "kenmerken": ["206 reisartikelen in 24 landen, over geld, vervoer, inreizen, cultuur en veiligheid", "3.266 plekken in 137 regio's, waarvan 591 hidden gems, met foto's, praktische info en route", "103 reisgidsen als PDF, per plaats, offline op je telefoon", "Reizigers in de buurt: plannen op de kaart, aansluiten en groepschat", "Reiswinkel, visum- en inreisinformatie per land, gratis reisspellen", "Accounts, Premium en online betalen", "In 14 talen"],
         "beelden": [("img/lubbyc-kaart.jpg", "Kaart met plannen in de buurt"), ("img/lubbyc-evenementen.jpg", "Feesten en evenementen"), ("img/lubbyc-ontdekken.jpg", "Ontdekken"), ("img/lubbyc-noodhulp.jpg", "Noodhulp")],
-        "status": "Nu te gebruiken in je browser",
+        "status": "Live op lubbyc.collensgroup.com",
         "categorie": "TravelApplication", "schema": "MobileApplication",
         "appstore": "", "playstore": "",
         "website": "https://lubbyc.collensgroup.com", "speel": "https://lubbyc.collensgroup.com/games",
@@ -223,7 +223,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     elif lang == "en":
         head.append('</head><body><a class="skip" href="#inhoud">Skip to content</a>')
         header = f'''<header class="top"><div class="wrap">
-<div class="links"><details class="snel"><summary aria-label="Quick menu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Quick menu"><a href="en.html">Home</a><a href="en.html#services">Services</a><a href="en-pricing.html">Pricing</a><a href="en-website-design.html">Website design</a><a href="en-web-shop.html">Web shop</a><a href="en-app-development.html">App development</a><a href="en-game-development.html">Game development</a><a href="en-ai-automation.html">AI automation</a><a href="en-ai-chatbot.html">AI chatbot</a><a href="en-projects.html">Our work</a><a href="en-about.html">About us</a><a href="tester/index.html">Become a tester</a><a href="tester/qr.html">Tester QR</a></nav></details><a class="merk" href="en.html" aria-label="{CONFIG["naam"]}, home">{LOGO}{CONFIG["naam"]}</a></div>
+<div class="links"><details class="snel"><summary aria-label="Quick menu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Quick menu"><a href="en.html">Home</a><a href="en.html#services">Services</a><a href="en-pricing.html">Pricing</a><a href="en-website-design.html">Website design</a><a href="en-web-shop.html">Web shop</a><a href="en-app-development.html">App development</a><a href="en-game-development.html">Game development</a><a href="en-ai-automation.html">AI automation</a><a href="en-ai-chatbot.html">AI chatbot</a><a href="en-projects.html">Our work</a><a href="en-about.html">About us</a></nav></details><a class="merk" href="en.html" aria-label="{CONFIG["naam"]}, home">{LOGO}{CONFIG["naam"]}</a></div>
 <nav class="menu" aria-label="Main menu"><a href="en.html#services">Services</a><a href="en.html#pricing">Pricing</a><a href="en-projects.html">Our work</a>{taal_menu}<a class="knop" href="en.html#contact"><span class="lang">Get a quote</span><span class="kort">Quote</span></a></nav>
 </div></header>'''
     else:
@@ -541,7 +541,7 @@ def diensten_blok():
 
 APP_BETEKENIS = {
     "App": ("Wat dit voor jouw app betekent",
-        "<p>LubbyC is geen demo maar een echte app met accounts, kaart, chat en meerdere talen. Dezelfde bouwstenen gebruiken we voor klanten, dus je betaalt niet voor uitzoekwerk dat al gedaan is.</p>"
+        "<p>LubbyC is geen demo: het is een live product met accounts, betalingen, een database met duizenden plekken, een kaart, chat en 14 talen. Eén codebase draait als website en als Android-app, en is klaar voor de iPhone. Dezelfde bouwstenen gebruiken we voor klanten, dus je betaalt niet voor uitzoekwerk dat al gedaan is.</p>"
         "<ul class='kenmerken'><li>Eén app voor iPhone én Android, dus niet dubbel betalen.</li><li>Vaste prijs vooraf: een basis-app vanaf €4.950, een standaard-app met accounts en database vanaf €8.950. Er komt geen btw bij.</li><li>Elke week een testversie op je telefoon, zodat je ziet wat je krijgt.</li><li>Eerst een gratis concept binnen 48 uur, voordat je iets beslist.</li></ul>"
         "<p>Meer over kosten en doorlooptijd lees je in <a href='app-laten-maken-kosten.html'>wat een app kost</a> en bij <a href='mvp-app-laten-maken.html'>een MVP laten maken</a>. Twijfel je tussen een app en een website? Kijk dan bij <a href='app-of-website.html'>app of website</a>.</p>"),
     "Game": ("Wat dit voor jouw game betekent",
@@ -1247,12 +1247,13 @@ def build():
     for a in APPS:
         if not a.get("publiceer"): continue
         winkels = ""
-        if a.get("website"): winkels += f'<a class="knop geel" href="{a["website"]}" target="_blank" rel="noopener">Open {e(a["naam"])} in je browser →</a> '
+        if a.get("website"): winkels += f'<a class="knop geel" href="{a["website"]}" target="_blank" rel="noopener">Open {e(a["naam"])} in je browser</a> '
         if a.get("speel"): winkels += f'<a class="knop" href="{a["speel"]}" target="_blank" rel="noopener">▶ Speel de gratis spelletjes</a> '
         if a["appstore"]: winkels += f'<a class="knop" href="{a["appstore"]}">Download in de App Store</a> '
         if a["playstore"]: winkels += f'<a class="knop" href="{a["playstore"]}">Download in Google Play</a>'
         if a.get("social"): winkels += "".join(f'<a class="knop knop-licht" href="{u}" target="_blank" rel="noopener">Volg op {e(n)}</a> ' for n, u in a["social"])
-        privacy = f'<h2 id="privacy" style="margin-top:40px">Privacybeleid {e(a["naam"])}</h2>{a["privacy"]}' if a["privacy"] else ""
+        privacy = (f'<details class="privacy-blok" id="privacy"><summary>Privacybeleid {e(a["naam"])}</summary>{a["privacy"]}</details>'
+                   '<script>if(location.hash==="#privacy"){var d=document.getElementById("privacy");if(d)d.open=true;}</script>') if a["privacy"] else ""
         app_ld = {"@type": a["schema"], "name": a["naam"], "inLanguage": "nl", "author": {"@id": "#org"}, "description": a["kort"]}
         if a["schema"] in ("MobileApplication", "VideoGame"):
             app_ld.update({"applicationCategory": a["categorie"], "operatingSystem": "Android"})
