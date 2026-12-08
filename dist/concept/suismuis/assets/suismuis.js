@@ -799,6 +799,17 @@ var SuisCMS = (function () {
   }
   return { pas: pas, producten: producten, lijst: verzamel, veilig: veilig, pagina: pagina };
 })();
+/* Grid verzoenen met Kim's websitebeheer (CMS): verberg verwijderde producten en corrigeer prijzen in de al getekende winkel, ook als de CMS-data pas na het tekenen binnenkomt. Raakt geen listeners aan (die blijven 1x gebonden via suisStart). */
+function suisReconcile(site) {
+  site = site || window.SUIS_SITE; if (!site || !site.producten) return;
+  var ov = site.producten, eur = function (x) { return "\u20ac " + Number(x).toFixed(2).replace(".", ","); };
+  [].forEach.call(document.querySelectorAll("article.product"), function (art) {
+    var a = art.querySelector('a[href^="product?p="]'); if (!a) return;
+    var id = a.getAttribute("href").slice(10), o = ov[id]; if (!o) return;
+    if (o.weg) { art.remove(); return; }
+    if (o.p > 0) { var pr = art.querySelector(".prijs"); if (pr) pr.textContent = eur(o.p); }
+  });
+}
 /* eigen producten van Kim (toegevoegd via de bestelbalie) eerst ophalen, dan de winkel tonen */
 (function () {
   var klaar = false, site = null, voeg = function (lijst) {
@@ -810,6 +821,7 @@ var SuisCMS = (function () {
     if (klaar) return; klaar = true;
     try { SuisCMS.producten(site); SuisCMS.pas(site); window.SUIS_SITE = site; } catch (e) {}
     suisStart();
+    try { suisReconcile(window.SUIS_SITE); } catch (e) {}
     var bw = /[?&]bewerk=1/.test(location.search), ses = ""; try { ses = JSON.parse(localStorage.getItem("suismuis-beheer-sessie") || '""'); } catch (e) {}
     if (ses && SuisCMS.pagina !== "beheer") { var s = document.createElement("script"); s.src = "assets/suiscms.js?v=0312"; s.defer = true; s.setAttribute("data-bewerk", bw ? "1" : ""); document.head.appendChild(s); }
   };
@@ -820,6 +832,6 @@ var SuisCMS = (function () {
   setTimeout(start, 2500);
   fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"actie":"producten"}' })
     .then(function (r) { return r.json(); })
-    .then(function (j) { var l = j.producten || []; try { sessionStorage.setItem("suis-eigen2", JSON.stringify({ t: Date.now(), p: l, s: j.site || null })); } catch (e) {} if (!klaar) { site = j.site || null; voeg(l); } start(); })
+    .then(function (j) { var l = j.producten || []; try { sessionStorage.setItem("suis-eigen2", JSON.stringify({ t: Date.now(), p: l, s: j.site || null })); } catch (e) {} if (!klaar) { site = j.site || null; voeg(l); start(); } else if (j.site) { try { window.SUIS_SITE = j.site; SuisCMS.pas(j.site); suisReconcile(j.site); } catch (e) {} } })
     .catch(start);
 })();
