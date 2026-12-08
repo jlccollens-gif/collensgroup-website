@@ -16,6 +16,9 @@ def maak(map_assets):
         cat[p["id"]] = {"n": p["n"], "p": round(float(p["p"]), 2), "nr": p.get("nr"),
                         "maten": [m + " cm" for m in p.get("maten", [])],
                         "var": [v["n"] for v in p.get("var", [])], "lt": p.get("lt", "")}
+        # per-maat prijzen (klant rekent direct af per maat); server leest matenp[mi]
+        if isinstance(p.get("matenp"), list):
+            cat[p["id"]]["matenp"] = [None if v is None else round(float(v), 2) for v in p["matenp"]]
     uit = {"versie": 1, "gratis": float(k.group(1)), "verzend": float(k.group(2)), "cadeau": float(k.group(3)), "producten": cat}
     with open(os.path.join(map_assets, "catalogus.json"), "w", encoding="utf-8") as f:
         json.dump(uit, f, ensure_ascii=False, separators=(",", ":"))

@@ -84,17 +84,18 @@ function suisStart() {
   if (typeof MutationObserver !== "undefined") { var mt = 0; new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(markeerUit, 50); }).observe(document.documentElement, { childList: true, subtree: true }); }
   api({ actie: "voorraad" }).then(function (j) { if (j && Array.isArray(j.uitverkocht)) { UIT = j.uitverkocht.map(Number); bewaar("uit", UIT); } markeerUit(); });
 
-  function voegToe(id, aantal, uitvoering) {
+  function voegToe(id, aantal, uitvoering, mi) {
     if (isUit(id)) { toast("Dit product is tijdelijk uitverkocht.", ""); return; }
+    mi = mi || 0;
     var m = mand(), r = null;
-    for (var i = 0; i < m.length; i++) if (m[i].id === id && (m[i].u || "") === (uitvoering || "")) r = m[i];
-    if (r) r.a = Math.min(r.a + aantal, 20); else m.push({ id: id, a: aantal, u: uitvoering || "" });
+    for (var i = 0; i < m.length; i++) if (m[i].id === id && (m[i].u || "") === (uitvoering || "") && (m[i].mi || 0) === mi) r = m[i];
+    if (r) r.a = Math.min(r.a + aantal, 20); else m.push({ id: id, a: aantal, u: uitvoering || "", mi: mi });
     zetMand(m);
     var p = vind(id);
-    if (p) suisEvent("add_to_cart", { currency: "EUR", value: +p.p * aantal, items: [{ item_id: id, item_name: p.n, price: +p.p, quantity: aantal }] });
+    if (p) { var pr = matenPrijs(p, mi); suisEvent("add_to_cart", { currency: "EUR", value: +pr * aantal, items: [{ item_id: id, item_name: p.n, price: +pr, quantity: aantal }] }); }
     toast(esc(p.n) + " is toegevoegd aan je winkelmand", '<a href="winkelmand">Bekijk winkelmand</a>');
   }
-  function subtotaal() { return mand().reduce(function (s, r) { var p = vind(r.id); return s + (p ? p.p * r.a : 0); }, 0); }
+  function subtotaal() { return mand().reduce(function (s, r) { var p = vind(r.id); return s + (p ? matenPrijs(p, r.mi || 0) * r.a : 0); }, 0); }
   function matenPrijs(p, mi) { return (p.matenp && p.matenp[mi] != null) ? p.matenp[mi] : p.p; }
 
   /* favorieten */
@@ -279,14 +280,14 @@ function suisStart() {
       var v = e.target.closest("[data-var]");
       if (v) { var vv = p.var[+v.getAttribute("data-var")]; if (vv.b) $("#hoofdbeeld").src = vv.b; $("#var-naam").textContent = vv.n; $$("[data-var]").forEach(function (x) { x.setAttribute("aria-pressed", x === v); }); }
       var mt = e.target.closest("[data-maat]");
-      if (mt) { var mmi = +mt.getAttribute("data-maat"); p.__mi = mmi; var mn = $("#maat-naam"); if (mn) mn.textContent = p.maten[mmi]; $$("[data-maat]").forEach(function (x) { x.setAttribute("aria-pressed", x === mt); }); var pp = $("#pdp-prijs"); if (pp) pp.textContent = euro(matenPrijs(p, mmi)); var kb = $("#koop-p"); if (kb) kb.textContent = mmi > 0 ? "Bestel deze maat (op aanvraag)" : "In winkelmand"; }
+      if (mt) { var mmi = +mt.getAttribute("data-maat"); p.__mi = mmi; var mn = $("#maat-naam"); if (mn) mn.textContent = p.maten[mmi]; $$("[data-maat]").forEach(function (x) { x.setAttribute("aria-pressed", x === mt); }); var pp = $("#pdp-prijs"); if (pp) pp.textContent = euro(matenPrijs(p, mmi)); var kb = $("#koop-p"); if (kb) kb.textContent = (mmi > 0 && !(p.matenp && p.matenp[mmi] != null)) ? "Bestel deze maat (op aanvraag)" : "In winkelmand"; }
       var s = e.target.closest("[data-stap]");
       if (s) { var i = $("#aantal-p"); i.value = Math.max(1, Math.min(20, (+i.value || 1) + (+s.getAttribute("data-stap")))); }
       if (e.target.closest("#koop-p")) {
         var vn = $("#var-naam");
         var kmi = p.__mi || 0;
-        if (p.maten && p.maten.length > 1 && kmi > 0) { vraagMaat(p, p.maten[kmi]); return; }
-        voegToe(p.id, Math.max(1, Math.min(20, +$("#aantal-p").value || 1)), p.var && p.var.length > 1 && vn ? vn.textContent : "");
+        if (p.maten && p.maten.length > 1 && kmi > 0 && !(p.matenp && p.matenp[kmi] != null)) { vraagMaat(p, p.maten[kmi]); return; }
+        voegToe(p.id, Math.max(1, Math.min(20, +$("#aantal-p").value || 1)), p.var && p.var.length > 1 && vn ? vn.textContent : "", kmi);
       }
     });
   }
@@ -300,9 +301,9 @@ function suisStart() {
     doel.innerHTML = m.map(function (r) {
       var p = vind(r.id); if (!p) return "";
       return '<div class="regel"><a href="product?p=' + p.id + '"><img src="' + foto(p) + '" alt="' + esc(p.n) + '"></a>' +
-        '<div><a href="product?p=' + p.id + '"><h3>' + esc(p.n) + '</h3></a><div style="font-size:14px;color:var(--mokka)">' + euro(p.p) + (p.maten && p.maten.length ? ' · ' + esc(p.maten[0]) + ' cm' : '') + (r.u ? ' · uitvoering ' + esc(r.u) : '') + '</div>' +
-        '<div class="stapper"><button type="button" data-mstap="-1" data-id="' + p.id + '" aria-label="Minder">−</button><input value="' + r.a + '" readonly aria-label="Aantal"><button type="button" data-mstap="1" data-id="' + p.id + '" aria-label="Meer">+</button></div>' +
-        '<button class="weg" type="button" data-weg="' + p.id + '">Verwijderen</button></div><div class="rprijs">' + euro(p.p * r.a) + "</div></div>";
+        '<div><a href="product?p=' + p.id + '"><h3>' + esc(p.n) + '</h3></a><div style="font-size:14px;color:var(--mokka)">' + euro(matenPrijs(p, r.mi || 0)) + (p.maten && p.maten.length ? ' · ' + esc(p.maten[r.mi || 0]) + ' cm' : '') + (r.u ? ' · uitvoering ' + esc(r.u) : '') + '</div>' +
+        '<div class="stapper"><button type="button" data-mstap="-1" data-id="' + p.id + '" data-mi="' + (r.mi || 0) + '" aria-label="Minder">−</button><input value="' + r.a + '" readonly aria-label="Aantal"><button type="button" data-mstap="1" data-id="' + p.id + '" data-mi="' + (r.mi || 0) + '" aria-label="Meer">+</button></div>' +
+        '<button class="weg" type="button" data-weg="' + p.id + '" data-wegmi="' + (r.mi || 0) + '">Verwijderen</button></div><div class="rprijs">' + euro(matenPrijs(p, r.mi || 0) * r.a) + "</div></div>";
     }).join("");
     var sub = subtotaal(), cadeau = $("#cadeau") && $("#cadeau").checked ? CADEAU : 0;
     var verz = sub >= GRATIS ? 0 : VERZEND;
@@ -319,8 +320,8 @@ function suisStart() {
     $("#cadeau").checked = lees("cadeau", false);
     $("#mand").addEventListener("click", function (e) {
       var s = e.target.closest("[data-mstap]"), w = e.target.closest("[data-weg]"), m = mand();
-      if (s) { m.forEach(function (r) { if (r.id === s.getAttribute("data-id")) r.a = Math.max(1, Math.min(20, r.a + (+s.getAttribute("data-mstap")))); }); zetMand(m); toonMand(); }
-      if (w) { zetMand(m.filter(function (r) { return r.id !== w.getAttribute("data-weg"); })); toonMand(); }
+      if (s) { var smi = +s.getAttribute("data-mi") || 0; m.forEach(function (r) { if (r.id === s.getAttribute("data-id") && (r.mi || 0) === smi) r.a = Math.max(1, Math.min(20, r.a + (+s.getAttribute("data-mstap")))); }); zetMand(m); toonMand(); }
+      if (w) { var wmi = +w.getAttribute("data-wegmi") || 0; zetMand(m.filter(function (r) { return !(r.id === w.getAttribute("data-weg") && (r.mi || 0) === wmi); })); toonMand(); }
     });
     $("#cadeau").addEventListener("change", toonMand);
     toonMand();
@@ -365,7 +366,7 @@ function suisStart() {
           '<div class="rij totaal"><span>Totaal</span><span>' + euro(o.totaal) + "</span></div>";
       };
       var sub2 = subtotaal(), vz2 = sub2 >= GRATIS ? 0 : VERZEND;
-      $("#overzicht").innerHTML = regelsHtml({ regels: m2.map(function (r) { var p = vind(r.id); return { naam: p.n, aantal: r.a, prijs: p.p, maat: p.maten && p.maten.length ? p.maten[0] + " cm" : "", uitvoering: r.u }; }), verzending: vz2, cadeau: cad2 ? CADEAU : 0, totaal: sub2 + vz2 + (cad2 ? CADEAU : 0) });
+      $("#overzicht").innerHTML = regelsHtml({ regels: m2.map(function (r) { var p = vind(r.id); return { naam: p.n, aantal: r.a, prijs: matenPrijs(p, r.mi || 0), maat: p.maten && p.maten.length ? p.maten[r.mi || 0] + " cm" : "", uitvoering: r.u }; }), verzending: vz2, cadeau: cad2 ? CADEAU : 0, totaal: sub2 + vz2 + (cad2 ? CADEAU : 0) });
       var stap = function (n) { $$(".stappen li").forEach(function (li) { if (+li.getAttribute("data-stap") === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); }); };
       var f = $("#bestel"), bf = $("#betaalfout"), bk = $("#betaal");
       var bezig = function (aan, t) { bk.disabled = aan; bk.textContent = aan ? (t || "Bezig…") : "Betaal " + euro(order.totaal) + " veilig"; };
@@ -460,7 +461,7 @@ function suisStart() {
         knop.disabled = true; knop.textContent = "Bezig…"; $("#fout").textContent = "";
         api({ actie: "start", site: basis(), akkoord: f.elements.akkoord.checked, cadeau: !!cad2,
           klant: { naam: v("voornaam") + " " + v("achternaam"), email: v("email"), tel: v("tel"), postcode: v("postcode"), huisnummer: v("huisnummer"), straat: v("straat"), plaats: v("plaats"), land: f.elements.land.value },
-          regels: m2.map(function (r) { var p = vind(r.id); return { id: r.id, a: r.a, uitvoering: r.u || "", maat: p.maten && p.maten.length ? p.maten[0] + " cm" : "" }; })
+          regels: m2.map(function (r) { var p = vind(r.id); return { id: r.id, a: r.a, uitvoering: r.u || "", mi: r.mi || 0, maat: p.maten && p.maten.length ? p.maten[r.mi || 0] + " cm" : "" }; })
         }).then(function (j) {
           knop.disabled = false; knop.textContent = "Verder naar betalen";
           if (j.fout) { $("#fout").textContent = j.fout; return; }
