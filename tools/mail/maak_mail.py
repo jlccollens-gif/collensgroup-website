@@ -1,7 +1,7 @@
 """Collens Group prospectmail v2 (luxe, met concept-preview in 3 stijlen).
 Gebruik: python3 -I maak_mail.py concept.json > uit.json
 concept.json: {"taal":"nl|en","kicker":"Website-check","aanhef":"Goedendag team X,","kop":"...","alineas":["..."],
-               "concept_url":"https://collensgroup.com/concept/<slug>/","prijs":"€995"}
+               "concept_url":"https://collensgroup.com/concept/<slug>/","prijs":"€1.495"}
 Inline bijlagen in deze volgorde: att0 = banner-v2 (Drive 1QvhwGOfSiIr_kMRuGfzV_yCjLHnbtSzA), att1 = icon-v2 (Drive 1XVrhYr-fQ98PZASt1LHyZAFlM1jgoLxJ); NOOIT de oude met drie gele streepjes, att2 = preview (tools/mail/preview.py)."""
 import json, sys, html
 NAVY, GOLD, INK, MUTED, LINE = "#0f1726", "#f2b705", "#1a2233", "#5b6676", "#e6e8ec"
@@ -11,8 +11,8 @@ def maak(c):
     stijlen = ("Klassiek", "Modern", "Minimal") if nl else ("Classic", "Modern", "Minimal")
     knop = "Bekijk uw nieuwe homepage" if nl else "View your new homepage"
     kies = "Kies uw stijl:" if nl else "Pick your style:"
-    usps = (["Binnen een week live", f"Vaste prijs vanaf {c.get('prijs','€995')}", "Eerst zien, dan beslissen"] if nl
-            else ["Live within a week", f"Fixed price from {c.get('prijs','€995')}", "See first, then decide"])
+    usps = (["Binnen een week live", f"Vaste prijs vanaf {c.get('prijs','€1.495')}", "Eerst zien, dan beslissen"] if nl
+            else ["Live within a week", f"Fixed price from {c.get('prijs','€1,495')}", "See first, then decide"])
     afmeld = ("Geen interesse? Laat het weten, dan mail ik niet meer." if nl else "Not interested? Just let me know and I won't email again.")
     groet = "Met vriendelijke groet," if nl else "Kind regards,"
     P = f'style="margin:0 0 16px;font-size:15.5px;line-height:1.65;color:{INK}"'
