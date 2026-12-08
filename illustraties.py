@@ -8,7 +8,7 @@ N, G, B, T, L, Z = "#14213D", "#F2B705", "#2457D6", "#0E7C86", "#F3F6FA", "#C9D3
 
 TXT = {
     "nl": {"scherm": "Werkt op elk scherm", "url": "jouwbedrijf.nl", "kassa": "Afrekenen", "ideal": "Betaal met iDEAL",
-           "vraag": "Wat kost een website?", "antw": "Een one-page website begint bij €495.", "chat": "Stel je vraag",
+           "vraag": "Wat kost een website?", "antw": "Een one-page website begint bij €795.", "chat": "Stel je vraag",
            "flow": ["Formulier", "Mail", "Agenda"], "uit": ["CRM", "Offerte", "Planning"], "ai": "AI",
            "alt_web": "Voorbeeld van een website op laptop en telefoon", "alt_shop": "Voorbeeld van een webshop met afrekenscherm",
            "alt_ai": "Schema: aanvragen gaan automatisch via AI naar CRM, offerte en planning", "alt_chat": "Voorbeeld van een AI-chatbot op een website",
@@ -16,7 +16,7 @@ TXT = {
            "alt_g1": "Onze puzzelgame Koffer Vol!", "alt_g2": "Onze rijgame Eiland Express", "bijschrift_app": "Echte schermen van onze eigen app LubbyC",
            "bijschrift_game": "Echte schermen van onze eigen games"},
     "en": {"scherm": "Works on every screen", "url": "yourbusiness.com", "kassa": "Checkout", "ideal": "Pay now",
-           "vraag": "How much is a website?", "antw": "A one-page website starts at €495.", "chat": "Ask a question",
+           "vraag": "How much is a website?", "antw": "A one-page website starts at €795.", "chat": "Ask a question",
            "flow": ["Form", "Email", "Calendar"], "uit": ["CRM", "Quote", "Planning"], "ai": "AI",
            "alt_web": "Example of a website on laptop and phone", "alt_shop": "Example of an online shop with checkout",
            "alt_ai": "Diagram: requests flow automatically through AI to CRM, quote and planning", "alt_chat": "Example of an AI chatbot on a website",

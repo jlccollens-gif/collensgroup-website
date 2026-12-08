@@ -3,12 +3,12 @@
 > Websites, apps, games en AI-automatisering voor ondernemers in Nederland, België en wereldwijd, tegen vaste prijzen onder het marktgemiddelde.
 
 ## Prijzen (geen btw)
-- Websites: one-page €495, bedrijfswebsite €995, webshop €1.950
-- Games: merkgame €1.950, casual game €4.950, 2D-game met levels €9.950
-- AI: automatisering €395, AI-chatbot €995, AI-assistent €1.950
-- Basis / MVP app: vanaf €3.150, 3–5 weken
-- Standaard app: vanaf €6.750, 6–10 weken
-- Maatwerk / Pro app: vanaf €13.050, 10–16+ weken
+- Websites: one-page €795, bedrijfswebsite €1.495, webshop €2.450
+- Games: merkgame €2.450, casual game €5.950, 2D-game met levels €11.950
+- AI: automatisering €595, AI-chatbot €1.495, AI-assistent €2.450
+- Basis / MVP app: vanaf €4.950, 3–5 weken
+- Standaard app: vanaf €8.950, 6–10 weken
+- Maatwerk / Pro app: vanaf €16.500, 10–16+ weken
 - Uurtarief: €67,50
 - Onderhoud: €85,50 of €265,50 per maand
 

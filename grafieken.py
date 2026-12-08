@@ -64,7 +64,7 @@ SL_AI = ("Searchlab, Wat kost een AI-agent laten bouwen (2026)", "https://search
 
 APP_PRIJS = prijsgrafiek("Wat kost een eenvoudige app?",
                          [("bereik", "Freelancer of bureau", 5000, 25000)],
-                         [("punt", "Collens Group Basis", 3150), ("punt", "Collens Group Standaard", 6750)], 25000, *SL_APP)
+                         [("punt", "Collens Group Basis", 4950), ("punt", "Collens Group Standaard", 8950)], 25000, *SL_APP)
 APP_TIJD = tijdgrafiek("Hoe snel is je app klaar?",
                        [("Markt, eenvoudige app", 8.7, 13, "2–3 maanden", False),
                         ("Collens Group Basis", 3, 5, "3–5 weken", True),
@@ -81,7 +81,7 @@ PLAN = {
     "website-laten-maken": [
         (r"Vergeleken met de markt", "na_p", prijsgrafiek("Website: wat je betaalt",
             [("bereik", "Geavanceerde website", 2000, 5000), ("bereik", "Eenvoudige website", 500, 2000)],
-            [("punt", "Collens Group one-page", 495), ("punt", "Collens Group bedrijfssite", 995)], 5000,
+            [("punt", "Collens Group one-page", 795), ("punt", "Collens Group bedrijfssite", 1495)], 5000,
             "Trustoo, Wat kost een website laten maken? (aangepast 03-11-2026)", "https://trustoo.nl/kosten/webdesign-kosten/")),
         (r"Extra&rsquo;s en onderhoud", "voor", tijdgrafiek("Hoe snel ben je live?",
             [("One-page", .6, 1, "3–5 dagen", True), ("Bedrijfswebsite", 2, 3, "2–3 weken", True), ("Webshop", 3, 5, "3–5 weken", True)], 6)),
@@ -89,12 +89,12 @@ PLAN = {
     "webshop-laten-maken": [
         (r"Wat zit erin\?", "voor", prijsgrafiek("Webshop: wat je betaalt",
             [("bereik", "Bureau (mkb)", 5000, 15000), ("bereik", "Freelancer", 2000, 8000)],
-            [("punt", "Collens Group", 1950)], 15000, "Searchlab (2026)", "https://searchlab.nl/kosten/wat-kost-een-webshop-laten-maken")),
+            [("punt", "Collens Group", 2450)], 15000, "Searchlab (2026)", "https://searchlab.nl/kosten/wat-kost-een-webshop-laten-maken")),
     ],
     "game-laten-maken": [
         (r"Vergeleken met de markt", "na_p", prijsgrafiek("Mobiele game: wat je betaalt",
             [("vanaf", "Markt, eenvoudige game", 10000)],
-            [("punt", "Collens Group casual game", 4950), ("punt", "Collens Group 2D met levels", 9950)], 16000,
+            [("punt", "Collens Group casual game", 5950), ("punt", "Collens Group 2D met levels", 11950)], 16000,
             "Juego Studios, Cost of Game Development in the Netherlands (2026)", "https://www.juegostudio.com/blog/cost-of-game-development-netherlands")),
         (r"Extra&rsquo;s en onderhoud", "voor", tijdgrafiek("Hoe snel is je game klaar?",
             [("Merkgame", 2, 3, "2–3 weken", True), ("Casual game", 4, 6, "4–6 weken", True), ("2D-game met levels", 8, 12, "8–12 weken", True)], 12)
@@ -103,13 +103,13 @@ PLAN = {
     "ai-automatisering": [
         (r"Vergeleken met de markt", "na_p", prijsgrafiek("AI-oplossing: wat je betaalt",
             [("bereik", "AI-agent (markt)", 2000, 8000)],
-            [("punt", "Collens Group automatisering", 395), ("punt", "Collens Group AI-chatbot", 995), ("punt", "Collens Group AI-assistent", 1950)], 8000, *SL_AI)),
+            [("punt", "Collens Group automatisering", 595), ("punt", "Collens Group AI-chatbot", 1495), ("punt", "Collens Group AI-assistent", 2450)], 8000, *SL_AI)),
         (r"Extra&rsquo;s en onderhoud", "voor", tijdgrafiek("Hoe snel werkt het?",
             [("Automatisering", .4, 1, "2–5 dagen", True), ("AI-chatbot", .8, 1.2, "1 week", True), ("AI-assistent", 2, 4, "2–4 weken", True)], 4)),
     ],
     "chatbot-laten-maken": [
         (r"Voor wie is het handig\?", "voor", prijsgrafiek("AI-chatbot: wat je betaalt",
-            [("bereik", "AI-agent (markt)", 2000, 8000)], [("punt", "Collens Group AI-chatbot", 995)], 8000, *SL_AI)),
+            [("bereik", "AI-agent (markt)", 2000, 8000)], [("punt", "Collens Group AI-chatbot", 1495)], 8000, *SL_AI)),
     ],
     "app-laten-maken-kosten": [
         (r"Marktprijzen in Nederland", "na_tabel", APP_PRIJS + APP_TIJD),
