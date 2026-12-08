@@ -84,7 +84,7 @@ def bouw(page, e, faq_html, faq_ld, DIENSTEN, PAKKETTEN, VANDAAG, CONFIG):
 <li><strong>Jij blijft eigenaar.</strong> De site, het domein en de inhoud staan op jouw naam; apps staan in je eigen Apple- en Google-account en de broncode is na de laatste betaling van jou.</li>
 <li><strong>Eerlijk over wat we niet doen.</strong> We bouwen geen grote 3D-games of online multiplayer, en we werken niet op locatie.</li></ul>
 <h2>Wat we zelf bouwden</h2><p>Wat we voor onszelf maken, maken we ook voor jou. Zo testen we onze werkwijze eerst op onszelf:</p>
-<ul><li><a href="app-lubbyc.html"><strong>LubbyC</strong></a>, een reisapp om reizigers in de buurt te ontmoeten en samen iets te plannen.</li>
+<ul><li><a href="app-lubbyc.html"><strong>LubbyC</strong></a>, een reisgids-app met dagplannen en reistips voor 24 landen, waarin je ook reizigers in de buurt ontmoet.</li>
 <li><a href="app-koffer-vol.html"><strong>Koffer Vol!</strong></a>, een inpakpuzzel met 100 levels in 10 landen.</li>
 <li><a href="app-eiland-express.html"><strong>Eiland Express</strong></a>, een 3D-rijgame met een songthaew op een tropisch eiland.</li>
 <li><a href="app-manu-en-khanun.html"><strong>Manu en Khanun</strong></a>, een animatieserie voor kinderen.</li></ul>

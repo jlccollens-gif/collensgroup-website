@@ -49,11 +49,11 @@ LUBBYC_PRIVACY = '''<p>Laatst bijgewerkt: 14-11-2026. Contact: <a href="mailto:i
 APPS = [
     {
         "slug": "lubbyc", "naam": "LubbyC", "soort": "App", "kleur": "#0E4433", "letter": "L", "icoon": "img/lubbyc-icon.png", "publiceer": True, "tester": "com.lubbyc.app", "test_vrij": True,
-        "kort": "Ontmoet reizigers in de buurt en plan samen eten, strand of een tour in Thailand.",
-        "titel": "LubbyC: reis samen in Thailand en ontmoet reizigers",
+        "kort": "Reisgids met dagplannen, kaart en hidden gems voor 24 landen, en reizigers in de buurt om samen iets mee te doen.",
+        "titel": "LubbyC: reisgids met dagplannen en reizigers in de buurt",
         "kop": "Alleen op reis, maar niet alleen eten vanavond.",
-        "intro": "LubbyC verbindt reizigers die op dezelfde plek zijn en hetzelfde willen doen. Open de kaart, zie wat mensen in de buurt van plan zijn en sluit aan, of maak zelf een plan. We starten in Krabi en Ao Nang, Phuket, Pattaya en Bangkok.",
-        "kenmerken": ["Plannen in de buurt op de kaart: eten, strand, dagtrips, tempels", "In een paar tikken zelf een plan maken", "Groepschat zodra je bent geaccepteerd", "Reisgids, weer en plekken in de buurt", "Noodhulp met één tik", "In 13 talen"],
+        "intro": "LubbyC is een reisgids en een reismaatje in één. Plan je dag met de kaart, bezienswaardigheden en hidden gems, lees praktische reistips voor 24 landen, en zie wat reizigers in de buurt van plan zijn om aan te sluiten of zelf een plan te maken.",
+        "kenmerken": ["Reistips en reisgidsen voor 24 landen", "Plannen in de buurt op de kaart: eten, strand, dagtrips, tempels", "In een paar tikken zelf een plan maken", "Groepschat zodra je bent geaccepteerd", "Reisgids, weer en plekken in de buurt", "Noodhulp met één tik", "In 13 talen"],
         "beelden": [("img/lubbyc-kaart.jpg", "Kaart met plannen in de buurt"), ("img/lubbyc-evenementen.jpg", "Feesten en evenementen"), ("img/lubbyc-ontdekken.jpg", "Ontdekken"), ("img/lubbyc-noodhulp.jpg", "Noodhulp")],
         "status": "Nu te gebruiken in je browser",
         "categorie": "TravelApplication", "schema": "MobileApplication",
@@ -679,7 +679,7 @@ def en_pages(pages):
         lang="en", alt=("index.html", "en.html")))
 
     en_apps = [
-        ("LubbyC", "App · Coming soon on Google Play", "Meet travelers nearby. Plan dinners, beaches and trips together in Thailand. Available in 13 languages.", "img/lubbyc-icon.png", "#0E4433", "L"),
+        ("LubbyC", "App · Use it now in your browser", "Travel guide with day plans, a map and hidden gems for 24 countries, plus travelers nearby to join for dinner, the beach or a trip. Available in 13 languages.", "img/lubbyc-icon.png", "#0E4433", "L"),
         ("Koffer Vol!", "Game · Coming soon on Google Play", "Pack the right things for every trip. A clever, cheerful packing puzzle with 100 levels in 10 countries.", "img/koffervol-icon.png", "#C2410C", "🧳"),
         ("Island Express", "Game · In development", "Drive your songthaew around a tropical island and take passengers safely to their stop. A cheerful 3D driving game.", "img/eiland-icon.jpg", "#0F766E", "E"),
         ("Manu en Khanun", "Animated kids' series · In production", "A Dutch boy and a baby elephant in northern Thailand. A series about friendship and a new culture, made with AI animation.", "img/manu-icon.jpg", "#B45309", "M"),
