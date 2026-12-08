@@ -95,6 +95,7 @@ function suisStart() {
     toast(esc(p.n) + " is toegevoegd aan je winkelmand", '<a href="winkelmand">Bekijk winkelmand</a>');
   }
   function subtotaal() { return mand().reduce(function (s, r) { var p = vind(r.id); return s + (p ? p.p * r.a : 0); }, 0); }
+  function matenPrijs(p, mi) { return (p.matenp && p.matenp[mi] != null) ? p.matenp[mi] : p.p; }
 
   /* favorieten */
   function favs() { return lees("favs", []); }
@@ -260,9 +261,9 @@ function suisStart() {
       (beelden.length > 1 ? '<div class="duim">' + beelden.map(function (b, i) { return '<button type="button" data-beeld="' + b + '" aria-current="' + (i === 0) + '" aria-label="Toon afbeelding ' + (i + 1) + '"><img src="' + b + '" alt=""></button>'; }).join("") + "</div>" : "") +
       ((p.ok || !/\/concept\//.test(location.pathname)) ? '' : '<p class="noot" style="margin-top:6px">' + "Voorbeeldbeelden; bij lancering komen hier je eigen productfoto’s." + '</p>') + '</div>' +
       '<div class="pdp-info"><nav class="kruimel" aria-label="Kruimelpad"><a href="./">Home</a><span>/</span><a href="shop">Shop</a><span>/</span><a href="shop?cat=' + p.c + '">' + CATS[p.c] + '</a>' + (p.s ? '<span>/</span><a href="shop?cat=' + p.c + '&amp;sub=' + p.s + '">' + SUBCAT[p.s][1] + '</a>' : '') + '</nav>' +
-      '<span class="klein">' + (p.s ? SUBCAT[p.s][1] : CATS[p.c]) + '</span><h1>' + esc(p.n) + '</h1><div class="prijs">' + euro(p.p) + '</div>' +
+      '<span class="klein">' + (p.s ? SUBCAT[p.s][1] : CATS[p.c]) + '</span><h1>' + esc(p.n) + '</h1><div class="prijs" id="pdp-prijs">' + euro(matenPrijs(p, 0)) + '</div>' +
       (p.var && p.var.length > 1 ? '<div class="opties"><p class="optie-kop">Uitvoering: <b id="var-naam">' + esc(p.var[0].n) + '</b></p><div class="stalen">' + p.var.map(function (v, i) { return '<button type="button" class="staal" data-var="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Uitvoering ' + esc(v.n) + '">' + (v.b ? '<img src="' + v.b + '" alt="">' : '<span style="font-size:11px;padding:0 4px">' + esc(v.n) + '</span>') + '</button>'; }).join("") + '</div></div>' : '') +
-      (p.maten && p.maten.length ? '<div class="opties"><p class="optie-kop">Maat: <b>' + esc(p.maten[0]) + ' cm</b></p></div>' : '') +
+      (p.maten && p.maten.length > 1 ? '<div class="opties"><p class="optie-kop">Maat: <b id="maat-naam">' + esc(p.maten[0]) + '</b></p><div class="stalen">' + p.maten.map(function (mm, i) { return '<button type="button" class="staal maatknop" data-maat="' + i + '" aria-pressed="' + (i === 0) + '"><span style="font-size:12px;padding:0 8px">' + esc(mm) + ' \u00b7 ' + euro(matenPrijs(p, i)) + '</span></button>'; }).join("") + '</div></div>' : (p.maten && p.maten.length ? '<div class="opties"><p class="optie-kop">Maat: <b>' + esc(p.maten[0]) + '</b></p></div>' : '')) +
       '<p>' + esc(p.t) + '</p><p class="voorraad">' + lever + '</p>' +
       '<div class="koop"><div class="stapper"><button type="button" data-stap="-1" aria-label="Minder">−</button><input id="aantal-p" type="number" min="1" max="20" value="1" aria-label="Aantal"><button type="button" data-stap="1" aria-label="Meer">+</button></div>' +
       '<button class="knop" type="button" id="koop-p">In winkelmand</button></div>' +
@@ -277,10 +278,14 @@ function suisStart() {
       if (b) { $("#hoofdbeeld").src = b.getAttribute("data-beeld"); $$("[data-beeld]").forEach(function (x) { x.setAttribute("aria-current", x === b); }); }
       var v = e.target.closest("[data-var]");
       if (v) { var vv = p.var[+v.getAttribute("data-var")]; if (vv.b) $("#hoofdbeeld").src = vv.b; $("#var-naam").textContent = vv.n; $$("[data-var]").forEach(function (x) { x.setAttribute("aria-pressed", x === v); }); }
+      var mt = e.target.closest("[data-maat]");
+      if (mt) { var mmi = +mt.getAttribute("data-maat"); p.__mi = mmi; var mn = $("#maat-naam"); if (mn) mn.textContent = p.maten[mmi]; $$("[data-maat]").forEach(function (x) { x.setAttribute("aria-pressed", x === mt); }); var pp = $("#pdp-prijs"); if (pp) pp.textContent = euro(matenPrijs(p, mmi)); var kb = $("#koop-p"); if (kb) kb.textContent = mmi > 0 ? "Bestel deze maat (op aanvraag)" : "In winkelmand"; }
       var s = e.target.closest("[data-stap]");
       if (s) { var i = $("#aantal-p"); i.value = Math.max(1, Math.min(20, (+i.value || 1) + (+s.getAttribute("data-stap")))); }
       if (e.target.closest("#koop-p")) {
         var vn = $("#var-naam");
+        var kmi = p.__mi || 0;
+        if (p.maten && p.maten.length > 1 && kmi > 0) { vraagMaat(p, p.maten[kmi]); return; }
         voegToe(p.id, Math.max(1, Math.min(20, +$("#aantal-p").value || 1)), p.var && p.var.length > 1 && vn ? vn.textContent : "");
       }
     });
