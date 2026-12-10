@@ -131,13 +131,15 @@ const SOORTEN={
  game:{v:["Een kleine game voor een merk of actie","Een casual game","Een 2D-game met levels"],r:[{n:"Merkgame",p:2450,t:"in overleg",u:"game-laten-maken"},{n:"Casual game",p:5950,t:"in overleg",u:"game-laten-maken"},{n:"2D-game met levels",p:11950,t:"in overleg",u:"game-laten-maken"}]},
  ai:{v:["Een taak automatiseren","Een chatbot op mijn website","Een assistent met meerdere koppelingen"],r:[{n:"Automatisering",p:595,t:"2–5 dagen",u:"ai-automatisering"},{n:"AI-chatbot",p:1495,t:"ongeveer 1 week",u:"chatbot-laten-maken"},{n:"AI-assistent",p:2450,t:"in overleg",u:"ai-automatisering"}]}};
 const f=document.getElementById("kiezer"),o=document.getElementById("v2opties"),a=document.getElementById("advies");
+let gebruikt=false,advies="",laatsteprijs=0;
 const eur=n=>"€"+n.toLocaleString("nl-NL");
 function opties(){const s=f.soort.value;o.innerHTML=SOORTEN[s].v.map((t,i)=>`<label><input type="radio" name="groot" value="${i}" ${i===0?"checked":""}> ${t}</label>`).join("")}
-function toon(){const s=f.soort.value,i=+(f.groot&&f.groot.value||0),r=SOORTEN[s].r[Math.min(i,SOORTEN[s].r.length-1)];
+function toon(){const s=f.soort.value,i=+(f.groot&&f.groot.value||0),r=SOORTEN[s].r[Math.min(i,SOORTEN[s].r.length-1)];advies=r.n;laatsteprijs=r.p;
  const idee=encodeURIComponent("Ik heb interesse in: "+r.n+" ("+eur(r.p)+"). Mijn wens: "),pk=({website:"Website",webshop:"Webshop",app:"App",game:"Game",ai:"AI of automatisering"})[s];
  const tempo=f.tempo.value==="snel"?" Je wilt snel live; vertel in je aanvraag je gewenste datum.":"";
  a.innerHTML=`<h2>Ons advies: ${r.n}</h2><p class="kiezer-prijs">vanaf ${eur(r.p)} <small>eindprijs, geen btw erbij</small></p><p>Klaar in ${r.t}.${tempo}</p><p><a class="knop geel" href="index.html?pakket=${encodeURIComponent(pk)}&idee=${idee}#contact">Vraag je gratis concept aan</a> <a class="knop" href="${r.u}.html" style="margin-left:8px">Lees meer over dit pakket</a></p><p class="noot">Dit is een richting. Je krijgt altijd eerst een gratis concept en een vaste prijs op maat.</p>`}
-f.addEventListener("change",e=>{if(e.target.name==="soort")opties();toon()});opties();toon();
+f.addEventListener("change",e=>{if(e.target.name==="soort")opties();toon();if(!gebruikt){gebruikt=true;if(window.cgEvent)cgEvent("pakketkiezer_gebruikt",{})}});opties();toon();
+a.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEvent)cgEvent("pakketkiezer_cta",{advies:advies,value:laatsteprijs,currency:"EUR"})});
 </script></article>''',
         crumbs=[("Home", "index.html"), ("Pakketkiezer", "pakketkiezer.html")]))
 
@@ -159,11 +161,13 @@ f.addEventListener("change",e=>{if(e.target.name==="soort")opties();toon()});opt
 <section id="uitkomst" class="kiezer-advies" aria-live="polite"></section>
 <script>
 const c=document.getElementById("calc"),u=document.getElementById("uitkomst"),x=document.getElementById("extra");
+let gebruikt=false,laatsteTot=0;
 const eur=n=>"€"+n.toLocaleString("nl-NL");
-function reken(){const [p,t,n]=c.type.value.split("|"),ex=Math.max(0,Math.min(30,+x.value||0)),m=+c.zorg.value,tot=+p+ex*95;
+function reken(){const [p,t,n]=c.type.value.split("|"),ex=Math.max(0,Math.min(30,+x.value||0)),m=+c.zorg.value,tot=+p+ex*95;laatsteTot=tot;
  const idee=encodeURIComponent("Ik heb interesse in: "+n+(ex?" met "+ex+" extra pagina's":"")+(m?" en onderhoud":"")+" (richtprijs "+eur(tot)+"). Mijn wens: ");
  u.innerHTML=`<h2>Jouw richtprijs</h2><p class="kiezer-prijs">${eur(tot)} <small>eenmalig, eindprijs, geen btw erbij</small></p>${m?`<p>Plus ${eur(m)} per maand voor onderhoud.</p>`:""}<p>${n}${ex?` + ${ex} extra pagina's`:""}. Klaar in ongeveer ${t}.</p><p><a class="knop geel" href="index.html?pakket=Website&idee=${idee}#contact">Vraag je gratis concept aan</a> <a class="knop" href="prijzen.html" style="margin-left:8px">Alle prijzen</a></p><p class="noot">Dit is een richtprijs. Externe kosten zoals een domeinnaam staan altijd apart in je offerte. Niet zeker wat past? Probeer de <a href="pakketkiezer.html">pakketkiezer</a>.</p>`}
-c.addEventListener("input",reken);reken();
+c.addEventListener("input",()=>{reken();if(!gebruikt){gebruikt=true;if(window.cgEvent)cgEvent("kostencalculator_gebruikt",{})}});reken();
+u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEvent)cgEvent("kostencalculator_cta",{value:laatsteTot,currency:"EUR"})});
 </script></article>''',
         crumbs=[("Home", "index.html"), ("Kostencalculator", "kostencalculator.html")]))
 
