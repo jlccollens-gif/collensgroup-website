@@ -1,14 +1,14 @@
 {
- "gemaakt": "2026-12-09T18:54:45Z",
- "van": "2026-11-11T18:54:45Z",
- "tot": "2026-12-09T18:54:45Z",
+ "gemaakt": "2026-12-10T20:49:44Z",
+ "van": "2026-11-12T20:49:44Z",
+ "tot": "2026-12-10T20:49:44Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 114,
+ "rijen": 115,
  "per_soort": {
   "site": {
-   "weergaven": 920,
-   "bezoeken": 570
+   "weergaven": 930,
+   "bezoeken": 580
   },
   "concept": {
    "weergaven": 630,
@@ -124,6 +124,11 @@
    "weergaven": 10,
    "bezoeken": 10,
    "zoekmachine": 0
+  },
+  "2026-12-10": {
+   "weergaven": 10,
+   "bezoeken": 10,
+   "zoekmachine": 0
   }
  },
  "paginas": {
@@ -139,23 +144,24 @@
   "/ai-automatisering": 20,
   "/en-app-development": 10,
   "/apps": 10,
-  "/en-website-roofing-company": 10,
   "/game-laten-maken": 10,
+  "/en-website-roofing-company": 10,
   "/app-koffer-vol": 10,
   "/app-eiland-express": 10,
   "/actievoorwaarden": 10,
   "/kostencalculator": 10,
   "/app-manu-en-khanun": 10,
-  "/website-laten-maken-horeca": 10,
-  "/dropshipping-webshop-laten-maken": 10,
   "/en-game-development": 10,
-  "/es": 10,
+  "/dropshipping-webshop-laten-maken": 10,
+  "/website-laten-maken-horeca": 10,
   "/en-projects": 10,
-  "/bedrijfsapp-laten-maken": 10
+  "/es": 10,
+  "/bedrijfsapp-laten-maken": 10,
+  "/th": 10
  },
  "landen": {
   "US": 360,
-  "TH": 90,
+  "TH": 100,
   "NL": 50,
   "CA": 20,
   "CN": 20,
@@ -165,11 +171,11 @@
  },
  "apparaten": {
   "desktop": 300,
-  "mobile": 260,
+  "mobile": 270,
   "tablet": 10
  },
  "bronnen": {
-  "direct/intern": 400,
+  "direct/intern": 410,
   "andere site": 130,
   "zoekmachine": 40
  },

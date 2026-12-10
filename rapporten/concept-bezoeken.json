@@ -1,28 +1,23 @@
 {
  "fout": null,
- "gemaakt": "2026-12-09T18:54:42Z",
+ "gemaakt": "2026-12-10T20:49:42Z",
  "per_concept": {
   "suismuis": {
    "apparaten": {
     "desktop": 1,
-    "mobile": 52
+    "mobile": 1
    },
-   "bezoeken": 7,
+   "bezoeken": 2,
    "dagen": {
-    "2026-12-02": 36,
-    "2026-12-03": 15,
     "2026-12-07": 1,
     "2026-12-08": 1
    },
    "landen": {
-    "TH": 52,
+    "TH": 1,
     "US": 1
    },
-   "verwijzers": {
-    "collensgroup.com": 46,
-    "www.google.com": 2
-   },
-   "weergaven": 53
+   "verwijzers": {},
+   "weergaven": 2
   },
   "v2-roof-smart": {
    "apparaten": {
@@ -69,6 +64,6 @@
    "weergaven": 1
   }
  },
- "tot": "2026-12-09T18:54:42Z",
- "van": "2026-12-02T18:54:42Z"
+ "tot": "2026-12-10T20:49:42Z",
+ "van": "2026-12-03T20:49:42Z"
 }
