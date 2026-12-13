@@ -1,11 +1,11 @@
 # Bezoeken collensgroup.com (laatste 28 dagen)
-Gemaakt: 2026-12-12T20:42:06Z (UTC). Bron: Cloudflare Web Analytics (cookieloos, zonder bots).
+Gemaakt: 2026-12-13T19:53:01Z (UTC). Bron: Cloudflare Web Analytics (cookieloos, zonder bots).
 
-- Site: **520 bezoeken**, 820 paginaweergaven
-- Conceptpagina's (klanten): 220 bezoeken · testerpagina's: 20 bezoeken
+- Site: **530 bezoeken**, 830 paginaweergaven
+- Conceptpagina's (klanten): 210 bezoeken · testerpagina's: 20 bezoeken
 
 ## Waar komen bezoekers vandaan
-- direct/intern: 390
+- direct/intern: 400
 - andere site: 90
 - zoekmachine: 40
 
@@ -13,7 +13,7 @@ Gemaakt: 2026-12-12T20:42:06Z (UTC). Bron: Cloudflare Web Analytics (cookieloos,
 - www.google.com: 40
 
 ## Top 15 pagina's (weergaven)
-- /: 340
+- /: 310
 - /over-ons: 50
 - /website-laten-maken: 40
 - /boeken: 40
@@ -23,24 +23,22 @@ Gemaakt: 2026-12-12T20:42:06Z (UTC). Bron: Cloudflare Web Analytics (cookieloos,
 - /en: 30
 - /privacy: 30
 - /ai-automatisering: 20
+- /apps: 20
+- /kostencalculator: 20
+- /th: 20
 - /en-app-development: 10
-- /apps: 10
-- /game-laten-maken: 10
 - /en-website-roofing-company: 10
-- /app-koffer-vol: 10
 
 ## Landen
 - US: 320
-- TH: 90
+- TH: 80
 - NL: 50
-- CN: 20
+- CN: 50
 - SE: 20
-- CA: 10
 - HK: 10
 - SG: 0
 
 ## Per dag (bezoeken / via zoekmachine)
-- 2026-11-15: 30 / 0
 - 2026-11-16: 20 / 0
 - 2026-11-17: 10 / 0
 - 2026-11-18: 10 / 0
@@ -61,3 +59,4 @@ Gemaakt: 2026-12-12T20:42:06Z (UTC). Bron: Cloudflare Web Analytics (cookieloos,
 - 2026-12-08: 50 / 20
 - 2026-12-09: 10 / 0
 - 2026-12-10: 10 / 0
+- 2026-12-13: 40 / 0

@@ -1,18 +1,18 @@
 {
- "gemaakt": "2026-12-12T20:42:06Z",
- "van": "2026-11-14T20:42:06Z",
- "tot": "2026-12-12T20:42:06Z",
+ "gemaakt": "2026-12-13T19:53:01Z",
+ "van": "2026-11-15T19:53:01Z",
+ "tot": "2026-12-13T19:53:01Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 108,
+ "rijen": 106,
  "per_soort": {
   "site": {
-   "weergaven": 820,
-   "bezoeken": 520
+   "weergaven": 830,
+   "bezoeken": 530
   },
   "concept": {
-   "weergaven": 630,
-   "bezoeken": 220
+   "weergaven": 590,
+   "bezoeken": 210
   },
   "tester": {
    "weergaven": 20,
@@ -20,11 +20,6 @@
   }
  },
  "per_dag": {
-  "2026-11-15": {
-   "weergaven": 30,
-   "bezoeken": 30,
-   "zoekmachine": 0
-  },
   "2026-11-16": {
    "weergaven": 50,
    "bezoeken": 20,
@@ -124,10 +119,15 @@
    "weergaven": 10,
    "bezoeken": 10,
    "zoekmachine": 0
+  },
+  "2026-12-13": {
+   "weergaven": 40,
+   "bezoeken": 40,
+   "zoekmachine": 0
   }
  },
  "paginas": {
-  "/": 340,
+  "/": 310,
   "/over-ons": 50,
   "/website-laten-maken": 40,
   "/boeken": 40,
@@ -137,40 +137,40 @@
   "/en": 30,
   "/privacy": 30,
   "/ai-automatisering": 20,
+  "/apps": 20,
+  "/kostencalculator": 20,
+  "/th": 20,
   "/en-app-development": 10,
-  "/apps": 10,
-  "/game-laten-maken": 10,
   "/en-website-roofing-company": 10,
-  "/app-koffer-vol": 10,
+  "/game-laten-maken": 10,
   "/app-eiland-express": 10,
+  "/app-koffer-vol": 10,
   "/actievoorwaarden": 10,
-  "/kostencalculator": 10,
   "/app-manu-en-khanun": 10,
+  "/en-game-development": 10,
   "/dropshipping-webshop-laten-maken": 10,
   "/website-laten-maken-horeca": 10,
-  "/en-game-development": 10,
-  "/es": 10,
   "/bedrijfsapp-laten-maken": 10,
   "/en-projects": 10,
-  "/th": 10
+  "/es": 10,
+  "/webshop-laten-maken": 10
  },
  "landen": {
   "US": 320,
-  "TH": 90,
+  "TH": 80,
   "NL": 50,
-  "CN": 20,
+  "CN": 50,
   "SE": 20,
-  "CA": 10,
   "HK": 10,
   "SG": 0
  },
  "apparaten": {
-  "desktop": 280,
-  "mobile": 230,
+  "desktop": 300,
+  "mobile": 220,
   "tablet": 10
  },
  "bronnen": {
-  "direct/intern": 390,
+  "direct/intern": 400,
   "andere site": 90,
   "zoekmachine": 40
  },
