@@ -229,3 +229,5 @@ from landings_en import EN_EXTRA as _EN
 LANDINGS += _EN
 from boek_pagina import BOEK_PAGINAS as _BOEK
 LANDINGS += _BOEK
+from boek_pagina_en import BOEK_PAGINAS_EN as _BOEK_EN
+LANDINGS += _BOEK_EN
