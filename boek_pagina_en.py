@@ -91,7 +91,7 @@ _BOOKS = [
  (3, "Business with Claude AI", "Let AI do the work. You stay in control.",
   "For entrepreneurs who already use Claude. Build a small AI team that prepares marketing, sales, search visibility and admin, while you approve and decide.",
   ["An AI team with memory, limits and daily reports", "Marketing, sales and SEO prepared for you", "Clear rules: what AI may do alone and what never"],
-  ["24 chapters", "30 masterprompts", "20 work instructions", "12 templates"], "€44.99"),
+  ["139 pages", "30 masterprompts", "20 work instructions", "12 templates"], "€44.99"),
 ]
 
 
