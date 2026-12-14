@@ -1,18 +1,18 @@
 {
- "gemaakt": "2026-12-13T19:53:01Z",
- "van": "2026-11-15T19:53:01Z",
- "tot": "2026-12-13T19:53:01Z",
+ "gemaakt": "2026-12-14T22:27:17Z",
+ "van": "2026-11-16T22:27:17Z",
+ "tot": "2026-12-14T22:27:17Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 106,
+ "rijen": 99,
  "per_soort": {
   "site": {
-   "weergaven": 830,
+   "weergaven": 800,
    "bezoeken": 530
   },
   "concept": {
-   "weergaven": 590,
-   "bezoeken": 210
+   "weergaven": 550,
+   "bezoeken": 190
   },
   "tester": {
    "weergaven": 20,
@@ -20,11 +20,6 @@
   }
  },
  "per_dag": {
-  "2026-11-16": {
-   "weergaven": 50,
-   "bezoeken": 20,
-   "zoekmachine": 0
-  },
   "2026-11-17": {
    "weergaven": 30,
    "bezoeken": 10,
@@ -121,43 +116,49 @@
    "zoekmachine": 0
   },
   "2026-12-13": {
-   "weergaven": 40,
-   "bezoeken": 40,
+   "weergaven": 50,
+   "bezoeken": 50,
+   "zoekmachine": 0
+  },
+  "2026-12-14": {
+   "weergaven": 10,
+   "bezoeken": 10,
    "zoekmachine": 0
   }
  },
  "paginas": {
-  "/": 310,
+  "/": 300,
   "/over-ons": 50,
-  "/website-laten-maken": 40,
   "/boeken": 40,
-  "/prijzen": 40,
   "/app-laten-maken-kosten": 40,
-  "/artikelen": 30,
-  "/en": 30,
+  "/prijzen": 40,
+  "/website-laten-maken": 30,
   "/privacy": 30,
-  "/ai-automatisering": 20,
+  "/en": 20,
   "/apps": 20,
+  "/artikelen": 20,
+  "/ai-automatisering": 20,
   "/kostencalculator": 20,
   "/th": 20,
   "/en-app-development": 10,
-  "/en-website-roofing-company": 10,
   "/game-laten-maken": 10,
-  "/app-eiland-express": 10,
+  "/en-website-roofing-company": 10,
   "/app-koffer-vol": 10,
+  "/app-eiland-express": 10,
   "/actievoorwaarden": 10,
   "/app-manu-en-khanun": 10,
+  "/website-laten-maken-horeca": 10,
   "/en-game-development": 10,
   "/dropshipping-webshop-laten-maken": 10,
-  "/website-laten-maken-horeca": 10,
   "/bedrijfsapp-laten-maken": 10,
   "/en-projects": 10,
   "/es": 10,
-  "/webshop-laten-maken": 10
+  "/webshop-laten-maken": 10,
+  "/boek-download": 10
  },
  "landen": {
-  "US": 320,
-  "TH": 80,
+  "US": 330,
+  "TH": 70,
   "NL": 50,
   "CN": 50,
   "SE": 20,
@@ -165,8 +166,8 @@
   "SG": 0
  },
  "apparaten": {
-  "desktop": 300,
-  "mobile": 220,
+  "desktop": 310,
+  "mobile": 210,
   "tablet": 10
  },
  "bronnen": {
