@@ -9,7 +9,8 @@ _PROD = {
  "en-deel1": ("Part 1 — Claude for Beginners", "29.99"),
  "en-deel2": ("Part 2 — Programming with Claude AI", "39.99"),
  "en-deel3": ("Part 3 — Business with Claude AI", "44.99"),
- "en-bundel-compleet": ("Claude AI Complete (Part 1 + 2 + 3)", "84.95"),
+ "en-deel4": ("Part 4 — My Masterprompts", "34.99"),
+ "en-bundel-compleet": ("Claude AI Complete (Part 1–4)", "84.95"),
 }
 _MAP_JS = _json.dumps({k: {"naam": v[0], "prijs": v[1]} for k, v in _PROD.items()}, ensure_ascii=False)
 
@@ -92,6 +93,10 @@ _BOOKS = [
   "For entrepreneurs who already use Claude. Build a small AI team that prepares marketing, sales, search visibility and admin, while you approve and decide.",
   ["An AI team with memory, limits and daily reports", "Marketing, sales and SEO prepared for you", "Clear rules: what AI may do alone and what never"],
   ["139 pages", "30 masterprompts", "20 work instructions", "12 templates"], "€44.99"),
+ (4, "My Masterprompts", "The prompts I use myself, ready to copy.",
+  "The complete prompt library behind Collens Group: the eleven masterprompts that run my agency, websites, SEO, marketing and client work, each with an explanation of when and how to use it.",
+  ["11 complete masterprompts, ready to adapt", "Diagrams that show how autonomy stays safe", "Templates, a 30-minute method and a workbook"],
+  ["114 pages", "11 masterprompts", "13 diagrams and charts", "Templates"], "€34.99"),
 ]
 
 
@@ -107,8 +112,8 @@ def _panel(n, title, head, pitch, points, stats, price):
 
 
 _BUNDLE = ('<div class="bundels"><article class="bundel bundel-top"><img src="img/bundel-claude-compleet.jpg" alt="Bundle Claude AI Complete" width="960" height="540" loading="lazy">'
-           '<div class="bundel-tekst"><h3>Claude AI Complete</h3><p>All 3 parts: getting started, building and running a business with AI. Includes the bonus guide <em>Earning Remotely with Claude AI: 25 masterprompts</em>.</p>'
-           '<div class="bundel-prijs"><strong>€84.95</strong><s>€114.97</s><span>Save €30</span></div>'
+           '<div class="bundel-tekst"><h3>Claude AI Complete</h3><p>All 4 parts: getting started, building, running a business with AI and the complete masterprompt library. Includes the bonus guide <em>Earning Remotely with Claude AI: 25 masterprompts</em>.</p>'
+           '<div class="bundel-prijs"><strong>€84.95</strong><s>€149.96</s><span>Save €65</span></div>'
            + _buy("en-bundel-compleet", "Buy the bundle") + '</div></article></div>')
 
 DETAIL_EN = '<div class="boek-details">' + "".join(_panel(*b) for b in _BOOKS) + '</div>'
@@ -121,19 +126,19 @@ BOEK_PAGINAS_EN = [
   "lead": "Practical books in plain English, written from the daily practice of Collens Group. Every part can be ordered on its own, you pay securely and receive your e-book by email.",
   "knop": ("See the books", "#part-1"),
   "secties": [
-   ("The books: which part fits you?", "<p>Three books, three steps. Start where you are now and buy only what you need. Every part is full of practical examples and exercises you can use straight away.</p>" + DETAIL_EN),
+   ("The books: which part fits you?", "<p>Four books, four steps. Start where you are now and buy only what you need. Every part is full of practical examples and exercises you can use straight away.</p>" + DETAIL_EN),
    ("Better value as a bundle", "<p>Want more than one part? The bundle costs less than buying them separately, and includes a free bonus guide with 25 masterprompts for earning money remotely.</p>" + _BUNDLE + BUY_BLOCK),
    ("Why this series?",
-    "<p>Everything in these books is something we use ourselves: for our own website, our apps and the daily work of our company. What went wrong is in there too, with the rules that prevent it now. Part 1 teaches you to use AI, part 2 to build with it and part 3 to run your business with it.</p>"),
+    "<p>Everything in these books is something we use ourselves: for our own website, our apps and the daily work of our company. What went wrong is in there too, with the rules that prevent it now. Part 1 teaches you to use AI, part 2 to build with it, part 3 to run your business with it, and part 4 gives you the masterprompts behind it all.</p>"),
    ("How do I buy a book?",
     "<p>Order directly on this page: click <strong>Buy</strong> next to the part or bundle you want, enter your email address and pay securely via Mollie (iDEAL, card and more). No account needed. Have a discount code? Enter it in the order window. You receive your e-book by email.</p>")],
   "faq": [
-   ("Do I need to read the books in order?", "No. Every book can be read on its own and you only buy the part you need. New to AI? Start with part 1. Want to build websites or apps? Part 2 is next, and you do not need to know how to code. Part 3 is for business owners who already use Claude."),
+   ("Do I need to read the books in order?", "No. Every book can be read on its own and you only buy the part you need. New to AI? Start with part 1. Want to build websites or apps? Part 2 is next, and you do not need to know how to code. Part 3 is for business owners who already use Claude. Part 4 is the prompt library itself, for anyone who wants to copy and adapt my masterprompts."),
    ("How do I pay and receive the book?", "You order on this page and pay securely via Mollie. No account is needed. After payment, you receive your English e-book by email."),
    ("Can I use the masterprompts and templates?", "Yes, that is what they are for. You may copy and adapt them for your own business and your own clients, also commercially. What is not allowed: sharing or reselling the book or the files themselves. Every copy is a personal licence."),
    ("Do I need a paid Claude subscription?", "You can start part 1 with the free version of Claude. Some features, such as connecting email and calendar or scheduled tasks, need a paid plan. Each book tells you what you need for which part."),
    ("Are these books made by Anthropic?", "No. The books are written by Jeffrey Collens, founder of Collens Group, and are not affiliated with Anthropic, the company that makes Claude. Claude changes quickly, so button names and screens may differ slightly from the book.")],
-  "offers": [("Claude for Beginners", 29.99), ("Programming with Claude AI", 39.99), ("Business with Claude AI", 44.99), ("Claude AI Complete bundle", 84.95)],
+  "offers": [("Claude for Beginners", 29.99), ("Programming with Claude AI", 39.99), ("Business with Claude AI", 44.99), ("My Masterprompts", 34.99), ("Claude AI Complete bundle", 84.95)],
   "ld": {"@type": "CollectionPage", "name": "Books: the Claude AI Complete series", "inLanguage": "en", "publisher": {"@id": "#org"}},
   "rel": [("en-about.html", "About us"), ("en-ai-automation.html", "AI automation"), ("en.html", "Home")]},
 ]
