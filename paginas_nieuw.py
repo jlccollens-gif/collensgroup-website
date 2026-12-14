@@ -105,6 +105,27 @@ def bouw(page, e, faq_html, faq_ld, DIENSTEN, PAKKETTEN, VANDAAG, CONFIG):
 <script>try{const n=new URLSearchParams(location.search).get("n");if(n)document.getElementById("bedankt-kop").textContent="Bedankt "+n+", je aanvraag is ontvangen"}catch(_){}</script>''',
         extra_head=NOINDEX, crumbs=[("Home", "index.html")]))
 
+    # ---------- BOEK-DOWNLOAD (niet indexeren; link uit de bestelmail, NL + EN) ----------
+    pages.append(page("boek-download.html", "Je downloads | Collens Group",
+        "Download je e-books van Collens Group: je bestanden staan klaar via de link uit je bestelmail.",
+        '''<article class="tekst"><h1 id="dl-kop">Je downloads worden geladen…</h1>
+<p id="dl-intro" class="lead2"></p><ul id="dl-lijst" style="font-size:1.05rem;line-height:2"></ul>
+<p id="dl-noot" style="color:#6b7280;font-size:14px"></p>
+<p>Vragen? / Questions? <a href="mailto:''' + CONFIG["email"] + '''">''' + CONFIG["email"] + '''</a></p></article>
+<script>(function(){var q=new URLSearchParams(location.search),nr=q.get("nr")||"",t=q.get("t")||"";
+var K=document.getElementById("dl-kop"),I=document.getElementById("dl-intro"),L=document.getElementById("dl-lijst"),N=document.getElementById("dl-noot");
+function fout(en,verl){K.textContent=en?(verl?"This download link has expired":"This download link is not valid"):(verl?"Deze downloadlink is verlopen":"Deze downloadlink is ongeldig");I.textContent=en?"Email us and we\'ll send you a new link.":"Mail ons, dan sturen we je een nieuwe link.";}
+if(!nr||!t){fout(false,false);return;}
+fetch("https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/collensgroup",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({actie:"downloads",nr:nr,t:t})})
+.then(function(r){return r.json()}).then(function(d){if(!d.ok){fout(!!d.en,d.reden==="verlopen");return;}
+var en=!!d.en;document.documentElement.lang=en?"en":"nl";K.textContent=en?"Your e-books \u2014 order "+d.nr:"Je e-books \u2014 bestelling "+d.nr;
+I.textContent=en?"Thank you for your purchase. Download your files below:":"Bedankt voor je aankoop. Download hieronder je bestanden:";
+(d.links||[]).forEach(function(l){var li=document.createElement("li"),a=document.createElement("a");a.href=l.url;a.textContent=l.naam.replace(/[-_]/g," ").replace(/\.pdf$/i," (PDF)");a.setAttribute("download","");li.appendChild(a);L.appendChild(li);});
+if(!(d.links||[]).length){I.textContent=en?"Your files are being prepared. You will receive them by email.":"Je bestanden worden klaargezet. Je ontvangt ze per mail.";}
+N.textContent=en?"Links stay valid for 14 days. Save the files on your device.":"Links blijven 14 dagen geldig. Sla de bestanden op je apparaat op.";})
+.catch(function(){fout(false,false);});})();</script>''',
+        extra_head=NOINDEX, crumbs=[("Home", "index.html")]))
+
     # ---------- PAKKETKIEZER ----------
     pages.append(page("pakketkiezer.html", "Pakketkiezer: welk pakket past bij mij? | Collens Group",
         "Beantwoord drie korte vragen en zie welk pakket bij je past, met prijs en doorlooptijd. Eindprijzen vanaf €595, geen btw erbij.",
