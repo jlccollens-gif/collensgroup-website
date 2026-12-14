@@ -14,6 +14,11 @@
   "gepubliceerd": "2026-11-30",
   "hash2": "67f85e12eade06f3"
  },
+ "ai-chatbot-website-regels.html": {
+  "bijgewerkt": "2026-12-14",
+  "gepubliceerd": "2026-12-14",
+  "hash2": "80216a80006e955c"
+ },
  "app-eiland-express.html": {
   "bijgewerkt": "2026-12-08",
   "gepubliceerd": "2026-11-30",
@@ -57,7 +62,7 @@
  "artikelen.html": {
   "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "da670fadff723697"
+  "hash2": "a375226b5d2b49f1"
  },
  "bedankt.html": {
   "bijgewerkt": "2026-12-06",
@@ -78,6 +83,11 @@
   "bijgewerkt": "2026-12-06",
   "gepubliceerd": "2026-11-30",
   "hash2": "b7c0c29c4d3d6f49"
+ },
+ "boek-download.html": {
+  "bijgewerkt": "2026-12-14",
+  "gepubliceerd": "2026-12-14",
+  "hash2": "94e9a2a38e8d770b"
  },
  "boeken.html": {
   "bijgewerkt": "2026-12-06",
@@ -100,79 +110,84 @@
   "hash2": "6728c439b37ef77a"
  },
  "en-about.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "e7d3c212a98e1123"
+  "hash2": "21e59431bf79a135"
  },
  "en-ai-automation.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "9f6905293fb6625e"
+  "hash2": "da46018cf99aac5d"
  },
  "en-ai-chatbot.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "2daaef5a06d409b1"
+  "hash2": "e61645ba3d2d9af7"
  },
  "en-app-development.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "ff3d2250dbd2ad38"
+  "hash2": "e01c9a51ba740c84"
+ },
+ "en-books.html": {
+  "bijgewerkt": "2026-12-14",
+  "gepubliceerd": "2026-12-14",
+  "hash2": "e123f3c0f024bbb9"
  },
  "en-game-development.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "57cc80dbac0456f1"
+  "hash2": "53a409c90d1763fe"
  },
  "en-lubbyc-privacy.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "15583529b1c7557a"
+  "hash2": "29b3747e09e06047"
  },
  "en-pricing.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "2701656a7943fc1a"
+  "hash2": "5f4e4bbfddc050b6"
  },
  "en-projects.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "df86d681414f3d79"
+  "hash2": "428d4143fbb36b50"
  },
  "en-web-shop.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "9b275f42eacaec53"
+  "hash2": "6110fbffdba7b0e9"
  },
  "en-website-cost.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "22ffbfab8e148271"
+  "hash2": "0b78b5c60dce4517"
  },
  "en-website-design.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "2481cb90614fa329"
+  "hash2": "209cc019b51d1265"
  },
  "en-website-plumbers.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-12-02",
-  "hash2": "b2af7b1feb46666d"
+  "hash2": "75f13ed2e92fbeb4"
  },
  "en-website-removals-company.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "3145bdb9bf4a4130"
+  "hash2": "493661c90fc2ee1f"
  },
  "en-website-roofing-company.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "a1de894130023413"
+  "hash2": "c5b9ff649da345f1"
  },
  "en.html": {
-  "bijgewerkt": "2026-12-08",
+  "bijgewerkt": "2026-12-14",
   "gepubliceerd": "2026-11-30",
-  "hash2": "e0dccbef1a4bf458"
+  "hash2": "3d35beff9137f3c6"
  },
  "es.html": {
   "bijgewerkt": "2026-12-08",
@@ -193,6 +208,11 @@
   "bijgewerkt": "2026-12-08",
   "gepubliceerd": "2026-11-30",
   "hash2": "cc38b751dafa9294"
+ },
+ "google-bedrijfsprofiel-lokaal-gevonden-worden.html": {
+  "bijgewerkt": "2026-12-14",
+  "gepubliceerd": "2026-12-14",
+  "hash2": "0911d727b3937bf4"
  },
  "index.html": {
   "bijgewerkt": "2026-12-08",
@@ -258,6 +278,11 @@
   "bijgewerkt": "2026-12-13",
   "gepubliceerd": "2026-11-30",
   "hash2": "b8c23feee189ac30"
+ },
+ "regels-website-ondernemer.html": {
+  "bijgewerkt": "2026-12-14",
+  "gepubliceerd": "2026-12-14",
+  "hash2": "fc9444d855fdf7f1"
  },
  "suismuis-home-webshop.html": {
   "bijgewerkt": "2026-12-08",
@@ -348,6 +373,11 @@
   "bijgewerkt": "2026-12-08",
   "gepubliceerd": "2026-11-30",
   "hash2": "192365331bb7d73a"
+ },
+ "website-snelheid-core-web-vitals.html": {
+  "bijgewerkt": "2026-12-14",
+  "gepubliceerd": "2026-12-14",
+  "hash2": "34a78578583b8fba"
  },
  "werkbon-app-laten-maken.html": {
   "bijgewerkt": "2026-12-08",

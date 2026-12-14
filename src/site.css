@@ -673,10 +673,11 @@ small,.noot,.bron,.duur,td small{font-size:max(14px,.875rem)}
 .boek-p1{background:linear-gradient(140deg,#FFF6D6 0%,#FFE07A 100%);color:#1B2440}
 .boek-p2{background:linear-gradient(140deg,#EAF6FF 0%,#B3E0FF 100%);color:#0B2160}
 .boek-p3{background:linear-gradient(140deg,#EBFBF2 0%,#B2EBCD 100%);color:#0D3A2C}
-.boek-p1 .boek-punten svg{color:#E8590C}.boek-p2 .boek-punten svg{color:#2457D6}.boek-p3 .boek-punten svg{color:#12805C}
+.boek-p4{background:linear-gradient(140deg,#F3F0FF 0%,#D4CCFA 100%);color:#2A1F5C}
+.boek-p1 .boek-punten svg{color:#E8590C}.boek-p2 .boek-punten svg{color:#2457D6}.boek-p3 .boek-punten svg{color:#12805C}.boek-p4 .boek-punten svg{color:#5B3FD1}
 .boek-paneel .boek-stats li{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.06)}
 .boek-paneel .boek-deel{display:inline-block;color:#fff;opacity:1;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
-.boek-p1 .boek-deel{background:#E8590C}.boek-p2 .boek-deel{background:#2457D6}.boek-p3 .boek-deel{background:#12805C}
+.boek-p1 .boek-deel{background:#E8590C}.boek-p2 .boek-deel{background:#2457D6}.boek-p3 .boek-deel{background:#12805C}.boek-p4 .boek-deel{background:#5B3FD1}
 /* bundels */
 .bundels{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}
 .bundel{background:var(--wit);border:1px solid var(--lijn);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
