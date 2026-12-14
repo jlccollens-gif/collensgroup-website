@@ -1170,6 +1170,10 @@ def build():
              ("mvp-app-laten-maken.html", "MVP-app laten maken", "Test je app-idee eerst met een kleine versie: wat erin zit, wat het kost en hoe het verloopt.")]
     items += [(f'{L["slug"]}.html', L["titel"].split(" | ")[0], L["desc"]) for L in LANDINGS if L["lang"] == "nl"]
     items += nieuwe_items
+    from krant_artikelen import bouw as bouw_krant, KRANT_SLUGS
+    krant_pag, krant_items = bouw_krant(page, e, faq_html, faq_ld, CONFIG["base_url"])
+    pages += krant_pag
+    items += krant_items
     items += [("en-ai-chatbot.html", "AI chatbot for small business (Engels)", "Engelstalige gids: wat een AI-chatbot voor je bedrijf doet, wat hij kost (vanaf €1.495) en hoe we de antwoorden betrouwbaar houden.")]
     # Krant-indeling: categorieën links, alle artikelen als lijst, nieuwste bovenaan.
     import subprocess
@@ -1188,6 +1192,7 @@ def build():
     _BEDRIJF = ("bedrijfsapp", "werkbon-app", "urenregistratie-app", "planning-app", "klantportaal", "personeelsapp")
     _BRANCHE = ("horeca", "kapper", "schoonheidssalon", "fotograaf", "aannemer", "coach", "vakantiehuis", "autobedrijf", "personal-trainer", "afspraken", "belgie", "roofing", "removals", "plumbers")
     def _cat(u):
+        if u in KRANT_SLUGS: return "Gidsen voor ondernemers"
         if u.startswith("en-"): return "In het Engels"
         if u.startswith("boek"): return "Boeken"
         if any(b in u for b in _BEDRIJF): return "Bedrijfsapps"
@@ -1198,7 +1203,7 @@ def build():
         if any(b in u for b in _BRANCHE): return "Per branche"
         if u.startswith(("app", "mvp")) or "lubbyc" in u or "suismuis" in u: return "Apps en projecten"
         return "Websites"
-    _volg = ["Kosten en prijzen", "Websites", "Webshops", "Apps en projecten", "Bedrijfsapps", "AI en automatisering", "Per branche", "Games", "Boeken", "In het Engels"]
+    _volg = ["Gidsen voor ondernemers", "Kosten en prijzen", "Websites", "Webshops", "Apps en projecten", "Bedrijfsapps", "AI en automatisering", "Per branche", "Games", "Boeken", "In het Engels"]
     _MND = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
     def _nl(d):
         try:
