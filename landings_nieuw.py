@@ -244,3 +244,65 @@ SUISMUIS = {"slug": "suismuis-home-webshop", "lang": "nl", "kort": "Case: Suismu
   "ld": {"@type": "Article", "headline": "Suismuis Home: het verhaal achter de webshop", "about": "Suismuis Home", "author": {"@type": "Person", "name": "Kim Suister"}, "publisher": {"@id": "#org"}},
   "rel": [("webshop-laten-maken.html", "Webshop laten maken"), ("website-laten-maken.html", "Website laten maken"), ("apps.html", "Onze projecten"), ("prijzen.html", "Alle prijzen")]}
 NIEUW.append(SUISMUIS)
+
+# 14-12: branchepagina's uniek gemaakt (AdSense 'weinig waardevolle inhoud' / Google doorway-risico).
+# De gedeelde blokken (lange prijsalinea, 'Gevonden worden', drie algemene FAQ's) waren >50% gelijk
+# tussen de branchepagina's. Nu: korte prijsregel, per branche eigen zoek-tips, valkuilen en FAQ's.
+KORT_PRIJS = ("<div class='scroll'><table class='tabel vergelijk'><tr><th>Pakket</th><th>Geschikt voor</th><th>Vanaf</th></tr>"
+              "<tr><td>One-page website</td><td>{een}</td><td>€795</td></tr>"
+              "<tr><td>Bedrijfswebsite</td><td>{twee}</td><td>€1.495</td></tr>"
+              "<tr><td>Extra pagina</td><td>Bijvoorbeeld {extra}</td><td>€95</td></tr></table></div>"
+              "<p>Eindprijzen, geen btw erbij. Domein, hosting en onderhoud staan op de <a href='prijzen.html'>prijzenpagina</a>.</p>")
+
+UNIEK = {
+ "website-laten-maken-fotograaf": {
+  "zoek": "<p>Wie een fotograaf zoekt, zoekt bijna altijd op <em>soort shoot plus plaats</em>: 'trouwfotograaf Utrecht', 'zakelijke portretfoto Rotterdam'. Een losse portfoliopagina zonder tekst wordt daar slecht op gevonden, want Google kan geen foto's lezen. Daarom geven we elk genre een eigen pagina met een korte, eigen tekst: waar je fotografeert, hoe een shoot verloopt en wat een klant krijgt. Foto's krijgen een beschrijvende bestandsnaam en alt-tekst ('bruidspaar-kasteel-de-haar.jpg' in plaats van 'IMG_4471.jpg').</p><p>Daarnaast helpt een Google-bedrijfsprofiel met je regio en echte reviews. Dat staat los van je site, maar we linken ze aan elkaar.</p>",
+  "fouten": "<ul><li><strong>Te veel foto's</strong>: 200 beelden in één galerij laden traag en verwateren je stijl. Twintig sterke foto's per genre verkopen beter.</li><li><strong>Geen prijsindicatie</strong>: wie niets ziet, mailt niet of mailt met een verkeerde verwachting. Een 'vanaf'-prijs per pakket filtert vanzelf.</li><li><strong>Volle resolutie uploaden</strong>: originele bestanden van 15 MB maken de site op mobiel onbruikbaar en maken je werk makkelijk te kopiëren.</li><li><strong>Alleen Instagram</strong>: een feed is geen verkooppagina. Op je eigen site bepaal jij de volgorde en de volgende stap.</li></ul>",
+  "faq": [("Kunnen klanten hun foto's via de website downloaden?", "Dat kan, bijvoorbeeld met een afgeschermde galerij per klant. Vaak is een bestaande dienst voor klantgalerijen handiger en goedkoper; die linken we dan vanaf je site. In het gratis concept adviseren we welke route past bij het aantal shoots dat je doet."),
+          ("Kan ik mijn foto's beschermen tegen kopiëren?", "Volledig voorkomen kan niet: wat op een scherm staat, kan iemand opslaan. Wel plaatsen we alleen verkleinde versies, eventueel met een subtiel watermerk, en zetten we je naam in de bestandsgegevens. Dat maakt misbruik lastiger en je eigendom aantoonbaar.")]},
+ "website-laten-maken-aannemer": {
+  "zoek": "<p>Klanten zoeken op <em>klus plus plaats</em>: 'dakkapel plaatsen Amersfoort', 'cv-ketel vervangen Zwolle'. Eén algemene pagina 'Diensten' scoort daar zelden op. Een eigen pagina per dienst, met wat de klus inhoudt, hoe lang hij duurt en foto's van eigen werk, wel. Werk je in een duidelijk gebied, noem dan de plaatsen bij naam, maar maak geen kopiepagina's per dorp: Google ziet dat als trucje.</p><p>Een Google-bedrijfsprofiel met echte reviews en foto's van projecten is voor lokale klussen minstens zo belangrijk als de site zelf.</p>",
+  "fouten": "<ul><li><strong>Alleen een telefoonnummer</strong>: wie 's avonds zoekt, belt niet. Een kort offerteformulier vangt die aanvragen op.</li><li><strong>Geen foto's van eigen werk</strong>: stockfoto's van glanzende badkamers wekken geen vertrouwen. Drie echte voor-en-na-foto's wel.</li><li><strong>Onduidelijk werkgebied</strong>: dan krijg je aanvragen van 80 kilometer verderop, of juist niet van om de hoek.</li><li><strong>Keurmerklogo's zonder inschrijving</strong>: dat is misleidend en kan je een klacht opleveren. Alleen tonen wat je echt hebt.</li></ul>",
+  "faq": [("Kan ik foto's van projecten zelf toevoegen?", "Ja, als je dat wilt richten we een eenvoudig projectenoverzicht in waar je zelf foto's en een korte omschrijving aan toevoegt. Liever niet zelf, dan stuur je de foto's door en plaatsen wij ze via het onderhoud."),
+          ("Moet ik mijn KvK-nummer op de site zetten?", "Ja, als je zakelijk diensten aanbiedt, moeten je KvK-nummer en contactgegevens op je website staan. We zetten ze netjes in de voettekst. Jij levert de gegevens aan en blijft verantwoordelijk voor de juistheid.")]},
+ "website-laten-maken-coach-zzp": {
+  "zoek": "<p>Coaches en adviseurs worden zelden gevonden op hun beroepsnaam alleen: 'coach' is te breed. Mensen zoeken op hun <em>probleem</em>: 'burn-out herstel begeleiding', 'loopbaancoach na ontslag', 'hulp bij uitstellen'. Daarom schrijven we je pagina's vanuit de vraag van je klant, in de woorden die hij zelf gebruikt. Eén pagina per aanbod of doelgroep werkt beter dan één lange lijst.</p><p>Schrijf je af en toe een kort artikel over een vraag die je vaak krijgt, dan groeit je vindbaarheid vanzelf mee. Dat hoeft niet wekelijks; één goed stuk per maand is genoeg.</p>",
+  "fouten": "<ul><li><strong>Vaag aanbod</strong>: 'Ik help je groeien' zegt niets. 'Ik help leidinggevenden die vastlopen in hun eerste jaar' wel.</li><li><strong>Te veel keuzes</strong>: vijf trajecten, drie pakketten en een workshop. Bezoekers haken af. Begin met één duidelijke eerste stap.</li><li><strong>Geen gezicht</strong>: een stockfoto of logo in plaats van jou. Bij een persoonlijke dienst kopen mensen de persoon.</li><li><strong>Verzonnen of gekochte reviews</strong>: verboden en het valt op. Twee echte ervaringen zijn sterker dan tien te mooie.</li></ul>",
+  "faq": [("Kan ik betalingen voor een traject via de site ontvangen?", "Ja, met een betaalknop of betaallink van een betaalprovider zoals Mollie kun je een intake of traject vooraf laten betalen. De kosten per betaling rekent de provider zelf; die staan vooraf in de offerte."),
+          ("Heb ik een blog nodig?", "Niet per se. Een blog helpt alleen als je er echt iets op zet. Begin liever met goede pagina's over je aanbod. Wil je later artikelen schrijven, dan bouwen we de site zo dat je ze eenvoudig kunt toevoegen.")]},
+ "website-laten-maken-vakantiehuis": {
+  "zoek": "<p>Gasten vinden een vakantiehuis vaak eerst via een boekingsplatform en zoeken daarna je naam op Google om te kijken of direct boeken kan. Daarom moet je eigen site in elk geval op je <strong>eigen naam</strong> goed gevonden worden, met dezelfde naam, adres en foto's als op de platforms. Daarnaast zoeken mensen op <em>type plus streek</em>: 'vakantiehuis met hottub Veluwe', 'B&B bij Giethoorn'. Een pagina over de omgeving, met wat je zelf aanraadt, helpt daarbij en is voor gasten echt nuttig.</p>",
+  "fouten": "<ul><li><strong>Foto's die mooier zijn dan de werkelijkheid</strong>: dat geeft teleurgestelde gasten en slechte reviews. Laat zien wat er is.</li><li><strong>Geen prijzen</strong>: gasten willen weten of het binnen hun budget valt, inclusief schoonmaak- en toeristenbelasting.</li><li><strong>Beschikbaarheid die niet klopt</strong>: een kalender die niet synchroniseert met je platforms leidt tot dubbele boekingen. Liever een aanvraagformulier dan een verkeerde kalender.</li><li><strong>Huisregels verstopt</strong>: huisdieren, roken, aankomsttijden. Zet ze zichtbaar, dan krijg je minder discussie achteraf.</li></ul>",
+  "faq": [("Mag ik op mijn site goedkoper zijn dan op boekingsplatforms?", "Booking.com mag dat sinds de Europese Digital Markets Act (2024) niet meer verbieden. Bij andere platforms hangt het af van je eigen voorwaarden; lees die even na. Wij bouwen de site; de prijsafspraken blijven jouw keuze."),
+          ("Moet ik toeristenbelasting op de site vermelden?", "Het is verstandig om te vermelden of de toeristenbelasting in de prijs zit of er apart bij komt. Hoe hoog die is, verschilt per gemeente. Gasten waarderen een eerlijke totaalprijs vooraf.")]},
+ "website-laten-maken-autobedrijf": {
+  "zoek": "<p>Voor een garage gaat het bijna altijd om lokaal zoeken: 'APK Hilversum', 'garage in de buurt', 'airco bijvullen auto Leiden'. Daarbij wint meestal het bedrijf met een volledig Google-bedrijfsprofiel, echte reviews en een site die per dienst duidelijk zegt wat je doet. Een aparte pagina voor APK, onderhoud en bijvoorbeeld banden met je tarief of 'vanaf'-prijs werkt beter dan één lijst. Openingstijden moeten op de site en in je bedrijfsprofiel hetzelfde zijn; tegenstrijdige tijden kosten klanten.</p>",
+  "fouten": "<ul><li><strong>Verouderde occasions</strong>: een auto die al verkocht is maar nog op de site staat, kost vertrouwen en telefoontjes.</li><li><strong>Geen prijzen voor standaardwerk</strong>: voor APK of een kleine beurt willen klanten een richtprijs zien.</li><li><strong>Geen belknop op mobiel</strong>: wie met pech langs de weg staat, wil met één tik bellen.</li><li><strong>Keurmerken zonder lidmaatschap</strong>: een BOVAG-logo zonder aansluiting is misleidend. Alleen tonen wat je echt hebt.</li></ul>",
+  "faq": [("Kan ik mijn occasions automatisch laten tonen?", "Vaak wel. Gebruik je al een occasionplatform of voorraadsysteem, dan bieden veel daarvan een koppeling of widget. Welke mogelijk is, zoeken we vóór de offerte uit. Zonder koppeling richten we een overzicht in dat je zelf bijwerkt."),
+          ("Kunnen klanten zien wanneer hun APK verloopt?", "De vervaldatum van een APK is openbaar op te vragen bij de RDW via het kenteken. We kunnen op je site een eenvoudige verwijzing of herinneringsformulier plaatsen. Een automatische herinnering per mail is een aparte stap met een vaste prijs.")]},
+ "website-laten-maken-personal-trainer": {
+  "zoek": "<p>Mensen zoeken op hun <em>doel en plaats</em>: 'personal trainer afvallen Haarlem', 'small group training Breda', 'revalidatietraining na knieblessure'. Een pagina per doel of doelgroep, met hoe jij dat aanpakt, wordt beter gevonden dan één algemene pagina. Ook je Google-bedrijfsprofiel met foto's van je studio en echte reviews helpt sterk, omdat sporters iets dicht bij huis zoeken.</p>",
+  "fouten": "<ul><li><strong>Voor-en-na-foto's zonder toestemming</strong>: dat mag niet en schrikt af. Alleen met schriftelijke toestemming van je klant.</li><li><strong>Medische beloftes</strong>: 'genees je rugklachten' kan misleidend zijn. Beschrijf wat je doet, niet wat je garandeert.</li><li><strong>Geen prijs of verloop</strong>: wie twijfelt, wil weten wat een proefles of traject kost en hoe vaak je traint.</li><li><strong>Een rooster dat niet klopt</strong>: een verouderd lesrooster kost je klanten die voor een dichte deur staan.</li></ul>",
+  "faq": [("Kunnen leden online betalen of een strippenkaart kopen?", "Ja, met een betaalprovider kun je een proefles, strippenkaart of abonnement online laten betalen. Gebruik je al een ledensysteem, dan koppelen we liever daarmee dan dat we iets nieuws bouwen; dat zoeken we vooraf uit."),
+          ("Moet ik mijn certificaten op de site zetten?", "Het helpt vertrouwen, zeker bij specialisaties zoals revalidatie of voeding. Zet alleen opleidingen en registraties die je echt hebt afgerond, met de juiste naam.")]},
+}
+
+def _uniek_maken(p):
+    u = UNIEK.get(p["slug"])
+    if not u: return p
+    nieuw = []
+    for kop, html in p["secties"]:
+        if kop.startswith("Wat kost een website voor"):
+            # behoud de branche-specifieke tabelrijen, zonder de lange gedeelde alinea
+            rijen = html.split("</table></div>")[0] + "</table></div>"
+            html = rijen + "<p>Eindprijzen, geen btw erbij. Domein, hosting en onderhoud staan op de <a href='prijzen.html'>prijzenpagina</a>.</p>"
+        elif kop == "Gevonden worden":
+            html = u["zoek"]
+        nieuw.append((kop, html))
+        if kop.startswith("Wat moet er op de website"):
+            nieuw.append(("Veelgemaakte fouten", u["fouten"]))
+    p["secties"] = nieuw
+    p["faq"] = p["faq"][:1] + u["faq"]  # sector-FAQ + 2 nieuwe; de 3 algemene staan al op prijzen/website-laten-maken
+    return p
+
+NIEUW = [_uniek_maken(p) for p in NIEUW]
