@@ -791,3 +791,25 @@ section.art-groep{padding:0;background:none}
 .kr-bronnen li{margin:6px 0;font-size:15px}
 .kr-auteur{border-left:4px solid #F2B705;background:#FFFBEA;border-radius:0 14px 14px 0;padding:16px 20px;margin:30px 0 0}
 .kr-auteur p{margin:6px 0 0;font-size:15px}
+/* 15-12-2026: Claude, Step by Step (reader) + gratis toets */
+.boek-p5{background:linear-gradient(140deg,#FFF9EC 0%,#F6DFA4 100%);color:#14213D}
+.boek-p5 .boek-punten svg{color:#14213D}.boek-p5 .boek-deel{background:#14213D}
+.quiz{background:#fff;border-radius:22px;padding:26px 24px;box-shadow:0 10px 30px rgba(20,33,61,.08);margin:18px 0}
+.quiz ol{padding-left:22px;margin:0}.quiz li.q{margin:0 0 18px}
+.quiz .q p{font-weight:700;margin:0 0 6px;color:#14213D}
+.quiz label{display:block;color:#22304D;font-weight:400;padding:7px 10px;border:1px solid var(--lijn);border-radius:10px;margin:5px 0;cursor:pointer;font-size:16px}
+.quiz label:has(input:checked){border-color:#2457D6;background:#eef3ff}
+.quiz input[type=radio]{margin-right:8px}
+.quiz .q.fout label.juist,.quiz .q.goed label.juist{border-color:#12805C;background:#e9f6ef}.quiz .q.fout label.gekozen{border-color:#c0392b;background:#fde3df}
+.quiz .uitleg{display:none;font-size:15px;color:#41506d;margin:6px 0 0}.quiz.klaar .uitleg{display:block}
+.quiz-score{display:none;background:#14213D;color:#fff;border-radius:16px;padding:18px 20px;margin-top:16px}
+.quiz-score strong{color:#F2B705;font-size:26px}
+.optin{background:#14213D;color:#fff;border-radius:22px;padding:26px 24px;margin:18px 0}
+.optin h3{color:#fff!important;margin:0 0 8px}
+.optin label{display:block;color:#fff;font-weight:700;margin:10px 0 4px;font-size:15px}
+.optin input[type=text],.optin input[type=email]{width:100%;padding:12px 14px;border-radius:10px;border:0;font-size:17px;background:#fff!important;color:#14213D!important}
+.optin .check{font-weight:400;display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:14px 0}
+.optin .check input{margin-top:4px;width:18px;height:18px;flex:none}
+.optin .klein{font-size:13px;opacity:.8}.optin .ok{background:#12805C;padding:12px 14px;border-radius:10px}.optin .err{background:#c0392b;padding:10px 12px;border-radius:10px}
+.optin .hp{position:absolute;left:-9999px}
+.lp-melding{background:#fff7dc;border:1px solid #F2B705;border-radius:14px;padding:12px 16px;margin:0 0 18px}
