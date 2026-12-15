@@ -130,9 +130,14 @@
   "hash2": "e01c9a51ba740c84"
  },
  "en-books.html": {
-  "bijgewerkt": "2026-12-14",
+  "bijgewerkt": "2026-12-15",
   "gepubliceerd": "2026-12-14",
-  "hash2": "e123f3c0f024bbb9"
+  "hash2": "3db80ba9360e9e7d"
+ },
+ "en-claude-step-by-step.html": {
+  "bijgewerkt": "2026-12-15",
+  "gepubliceerd": "2026-12-15",
+  "hash2": "57a76b6005f7c168"
  },
  "en-game-development.html": {
   "bijgewerkt": "2026-12-14",
