@@ -85,6 +85,9 @@ export async function onRequest(ctx) {
   if (rest === "") return Response.redirect(url.origin + basis + "/" + url.search, 301);
   if (rest.startsWith("/api/") || rest.startsWith("/concept/") || rest.startsWith("/functions/")) return new Response("Niet gevonden", { status: 404 });
 
+  // IndexNow: eigenaarsbewijs voor suismuishome.com (snelle herindexering via Bing/IndexNow)
+  if (live && rest === "/aceaa1aae33f492c9fc3bb575567f4a2.txt")
+    return new Response("aceaa1aae33f492c9fc3bb575567f4a2", { headers: { "content-type": "text/plain; charset=utf-8" } });
   if (live && rest === "/robots.txt")
     return new Response(`User-agent: *\nAllow: /\nDisallow: /beheer\nDisallow: /afrekenen\nDisallow: /winkelmand\nDisallow: /bestelling\nDisallow: /account\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
   if (live && rest === "/sitemap.xml") {
