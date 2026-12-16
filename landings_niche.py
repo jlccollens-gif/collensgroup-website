@@ -76,7 +76,7 @@ UREN = {"slug": "urenregistratie-app-laten-maken", "lang": "nl", "kort": "Urenre
 
 # 3. Planning-app buitendienst ----------------------------------------------------------------
 PLANNING = {"slug": "planning-app-buitendienst-laten-maken", "lang": "nl", "kort": "Planning-app buitendienst",
-  "titel": "Planning-app voor de buitendienst laten maken | Collens Group",
+  "titel": "Planning-app en software voor de buitendienst op maat",
   "desc": "Een app voor je buitendienst laten maken: dagplanning voor monteurs, routes, klantinfo en status per klus. Wat erin kan, wat mag met locatie en wat het kost.",
   "h1": "Planning-app voor de buitendienst laten maken: elke monteur weet waar hij heen moet",
   "lead": "Kantoor plant de klussen, monteurs zien hun dag op de telefoon met adres, klantgegevens en wat er moet gebeuren, en kantoor ziet live welke klus klaar is. Vaste eindprijs vooraf, vanaf €4.950.",
