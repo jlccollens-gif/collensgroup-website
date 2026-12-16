@@ -1,23 +1,20 @@
 {
  "fout": null,
- "gemaakt": "2026-12-14T22:27:15Z",
+ "gemaakt": "2026-12-16T01:06:14Z",
  "per_concept": {
   "suismuis": {
    "apparaten": {
-    "desktop": 1,
     "mobile": 1
    },
-   "bezoeken": 2,
+   "bezoeken": 1,
    "dagen": {
-    "2026-12-08": 1,
     "2026-12-14": 1
    },
    "landen": {
-    "TH": 1,
     "US": 1
    },
    "verwijzers": {},
-   "weergaven": 2
+   "weergaven": 1
   },
   "v2-roof-smart": {
    "apparaten": {
@@ -32,24 +29,8 @@
    },
    "verwijzers": {},
    "weergaven": 1
-  },
-  "v3-prompt-plumbing": {
-   "apparaten": {
-    "mobile": 2
-   },
-   "bezoeken": 2,
-   "dagen": {
-    "2026-12-08": 2
-   },
-   "landen": {
-    "CA": 2
-   },
-   "verwijzers": {
-    "www.google.com": 2
-   },
-   "weergaven": 2
   }
  },
- "tot": "2026-12-14T22:27:15Z",
- "van": "2026-12-07T22:27:15Z"
+ "tot": "2026-12-16T01:06:14Z",
+ "van": "2026-12-09T01:06:14Z"
 }
