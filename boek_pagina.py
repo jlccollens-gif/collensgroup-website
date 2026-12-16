@@ -22,6 +22,7 @@ _KOOP_PROD = {
  "deel3": ("Deel 3 — Ondernemen met Claude AI", "44,99"),
  "bundel-compleet": ("Claude AI Compleet (deel 1 + 2 + 3)", "84,95"),
  "bundel-starter": ("AI Starter (deel 1 + 100 slimme AI-vragen)", "32,95"),
+ "nl-leesboek": ("Claude, stap voor stap (het leesboek)", "29,95"),
 }
 
 
@@ -245,6 +246,22 @@ BUNDEL_HTML = '<div class="bundels">' + "".join(_bundel(*b) for b in _BUNDELS) +
 
 DETAIL_HTML = '<div class="boek-details">' + "".join(_detail(*d) for d in _DETAIL) + '</div>' + _DLG_JS + KOOP_BLOK
 
+
+# 16-12-2026: het leesboek in eenvoudig Nederlands (B1)
+LEESBOEK_PANEEL = (
+ '<div class="boek-details"><article class="boek-paneel boek-p5" id="leesboek"><div class="boek-tekst">'
+ '<p class="boek-deel">Nieuw · Het leesboek in eenvoudig Nederlands</p><h3>Claude, stap voor stap</h3>'
+ '<p class="boek-pitch">Alles uit de vier boeken in één leesboek, in eenvoudig Nederlands (taalniveau B1). Korte zinnen, duidelijke stappen, 26 afbeeldingen en na elk hoofdstuk een toets, met de antwoorden op de achterkant van de bladzijde.</p>'
+ '<ul class="boek-punten">' + "".join(f"<li>{_VINK}<span>{p}</span></li>" for p in [
+   "Van je eerste vraag tot je eigen AI-team",
+   "24 hoofdstukken, 24 toetsen, een eindtoets en een woordenlijst",
+   "Feiten gecontroleerd op 15 december 2026"]) + '</ul>'
+ '<ul class="boek-stats"><li>158 bladzijden</li><li>26 afbeeldingen</li><li>24 toetsen + antwoorden</li></ul>'
+ '<div class="boek-koop"><div class="boek-prijs">€ 29,95<small>Nederlands (B1) · PDF per e-mail</small></div>'
+ '<p class="knoppen">' + _koop("nl-leesboek", "Bestel het leesboek") + '</p>'
+ '<p style="font-size:14px;margin:8px 0 0">Ook als cadeau te bestellen. Wie het leesboek koopt, krijgt daarna € 29,95 korting op Claude AI Compleet.</p></div></div>'
+ '<div class="boek-beeld"><img src="img/boek-visual-leesboek.png" alt="Omslag en binnenpagina\'s van Claude, stap voor stap" width="960" height="900" loading="lazy"></div></article></div>')
+
 BOEK_PAGINAS = [
  {"slug": "boeken", "lang": "nl", "kort": "Boeken",
   "titel": "Boeken over Claude AI van Jeffrey Collens | Collens Group",
@@ -253,6 +270,7 @@ BOEK_PAGINAS = [
   "lead": "Praktische boeken in gewoon Nederlands, geschreven vanuit de dagelijkse praktijk van Collens Group. Elk deel is los te bestellen, je betaalt veilig met iDEAL en ontvangt je e-book per e-mail.",
   "knop": ("Bekijk de boeken", "#deel-1"),
   "secties": [
+   ("Nieuw: alles in één leesboek", "<p>Wil je alles leren in eenvoudig Nederlands, met een toets na elk hoofdstuk? Begin hier.</p>" + LEESBOEK_PANEEL),
    ("De boeken: welk deel past bij jou?", "<p>Drie boeken, drie stappen. Begin waar jij nu staat en koop alleen wat je nodig hebt. Elk deel staat vol figuren, praktijkvoorbeelden en opdrachten die je direct kunt toepassen.</p>" + DETAIL_HTML),
    ("Voordeliger in een bundel", "<p>Wil je meer dan één deel? Met een bundel betaal je minder dan los. Je krijgt dezelfde bestanden, als PDF en EPUB, per e-mail na je bestelling.</p>" + BUNDEL_HTML),
    ("Waarom deze reeks?",
