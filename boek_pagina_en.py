@@ -12,6 +12,7 @@ _PROD = {
  "en-deel4": ("Part 4 — My Masterprompts", "34.99"),
  "en-bundel-compleet": ("Claude AI Complete (Part 1–4)", "84.95"),
  "en-reader": ("Claude, Step by Step (the reader)", "29.95"),
+ "en-reader-klas": ("Claude, Step by Step: class licence (up to 25 learners)", "149.00"),
 }
 _MAP_JS = _json.dumps({k: {"naam": v[0], "prijs": v[1]} for k, v in _PROD.items()}, ensure_ascii=False)
 
@@ -32,6 +33,7 @@ _HTML = (
  '<p class="koop-lever">Your e-book is sent to this email address.</p>'
  '<div class="koop-coderij"><label>Discount code (optional)<input type="text" name="code" autocomplete="off" placeholder="e.g. CLAUDE95-XXXX"></label><button type="button" class="koop-codebtn" data-code-toepassen>Apply</button></div>'
  '<p class="koop-codeok" id="koop-codeok" hidden></p>'
+ '<details class="koop-cadeau"><summary>\U0001F381 This is a gift</summary><label>Name of the person who gets it<input type="text" name="cnaam" autocomplete="off"></label><label>Their email address<input type="email" name="cemail" autocomplete="off" placeholder="name@example.com"></label><label>Personal message (optional)<textarea name="cbericht" maxlength="400"></textarea></label><p style="font-size:13px;margin:6px 0 0">We email the e-book to them with your name and message. You get a copy of the link too.</p></details>'
  '<label class="koop-check"><input type="checkbox" name="akkoord" required><span>I agree to the <a href="actievoorwaarden.html" target="_blank" rel="noopener">terms</a> and to digital delivery of my e-book.</span></label>'
  '<p class="koop-fout" id="koop-fout" role="alert" hidden></p>'
  '<button type="submit" class="knop geel koop-betaal">Pay securely</button>'
@@ -42,6 +44,8 @@ _HTML = (
 _SCRIPT = (
  "<script>(function(){"
  "var API=" + _json.dumps(CG_API) + ";var P=" + _MAP_JS + ";"
+ "try{var rq=new URLSearchParams(location.search).get('ref');if(rq&&/^[a-z0-9-]{2,40}$/i.test(rq))localStorage.setItem('cg_ref',JSON.stringify({r:rq.toLowerCase(),t:Date.now()}));}catch(x){}"
+ "function refNu(){try{var o=JSON.parse(localStorage.getItem('cg_ref')||'null');if(o&&Date.now()-o.t<30*864e5)return o.r;}catch(x){}return '';}"
  "var m=document.getElementById('koop-modal');if(!m)return;"
  "var form=document.getElementById('koop-form');var fout=document.getElementById('koop-fout');var codeOk=document.getElementById('koop-codeok');var huidig=null;var toegepast=null;var bedrag=0;"
  "function fmt(s){return '\\u20ac'+String(s);}"
@@ -62,9 +66,10 @@ _SCRIPT = (
  "var email=(form.email.value||'').trim();var naam=(form.naam.value||'').trim();"
  "if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){fout.textContent='Please enter a valid email address.';fout.hidden=false;return;}"
  "if(!form.akkoord.checked){fout.textContent='Please agree to the terms to order.';fout.hidden=false;return;}"
+ "var cad=null;var ce=(form.cemail&&form.cemail.value||'').trim();if(ce){if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(ce)){fout.textContent='Please enter a valid email address for the gift.';fout.hidden=false;return;}cad={naam:(form.cnaam.value||'').trim(),email:ce,bericht:(form.cbericht.value||'').trim()};}"
  "var btn=form.querySelector('.koop-betaal');btn.disabled=true;var oud=btn.textContent;btn.textContent='One moment\\u2026';"
  "try{sessionStorage.setItem('cg_boek',JSON.stringify({id:huidig,naam:(P[huidig]||{}).naam||huidig,bedrag:bedrag}));}catch(x){}"
- "fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actie:'bestel',taal:'en',items:[{id:huidig,aantal:1}],klant:{naam:naam,email:email},akkoord:true,code:(toegepast?toegepast.code:'')})})"
+ "fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actie:'bestel',taal:'en',items:[{id:huidig,aantal:1}],klant:{naam:naam,email:email},akkoord:true,code:(toegepast?toegepast.code:''),cadeau:cad,ref:refNu(),terug:(location.pathname.replace(/^\\/|\\.html$/g,'')||'')})})"
  ".then(function(r){return r.json().catch(function(){return{};});})"
  ".then(function(j){if(j&&j.gratis){window.location.href='en-books?betaald=1&nr='+encodeURIComponent(j.nr||'');}else if(j&&j.checkout){window.location.href=j.checkout;}else{fout.textContent='Payment is not possible right now. Please try again later.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;}})"
  ".catch(function(){fout.textContent='No connection. Please try again.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;});});"
@@ -244,7 +249,12 @@ READER_PAGE = {
    '<li><strong>Part 3 – Business with an AI team.</strong> Roles and limits for AI helpers, marketing that sounds human, finding customers the right way, SEO and digital products, admin and a 90-day plan.</li>'
    '<li><strong>Part 4 – Masterprompts.</strong> What a masterprompt is, how to give AI freedom with safe limits, and how to write your own in 30 minutes.</li></ul>'
    '<p><img src="img/boek-visual-reader.png" alt="Inside pages of Claude, Step by Step with pictures and a test" width="960" height="900" loading="lazy" style="max-width:520px;width:100%;height:auto"></p>'),
-  ("Get the full book", _BUYBOX + BUY_BLOCK + _LP_SCRIPT),
+  ("Get the full book", _BUYBOX),
+  ("Give it as a gift", '<p>Looking for a Christmas present for someone who wants to learn AI? Click <strong>Buy the book</strong> and open <strong>This is a gift</strong>. Fill in their name, their email address and, if you like, a personal message. After your payment they receive the e-book by email within minutes, with your name and message. You get a copy of the link as well, so you can also print it or forward it yourself.</p>'),
+  ("For teachers and language schools", '<p>The book works well in class: simple English at level B1, short chapters and a test after every chapter with the answers on the back. With the <strong>class licence</strong> you may share the PDF with up to 25 learners in one course or group, for as long as that course runs. You may not post it publicly online.</p>'
+   '<div class="bundels"><article class="bundel"><div class="bundel-tekst"><h3>Class licence</h3><p>One PDF for you and up to 25 learners in one course or group. You receive it by email after payment. Need an invoice for your school, or a licence for more learners? Email info@collensgroup.com.</p>'
+   '<div class="bundel-prijs"><strong>€149</strong><span>One payment, for one course or group</span></div>' + _buy("en-reader-klas", "Buy the class licence") + '</div></article></div>'),
+  ("Questions before you buy?", '<p>Email <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>. Jeffrey answers every email himself.</p>' + BUY_BLOCK + _LP_SCRIPT),
  ],
  "faq": [
   ("Who is this book for?", "For anyone who wants to learn Claude AI and prefers simple English: beginners, people who speak English as a second language, students, freelancers and small business owners. You do not need any technical knowledge."),
@@ -252,9 +262,11 @@ READER_PAGE = {
   ("How do the tests work?", "Every chapter ends with a test of 8 questions on its own page. The correct answers are on the back of that page, so you can answer first and then check. If you print the book on both sides of the paper, this works on paper too."),
   ("Is this the same as the four separate books?", "It covers the content of all four books, but shorter and in simpler English, with tests. The separate books go deeper and have many more ready-made prompts. If you want all the details, the Claude AI Complete bundle is the better choice."),
   ("How do I receive the book?", "You pay securely via Mollie (iDEAL, card and more). After payment you get an email with a download link for the PDF. No account is needed."),
+  ("Can I give the book as a gift?", "Yes. In the order window, open “This is a gift” and fill in the name and email address of the person who gets it. They receive the e-book by email with your name and an optional personal message."),
+  ("What is the class licence?", "For teachers and language schools: you may share the PDF with up to 25 learners in one course or group, for as long as that course runs. It costs €149, one payment. You may not post the PDF publicly online."),
   ("Is this book made by Anthropic?", "No. It is written by Jeffrey Collens of Collens Group and is not affiliated with Anthropic, the company that makes Claude. Claude changes quickly; the facts in the book were checked on 15 December 2026."),
  ],
- "offers": [("Claude, Step by Step (PDF)", 29.95)],
+ "offers": [("Claude, Step by Step (PDF)", 29.95), ("Claude, Step by Step: class licence", 149.00)],
  "ld": {"@type": "Book", "name": "Claude, Step by Step", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 157,
         "author": {"@type": "Person", "name": "Jeffrey Collens"}, "publisher": {"@id": "#org"},
         "offers": {"@type": "Offer", "price": "29.95", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}},
