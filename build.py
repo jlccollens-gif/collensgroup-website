@@ -648,6 +648,7 @@ EN_PRICES = [
     ("AI & automation", [("Automation (1 workflow)", "€595", "2–5 days"), ("AI chatbot trained on your content", "€1,495", "1 week"), ("AI assistant (multiple workflows)", "€2,450", "2–4 weeks")]),
 ]
 EN_FAQ = [
+    ("What if I am not happy with the result?", "You get your money back. After the free concept, if you are still not happy with the design after two rounds of changes, tell us before we start building: we stop and refund everything you have paid so far. Anything that does not work as agreed after delivery we fix free of charge within 30 days."),
     ("Do you work with clients outside the Netherlands?", "Yes. We work fully online, by email and video, with clients worldwide, in English or Dutch. Prices are the same final prices in euros everywhere, with no VAT added. Time zones are rarely a problem: most of the work is done in writing, and calls are planned at a time that suits you."),
     ("Why are your prices lower than most agencies?", "We build one app for iPhone and Android at once, reuse proven building blocks and automate a lot of the work. That saves hours, and you see the savings in the price."),
     ("Do I own the result?", "Yes. After the final payment the code, design and content are yours. Apps are published on your own Apple and Google accounts, and websites and domains are registered in your name. If you later want to work with someone else, you take everything with you."),
