@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vlaggenquiz · LubbyC</title>
+<link rel="canonical" href="https://lubbyc.collensgroup.com/spellen/vlaggenquiz">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF8F4;--teal:#1F3D36;--teal2:#2f5f52;--coral:#9E5B3C;--gold:#B8975A;--ink:#17241f;--sand:#E8E2D6;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
+html,body{margin:0;height:100%;font-family:'Fredoka',-apple-system,BlinkMacSystemFont,sans-serif;color:#17241f;overflow:hidden;}
+body{background:#10231d;}
+.bgfx{position:fixed;inset:0;z-index:0;background:
+ radial-gradient(1100px 620px at 18% -8%, #35675a 0%, transparent 60%),
+ radial-gradient(900px 520px at 108% 8%, #3c5330 0%, transparent 55%),
+ linear-gradient(180deg,#17352d 0%,#0e201b 100%);}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.33;z-index:0;animation:float 11s ease-in-out infinite;}
+.blob.a{width:280px;height:280px;background:#9E5B3C;left:-60px;top:18%;}
+.blob.b{width:240px;height:240px;background:#B8975A;right:-50px;bottom:14%;animation-delay:-4s;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.wrap{position:relative;z-index:2;max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:16px 14px;}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.title{font-weight:700;font-size:23px;background:linear-gradient(135deg,#F3E7CC,#E8B98C);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center;gap:8px;}
+.title .em{font-size:24px;-webkit-text-fill-color:initial;}
+.pills{display:flex;gap:8px;}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#F3EFE6;border-radius:13px;padding:6px 11px;text-align:center;min-width:58px;}
+.pill b{display:block;font-size:10px;opacity:.65;font-weight:600;letter-spacing:.5px;}
+.pill span{font-size:17px;font-weight:700;}
+.card{background:rgba(250,248,244,.97);border-radius:26px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.4);}
+.btn{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:16px;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;
+ background:linear-gradient(135deg,#C98A5B,#9E5B3C);box-shadow:0 10px 22px rgba(158,91,60,.4);transition:transform .1s, box-shadow .1s;}
+.btn:active{transform:translateY(2px);box-shadow:0 5px 12px rgba(158,91,60,.4);}
+.btn.gold{background:linear-gradient(135deg,#D8BE86,#B8975A);box-shadow:0 10px 22px rgba(184,151,90,.4);}
+.hint{text-align:center;color:#D9E2DB;margin-top:12px;font-size:14px;opacity:.85;}
+.sound{position:fixed;top:16px;right:14px;z-index:30;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;backdrop-filter:blur(6px);}
+.ad{margin-top:auto;padding-top:12px;position:relative;z-index:2;}
+.lead{color:#5E6A65;line-height:1.5;}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;border-radius:26px;background:rgba(250,248,244,.97);z-index:12;}
+.big{font-size:60px;font-weight:700;color:var(--teal);line-height:1;}
+.emhuge{font-size:64px;margin-bottom:6px;}
+a{color:var(--coral);text-decoration:none;font-weight:700;}
+canvas.confetti{position:fixed;inset:0;z-index:40;pointer-events:none;}
+
+    .flagwrap{display:flex;justify-content:center;margin:6px 0 14px;}
+    .flagcircle{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#EFE9DE);display:flex;align-items:center;justify-content:center;font-size:120px;box-shadow:0 14px 30px rgba(0,0,0,.18),inset 0 2px 6px rgba(255,255,255,.8);}
+    .q{text-align:center;color:#5E6A65;margin-bottom:12px;font-size:16px;}
+    .opts{display:grid;gap:11px;}
+    .opt{font-family:inherit;font-size:17px;font-weight:600;padding:15px;border-radius:15px;border:2px solid var(--sand);background:#fff;color:#17241f;cursor:pointer;transition:.12s;box-shadow:0 4px 10px rgba(0,0,0,.05);}
+    .opt:active{transform:scale(.98);}
+    .opt.good{background:linear-gradient(135deg,#2f6f60,#1F3D36);color:#fff;border-color:#1F3D36;}
+    .opt.bad{background:linear-gradient(135deg,#C0553B,#9E3B23);color:#fff;border-color:#9E3B23;}
+    .bar{height:10px;background:var(--sand);border-radius:99px;overflow:hidden;margin:8px 0 6px;}
+    .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--coral));width:0;transition:.3s;}
+    </style>
+<script src="adslot.js"></script>
+<script src="lcads.js"></script>
+</head>
+<body>
+<div class="bgfx"></div><div class="blob a"></div><div class="blob b"></div>
+<div class="wrap">
+
+    <div class="hdr"><div class="title"><span class="em">🚩</span> Vlaggenquiz</div>
+      <div class="pills"><div class="pill"><b>SCORE</b><span id="score">0/0</span></div></div></div>
+    <div class="card">
+      <div class="bar"><i id="bar"></i></div>
+      <div id="game">
+        <div class="flagwrap"><div class="flagcircle" id="flag">🏳️</div></div>
+        <div class="q">Welk land hoort bij deze vlag?</div>
+        <div class="opts" id="opts"></div>
+      </div>
+    </div>
+    
+<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9818708135470865" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+</div>
+<script>
+/* ---- geluid (Web Audio, geen bestanden) ---- */
+var AC,SND=(localStorage.getItem('lcSound')!=='0');
+function actx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function tone(f,d,t,v,when){if(!SND)return;var c=actx();if(!c)return;var s=(when||0)+c.currentTime;
+ var o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.setValueAtTime(f,s);
+ g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v||.25,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+(d||.12));
+ o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+(d||.12)+.03);}
+function sfx(name,n){
+ if(name==='click')tone(540,.08,'triangle',.22);
+ else if(name==='good'){var b=520+Math.min(n||0,24)*26;tone(b,.10,'triangle',.3);tone(b*1.5,.09,'sine',.16,.04);}
+ else if(name==='flip')tone(420,.06,'sine',.18);
+ else if(name==='match'){tone(620,.09,'triangle',.26);tone(820,.1,'sine',.2,.06);}
+ else if(name==='coin'){tone(880,.06,'square',.18);tone(1180,.1,'square',.16,.05);}
+ else if(name==='win'){[523,659,784,1047].forEach(function(f,i){tone(f,.16,'triangle',.26,i*.1);});}
+ else if(name==='lose'){tone(180,.3,'sawtooth',.28);tone(110,.34,'square',.22,.07);}
+ else if(name==='hop')tone(700,.08,'sine',.22);
+}
+function vib(ms){if(navigator.vibrate&&SND)try{navigator.vibrate(ms);}catch(e){}}
+window.addEventListener('load',function(){
+ var b=document.createElement('button');b.className='sound';b.textContent=SND?'🔊':'🔇';
+ b.onclick=function(){SND=!SND;localStorage.setItem('lcSound',SND?'1':'0');b.textContent=SND?'🔊':'🔇';if(SND){actx();sfx('click');}};
+ document.body.appendChild(b);
+});
+/* ---- confetti ---- */
+var _cc,_cx,_cp=[];
+function confetti(){
+ if(!_cc){_cc=document.createElement('canvas');_cc.className='confetti';document.body.appendChild(_cc);_cx=_cc.getContext('2d');}
+ _cc.width=innerWidth;_cc.height=innerHeight;var cols=['#B8975A','#9E5B3C','#3E7C74','#E8B98C','#2f5f52'];
+ for(var i=0;i<120;i++)_cp.push({x:innerWidth/2,y:innerHeight*0.35,vx:(Math.random()-.5)*12,vy:Math.random()*-14-4,g:.4+Math.random()*.3,c:cols[i%cols.length],s:5+Math.random()*6,life:1,rot:Math.random()*6});
+ if(!_cc._run){_cc._run=true;_cloop();}
+}
+function _cloop(){
+ _cx.clearRect(0,0,_cc.width,_cc.height);
+ for(var i=_cp.length-1;i>=0;i--){var p=_cp[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.life-=.008;p.rot+=.2;
+  if(p.life<=0||p.y>_cc.height+20){_cp.splice(i,1);continue;}
+  _cx.save();_cx.globalAlpha=Math.max(0,p.life);_cx.translate(p.x,p.y);_cx.rotate(p.rot);_cx.fillStyle=p.c;_cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);_cx.restore();}
+ if(_cp.length){requestAnimationFrame(_cloop);}else{_cc._run=false;}
+}
+
+(function(){var slot=(window.LC_AD_SLOT||''),noAds=/[?&]ads=0/.test(location.search),ins=document.querySelector('.ad ins.adsbygoogle'),box=document.querySelector('.ad');if(ins&&slot&&!noAds){ins.setAttribute('data-ad-slot',slot);try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}}else if(box){box.style.display='none';}})();
+/* ---- Advertentie na elk level (zelfde idee als Koffer Vol!; in de telefoon-app een echte AdMob-advertentie) ---- */
+/* advertenties: zie lcads.js */
+
+
+    var LANDEN=[["AR","Argentinië"],["AU","Australië"],["BE","België"],["BR","Brazilië"],["KH","Cambodja"],["CA","Canada"],["CL","Chili"],["CN","China"],["CO","Colombia"],["DK","Denemarken"],["DE","Duitsland"],["EG","Egypte"],["PH","Filipijnen"],["FI","Finland"],["FR","Frankrijk"],["GR","Griekenland"],["HU","Hongarije"],["IE","Ierland"],["IS","IJsland"],["IN","India"],["ID","Indonesië"],["IL","Israël"],["IT","Italië"],["JP","Japan"],["KE","Kenya"],["HR","Kroatië"],["MY","Maleisië"],["MA","Marokko"],["MX","Mexico"],["NL","Nederland"],["NZ","Nieuw-Zeeland"],["NG","Nigeria"],["NO","Noorwegen"],["UA","Oekraïne"],["AT","Oostenrijk"],["PE","Peru"],["PL","Polen"],["PT","Portugal"],["QA","Qatar"],["RO","Roemenië"],["RU","Rusland"],["SA","Saoedi-Arabië"],["SG","Singapore"],["ES","Spanje"],["TH","Thailand"],["CZ","Tsjechië"],["TR","Turkije"],["GB","Verenigd Koninkrijk"],["AE","Ver. Arab. Emiraten"],["US","Verenigde Staten"],["VN","Vietnam"],["ZA","Zuid-Afrika"],["KR","Zuid-Korea"],["SE","Zweden"],["CH","Zwitserland"]];
+    function flag(cc){return cc.replace(/./g,function(c){return String.fromCodePoint(127397+c.charCodeAt(0));});}
+    var TOTAL=10,qn=0,score=0,order=[];
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+    function start(){qn=0;score=0;order=shuffle(LANDEN.slice()).slice(0,TOTAL);next();}
+    function next(){
+      if(qn>=TOTAL)return end();
+      document.getElementById('score').textContent=score+'/'+qn;
+      document.getElementById('bar').style.width=(qn/TOTAL*100)+'%';
+      var correct=order[qn];
+      document.getElementById('flag').textContent=flag(correct[0]);
+      var opts=[correct],pool=shuffle(LANDEN.filter(function(l){return l[0]!==correct[0];}));
+      for(var i=0;i<3;i++)opts.push(pool[i]);shuffle(opts);
+      var box=document.getElementById('opts');box.innerHTML='';
+      opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o[1];
+        b.onclick=function(){choose(b,o[0]===correct[0],correct);};box.appendChild(b);});
+    }
+    function choose(btn,ok,correct){
+      document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(b.textContent===correct[1])b.classList.add('good');});
+      if(ok){score++;sfx('good',score);vib(20);}else{btn.classList.add('bad');sfx('lose');vib(120);}
+      qn++;setTimeout(next,ok?600:1150);
+    }
+    function end(){try{lcShowAd(_end);}catch(e){_end();}}
+    function _end(){
+      document.getElementById('bar').style.width='100%';document.getElementById('score').textContent=score+'/'+TOTAL;
+      var msg=score>=9?'Reisexpert! 🌍':score>=6?'Goed gedaan! ✈️':'Blijf oefenen! 🧭';
+      if(score>=8){confetti();sfx('win');}
+      document.getElementById('game').innerHTML='<div class="overlay" style="position:static;background:none;padding:10px"><div class="emhuge">'+(score>=6?'🏆':'🎒')+'</div><div class="big">'+score+'/'+TOTAL+'</div><p class="lead">'+msg+'</p><button class="btn" onclick="start()">Opnieuw spelen</button><p style="margin-top:16px;color:#5E6A65">Zin in meer? <a href="https://lubbyc.collensgroup.com">Ontdek LubbyC</a></p></div>';
+    }
+    start();
+    
+</script>
+</body>
+</html>

@@ -17,3 +17,6 @@
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
   Cache-Control: no-cache
+/games/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600

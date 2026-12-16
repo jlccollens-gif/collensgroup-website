@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Eiland Match</title>
+<style>html,body{margin:0;height:100%;background:#0E5A78;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block;margin:0 auto}</style>
+</head><body><canvas id="c"></canvas>
+<script>/* ===== Collens game-kit: geluid, juice, advertenties, opslag, LubbyC-kaarten =====
+   Eerlijk ontwerp: geen lootboxen, geen nep-haast, geen betaalmuren.
+   Advertenties: tussenadvertentie max 1 per 2 min tussen levels; beloningsadvertentie altijd vrijwillig en zo genoemd. */
+const KIT = (() => {
+  /* ---------- geluid (eigen synth, geen bestaande liedjes) ---------- */
+  let AC = null, muted = false, musicOn = true;
+  try { const s = JSON.parse(localStorage.getItem('kit_snd') || '{}'); muted = !!s.m; musicOn = s.mu !== false; } catch (e) {}
+  const ac = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+  const PENTA = [0, 2, 4, 7, 9];                       // Thais/vrolijk gevoel
+  const note = (step, base = 523.25) => base * Math.pow(2, (PENTA[((step % 5) + 5) % 5] + 12 * Math.floor(step / 5)) / 12);
+  function tone(f, d = .14, type = 'triangle', vol = .09, slide = 0, delay = 0) {
+    const a = ac(); if (!a || muted) return; const t = a.currentTime + delay;
+    const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .03);
+  }
+  function chime(step, vol = .08) { const f = note(step); tone(f, .18, 'triangle', vol); tone(f * 2, .1, 'sine', vol * .35); tone(f * 3, .06, 'sine', vol * .15); }
+  const SFX = {
+    tap: () => tone(880, .05, 'sine', .05),
+    pop: (combo = 0) => chime(combo),                                  // stijgt per combo
+    whoosh: () => tone(300, .22, 'sawtooth', .025, 900),
+    thud: () => tone(140, .12, 'square', .05, 70),
+    coin: (i = 0) => { tone(1318.5 * (1 + i * .02), .07, 'square', .035); tone(1975.5, .12, 'triangle', .04, 0, .05); },
+    merge: (lvl = 0) => { chime(lvl + 2, .09); tone(note(lvl + 4), .12, 'sine', .04, 0, .07); },
+    fail: () => { tone(330, .25, 'triangle', .07, 220); tone(262, .35, 'triangle', .06, 165, .2); },
+    win: () => [0, 2, 4, 5, 7, 9].forEach((s, i) => setTimeout(() => chime(s, .1), i * 95)),
+    big: () => { [0, 4, 7, 12].forEach((s, i) => setTimeout(() => chime(s + 2, .11), i * 60)); tone(110, .5, 'sine', .08, 55); },
+    star: (i) => chime(5 + i * 2, .11),
+  };
+  /* korte prijzende stem (browser-spraak; valt stil als die er niet is) */
+  const PRAISE = ['Lekker!', 'Top!', 'Mooi zo!', 'Wauw!', 'Sawasdee!'];
+  function praise(level = 0) {
+    if (muted || !window.speechSynthesis) return;
+    try { const u = new SpeechSynthesisUtterance(PRAISE[Math.min(level, PRAISE.length - 1)]); u.lang = 'nl-NL'; u.rate = 1.05; u.pitch = 1.25; u.volume = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  }
+  /* zachte achtergrondmuziek, uit te zetten */
+  let mT = 0, mI = 0; const MEL = [0, 2, 4, 2, 5, 4, 2, 0, 3, 4, 5, 7, 5, 4, 2, null];
+  function music(dt, on) { if (!on || muted || !musicOn) return; mT -= dt; if (mT <= 0) { mT = .32; const n = MEL[mI++ % MEL.length]; if (n !== null) { tone(note(n, 392), .26, 'sine', .022); } if (mI % 4 === 1) tone(note([0, 3, 4, 2][(mI >> 2) % 4], 98), .5, 'sine', .03); } }
+  function setSound(m, mu) { muted = m; musicOn = mu; try { localStorage.setItem('kit_snd', JSON.stringify({ m, mu })); } catch (e) {} }
+
+  /* ---------- juice: deeltjes, tekst-popups, schermschok, tellers ---------- */
+  const parts = [], pops = []; let shakeT = 0, shakeA = 0;
+  function burst(x, y, col, n = 14, sp = 260, size = 5) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = sp * (.35 + Math.random() * .8); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * .35, l: .55 + Math.random() * .45, c: col, r: size * (.5 + Math.random()), star: Math.random() < .25 }); } }
+  function popText(x, y, t, col = '#fff', size = 30) { pops.push({ x, y, t, col, size, l: 1 }); }
+  function shake(a = 8, t = .25) { shakeA = Math.max(shakeA, a); shakeT = Math.max(shakeT, t); }
+  function updateFx(dt) {
+    for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.vx *= .985; p.l -= dt; }
+    for (let i = parts.length - 1; i >= 0; i--) if (parts[i].l <= 0) parts.splice(i, 1);
+    for (const p of pops) { p.y -= 60 * dt; p.l -= dt * .9; }
+    for (let i = pops.length - 1; i >= 0; i--) if (pops[i].l <= 0) pops.splice(i, 1);
+    if (shakeT > 0) shakeT -= dt;
+  }
+  function shakeOffset() { if (shakeT <= 0) return [0, 0]; const k = shakeA * (shakeT / .25); return [(Math.random() - .5) * k, (Math.random() - .5) * k]; }
+  function drawFx(g) {
+    for (const p of parts) { g.globalAlpha = Math.max(0, Math.min(1, p.l * 1.6)); g.fillStyle = p.c;
+      if (p.star) { starPath(g, p.x, p.y, p.r * 1.4); g.fill(); } else { g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); } }
+    g.globalAlpha = 1;
+    for (const p of pops) { g.globalAlpha = Math.max(0, Math.min(1, p.l * 1.5)); const s = p.size * (1 + Math.max(0, p.l - .8) * 1.5);
+      g.font = `900 ${s}px "Trebuchet MS",system-ui`; g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = 'rgba(20,20,50,.55)'; g.strokeText(p.t, p.x, p.y); g.fillStyle = p.col; g.fillText(p.t, p.x, p.y); }
+    g.globalAlpha = 1;
+  }
+  function starPath(g, x, y, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); }
+  const ease = { out: t => 1 - Math.pow(1 - t, 3), back: t => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }, elastic: t => t === 0 || t === 1 ? t : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * 2.094) + 1 };
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+  /* ---------- advertenties (AdMob via de app; in de browser een testvenster) ---------- */
+  const AD_GAP = 120000; let lastAd = 0, adSeq = 0; const adCb = {};
+  window.kvAdDone = (id, ok) => { const f = adCb[id]; delete adCb[id]; f && f(!!ok); };
+  function showAd(kind, cb) {                         // kind: 'i' tussen levels, 'r' beloning
+    const id = ++adSeq; adCb[id] = cb || (() => {});
+    if (window.ReactNativeWebView) { window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'ad', k: kind, id })); return; } setTimeout(() => window.kvAdDone(id, true), 0); return; /* collensgroup.com: geen advertenties */
+    const o = document.createElement('div'); o.className = 'kit-ad'; o.innerHTML = `<div><b>Testadvertentie</b><br><small>${kind === 'r' ? 'Beloningsvideo' : 'Tussenadvertentie'} · in de app komt hier AdMob</small><div class="kit-bar"><i></i></div></div>`;
+    document.body.appendChild(o); setTimeout(() => { o.remove(); window.kvAdDone(id, true); }, 1800);
+  }
+  function interstitialThen(next) { const now = Date.now(); if (now - lastAd < AD_GAP || (KIT.save.get('levelsDone', 0) < 2)) { next(); return; } lastAd = now; showAd('i', () => next()); }
+  function rewarded(cb) { showAd('r', ok => cb(ok)); }
+
+  /* ---------- opslag ---------- */
+  function store(ns) { let d = {}; try { d = JSON.parse(localStorage.getItem(ns) || '{}'); } catch (e) {}
+    return { get: (k, def) => (k in d ? d[k] : def), set: (k, v) => { d[k] = v; try { localStorage.setItem(ns, JSON.stringify(d)); } catch (e) {} }, all: d }; }
+
+  /* ---------- dagelijkse beloning (eerlijk: geen straf als je een dag mist) ---------- */
+  function dailyGift(save) { const today = new Date().toISOString().slice(0, 10); if (save.get('lastGift') === today) return 0;
+    const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); const streak = save.get('lastGift') === y ? Math.min(7, save.get('streak', 0) + 1) : 1;
+    save.set('lastGift', today); save.set('streak', streak); return streak; }
+
+  /* ---------- LubbyC-plekkaarten (echte plekken rond Krabi) ---------- */
+  const PLACES = [
+    ['Railay Beach', 'Kliffen, klimmen en zonsondergang', '#E9785B'], ['Ao Nang Beach', 'Longtailboten en strandbarretjes', '#F2B544'],
+    ['Phra Nang Cave', 'Grot aan zee met wit zand', '#4FB3BF'], ['Tiger Cave Temple', '1260 treden naar het uitzicht', '#B07CC6'],
+    ['Emerald Pool', 'Groen water midden in de jungle', '#3FBF6A'], ['Koh Poda', 'Eiland met witte stranden', '#5AA9E6'],
+    ['Four Islands', 'Snorkelen en eilandhoppen', '#2F9A8F'], ['Krabi Walking Street', 'Eten en markt op vrijdagavond', '#E5484D'],
+    ['Hong Islands', 'Lagune met kajaks', '#6C8CF5'], ['Phi Phi', 'Viewpoint en bounty-baaien', '#F07FA8']];
+  function placeCard(i) { const [n, d, c] = PLACES[i % PLACES.length]; return { n, d, c }; }
+
+  /* ---------- gedeelde CSS ---------- */
+  const css = document.createElement('style'); css.textContent = `
+  .kit-ad{position:fixed;inset:0;background:rgba(10,14,30,.88);display:flex;align-items:center;justify-content:center;z-index:99;color:#fff;font:16px "Trebuchet MS",system-ui;text-align:center}
+  .kit-ad>div{background:#1d2340;padding:22px 26px;border-radius:18px;border:1px solid rgba(255,255,255,.15)}
+  .kit-bar{margin-top:12px;height:6px;width:220px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+  .kit-bar i{display:block;height:100%;width:0;background:#FFC93C;animation:kitbar 1.8s linear forwards}
+  @keyframes kitbar{to{width:100%}}`; document.head.appendChild(css);
+
+  return { ac, SFX, chime, tone, note, praise, music, setSound, get muted() { return muted; }, get musicOn() { return musicOn; },
+    burst, popText, shake, updateFx, drawFx, shakeOffset, ease, rr, starPath, showAd, interstitialThen, rewarded, store, dailyGift, placeCard, PLACES, save: null };
+})();
+</script>
+<script>
+'use strict';
+/* ===== Eiland Match: wissel tropische schatten, maak rijen van 3 en herstel het strand ===== */
+const cv = document.getElementById('c'); let g = cv.getContext('2d');
+const W = 540, H = 960; let SC = 1, DPR = 1;
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); SC = Math.min(innerWidth / W, innerHeight / H); cv.style.width = W * SC + 'px'; cv.style.height = H * SC + 'px'; cv.width = W * SC * DPR; cv.height = H * SC * DPR; }
+addEventListener('resize', resize); resize();
+const save = KIT.store('eilandmatch'); KIT.save = save;
+const N = 8, CS = 63, OX = (W - N * CS) / 2, OY = 300;
+const TYPES = [
+  { n: 'schelp', c: '#F07FA8', d: '#B8456E' }, { n: 'mango', c: '#F7B733', d: '#C27C0E' }, { n: 'kokosnoot', c: '#9C6B4A', d: '#6B4228' },
+  { n: 'zeester', c: '#F26B4F', d: '#B53A22' }, { n: 'zeeglas', c: '#3FC1C9', d: '#1E8A91' }, { n: 'lotus', c: '#A57FE0', d: '#6C4AAE' }];
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+let R = Math.random;
+
+/* ---------- levels ---------- */
+function levelDef(n) { const r = rng(n * 31 + 7); const nt = n < 3 ? 4 : n < 15 ? 5 : 6;
+  const goals = []; const a = Math.floor(r() * nt); const easy = n % 5 === 0 ? 0.8 : 1; /* elke 5e level even op adem komen */ goals.push({ t: a, need: Math.round(Math.min(28, 14 + n * 0.8) * easy) }); if (n >= 4) { let b = Math.floor(r() * nt); if (b === a) b = (b + 1) % nt; goals.push({ t: b, need: Math.round(Math.min(16, 8 + n * 0.5) * easy) }); }
+  return { n, nt, goals, moves: Math.max(22, 26 - Math.floor(n / 6)), star: [800 + n * 150, 1600 + n * 260, 2600 + n * 380] }; }
+
+/* ---------- spelstatus ---------- */
+let grid, LD, state = 'menu', phase = 'idle', moves, score, scoreShow = 0, goals, combo = 0, sel = null, swapInfo = null, tm = 0, endT = 0, msg = '', msgT = 0, coins = save.get('coins', 0), usedMoreMoves = false, levelCoins = 0, hintT = 0, finale = false;
+let LV = save.get('level', 1);
+const tile = (t, sp = 0) => ({ t, sp, x: 0, y: 0, s: 1, kill: 0, born: 0 });
+function newGrid() {
+  grid = []; for (let y = 0; y < N; y++) { grid[y] = []; for (let x = 0; x < N; x++) { let t; do { t = Math.floor(R() * LD.nt); } while ((x >= 2 && grid[y][x - 1].t === t && grid[y][x - 2].t === t) || (y >= 2 && grid[y - 1][x].t === t && grid[y - 2][x].t === t));
+    const o = tile(t); o.x = x; o.y = y - 9 - (N - y) * .4; grid[y][x] = o; } }
+  if (!hasMove()) newGrid();
+}
+function start(n) { LD = levelDef(n); R = rng(Date.now() & 0xffff); moves = LD.moves; score = 0; scoreShow = 0; goals = LD.goals.map(g => ({ ...g, got: 0 })); usedMoreMoves = false; levelCoins = 0; finale = false; combo = 0; newGrid(); state = 'play'; phase = 'fall'; msg = `Level ${n}`; msgT = 1.5; KIT.SFX.whoosh(); }
+
+/* ---------- matches ---------- */
+function findMatches() {
+  const runs = [];
+  for (let y = 0; y < N; y++) { let x = 0; while (x < N) { const t = grid[y][x] && grid[y][x].t; let e = x + 1; while (e < N && grid[y][e] && grid[y][e].t === t && t >= 0) e++; if (e - x >= 3 && t >= 0) runs.push({ dir: 'h', y, x0: x, x1: e - 1, t }); x = e; } }
+  for (let x = 0; x < N; x++) { let y = 0; while (y < N) { const t = grid[y][x] && grid[y][x].t; let e = y + 1; while (e < N && grid[e][x] && grid[e][x].t === t && t >= 0) e++; if (e - y >= 3 && t >= 0) runs.push({ dir: 'v', x, y0: y, y1: e - 1, t }); y = e; } }
+  return runs;
+}
+function hasMove() { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (const [dx, dy] of [[1, 0], [0, 1]]) { const x2 = x + dx, y2 = y + dy; if (x2 >= N || y2 >= N) continue;
+  if (grid[y][x].sp === 3 || grid[y2][x2].sp === 3) return [x, y, x2, y2]; swap(x, y, x2, y2); const m = findMatches().length; swap(x, y, x2, y2); if (m) return [x, y, x2, y2]; } return null; }
+function swap(x1, y1, x2, y2) { const t = grid[y1][x1]; grid[y1][x1] = grid[y2][x2]; grid[y2][x2] = t; }
+
+/* specials: 1 = rij-wis (horizontaal), 2 = kolom-wis, 3 = zon (alle van 1 soort), 4 = bom (3x3) */
+function resolve(swapCell) {
+  const runs = findMatches(); if (!runs.length) return false;
+  const kill = new Set(), make = [];
+  const key = (x, y) => y * N + x;
+  // kruisingen (L/T) -> bom
+  const cellRuns = {}; runs.forEach((r, i) => { const cells = r.dir === 'h' ? range(r.x0, r.x1).map(x => [x, r.y]) : range(r.y0, r.y1).map(y => [r.x, y]); r.cells = cells; cells.forEach(([x, y]) => { (cellRuns[key(x, y)] = cellRuns[key(x, y)] || []).push(i); }); });
+  const used = new Set();
+  for (const k in cellRuns) if (cellRuns[k].length > 1) { const x = k % N, y = Math.floor(k / N); make.push({ x, y, t: grid[y][x].t, sp: 4 }); cellRuns[k].forEach(i => used.add(i)); }
+  runs.forEach((r, i) => { r.cells.forEach(([x, y]) => kill.add(key(x, y))); if (used.has(i)) return; const len = r.cells.length; if (len < 4) return;
+    let at = r.cells[Math.floor(len / 2)]; if (swapCell && r.cells.some(([x, y]) => x === swapCell[0] && y === swapCell[1])) at = swapCell;
+    make.push({ x: at[0], y: at[1], t: r.t, sp: len >= 5 ? 3 : (r.dir === 'h' ? 2 : 1) }); });
+  combo++; const gained = kill.size * 10 * combo; score += gained;
+  const cx = OX + ([...kill].reduce((a, k) => a + k % N, 0) / kill.size + .5) * CS, cy = OY + ([...kill].reduce((a, k) => a + Math.floor(k / N), 0) / kill.size + .5) * CS;
+  KIT.popText(cx, cy, '+' + gained, '#fff', 24 + Math.min(combo, 6) * 3); KIT.SFX.pop(combo + 1);
+  if (combo >= 3) { KIT.popText(W / 2, OY - 30, ['Lekker!', 'Top!', 'Wauw!', 'Fantastisch!'][Math.min(combo - 3, 3)], '#FFE066', 44); KIT.shake(3 + combo, .2); if (combo === 3 || combo === 5) KIT.praise(combo === 3 ? 0 : 2); }
+  explode(kill, make);
+  return true;
+}
+function range(a, b) { const o = []; for (let i = a; i <= b; i++) o.push(i); return o; }
+function explode(kill, make) {
+  const key = (x, y) => y * N + x; const queue = [...kill]; const done = new Set();
+  // specials die geraakt worden gaan zelf ook af
+  while (queue.length) { const k = queue.pop(); if (done.has(k)) continue; done.add(k); const x = k % N, y = Math.floor(k / N); const o = grid[y][x]; if (!o) continue;
+    if (o.sp === 1) for (let i = 0; i < N; i++) queue.push(key(i, y)); if (o.sp === 2) for (let i = 0; i < N; i++) queue.push(key(x, i));
+    if (o.sp === 4) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (x + i >= 0 && y + j >= 0 && x + i < N && y + j < N) queue.push(key(x + i, y + j));
+    if (o.sp) { KIT.SFX.big(); KIT.shake(9, .3); fxLine(o, x, y); } }
+  for (const k of done) { const x = k % N, y = Math.floor(k / N), o = grid[y][x]; if (!o) continue; if (make.some(m => m.x === x && m.y === y)) continue;
+    o.kill = .001; collect(o.t); KIT.burst(OX + (x + .5) * CS, OY + (y + .5) * CS, TYPES[o.t].c, 7, 220, 4); }
+  for (const m of make) { const o = grid[m.y][m.x]; o.t = m.t; o.sp = m.sp; o.kill = 0; o.born = .001; KIT.SFX.merge(m.sp + 2); KIT.burst(OX + (m.x + .5) * CS, OY + (m.y + .5) * CS, '#FFE066', 16, 260, 5); }
+  phase = 'clear';
+}
+function fxLine(o, x, y) { lines.push({ x, y, sp: o.sp, t: 0, c: TYPES[o.t].c }); }
+const lines = [];
+function collect(t) { const gl = goals.find(g => g.t === t && g.got < g.need); if (gl) { gl.got++; flyers.push({ t, x: 0, y: 0, k: 0, gi: goals.indexOf(gl) }); } }
+const flyers = [];
+function sunActivate(a, b) { // zon gewisseld met een stuk: alles van die soort weg
+  const sun = a.sp === 3 ? a : b, other = sun === a ? b : a; const kill = new Set(); const t = other.sp === 3 ? -1 : other.t;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = grid[y][x]; if (o === sun || (t < 0 ? true : o.t === t)) kill.add(y * N + x); }
+  sun.sp = 0; combo++; score += kill.size * 30; KIT.SFX.big(); KIT.praise(3); KIT.shake(12, .4); KIT.popText(W / 2, OY + 240, 'ZONNESTORM!', '#FFE066', 46); explode(kill, []); }
+
+/* ---------- invoer ---------- */
+let down = null, ui = [];
+cv.addEventListener('pointerdown', e => { KIT.ac(); const [x, y] = pos(e); if (ui.some(b => hit(b, x, y))) return; if (state !== 'play' || phase !== 'idle' || finale) return;
+  const gx = Math.floor((x - OX) / CS), gy = Math.floor((y - OY) / CS); if (gx < 0 || gy < 0 || gx >= N || gy >= N) return; down = { gx, gy, x, y }; hintT = 0;
+  if (sel && Math.abs(sel[0] - gx) + Math.abs(sel[1] - gy) === 1) { trySwap(sel[0], sel[1], gx, gy); sel = null; down = null; return; } sel = [gx, gy]; KIT.SFX.tap(); });
+cv.addEventListener('pointermove', e => { if (!down) return; const [x, y] = pos(e); const dx = x - down.x, dy = y - down.y; if (Math.hypot(dx, dy) < 22) return;
+  const tx = down.gx + (Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 0), ty = down.gy + (Math.abs(dy) >= Math.abs(dx) ? Math.sign(dy) : 0); const d = down; down = null; sel = null; if (tx >= 0 && ty >= 0 && tx < N && ty < N) trySwap(d.gx, d.gy, tx, ty); });
+addEventListener('pointerup', () => down = null);
+function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / SC, (e.clientY - r.top) / SC]; }
+function hit(b, x, y) { if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) { KIT.SFX.tap(); b.f(); return true; } return false; }
+function trySwap(x1, y1, x2, y2) {
+  const a = grid[y1][x1], b = grid[y2][x2]; swap(x1, y1, x2, y2); KIT.SFX.whoosh(); combo = 0;
+  if (a.sp === 3 || b.sp === 3) { moves--; sunActivate(a, b); return; }
+  if (a.sp && b.sp) { moves--; const kill = new Set([y1 * N + x1, y2 * N + x2]); KIT.popText(W / 2, OY + 240, 'DUBBEL!', '#FFE066', 40); explode(kill, []); return; }
+  if (findMatches().length) { moves--; swapInfo = null; resolve([x2, y2]); }
+  else { swapInfo = { x1, y1, x2, y2, t: 0 }; phase = 'swapback'; KIT.SFX.thud(); }
+}
+function bestMove() { const goalT = goals.filter(g => g.got < g.need).map(g => g.t); let best = null, bs = -1; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (const [dx, dy] of [[1, 0], [0, 1]]) { const x2 = x + dx, y2 = y + dy; if (x2 >= N || y2 >= N) continue;
+  let sc = 0; if (grid[y][x].sp === 3 || grid[y2][x2].sp === 3) sc = 30; else { swap(x, y, x2, y2); for (const r of findMatches()) { const len = r.dir === 'h' ? r.x1 - r.x0 + 1 : r.y1 - r.y0 + 1; sc += len + (len >= 4 ? 8 : 0) + (goalT.includes(r.t) ? len * 3 : 0); } swap(x, y, x2, y2); }
+  if (sc > bs) { bs = sc; best = [x, y, x2, y2]; } } return bs > 0 ? best : null; }
+window.__em = { start, trySwap, hasMove, bestMove, get state() { return state; }, get phase() { return phase; }, get grid() { return grid; }, get moves() { return moves; }, get goals() { return goals; } };
+
+/* ---------- logica ---------- */
+function update(dt) {
+  tm += dt; KIT.updateFx(dt); if (msgT > 0) msgT -= dt; scoreShow += (score - scoreShow) * Math.min(1, dt * 10); KIT.music(dt, state === 'play');
+  for (const l of lines) l.t += dt * 2.5; for (let i = lines.length - 1; i >= 0; i--) if (lines[i].t >= 1) lines.splice(i, 1);
+  for (const f of flyers) f.k += dt * 1.8; for (let i = flyers.length - 1; i >= 0; i--) if (flyers[i].k >= 1) { flyers.splice(i, 1); KIT.SFX.coin(0); }
+  if (state !== 'play') { endT += dt; return; }
+  // tegels naar hun plek laten zakken
+  let moving = false;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = grid[y][x]; if (!o) continue;
+    if (o.y < y) { o.vy = (o.vy || 0) + 2600 * dt / CS; o.y = Math.min(y, o.y + o.vy * dt); if (o.y >= y) { o.vy = 0; o.land = .12; } moving = true; }
+    o.x += (x - o.x) * Math.min(1, dt * 18); if (Math.abs(o.x - x) > .01) moving = true; else o.x = x;
+    if (o.land > 0) o.land -= dt; if (o.born > 0) { o.born += dt * 3; if (o.born >= 1) o.born = 0; }
+    if (o.kill > 0) { o.kill += dt * 5; moving = true; } }
+  if (phase === 'swapback') { swapInfo.t += dt * 5; if (swapInfo.t >= .5 && !swapInfo.back) { swap(swapInfo.x1, swapInfo.y1, swapInfo.x2, swapInfo.y2); swapInfo.back = true; } if (swapInfo.t >= 1) { phase = 'idle'; swapInfo = null; } return; }
+  if (phase === 'clear') { let busy = false; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = grid[y][x]; if (o && o.kill > 0) { if (o.kill >= 1) grid[y][x] = null; else busy = true; } }
+    if (!busy) { gravity(); phase = 'fall'; } return; }
+  if (phase === 'fall' && !moving) { if (!resolve(null)) { phase = 'idle'; afterTurn(); } }
+}
+function gravity() { for (let x = 0; x < N; x++) { let w = N - 1; for (let y = N - 1; y >= 0; y--) if (grid[y][x]) { if (w !== y) { grid[w][x] = grid[y][x]; grid[y][x] = null; } w--; }
+  let k = 0; for (let y = w; y >= 0; y--) { const o = tile(Math.floor(R() * LD.nt)); o.x = x; o.y = -1 - k; k++; grid[y][x] = o; } } }
+function afterTurn() {
+  const done = goals.every(g => g.got >= g.need);
+  if (done && !finale && moves > 0) { finale = true; startFinale(); return; }
+  if (finale) { if (moves > 0) { finaleStep(); return; } win(); return; }
+  if (done) { win(); return; }
+  if (moves <= 0) { lose(); return; }
+  if (!hasMove()) { msg = 'Schudden!'; msgT = 1.2; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = grid[y][x]; o.t = Math.floor(R() * LD.nt); } if (findMatches().length || !hasMove()) afterTurn(); }
+}
+function startFinale() { LD.left = moves; msg = 'Zonnestorm!'; msgT = 1.8; KIT.praise(2); KIT.SFX.big(); finaleStep(); }
+function finaleStep() { // elke overgebleven zet wordt een rij-wis
+  if (moves <= 0) { win(); return; } moves--; const x = Math.floor(R() * N), y = Math.floor(R() * N); const o = grid[y][x]; o.sp = R() < .5 ? 1 : 2; score += 200; KIT.popText(OX + (x + .5) * CS, OY + (y + .5) * CS, '+200', '#FFE066', 28);
+  setTimeout(() => { combo++; explode(new Set([y * N + x]), []); }, 140); phase = 'wait'; setTimeout(() => { if (phase === 'wait') phase = 'clear'; }, 160); }
+function win() { if (state !== 'play') return; state = 'win'; endT = 0; const left = LD.left || 0; const st = left >= 5 ? 3 : left >= 2 ? 2 : 1; LD.stars = st; const bonus = 10 + LD.n * 3 + st * 5; coins += bonus; levelCoins = bonus; save.set('coins', coins);
+  LV = Math.max(LV, LD.n + 1); save.set('level', LV); save.set('levelsDone', save.get('levelsDone', 0) + 1); const beach = save.get('beach', 0) + 1; save.set('beach', beach); LD.beach = beach;
+  KIT.SFX.win(); setTimeout(() => KIT.SFX.big(), 600); for (let i = 0; i < st; i++) setTimeout(() => { KIT.SFX.star(i); KIT.burst(W / 2 - 90 + i * 90, 330, '#FFD34D', 18, 300, 5); }, 700 + i * 260); }
+function lose() { state = 'lose'; endT = 0; KIT.SFX.fail(); }
+
+/* ---------- tekenen ---------- */
+/* sprite-cache: elk stuk 1x tekenen en daarna als plaatje hergebruiken (sneller op goedkope telefoons) */
+const SPR = new Map();
+function drawPiece(t, cx, cy, r, sp, alpha = 1) {
+  if (sp === 3 || r < 2) return drawPieceRaw(t, cx, cy, r, sp, alpha);
+  const sc = Math.max(.5, Math.round(g.getTransform().a * 4) / 4), rq = Math.round(r), key = t + '|' + (sp || 0) + '|' + rq + '|' + sc;
+  let c = SPR.get(key);
+  if (!c) { if (SPR.size > 400) SPR.clear(); const pad = rq * 1.35, sz = Math.ceil(pad * 2 * sc); c = document.createElement('canvas'); c.width = c.height = sz; c.pad = pad;
+    const og = g; g = c.getContext('2d'); g.scale(sc, sc); drawPieceRaw(t, pad, pad, rq, sp, 1); g = og; SPR.set(key, c); }
+  const k = r / rq; g.save(); g.globalAlpha = alpha; g.drawImage(c, cx - c.pad * k, cy - c.pad * k, c.pad * 2 * k, c.pad * 2 * k); g.restore();
+}
+function drawPieceRaw(t, cx, cy, r, sp, alpha = 1) {
+  g.save(); g.globalAlpha = alpha; g.translate(cx, cy); const T = TYPES[t];
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.ellipse(0, r * .85, r * .8, r * .22, 0, 0, 7); g.fill();
+  const gr = g.createRadialGradient(-r * .3, -r * .35, r * .1, 0, 0, r * 1.1); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, T.c); gr.addColorStop(1, T.d); g.fillStyle = gr;
+  g.beginPath();
+  if (t === 0) { for (let i = 0; i <= 12; i++) { const a = Math.PI + i / 12 * Math.PI; g.lineTo(Math.cos(a) * r, Math.sin(a) * r * .9 + r * .25); } g.lineTo(r * .3, r * .7); g.lineTo(-r * .3, r * .7); }        // schelp
+  else if (t === 1) { g.ellipse(0, 0, r * .78, r * .95, .5, 0, 7); }                                                                                                             // mango
+  else if (t === 2) { g.arc(0, 0, r * .86, 0, 7); }                                                                                                                               // kokosnoot
+  else if (t === 3) { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .42 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } }          // zeester
+  else if (t === 4) { for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + .3; g.lineTo(Math.cos(a) * r * .9, Math.sin(a) * r * .9); } }                                     // zeeglas
+  else { for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 1.2566; g.ellipse(Math.cos(a) * r * .42, Math.sin(a) * r * .42, r * .5, r * .3, a, 0, 7); } }                  // lotus
+  g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2; g.stroke();
+  if (t === 0) { g.strokeStyle = 'rgba(255,255,255,.6)'; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(0, r * .65); g.lineTo(i * r * .35, -r * .5); g.stroke(); } }
+  if (t === 2) { g.fillStyle = '#4A2C17'; [[-.25, -.2], [.2, -.25], [0, .15]].forEach(([a, b]) => { g.beginPath(); g.arc(a * r, b * r, r * .1, 0, 7); g.fill(); }); }
+  if (t === 1) { g.fillStyle = '#3FBF6A'; g.beginPath(); g.ellipse(r * .35, -r * .8, r * .3, r * .12, -.6, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(-r * .3, -r * .38, r * .22, r * .12, -.6, 0, 7); g.fill();       // glans
+  if (sp === 1 || sp === 2) { g.strokeStyle = '#fff'; g.lineWidth = 4; for (let i = -1; i <= 1; i++) { g.beginPath(); if (sp === 1) { g.moveTo(-r * .8, i * r * .32); g.lineTo(r * .8, i * r * .32); } else { g.moveTo(i * r * .32, -r * .8); g.lineTo(i * r * .32, r * .8); } g.stroke(); } }
+  if (sp === 4) { g.strokeStyle = '#FFE066'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, r * 1.02, 0, 7); g.stroke(); g.fillStyle = '#FFE066'; KIT.starPath(g, 0, 0, r * .35); g.fill(); }
+  g.restore();
+  if (sp === 3) { g.save(); g.translate(cx, cy); g.rotate(tm * 1.5); const sg = g.createRadialGradient(0, 0, 2, 0, 0, r); sg.addColorStop(0, '#FFF6C2'); sg.addColorStop(.6, '#FFC93C'); sg.addColorStop(1, '#F08A24'); g.fillStyle = sg;
+    for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.beginPath(); g.moveTo(r * .45, -r * .12); g.lineTo(r * 1.05, 0); g.lineTo(r * .45, r * .12); g.fill(); } g.beginPath(); g.arc(0, 0, r * .55, 0, 7); g.fill(); g.restore(); }
+}
+function button(x, y, w, h, t, col, f, sub) { ui.push({ x, y, w, h, f }); g.fillStyle = 'rgba(0,0,0,.25)'; KIT.rr(g, x, y + 5, w, h, h / 2); g.fill(); g.fillStyle = col; KIT.rr(g, x, y, w, h, h / 2); g.fill();
+  g.fillStyle = '#fff'; g.font = `800 ${Math.min(24, h * .42)}px "Trebuchet MS",system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x + w / 2, y + h / 2 - (sub ? 7 : 0)); if (sub) { g.font = '600 13px "Trebuchet MS"'; g.globalAlpha = .85; g.fillText(sub, x + w / 2, y + h / 2 + 13); g.globalAlpha = 1; } g.textBaseline = 'alphabetic'; }
+function txt(t, x, y, size, col = '#fff', w = 900) { g.font = `${w} ${size}px "Trebuchet MS",system-ui`; g.textAlign = 'center'; g.fillStyle = col; g.fillText(t, x, y); }
+function render() {
+  ui = []; g.setTransform(SC * DPR, 0, 0, SC * DPR, 0, 0); const [sx, sy] = KIT.shakeOffset(); g.translate(sx, sy);
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#5BC6E8'); bg.addColorStop(.18, '#2FA3C9'); bg.addColorStop(.19, '#F3DFA8'); bg.addColorStop(1, '#E2C17C'); g.fillStyle = bg; g.fillRect(-20, -20, W + 40, H + 40);
+  // kalkrotsen van Krabi
+  g.fillStyle = '#3E7D5A'; g.beginPath(); g.moveTo(0, 180); g.quadraticCurveTo(40, 60, 90, 120); g.quadraticCurveTo(120, 40, 160, 182); g.fill(); g.beginPath(); g.moveTo(380, 182); g.quadraticCurveTo(420, 50, 470, 110); g.quadraticCurveTo(510, 70, 540, 182); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse((i * 200 + tm * 10) % (W + 100) - 50, 40 + i * 15, 46, 10, 0, 0, 7); g.fill(); }
+  // strandherstel: hoe verder je bent, hoe meer er op het strand staat
+  const beach = save.get('beach', 0); const items = [[60, 225, 'palm'], [480, 228, 'palm'], [140, 236, 'parasol'], [400, 238, 'parasol'], [270, 230, 'boot'], [200, 240, 'bar'], [330, 242, 'lamp'], [100, 245, 'lamp'], [440, 246, 'lamp']];
+  items.slice(0, Math.min(items.length, beach)).forEach(([x, y, k]) => beachItem(x, y, k));
+  if (state !== 'menu' && LD) {
+    // HUD
+    g.fillStyle = 'rgba(14,60,90,.55)'; KIT.rr(g, 14, 12, W - 28, 92, 22); g.fill();
+    txt('Zetten', 70, 40, 16, 'rgba(255,255,255,.8)', 700); txt(moves, 70, 80, 38); txt(Math.round(scoreShow), W - 80, 80, 30); txt('Score', W - 80, 40, 16, 'rgba(255,255,255,.8)', 700);
+    goals.forEach((gl, i) => { const x = W / 2 - (goals.length - 1) * 55 + i * 110; drawPiece(gl.t, x - 22, 58, 18, 0); txt(gl.got >= gl.need ? '✓' : `${gl.need - gl.got}`, x + 22, 68, 24, gl.got >= gl.need ? '#7CFC9A' : '#fff'); });
+    button(W / 2 - 24, 112, 48, 36, KIT.muted ? '🔇' : '🔊', 'rgba(14,60,90,.45)', () => KIT.setSound(!KIT.muted, KIT.musicOn));
+    // bord
+    g.fillStyle = 'rgba(10,70,100,.5)'; KIT.rr(g, OX - 10, OY - 10, N * CS + 20, N * CS + 20, 22); g.fill();
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { g.fillStyle = (x + y) % 2 ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.2)'; KIT.rr(g, OX + x * CS + 2, OY + y * CS + 2, CS - 4, CS - 4, 10); g.fill(); }
+    if (sel) { g.strokeStyle = '#FFE066'; g.lineWidth = 4; KIT.rr(g, OX + sel[0] * CS + 2, OY + sel[1] * CS + 2, CS - 4, CS - 4, 10); g.stroke(); }
+    // hint na 5 seconden niets doen
+    if (phase === 'idle' && state === 'play') { hintT += 1 / 60; } let hint = null; if (hintT > 5 && phase === 'idle') hint = hasMove();
+    g.save(); g.beginPath(); g.rect(OX - 10, OY - 10, N * CS + 20, N * CS + 20); g.clip();
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = grid[y][x]; if (!o) continue; let px = o.x, py = o.y;
+      if (swapInfo) { const k = Math.sin(Math.min(1, swapInfo.t) * Math.PI); if (x === swapInfo.x1 && y === swapInfo.y1 && !swapInfo.back) { px += (swapInfo.x2 - swapInfo.x1) * k * .0; } }
+      let s = 1; if (o.kill > 0) s = 1 + o.kill * .4; if (o.land > 0) s = 1 - o.land * .8; if (o.born > 0) s = .6 + KIT.ease.elastic(o.born) * .4;
+      const isHint = hint && ((hint[0] === x && hint[1] === y) || (hint[2] === x && hint[3] === y)); const bob = isHint ? Math.sin(tm * 10) * 4 : 0;
+      drawPiece(o.t, OX + (px + .5) * CS, OY + (py + .5) * CS + bob, CS * .38 * s, o.sp, o.kill > 0 ? Math.max(0, 1 - o.kill) : 1); }
+    for (const l of lines) { g.globalAlpha = 1 - l.t; g.fillStyle = '#fff'; const w = 14 * (1 - l.t) + 2; if (l.sp === 1 || l.sp === 4) g.fillRect(OX, OY + (l.y + .5) * CS - w / 2, N * CS, w); if (l.sp === 2 || l.sp === 4) g.fillRect(OX + (l.x + .5) * CS - w / 2, OY, w, N * CS); g.globalAlpha = 1; }
+    g.restore();
+    for (const f of flyers) { const k = KIT.ease.out(f.k); const tx = W / 2 - (goals.length - 1) * 55 + f.gi * 110 - 22; drawPiece(f.t, W / 2 + (tx - W / 2) * k, OY + 250 + (58 - OY - 250) * k, 14, 0, 1 - k * .3); }
+  }
+  KIT.drawFx(g);
+  if (msgT > 0) { g.globalAlpha = Math.min(1, msgT * 2); txt(msg, W / 2, OY + 260, 46); g.globalAlpha = 1; }
+  if (state === 'menu') menu(); if (state === 'win') winScreen(); if (state === 'lose') loseScreen();
+}
+function beachItem(x, y, k) { if (k === 'palm') { g.strokeStyle = '#8A5A35'; g.lineWidth = 6; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 6, y - 40, x, y - 70); g.stroke(); g.fillStyle = '#2F9A5A'; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(x + Math.cos(i * 1.3) * 18, y - 72 + Math.sin(i * 1.3) * 6, 22, 7, i * 1.3, 0, 7); g.fill(); } }
+  if (k === 'parasol') { g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 34); g.stroke(); g.fillStyle = '#E5484D'; g.beginPath(); g.arc(x, y - 34, 22, Math.PI, 0); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y - 34, 22, Math.PI * 1.33, Math.PI * 1.66); g.lineTo(x, y - 34); g.fill(); }
+  if (k === 'boot') { g.fillStyle = '#B5562B'; g.beginPath(); g.moveTo(x - 34, y - 8); g.quadraticCurveTo(x, y + 8, x + 40, y - 14); g.lineTo(x + 30, y - 2); g.quadraticCurveTo(x, y + 12, x - 30, y); g.fill(); g.fillStyle = '#F2B544'; g.fillRect(x - 6, y - 26, 3, 18); }
+  if (k === 'bar') { g.fillStyle = '#C69156'; g.fillRect(x - 22, y - 26, 44, 26); g.fillStyle = '#7A4E2A'; g.beginPath(); g.moveTo(x - 30, y - 26); g.lineTo(x, y - 44); g.lineTo(x + 30, y - 26); g.fill(); }
+  if (k === 'lamp') { g.fillStyle = '#FFE066'; g.globalAlpha = .6 + Math.sin(tm * 3 + x) * .3; g.beginPath(); g.arc(x, y - 18, 6, 0, 7); g.fill(); g.globalAlpha = 1; g.fillStyle = '#5A3A22'; g.fillRect(x - 1, y - 12, 2, 12); } }
+function panel(h) { g.fillStyle = 'rgba(8,40,60,.55)'; g.fillRect(-20, -20, W + 40, H + 40); g.fillStyle = '#FFF8EC'; KIT.rr(g, 40, 210, W - 80, h, 30); g.fill(); }
+function menu() { g.fillStyle = 'rgba(8,40,60,.35)'; g.fillRect(0, 0, W, H); txt('Eiland', W / 2, 330, 76); txt('MATCH', W / 2, 405, 76, '#FFE066');
+  for (let i = 0; i < 6; i++) drawPiece(i, 95 + i * 70, 480 + Math.sin(tm * 3 + i) * 8, 26, i === 2 ? 4 : 0);
+  txt('Wissel schatten, maak rijen van 3', W / 2, 560, 22, '#fff', 700); txt('en breng het strand weer tot leven.', W / 2, 590, 22, '#fff', 700);
+  button(W / 2 - 130, 630, 260, 70, 'Spelen · level ' + LV, '#F26B4F', () => { const d = KIT.dailyGift(save); if (d) { coins += 20 * d; save.set('coins', coins); KIT.popText(W / 2, 610, `Dagcadeau +${20 * d}`, '#FFE066', 30); KIT.SFX.coin(2); } start(LV); });
+  txt(`Munten: ${coins}  ·  Strand: ${Math.min(9, save.get('beach', 0))}/9`, W / 2, 750, 20, '#fff', 700); txt('Een eerlijk spel: geen lootboxen, geen betaalmuren.', W / 2, 930, 14, 'rgba(255,255,255,.75)', 600); }
+function winScreen() { panel(530); const k = KIT.ease.back(Math.min(1, endT * 2.5)); g.save(); g.translate(W / 2, 270); g.scale(k, k); txt('Level gehaald!', 0, 10, 40, '#1F2A44'); g.restore();
+  for (let i = 0; i < 3; i++) { const on = i < LD.stars && endT > .7 + i * .26; const s = on ? KIT.ease.elastic(Math.min(1, (endT - .7 - i * .26) * 2.5)) : 1; g.save(); g.translate(W / 2 - 90 + i * 90, 335); g.scale(s, s); g.fillStyle = on ? '#FFC93C' : 'rgba(0,0,0,.12)'; KIT.starPath(g, 0, 0, 34); g.fill(); g.restore(); }
+  txt(`Score ${score}  ·  +${levelCoins} munten`, W / 2, 410, 22, '#B57F12');
+  if (LD.beach <= 9) txt('Er staat iets nieuws op het strand!', W / 2, 450, 19, '#2F7A5A', 700);
+  if (LD.n % 3 === 0) { const p = KIT.placeCard(LD.n / 3 - 1); g.fillStyle = p.c; KIT.rr(g, 80, 470, W - 160, 100, 18); g.fill(); txt('Nieuwe plek: ' + p.n, W / 2, 508, 21, '#fff'); txt(p.d, W / 2, 534, 16, '#fff', 600); txt('Binnenkort te bekijken in LubbyC', W / 2, 556, 13, 'rgba(255,255,255,.85)', 600); }
+  button(W / 2 - 130, 590, 260, 66, 'Volgende level', '#3FBF6A', () => KIT.interstitialThen(() => start(LV)));
+  button(W / 2 - 130, 670, 260, 54, 'Munten x2', '#2F9A8F', () => KIT.rewarded(ok => { if (ok) { coins += levelCoins; levelCoins *= 2; save.set('coins', coins); KIT.SFX.big(); } }), 'advertentie'); }
+function loseScreen() { panel(380); txt('Geen zetten meer', W / 2, 280, 34, '#1F2A44'); goals.forEach((gl, i) => txt(`${TYPES[gl.t].n}: nog ${Math.max(0, gl.need - gl.got)}`, W / 2, 320 + i * 26, 19, '#5A6478', 700));
+  if (!usedMoreMoves) button(W / 2 - 130, 380, 260, 66, '+5 zetten', '#2F9A8F', () => KIT.rewarded(ok => { if (ok) { usedMoreMoves = true; moves += 5; state = 'play'; phase = 'idle'; KIT.SFX.big(); } }), 'advertentie');
+  button(W / 2 - 130, 470, 260, 66, 'Opnieuw', '#F26B4F', () => start(LD.n)); }
+let last = performance.now();
+function loop(now) { const dt = Math.max(0, Math.min(.033, (now - last) / 1000)); last = now; update(dt); render(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+</script><script>try{var h=location.hostname,q=location.pathname,s=(h.indexOf('suismuis')>=0||q.indexOf('/concept/suismuis')===0)?'suismuis':(q.indexOf('/concept/')===0?'concept':(/(^|\.)collensgroup\.com$/.test(h)?'collensgroup':''));if(s)new Image().src='https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/hit?site='+s+'&p='+encodeURIComponent(location.pathname);}catch(e){}</script></body></html>

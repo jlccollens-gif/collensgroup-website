@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Memory · LubbyC</title>
+<link rel="canonical" href="https://lubbyc.collensgroup.com/spellen/geheugenspel">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="adslot.js"></script>
+<script src="lcads.js"></script>
+<style>
+:root{--gold:#C9A96E;--gold2:#E7D3A4;--ivory:#F6F1E7;--muted:#A9B8B1;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--ivory);font-family:Inter,-apple-system,Segoe UI,sans-serif;background:#0C1F1A}
+body{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";background:radial-gradient(900px 600px at 50% -10%,#1E4A40 0%,transparent 60%),linear-gradient(180deg,#10291F 0%,#081612 100%)}
+.wrap{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.brand{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:30px;line-height:1;color:var(--gold2)}
+.brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.32em;color:var(--gold);font-weight:600;margin-bottom:4px}
+.stats{display:flex;gap:8px}
+.stat{min-width:58px;padding:7px 9px;border:1px solid rgba(201,169,110,.35);border-radius:4px;text-align:center;background:rgba(255,255,255,.03)}
+.stat b{display:block;font-size:9px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+.stat span{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700}
+.timer{height:3px;background:rgba(255,255,255,.08);margin:12px 0 8px;border-radius:2px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s linear}
+.timer.low i{background:linear-gradient(90deg,#B0413E,#E3735E)}
+.meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;min-height:14px}
+.stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:10px}
+.grid{display:grid;gap:8px;width:100%;perspective:900px}
+.c{position:relative;aspect-ratio:3/4;cursor:pointer}
+.in{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.c.up .in,.c.ok .in{transform:rotateY(180deg)}
+.f{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.back{background:
+  repeating-linear-gradient(45deg,rgba(201,169,110,.10) 0 1px,transparent 1px 9px),
+  repeating-linear-gradient(-45deg,rgba(201,169,110,.10) 0 1px,transparent 1px 9px),
+  linear-gradient(160deg,#1B4A3F,#0E2A23);border:1px solid rgba(201,169,110,.55);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 0 0 3px #0E2A23,inset 0 0 0 4px rgba(201,169,110,.35)}
+.back span{font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--gold);font-size:clamp(18px,5vw,28px);width:1.8em;height:1.8em;border:1px solid rgba(201,169,110,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0E2A23}
+.front{transform:rotateY(180deg);background:linear-gradient(160deg,#FBF7EE,#EDE3CF);border:1px solid #D9C9A3;box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 0 0 3px #FBF7EE,inset 0 0 0 4px rgba(184,151,90,.5);font-size:clamp(26px,8vw,44px)}
+.c.ok .front{box-shadow:0 0 0 2px var(--gold2),0 0 22px rgba(231,211,164,.55),inset 0 0 0 3px #FBF7EE,inset 0 0 0 4px rgba(184,151,90,.5)}
+.c.ok{animation:okp .5s ease}
+@keyframes okp{50%{transform:scale(1.06)}}
+.c.no .in{animation:shk .35s ease}
+@keyframes shk{25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.ov{position:absolute;inset:-4px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:rgba(8,22,18,.92);backdrop-filter:blur(3px);border-radius:6px;z-index:5;overflow:auto}
+.ov.show{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.ov h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:40px;margin:0;color:var(--gold2);line-height:1.05}
+.ov .kick{font-size:10px;letter-spacing:.35em;color:var(--gold);margin-bottom:10px;font-weight:600}
+.ov p{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 0;max-width:310px}
+.ov .num{font-family:'Cormorant Garamond',serif;font-size:56px;line-height:1;margin-top:6px}
+.stars{font-size:28px;letter-spacing:6px;color:var(--gold2);margin-top:8px}
+.stars i{font-style:normal;opacity:.25}
+.rule{width:56px;height:1px;background:var(--gold);margin:14px auto;opacity:.7}
+.btn{margin-top:14px;min-width:230px;padding:14px 22px;border:1px solid var(--gold);border-radius:3px;background:linear-gradient(180deg,#D9BE85,#B8975A);color:#16241F;font:700 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.lc-ad{width:100%;max-width:320px;margin:16px 0 4px;display:none}
+.lc-adlabel{font-size:9px;letter-spacing:.3em;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
+.foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;font-size:11px;color:var(--muted);letter-spacing:.12em}
+.icon{background:none;border:1px solid rgba(201,169,110,.35);color:var(--gold2);border-radius:3px;padding:7px 11px;font:600 11px Inter;letter-spacing:.14em;cursor:pointer}
+.combo{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold2);text-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none;opacity:0;z-index:4}
+.combo.go{animation:pop 1s ease forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.9)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><small>LUBBYC GAMES</small>Memory</div>
+    <div class="stats">
+      <div class="stat"><b id="tLv">LEVEL</b><span id="lv">1</span></div>
+      <div class="stat"><b id="tSc">SCORE</b><span id="sc">0</span></div>
+      <div class="stat"><b id="tBe">BEST</b><span id="be">0</span></div>
+    </div>
+  </div>
+  <div class="timer" id="tm"><i id="tmi"></i></div>
+  <div class="meta"><span id="pairs"></span><span id="clock"></span></div>
+  <div class="stage" id="stage">
+    <div class="grid" id="grid"></div>
+    <div class="combo" id="combo"></div>
+    <div class="ov show" id="ov"></div>
+  </div>
+  <div class="foot"><span id="mv"></span><span><button class="icon" id="snd"></button> <button class="icon" id="pz">II</button></span></div>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+var LG=(new URLSearchParams(location.search).get('lang')||navigator.language||'nl').slice(0,2);
+var T={nl:{level:'LEVEL',score:'SCORE',best:'BESTE',pairs:'{n} paren te gaan',moves:'{n} zet(ten)',
+ intro:'Draai twee kaarten om en vind de paren. Snel achter elkaar raak geeft een combo-bonus. Lukt het niet binnen de tijd, dan probeer je het level opnieuw.',
+ play:'Start',cont:'Verder vanaf level {n}',newg:'Nieuw spel',clear:'Level {n} voltooid',next:'Volgend level',timeb:'Tijdbonus',
+ over:'De tijd is om',retry:'Probeer level {n} opnieuw',restart:'Begin bij level 1',rec:'Nieuw record',paused:'Pauze',resume:'Verder spelen',
+ sOn:'GELUID AAN',sOff:'GELUID UIT',combo:'Combo ×{n}',look:'Onthoud de kaarten…'},
+ en:{level:'LEVEL',score:'SCORE',best:'BEST',pairs:'{n} pairs to go',moves:'{n} moves',
+ intro:'Turn two cards and find the pairs. Quick matches in a row give a combo bonus. Run out of time and you retry the level.',
+ play:'Start',cont:'Continue from level {n}',newg:'New game',clear:'Level {n} complete',next:'Next level',timeb:'Time bonus',
+ over:'Time is up',retry:'Retry level {n}',restart:'Start at level 1',rec:'New record',paused:'Paused',resume:'Resume',
+ sOn:'SOUND ON',sOff:'SOUND OFF',combo:'Combo ×{n}',look:'Memorise the cards…'}};
+var L=T[LG]||T.en;document.documentElement.lang=T[LG]?LG:'en';
+function t(k,n){return (L[k]||k).replace('{n}',n);}
+$('tLv').textContent=L.level;$('tSc').textContent=L.score;$('tBe').textContent=L.best;
+
+function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+var BEST=+get('lcMemBest',0),MAXLV=+get('lcMemLevel',1),SND=get('lcSound','1')!=='0';$('be').textContent=BEST;
+
+var AC;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function tone(f,d,ty,v,w){if(!SND)return;var c=ac();if(!c)return;var s=c.currentTime+(w||0),o=c.createOscillator(),g=c.createGain();
+ o.type=ty||'sine';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v||.16,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+d);
+ o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+.05);}
+var S={flip:function(){tone(520,.05,'sine',.08);tone(780,.04,'sine',.04,.02);},
+ match:function(n){var b=587*Math.pow(2,Math.min(n,7)/12);tone(b,.16,'triangle',.15);tone(b*1.5,.18,'sine',.08,.06);},
+ miss:function(){tone(196,.16,'sine',.1);},
+ clear:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.22,'triangle',.14,i*.09);});},
+ lose:function(){tone(247,.3,'sine',.14);tone(165,.5,'sine',.14,.15);}};
+function vib(ms){try{if(SND&&navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function sndLabel(){$('snd').textContent=SND?L.sOn:L.sOff;}
+$('snd').onclick=function(){SND=!SND;put('lcSound',SND?'1':'0');sndLabel();if(SND){ac();S.flip();}};sndLabel();
+
+var ICONS=['✈️','🧳','🗺️','🏝️','🧭','📷','🏯','🗽','🚂','⛵','🎒','🌋','🏔️','🐘','🍹','🌅','🎡','🛺','🏛️','🐢','🥥','🚠','🕌','🎐'];
+var LEVELS=[{p:6,c:3},{p:8,c:4},{p:10,c:4},{p:12,c:4},{p:12,c:4},{p:15,c:5},{p:15,c:5},{p:18,c:6}];
+function cfg(lv){var b=LEVELS[Math.min(lv,LEVELS.length)-1],extra=Math.max(0,lv-LEVELS.length);
+ var time=Math.max(b.p*3.2,b.p*6+24-(lv-1)*4-extra*3);return {p:b.p,c:b.c,time:Math.round(time),peek:lv<=2?1600:lv<=4?900:0};}
+
+var st='menu',lv=1,score=0,lvStart=0,first=null,lock=false,moves=0,found=0,misses=0,combo=0,lastHit=0,left=0,total=1,tickT=null,cards=[];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+
+function layout(){var c=cfg(lv),g=$('grid'),stage=$('stage').getBoundingClientRect(),rows=Math.ceil(c.p*2/c.c);
+ var wByH=(stage.height-8*(rows-1))/rows*3/4*c.c+8*(c.c-1);g.style.gridTemplateColumns='repeat('+c.c+',1fr)';g.style.width=Math.min(stage.width,wByH)+'px';}
+addEventListener('resize',function(){if(cards.length)layout();});
+
+function deal(level){lv=level;var c=cfg(lv);first=null;lock=true;moves=0;found=0;misses=0;combo=0;left=c.time;total=c.time;lvStart=score;
+ var set=shuffle(ICONS.slice()).slice(0,c.p),deck=shuffle(set.concat(set)),g=$('grid');g.innerHTML='';cards=[];
+ deck.forEach(function(ic,i){var d=document.createElement('div');d.className='c';d.dataset.ic=ic;
+  d.innerHTML='<div class="in"><div class="f back"><span>L</span></div><div class="f front">'+ic+'</div></div>';
+  d.style.opacity=0;d.style.transform='translateY(10px)';d.onclick=function(){flip(d);};g.appendChild(d);cards.push(d);
+  setTimeout(function(){d.style.transition='opacity .3s, transform .3s';d.style.opacity=1;d.style.transform='none';},30+i*22);});
+ layout();hud();
+ var startPlay=function(){lock=false;st='play';run();};
+ if(c.peek){$('pairs').textContent=L.look;setTimeout(function(){cards.forEach(function(d){d.classList.add('up');});S.flip();},deck.length*22+250);
+  setTimeout(function(){cards.forEach(function(d){d.classList.remove('up');});hud();startPlay();},deck.length*22+250+c.peek);}
+ else setTimeout(startPlay,deck.length*22+200);}
+function hud(){var c=cfg(lv);$('lv').textContent=lv;$('sc').textContent=score;$('pairs').textContent=t('pairs',c.p-found);$('mv').textContent=t('moves',moves);
+ $('clock').textContent=Math.ceil(left)+'s';$('tmi').style.width=Math.max(0,left/total*100)+'%';$('tm').classList.toggle('low',left<=10);}
+function run(){clearInterval(tickT);var prevT=performance.now();tickT=setInterval(function(){if(st!=='play'){prevT=performance.now();return;}
+ var n=performance.now();left-=(n-prevT)/1000;prevT=n;if(left<=0){left=0;hud();lose();}else hud();},200);}
+
+function flip(d){if(st!=='play'||lock||d.classList.contains('up')||d.classList.contains('ok'))return;ac();
+ d.classList.add('up');S.flip();
+ if(!first){first=d;return;}
+ moves++;var a=first;first=null;
+ if(a.dataset.ic===d.dataset.ic){var now=performance.now();combo=(now-lastHit<4000&&lastHit)?combo+1:1;lastHit=now;
+  var pts=100*lv*combo;score+=pts;found++;a.classList.add('ok');d.classList.add('ok');S.match(combo);vib(15);
+  if(combo>1)pop(t('combo',combo));save();hud();
+  if(found===cfg(lv).p)setTimeout(win,500);}
+ else{lock=true;misses++;combo=0;S.miss();
+  setTimeout(function(){a.classList.add('no');d.classList.add('no');},380);
+  setTimeout(function(){a.classList.remove('up','no');d.classList.remove('up','no');lock=false;},900);hud();}}
+function pop(txt){var e=$('combo');e.textContent=txt;e.classList.remove('go');void e.offsetWidth;e.classList.add('go');}
+
+function ov(html){var o=$('ov');o.innerHTML=html;o.classList.add('show');var ad=o.querySelector('.lc-ad');if(ad)LCAds.slot(ad);}
+function hide(){$('ov').classList.remove('show');}
+function save(){if(score>BEST){BEST=score;put('lcMemBest',BEST);$('be').textContent=BEST;return true;}return false;}
+function stars(){var p=cfg(lv).p,r=misses/p;var n=r<=.5?3:r<=1.2?2:1;return '<div class="stars">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></div>';}
+
+function win(){st='clear';clearInterval(tickT);S.clear();vib([20,40,20]);
+ var bonus=Math.round(left*20*lv);score+=bonus;save();hud();var nxt=lv+1;if(nxt>MAXLV){MAXLV=nxt;put('lcMemLevel',MAXLV);}
+ ov('<div class="kick">'+L.level+' '+lv+'</div><h1>'+t('clear',lv)+'</h1>'+stars()+'<div class="num">'+score+'</div><p>'+L.timeb+': +'+bonus+' · '+t('moves',moves)+'</p>'+
+  '<div class="lc-ad"></div><button class="btn" id="bNext">'+L.next+'</button>');
+ $('bNext').onclick=function(){this.disabled=true;LCAds.brk('level-'+nxt,function(){hide();deal(nxt);});};}
+function lose(){st='dead';clearInterval(tickT);S.lose();vib(120);var rec=save();
+ cards.forEach(function(d){if(!d.classList.contains('ok'))d.classList.add('up');});
+ setTimeout(function(){ov('<div class="kick">'+L.level+' '+lv+'</div><h1>'+L.over+'</h1><div class="num">'+score+'</div>'+(rec?'<p style="color:#E7D3A4">★ '+L.rec+'</p>':'')+
+  '<div class="lc-ad"></div><button class="btn" id="bRetry">'+t('retry',lv)+'</button>'+(lv>1?'<button class="btn ghost" id="bOne">'+L.restart+'</button>':''));
+  $('bRetry').onclick=function(){this.disabled=true;var l=lv;score=lvStart;LCAds.brk('retry',function(){hide();deal(l);});};
+  if($('bOne'))$('bOne').onclick=function(){this.disabled=true;score=0;LCAds.brk('restart',function(){hide();deal(1);});};},1100);}
+function pause(){if(st==='play'){st='pause';ov('<div class="kick">'+L.level+' '+lv+'</div><h1>'+L.paused+'</h1><button class="btn" id="bRes">'+L.resume+'</button>');
+  $('bRes').onclick=function(){hide();st='play';};}else if(st==='pause'){hide();st='play';}}
+$('pz').onclick=pause;
+document.addEventListener('visibilitychange',function(){if(document.hidden&&st==='play')pause();});
+addEventListener('keydown',function(e){if(e.key===' '||e.key==='p'){pause();e.preventDefault();}});
+
+function menu(){st='menu';
+ ov('<div class="kick">LUBBYC GAMES</div><h1>Memory</h1><div class="rule"></div><p>'+L.intro+'</p>'+
+ (MAXLV>1?'<button class="btn" id="bCont">'+t('cont',MAXLV)+'</button><button class="btn ghost" id="bNew">'+L.newg+'</button>':'<button class="btn" id="bNew">'+L.play+'</button>'));
+ if($('bCont'))$('bCont').onclick=function(){score=0;hide();deal(MAXLV);};$('bNew').onclick=function(){score=0;hide();deal(1);};}
+hud();menu();
+})();
+</script>
+</body>
+</html>
