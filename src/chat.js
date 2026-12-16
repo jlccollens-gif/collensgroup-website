@@ -89,7 +89,7 @@
   const bewaar = () => { try { sessionStorage.setItem(SLEUTEL, JSON.stringify({ b: berichten.slice(-40), k: klaar })); } catch (_) {} };
 
   const EXTRA = {
-    nl: { wie: "Jeff · AI-adviseur van Collens Group", online: "Online · meestal direct antwoord", snel2: ["Gratis concept aanvragen", "Ik wil een medewerker spreken"], mail: "Mail ons" },
+    nl: { wie: "Jeff · AI-adviseur van Collens Group", online: "Online · meestal direct antwoord", snel2: ["Gratis concept aanvragen", "Ik wil Jeffrey spreken"], mail: "Mail ons" },
     en: { wie: "Advisor · Collens Group", online: "Online · usually replies instantly", snel2: ["Request a free concept", "I'd like to talk to a person"], mail: "Email us" },
     de: { wie: "Berater · Collens Group", online: "Online · antwortet meist sofort", snel2: ["Kostenloses Konzept anfragen", "Ich möchte mit einem Menschen sprechen"], mail: "E-Mail" },
     fr: { wie: "Conseiller · Collens Group", online: "En ligne · répond généralement tout de suite", snel2: ["Demander un concept gratuit", "Je voudrais parler à une personne"], mail: "E-mail" },
