@@ -764,6 +764,12 @@ section.art-groep{padding:0;background:none}
 .top .menu{margin-left:18px}
 @media (min-width:1001px) and (max-width:1180px){.top .menu a[href^="app-laten-maken"]{display:none}}
 @media (max-width:820px){.krantlink{display:none}}
+/* 16-12: "Boeken by Collens" + "Games by Collens" in de kop; menu niet laten afbreken */
+.top .menu a{white-space:nowrap}
+@media (max-width:1480px){.top .menu a[href^="app-laten-maken"],.top .menu a[href^="prijzen"]{display:none}}
+@media (max-width:1180px){.top .menu a[href^="website-laten-maken"]{display:none}}
+@media (max-width:1060px){.krantlink[href*="/shop"]{display:none}}
+@media (max-width:960px){.krantlink[href="artikelen.html"]{display:none}}
 .privacy-blok{margin:40px 0 10px;border:1px solid var(--lijn,#DCE3EE);border-radius:16px;background:#fff;padding:0 22px}
 .privacy-blok>summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:17px;list-style:none}
 .privacy-blok>summary::-webkit-details-marker{display:none}
