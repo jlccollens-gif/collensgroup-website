@@ -6,8 +6,8 @@
 HERO_BP = r'''<section class="bp-hero" aria-labelledby="kop">
 <div class="wrap bp-grid">
 <div class="bp-links">
-<h1 id="kop"><span class="bp-r1">Jouw idee.</span><span class="bp-r2">Razendsnel live.</span></h1>
-<p class="bp-lead">Websites, webshops, apps en games voor ondernemers. Beschrijf je idee hieronder en zie hoe het eruit kan zien. Binnen 48 uur maken we het echte concept, gratis. Daarna krijg je een vaste prijs.</p>
+<h1 id="kop"><span class="bp-r1">Je website of app.</span><span class="bp-r2">Eerst gratis zien.</span></h1>
+<p class="bp-lead">Voor ondernemers in Nederland en België. Binnen 48 uur krijg je een gratis concept van je website, webshop of app. Bevalt het, dan krijg je een vaste prijs en betaal je pas daarna. Ben je na twee correctierondes niet blij met het ontwerp, dan krijg je je geld terug. Probeer het hieronder alvast.</p>
 <form class="bp-form" id="bp-form" autocomplete="off">
 <label for="bp-idee">Wat wil je laten maken?</label>
 <div class="bp-invoer"><input id="bp-idee" name="bp-idee" type="text" maxlength="90" placeholder="Bijvoorbeeld: website voor mijn kapsalon Studio Noor"><button type="submit" class="knop geel">Teken het</button></div>
@@ -16,7 +16,7 @@ HERO_BP = r'''<section class="bp-hero" aria-labelledby="kop">
 </div>
 </form>
 <div class="bp-door"><a class="knop geel" id="bp-stuur" href="#contact">Stuur dit idee en ontvang je echte concept</a><a class="bp-zacht" href="#diensten">Bekijk wat we maken</a></div>
-<p class="bp-klein">Vaste prijs vooraf. Eerst een gratis concept. Jij blijft eigenaar.</p>
+<p class="bp-klein">Website vanaf €795, app vanaf €4.950, eindprijzen zonder btw. Vragen? App Jeffrey: <a href="https://wa.me/31616308229" rel="noopener" style="color:#fff">06 16308229</a>.</p>
 </div>
 <div class="bp-rechts">
 <div class="bp-vel" aria-live="polite">
