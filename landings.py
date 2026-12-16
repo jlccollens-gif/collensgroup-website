@@ -209,6 +209,11 @@ def landing_pages(page, e, faq_html, faq_ld, pages):
         cta = L.get("knop") or (("Get a free quote", "en.html#contact") if en else ("Vraag een vaste prijs aan", "index.html#contact"))
         offers = [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "EUR"} for n, p in L["offers"]]
         home = ("Home", "en.html") if en else ("Home", "index.html")
+        if L.get("custom"):  # pagina met eigen opmaak (bijv. reels-laten-maken), zelfde SEO/LD
+            pages.append(page(f'{L["slug"]}.html', L["titel"], L["desc"], L["custom"](e, faq_html),
+                crumbs=[home, (L["kort"], f'{L["slug"]}.html')], lang=L["lang"], extra_head=L.get("extra_head", ""),
+                extra_ld=[L.get("ld") or {"@type": "Service", "name": L["h1"], "provider": {"@id": "#org"}, "areaServed": "Worldwide", "offers": offers}, faq_ld(L["faq"])]))
+            continue
         pages.append(page(f'{L["slug"]}.html', L["titel"], L["desc"],
             f'''<article class="tekst breed"><h1>{e(L["h1"])}</h1>
 <p class="lead2">{e(L["lead"])}</p>
