@@ -70,7 +70,7 @@ APPS = [
         "intro": "Koffer Vol! is een vrolijke puzzelgame: pak voor elke reis precies de juiste spullen in. 100 levels, verspreid over 10 landen, in 12 talen. Een game van het team achter LubbyC.",
         "kenmerken": ["100 levels in 10 landen, van Thailand tot Japan en Italië", "Kies de juiste spullen voor weer en activiteiten, en laat alles passen", "Sterren, munten en een ansichtkaart per bestemming", "Avatars vrijspelen in de winkel", "In 12 talen"],
         "beelden": [("img/koffer-spel.jpg", "Inpakken in Kyoto"), ("img/koffer-gewonnen.jpg", "Koffer dicht!"), ("img/koffer-fout.jpg", "Uitleg bij foute keuzes"), ("img/koffer-winkel.jpg", "Avatars in de winkel")],
-        "status": "Binnenkort in Google Play",
+        "status": "Speelbaar in je browser",
         "categorie": "GameApplication", "schema": "VideoGame",
         "appstore": "", "playstore": "",
         "privacy": "",
@@ -97,7 +97,7 @@ APPS = [
         "intro": "Manu verhuist met zijn vader en broertje Leon naar een klein dorp tussen de rijstvelden in het noorden van Thailand. Alles is daar anders, tot hij in het bamboebos Khanun ontmoet, een babyolifant uit het klooster. Een serie over vriendschap en een nieuwe cultuur ontdekken, gemaakt met AI-animatie.",
         "kenmerken": ["Animatieserie voor kinderen, in het Nederlands", "Over vriendschap, Thailand en een nieuwe cultuur", "Gemaakt met AI-beeld, -stem en -muziek"],
         "beelden": [("img/manu-en-khanun.jpg", "Manu en Khanun in de rijstvelden"), ("img/manu-personages.jpg", "De personages"), ("img/manu-lantaarnfeest.jpg", "Lantaarnfeest")],
-        "status": "In productie",
+        "status": "Nederlandstalige kinderserie",
         "categorie": "", "schema": "CreativeWorkSeries",
         "appstore": "", "playstore": "",
         "social": [("YouTube", "https://youtube.com/@manuenkhanun"), ("Instagram", "https://www.instagram.com/manukhanun")],
@@ -141,7 +141,7 @@ EN_NAAR_NL = {"en-website-design.html": "website-laten-maken.html", "en-app-deve
 FOOT = {
  "nl": {"tag": "Websites, apps, games en AI-automatisering voor ondernemers in Nederland, België en wereldwijd. Vaste prijs vooraf.",
         "kol": [("Diensten", [("website-laten-maken.html", "Website laten maken"), ("webshop-laten-maken.html", "Webshop laten maken"), ("app-laten-maken-kosten.html", "App laten maken"), ("game-laten-maken.html", "Game laten maken"), ("ai-automatisering.html", "AI & automatisering"), ("chatbot-laten-maken.html", "AI-chatbot")]),
-                ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken by Collens"), ("spellen.html", "Games by Collens"), ("artikelen.html", "Collens Newspaper"), ("privacy.html", "Privacy"), ("actievoorwaarden.html", "Actievoorwaarden")]),
+                ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken by Collens"), ("spellen.html", "Games by Collens"), ("artikelen.html", "Collens Newspaper"), ("contact.html", "Contact"), ("privacy.html", "Privacy en cookies"), ("voorwaarden.html", "Voorwaarden"), ("actievoorwaarden.html", "Actievoorwaarden")]),
                 ("Contact", [("index.html#contact", "Offerte aanvragen"), ("mailto:" + CONFIG["email"], CONFIG["email"])] + ([("https://wa.me/" + CONFIG["whatsapp"], "WhatsApp")] if CONFIG["whatsapp"] else []))],
         "copy": "Alle prijzen zijn eindprijzen: we rekenen geen btw."},
  "en": {"tag": "Websites, apps, games and AI automation for businesses worldwide. Fixed price up front.",
@@ -234,7 +234,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     else:
         head.append('</head><body><a class="skip" href="#inhoud">Naar de inhoud</a>')
         header = f'''<header class="top"><div class="wrap">
-<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a><a href="index.html">Home</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="over-ons.html">Over ons</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a><a class="krantlink" href="artikelen.html" title="Collens Newspaper">Newspaper</a><a class="krantlink" href="https://lubbyc.collensgroup.com/shop" rel="noopener" title="LubbyC Travel Shop">Travel Shop</a><a class="krantlink" href="spellen.html" title="Gratis spellen spelen">Games by Collens</a></div>
+<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a><a href="index.html">Home</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a><a class="krantlink" href="artikelen.html" title="Collens Newspaper">Newspaper</a><a class="krantlink" href="https://lubbyc.collensgroup.com/shop" rel="noopener" title="LubbyC Travel Shop">Travel Shop</a><a class="krantlink" href="spellen.html" title="Gratis spellen spelen">Games by Collens</a></div>
 <nav class="menu" aria-label="Hoofdmenu"><a href="boeken.html">Boeken by Collens</a><a href="website-laten-maken.html">Websites</a><a href="app-laten-maken-kosten.html">Apps</a><a href="game-laten-maken.html">Games</a><a href="ai-automatisering.html">AI</a><a href="prijzen.html">Prijzen</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
 </div></header>'''
     bc = ""
@@ -551,6 +551,18 @@ def diensten_blok():
         f'<a class="dienst" href="{h}" style="--k:{k}">{icoon(n)}<span class="dienst-naam">{e(n)}</span><span class="dienst-sub">{e(s)}</span><span class="dienst-prijs">{e(p)}</span></a>'
         for n, s, p, h, k in items) + '</div>'
 
+APP_GAME_KORT = ("<p>Een game in jouw huisstijl, bijvoorbeeld voor een actie of als beloning voor klanten, begint bij €2.450 met een vaste prijs. "
+                 "Je speelt eerst een testversie op je eigen telefoon. Lees meer bij <a href='game-laten-maken.html'>game laten maken</a> of over een <a href='merkgame-laten-maken-kerst.html'>merkgame</a>.</p>")
+APP_LEER = {
+ "koffer-vol": ("<h2 style='margin-top:40px'>Hoe Koffer Vol! is gemaakt</h2>"
+  "<p>Koffer Vol! is een eigen game met 100 levels, en hij staat ook bij de spellen in onze reisapp LubbyC. Elk land kreeg een eigen set voorwerpen en een eigen reden waarom iets wel of niet mee moet: in de woestijn regent het bijna nooit, in de jungle is het nat en in Japan ga je vooral de stad in. "
+  "Kies je iets verkeerds, dan legt het spel uit waarom. Zo leer je onderweg wat je per bestemming echt nodig hebt.</p>"
+  "<p>De game is vertaald in 12 talen en draait als webgame, dus je speelt hem direct in je browser op <a href='spel-koffer-vol.html'>de speelpagina</a>. Avatars speel je vrij met munten die je in het spel verdient; er zijn geen betaalmuren.</p>"),
+ "eiland-express": ("<h2 style='margin-top:40px'>Hoe Eiland Express is gemaakt</h2>"
+  "<p>Eiland Express is onze eerste 3D-game. We bouwden hem in Godot, een gratis open-source game-engine. De songthaew, de palmbomen en de passagiers zijn gemodelleerd in Blender, met scripts, zodat we de modellen snel kunnen aanpassen. De texturen voor weg, zand en gras komen uit vrij te gebruiken bibliotheken.</p>"
+  "<p>Dezelfde game draait als Android-app en in de browser. Voor de browser maakten we een lichtere versie: zonder advertenties en zonder extra downloads. Je speelt hem op <a href='spel-eiland-express.html'>de speelpagina</a>, met toetsenbord of met je duim op je telefoon.</p>"),
+}
+
 APP_BETEKENIS = {
     "App": ("Wat dit voor jouw app betekent",
         "<p>LubbyC is geen demo: het is een live product met accounts, betalingen, een database met duizenden plekken, een kaart, chat en 14 talen. Eén codebase draait als website en als Android-app, en is klaar voor de iPhone. Dezelfde bouwstenen gebruiken we voor klanten, dus je betaalt niet voor uitzoekwerk dat al gedaan is.</p>"
@@ -692,9 +704,9 @@ def en_pages(pages):
 
     en_apps = [
         ("LubbyC", "App · Use it now in your browser", "Travel guide with day plans, a map and hidden gems for 24 countries, plus travelers nearby to join for dinner, the beach or a trip. Available in 13 languages.", "img/lubbyc-icon.png", "#0E4433", "L"),
-        ("Koffer Vol!", "Game · Coming soon on Google Play", "Pack the right things for every trip. A clever, cheerful packing puzzle with 100 levels in 10 countries.", "img/koffervol-icon.png", "#C2410C", "🧳"),
-        ("Island Express", "Game · In development", "Drive your songthaew around a tropical island and take passengers safely to their stop. A cheerful 3D driving game.", "img/eiland-icon.jpg", "#0F766E", "E"),
-        ("Manu en Khanun", "Animated kids' series · In production", "A Dutch boy and a baby elephant in northern Thailand. A series about friendship and a new culture, made with AI animation.", "img/manu-icon.jpg", "#B45309", "M"),
+        ("Koffer Vol!", "Game · Playable in your browser", "Pack the right things for every trip. A clever, cheerful packing puzzle with 100 levels in 10 countries.", "img/koffervol-icon.png", "#C2410C", "🧳"),
+        ("Island Express", "Game · Playable in your browser", "Drive your songthaew around a tropical island and take passengers safely to their stop. A cheerful 3D driving game.", "img/eiland-icon.jpg", "#0F766E", "E"),
+        ("Manu en Khanun", "Animated kids' series in Dutch", "A Dutch boy and a baby elephant in northern Thailand. A series about friendship and a new culture, made with AI animation.", "img/manu-icon.jpg", "#B45309", "M"),
     ]
     rows = "".join(
         f'''<div class="app-rij">{f'<img src="{ic}" alt="" width="76" height="76" style="border-radius:20px">' if ic else f'<div class="app-ico" style="background:{k};color:#fff" aria-hidden="true">{l}</div>'}
@@ -1310,9 +1322,43 @@ def build():
                      ["Let op details: veel vlaggen lijken op elkaar, zoals die van Nederland en Luxemburg.", "Twijfel je? Sluit eerst de landen uit die het zeker niet zijn.", "Speel vaker: je onthoudt de vlaggen steeds beter."],
                      "Een quiz die past bij reizen: een van de gratis spellen van onze reisapp LubbyC."),
     }
+
+    SPEL_FAQ = {
+     "eiland-express": [("Werkt Eiland Express op mijn telefoon?", "Ja, op de meeste nieuwere telefoons. Het is een 3D-spel, dus op een oudere telefoon kan het traag lopen. Op een computer met een recente browser speel je het meest soepel."),
+                        ("Moet ik iets downloaden?", "Nee. Het spel laadt in je browser. De eerste keer duurt het laden even, omdat de 3D-wereld wordt opgehaald."),
+                        ("Wordt mijn score bewaard?", "Je beste dienst en je munten worden alleen in je eigen browser bewaard. Wis je je browsergegevens, dan begin je opnieuw.")],
+     "koffer-vol": [("Hoeveel levels heeft Koffer Vol!?", "Er zijn 100 levels, verdeeld over 10 landen. Elk land heeft zijn eigen weer, activiteiten en spullen."),
+                    ("Leer ik er ook iets van?", "Ja. Bij een foute keuze legt het spel uit waarom iets niet past, bijvoorbeeld dat het in de woestijn bijna nooit regent."),
+                    ("In welke talen kan ik spelen?", "Koffer Vol! is beschikbaar in 12 talen. Op deze pagina start het spel in het Nederlands.")],
+     "tuktuk-rush": [("Wat is het doel van Tuk-tuk Rush?", "Je maakt de parkeerplaats leeg door tuk-tuks in de goede volgorde weg te laten rijden, zodat reizigers in de tuk-tuk van hun eigen kleur stappen."),
+                     ("Ik zit vast. Wat nu?", "Probeer een andere volgorde. Begin met de tuk-tuks die vrij staan en kijk welke de weg blokkeren."),
+                     ("Zitten er advertenties in?", "Niet op collensgroup.com. Hier speel je Tuk-tuk Rush gratis en zonder advertenties.")],
+     "eiland-match": [("Hoe maak ik een match?", "Wissel twee naast elkaar liggende stukken van plek. Ontstaat er een rij van drie of meer dezelfde, dan verdwijnen ze en krijg je punten."),
+                      ("Moet ik betalen om verder te komen?", "Nee. Eiland Match heeft geen lootboxen en geen betaalmuren."),
+                      ("Wat gebeurt er met het strand?", "Met elk gehaald level herstel je een stukje van het strand en verschijnt er iets nieuws.")],
+     "meetup-merge": [("Wat is een merge-spel?", "In een merge-spel voeg je twee dezelfde voorwerpen samen tot een nieuw voorwerp. Zo ontdek je stap voor stap steeds meer."),
+                      ("Kan het speelveld vol raken?", "Ja. Voeg daarom kleine voorwerpen op tijd samen, zodat er ruimte blijft voor nieuwe."),
+                      ("Kost het iets?", "Nee. Meetup Merge is gratis en heeft geen lootboxen of betaalmuren.")],
+     "snack-squish": [("Waarom vraagt het spel mijn geboortejaar?", "Om het spel bij je leeftijd te laten passen. Het jaar wordt niet bewaard."),
+                      ("Wanneer is het spel voorbij?", "Als de bentobox te vol raakt. Laat snacks daarom slim vallen, zodat ze kunnen samensmelten."),
+                      ("Wat is de grootste snack?", "Door steeds samen te smelten groeit een erwtje uit tot de gouden dumpling, de grootste snack in het spel.")],
+     "snake": [("Hoe bestuur ik de slang op mijn telefoon?", "Veeg in de richting waarin de slang moet gaan. Op een computer gebruik je de pijltjestoetsen."),
+               ("Wat zijn de gouden vruchten?", "Gouden vruchten zijn vijf keer zoveel punten waard, maar ze verdwijnen snel weer."),
+               ("Wat gebeurt er als ik botst?", "Raak je een muur of je eigen staart, dan probeer je het level opnieuw.")],
+     "geheugenspel": [("Hoe werkt de combobonus?", "Vind je snel achter elkaar paren, dan krijg je extra punten bovenop de gewone score."),
+                      ("Is er een tijdslimiet?", "Ja. Vind alle paren voordat de tijd op is, anders probeer je het level opnieuw."),
+                      ("Is het geschikt voor kinderen?", "Ja. Het spel is eenvoudig van opzet en heeft geen advertenties of aankopen.")],
+     "tik-de-tegel": [("Hoe lang duurt een potje?", "Zolang je goed blijft tikken. Het tempo gaat steeds omhoog, dus een potje duurt meestal kort."),
+                      ("Wordt mijn record bewaard?", "Je beste score wordt in je eigen browser bewaard, zodat je hem de volgende keer kunt proberen te verbeteren."),
+                      ("Werkt het met een muis?", "Ja. Op een computer klik je op de groene tegel, op een telefoon tik je erop.")],
+     "vlaggenquiz": [("Hoeveel vlaggen zitten in de quiz?", "Elke ronde komen andere landen voorbij, zodat je steeds nieuwe vlaggen tegenkomt."),
+                     ("Hoe zie ik mijn score?", "Bovenin staat hoeveel vlaggen je goed had van het aantal dat je hebt gezien."),
+                     ("Voor wie is de quiz?", "Voor iedereen die van reizen houdt of zijn kennis van landen wil testen, van kinderen tot volwassenen.")],
+    }
     for sl, naam, src, soort, kort, info in SPELLEN:
         meer = f' <a class="knop knop-rand" href="{info}">Over {e(naam)}</a>' if info else ""
-        andere = "".join(f'<li><a href="spel-{x[0]}.html">{e(x[1])}</a></li>' for x in SPELLEN if x[0] != sl)
+        _idx = [x[0] for x in SPELLEN].index(sl)
+        andere = "".join(f'<li><a href="spel-{x[0]}.html">{e(x[1])}</a>: {e(x[3]).lower()}</li>' for x in [SPELLEN[(_idx + k) % len(SPELLEN)] for k in (1, 2, 3)])
         fs = "var f=document.querySelector('#spelframe iframe');(f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f)"
         pages.append(page(f"spel-{sl}.html", f"{naam} gratis spelen in je browser | Collens Group",
             f"Speel {naam} gratis in je browser: {soort.lower()} van Collens Group. Geen download, geen account en geen advertenties. Werkt op telefoon en computer.",
@@ -1322,9 +1368,10 @@ def build():
             f'<div class="spel-acties"><button type="button" class="knop" onclick="{fs}">⛶ Volledig scherm</button>{meer} <a class="knop knop-rand" href="spellen.html">Alle Games by Collens</a></div>'
             '<p style="text-align:center;font-size:14px;color:#6b7280">Gratis en zonder advertenties. Je voortgang wordt alleen in je eigen browser bewaard.</p>'
             + (lambda hi: (f'<div class="tekst" style="max-width:720px;margin:40px auto 0"><h2>Zo speel je {e(naam)}</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in hi[0]) + '</ul><h2>Tips</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in hi[1]) + f'</ul><h2>Over dit spel</h2><p>{e(hi[2])}</p><p>Zelf een spel in je eigen huisstijl, bijvoorbeeld voor een actie of als beloning voor klanten? Lees wat een <a href="game-laten-maken.html">game laten maken</a> kost.</p></div>') if hi else '')(SPEL_INFO.get(sl))
-            + f'<h2 style="margin-top:40px">Meer spellen</h2><ul class="kenmerken">{andere}</ul></div></section>',
+            + (f'<div class="tekst" style="max-width:720px;margin:0 auto"><h2>Vragen over {e(naam)}</h2>' + faq_html(SPEL_FAQ[sl]) + '</div>' if sl in SPEL_FAQ else '')
+            + f'<h2 style="margin-top:40px">Speel ook</h2><ul class="kenmerken">{andere}</ul><p><a href="spellen.html">Alle Games by Collens</a></p></div></section>',
             crumbs=[("Home", "index.html"), ("Games by Collens", "spellen.html"), (naam, f"spel-{sl}.html")],
-            extra_ld=[{"@type": "VideoGame", "name": naam, "description": kort, "url": CONFIG["base_url"] + "/spel-" + sl, "author": {"@id": "#org"}, "playMode": "SinglePlayer", "applicationCategory": "Game", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]))
+            extra_ld=([faq_ld(SPEL_FAQ[sl])] if sl in SPEL_FAQ else []) + [{"@type": "VideoGame", "name": naam, "description": kort, "url": CONFIG["base_url"] + "/spel-" + sl, "author": {"@id": "#org"}, "playMode": "SinglePlayer", "applicationCategory": "Game", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]))
 
     # APPS-OVERZICHT
     pages.append(page("apps.html", "Eigen apps, games en series | Collens Group",
@@ -1332,6 +1379,14 @@ def build():
         f'''<section><div class="wrap"><div class="intro"><h1 style="font-size:clamp(36px,5vw,56px)">Eigen apps, games en series</h1>
 <p style="margin-top:14px">We maken niet alleen dingen voor klanten, maar ook voor onszelf: een reisapp, twee games en een animatieserie. Zo weten we precies wat werkt, van ontwerp tot store.</p></div>
 {app_rijen()}
+<h2 style="margin-top:48px">Wat we met deze projecten in huis hebben</h2>
+<p>Elk eigen project voegde iets toe aan wat we voor klanten kunnen bouwen:</p>
+<ul class="kenmerken"><li><strong>LubbyC</strong>: accounts, betalingen via Mollie, een kaart met duizenden plekken, een database en 14 talen in één codebase die als website en als Android-app draait.</li>
+<li><strong>Koffer Vol!</strong>: een puzzelgame met 100 levels en 12 talen, die zowel in de browser als in een app speelt.</li>
+<li><strong>Eiland Express</strong>: een 3D-game in de open-source engine Godot, met modellen uit Blender en een lichte browserversie.</li>
+<li><strong>Manu en Khanun</strong>: een animatieserie gemaakt met AI-beeld, -stem en -muziek.</li>
+<li><strong>Boeken by Collens</strong>: e-books met eigen bestel- en betaalsysteem op deze website, inclusief automatische levering per e-mail.</li></ul>
+<p>Alle spellen speel je gratis op <a href="spellen.html">Games by Collens</a>.</p>
 <h2 style="margin-top:48px">Wat dit voor jouw project betekent</h2>
 <p>Alles wat je hier ziet, hebben we zelf ontworpen, gebouwd en gepubliceerd. Daardoor weten we uit ervaring wat een app, game of AI-oplossing kost en waar de valkuilen zitten. Die ervaring gebruiken we voor klanten.</p>
 <ul class="kenmerken"><li><strong>App:</strong> een basis-app vanaf €4.950 en een standaard-app vanaf €8.950, eindprijs, geen btw erbij. Zie <a href="app-laten-maken-kosten.html">wat een app kost</a>.</li><li><strong>Game:</strong> een game in jouw huisstijl vanaf €2.450. Zie <a href="game-laten-maken.html">game laten maken</a>.</li><li><strong>AI en automatisering:</strong> vanaf €595. Zie <a href="ai-automatisering.html">AI en automatisering</a>.</li><li><strong>Website of webshop:</strong> vanaf €795. Zie <a href="prijzen.html">alle prijzen</a>.</li></ul>
@@ -1388,22 +1443,49 @@ def build():
 {beelden}
 {f'<div style="max-width:360px;margin:0 0 30px"><video src="{a["video"][0]}" poster="{a["video"][1]}" controls muted playsinline loop preload="none" style="width:100%;border-radius:22px;border:6px solid #0E1830"></video><p class="bron">Proefrit, 10 seconden</p></div>' if a.get("video") else ""}
 {tester}
-<h2 style="margin-top:40px">{APP_BETEKENIS[a["soort"]][0]}</h2>{APP_BETEKENIS[a["soort"]][1]}
+{APP_LEER.get(a["slug"], "")}<h2 style="margin-top:40px">{APP_BETEKENIS[a["soort"]][0]}</h2>{APP_BETEKENIS[a["soort"]][1] if a["soort"] != "Game" else APP_GAME_KORT}
 {privacy}
 <p style="margin-top:30px"><a class="knop" href="index.html#contact">{cta}</a></p></div></section>''',
             crumbs=[("Home", "index.html"), ("Onze apps", "apps.html"), (a["naam"], f'app-{a["slug"]}.html')], extra_ld=[app_ld]))
 
     # PRIVACY
     pages.append(page("privacy.html", "Privacy | Collens Group", "Hoe Collens Group omgaat met je gegevens: wat deze website verzamelt, waarvoor, en welke rechten je hebt.",
-        f'''<article class="tekst"><h1>Privacy</h1><p>Laatst bijgewerkt: 13-12-2026</p>
+        f'''<article class="tekst"><h1>Privacy</h1><p>Laatst bijgewerkt: 16-12-2026</p>
 <h2>Wat deze website verzamelt</h2><p>We gebruiken Google Analytics 4 om te zien hoe bezoekers de site gebruiken (bijvoorbeeld welke pagina's worden bekeken en of een aanvraag is verstuurd). Analytische cookies plaatsen we alleen als je daar in de cookiemelding akkoord voor geeft; zonder akkoord stuurt de site alleen anonieme, cookieloze signalen. IP-adressen worden door Google ingekort, we delen de gegevens niet voor advertenties en je kunt je keuze wijzigen door de sitegegevens in je browser te wissen. Advertentiecookies plaatsen we niet. {"We tellen bezoeken met GoatCounter, dat geen cookies gebruikt en geen persoonsgegevens opslaat." if CONFIG["goatcounter"] else "We tellen bezoeken met Cloudflare Web Analytics. Dat gebruikt geen cookies en slaat geen persoonsgegevens op; we zien alleen totalen, zoals het aantal bezoeken per pagina en per land."} Vul je het aanvraagformulier in, dan slaan we je bericht en eventuele voorbeeldfoto's op bij onze database-leverancier Supabase (servers in Singapore), zodat we je aanvraag kunnen beantwoorden. Foto's staan op een niet te raden webadres; we gebruiken ze alleen als inspiratie voor jouw ontwerp en verwijderen ze als je daarom vraagt. Onze website wordt gehost door Cloudflare.</p>
 <h2>Online adviseur (chat)</h2><p>Gebruik je de chat-adviseur, dan worden je berichten verwerkt door het AI-model Claude van Anthropic om een antwoord te maken. Het gesprek blijft alleen in je eigen browser bewaard tot je het tabblad sluit; wij slaan het niet op. Geef je in de chat je naam en e-mailadres en vraag je ons contact op te nemen, dan sturen we het gesprek als mail naar ons team (via de maildienst Brevo) en gebruiken we het alleen om je te antwoorden. Deel in de chat geen gevoelige gegevens.</p>
 <h2>Als je contact met ons opneemt</h2><p>Stuur je ons een aanvraag, dan gebruiken we je naam, e-mailadres, bedrijfsnaam en je beschrijving alleen om je aanvraag te beantwoorden en, als je klant wordt, om het project uit te voeren. We bewaren deze gegevens niet langer dan nodig en delen ze niet met anderen, behalve als dat nodig is voor het project en je daarmee akkoord gaat.</p>
 <h2>Lettertypes</h2><p>Deze website laadt lettertypes via Google Fonts. Daarbij ziet Google je IP-adres.</p>
 <h2>Advertenties (Google AdSense)</h2><p>Collens Group heeft een account bij Google AdSense. Op collensgroup.com zelf tonen we op dit moment geen advertenties. Op sommige pagina's van onze apps, zoals de gratis spellen van LubbyC, kunnen in de toekomst advertenties van Google verschijnen. Google en zijn partners gebruiken daarbij cookies om advertenties te tonen, onder meer op basis van eerdere bezoeken aan deze en andere websites. Gepersonaliseerde advertenties tonen we alleen als je daar in de cookiemelding toestemming voor geeft. Je kunt gepersonaliseerde advertenties ook uitzetten via <a href="https://adssettings.google.com" rel="noopener">Google Advertentie-instellingen</a>. Meer over hoe Google gegevens gebruikt lees je op <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. Het bestand <a href="https://collensgroup.com/ads.txt">ads.txt</a> laat zien welke advertentiepartij namens ons mag verkopen.</p>
-<h2>Je rechten</h2><p>Je kunt ons altijd vragen welke gegevens we van je hebben, en vragen om ze aan te passen of te verwijderen. Ook kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+<h2>Cookies en opslag in je browser</h2><p>Een overzicht van wat deze website in je browser bewaart:</p><ul><li><strong>Noodzakelijk:</strong> je keuze in de cookiemelding, zodat we die niet elke keer opnieuw vragen. Daarvoor is geen toestemming nodig.</li><li><strong>Spellen:</strong> de spellen op <a href="spellen.html">Games by Collens</a> bewaren je voortgang en beste score in je eigen browser (lokale opslag). Die gegevens verlaten je apparaat niet.</li><li><strong>Analyse:</strong> cookies van Google Analytics 4, alleen als je in de cookiemelding akkoord geeft.</li><li><strong>Advertenties:</strong> op collensgroup.com plaatsen we geen advertentiecookies. Gaan we in de toekomst advertenties van Google AdSense tonen, dan vragen we eerst je toestemming in de cookiemelding en passen we deze pagina aan.</li></ul><p>Je kunt je keuze altijd wijzigen door de sitegegevens van collensgroup.com in je browser te wissen; de cookiemelding verschijnt dan opnieuw.</p><h2>Wie is verantwoordelijk?</h2><p>Collens Group, Oudewater, KvK 81799470. Vragen over privacy stuur je naar <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>. Zie ook onze <a href="contact.html">contactpagina</a> en de <a href="voorwaarden.html">voorwaarden</a>.</p><h2>Je rechten</h2><p>Je kunt ons altijd vragen welke gegevens we van je hebben, en vragen om ze aan te passen of te verwijderen. Ook kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
 <h2>Apps van Collens Group</h2><p>Elke app heeft een eigen privacybeleid op zijn eigen pagina, zie <a href="apps.html">onze apps</a>.</p></article>''',
         crumbs=[("Home", "index.html"), ("Privacy", "privacy.html")]))
+
+    # CONTACT (16-12-2026)
+    pages.append(page("contact.html", "Contact | Collens Group", "Neem contact op met Collens Group: mail ons of vertel via het formulier wat je wilt laten maken. Je krijgt binnen 48 uur antwoord.",
+        '''<article class="tekst"><h1>Contact</h1>
+<p class="lead2">Een vraag, een idee of een offerte nodig? We werken volledig online, in het Nederlands en het Engels, met klanten in Nederland, België en daarbuiten.</p>
+<h2>Mail ons</h2><p><a href="mailto:info@collensgroup.com">info@collensgroup.com</a>. We beantwoorden elke mail binnen 48 uur op werkdagen, meestal sneller.</p>
+<h2>Een website, app of game laten maken?</h2><p>Gebruik het formulier hieronder. Een paar zinnen over je idee zijn genoeg. Je krijgt eerst een paar korte vragen, daarna een gratis concept en een vaste prijs. Je zit nergens aan vast.</p>
+<h2>Vragen over een bestelling</h2><p>Heb je een boek of reisgids gekocht en is er iets mis met je bestelling of je download? Mail ons met je bestelnummer, dan lossen we het op. Voor reisgidsen van LubbyC kun je ook terecht via de helpdesk in de app.</p>
+<h2>Bedrijfsgegevens</h2><ul><li>Collens Group, Oudewater, Nederland</li><li>KvK 81799470</li><li>E-mail: info@collensgroup.com</li></ul>
+<p>Lees ook hoe we met je gegevens omgaan in onze <a href="privacy.html">privacyverklaring</a>, en onze <a href="voorwaarden.html">voorwaarden</a>.</p></article>''' + contact_section(),
+        crumbs=[("Home", "index.html"), ("Contact", "contact.html")],
+        extra_ld=[{"@type": "ContactPage", "name": "Contact Collens Group", "about": {"@id": "#org"}}]))
+
+    # VOORWAARDEN (16-12-2026)
+    pages.append(page("voorwaarden.html", "Voorwaarden | Collens Group", "De voorwaarden voor het gebruik van collensgroup.com: prijzen en offertes, boeken en reisgidsen, de gratis spellen, auteursrecht en aansprakelijkheid.",
+        '''<article class="tekst"><h1>Voorwaarden</h1><p>Laatst bijgewerkt: 16-12-2026</p>
+<p>Deze voorwaarden gelden voor het gebruik van collensgroup.com. Deze website is van Collens Group, Oudewater, KvK 81799470.</p>
+<h2>Prijzen en offertes</h2><p>De prijzen op deze website zijn vanaf-prijzen en eindprijzen: er komt geen btw bij. Ze geven een richting. Een opdracht komt pas tot stand als je een schriftelijke offerte van ons accepteert. In die offerte staan de afspraken over wat we maken, de prijs, de planning, de betaling en wat er wel en niet in zit. Bij verschil gaat de offerte voor op deze website.</p>
+<h2>Boeken en reisgidsen</h2><p>Boeken van Boeken by Collens bestel en betaal je op deze website. Na je betaling ontvang je het e-book als pdf per e-mail. De reisgidsen koop je bij onze reisapp LubbyC; daarvoor gelden de voorwaarden van LubbyC. Gaat er iets mis met je bestelling of download, mail ons dan via de <a href="contact.html">contactpagina</a>. De boeken zijn voor eigen gebruik; je mag ze niet doorverkopen of openbaar delen.</p>
+<h2>Gratis spellen</h2><p>De spellen op <a href="spellen.html">Games by Collens</a> zijn gratis en zonder advertenties. Ze worden aangeboden zoals ze zijn. Je voortgang staat alleen in je eigen browser en kan verloren gaan als je je browsergegevens wist.</p>
+<h2>Teksten en beelden</h2><p>De teksten, afbeeldingen, spellen en boeken op deze website zijn van Collens Group, tenzij anders vermeld. Je mag naar onze pagina's linken en ze delen. Overnemen of hergebruiken van inhoud mag alleen met onze toestemming. Bij afbeeldingen van anderen vermelden we de bron.</p>
+<h2>Informatie op deze website</h2><p>We schrijven onze gidsen en artikelen zorgvuldig en vermelden onze bronnen. Toch kan informatie verouderen of fouten bevatten. Onze artikelen zijn algemene informatie en geen juridisch, fiscaal of financieel advies. Zie je een fout, laat het ons weten; dan passen we het aan.</p>
+<h2>Links naar andere websites</h2><p>We linken naar bronnen en naar andere websites, zoals die van LubbyC en van partners. Voor de inhoud van die websites zijn we niet verantwoordelijk.</p>
+<h2>Acties</h2><p>Voor acties en winacties gelden de <a href="actievoorwaarden.html">actievoorwaarden</a>.</p>
+<h2>Privacy</h2><p>Hoe we met je gegevens en cookies omgaan, lees je in onze <a href="privacy.html">privacyverklaring</a>.</p>
+<h2>Wijzigingen en toepasselijk recht</h2><p>We kunnen deze voorwaarden aanpassen. De datum bovenaan laat zien wanneer dat voor het laatst gebeurde. Op deze voorwaarden is Nederlands recht van toepassing.</p></article>''',
+        crumbs=[("Home", "index.html"), ("Voorwaarden", "voorwaarden.html")]))
 
     pages.append(page("actievoorwaarden.html", "Actievoorwaarden testersactie | Collens Group", "De officiële actievoorwaarden van de Collens Group testersactie: 1 jaar gratis Premium en kans op € 1.000. Looptijd, deelname, trekking en spelregels.",
         '''<article class="tekst"><h1>Actievoorwaarden testersactie</h1>
