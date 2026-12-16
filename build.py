@@ -967,6 +967,24 @@ def build():
     pages = []
 
     # HOME
+    SPELLEN = [
+        ("eiland-express", "Eiland Express", "eiland-express/index.html", "3D-rijgame", "Rij je songthaew over een tropisch eiland, pik passagiers op en breng ze heelhuids naar hun halte. Sturen met de pijltjestoetsen of WASD, op je telefoon met je duim.", "app-eiland-express.html"),
+        ("koffer-vol", "Koffer Vol!", "koffervol.html?lang=nl&ads=0", "Inpakpuzzel", "Pak voor elke reis precies de juiste spullen in en laat alles passen. 100 levels in 10 landen.", "app-koffer-vol.html"),
+        ("tuktuk-rush", "Tuk-tuk Rush", "tuktuk.html", "Puzzel", "Op het parkeerterrein in Krabi staat alles vast. Tik op een tuk-tuk om hem weg te laten rijden en laat reizigers van dezelfde kleur instappen.", ""),
+        ("eiland-match", "Eiland Match", "match.html", "Match-3", "Wissel schelpen en mango's, maak rijen van drie en breng het strand weer tot leven.", ""),
+        ("meetup-merge", "Meetup Merge", "merge.html", "Samenvoegen", "Voeg gelijke reisspullen samen tot iets nieuws en ontdek wat er allemaal te maken valt.", ""),
+        ("snack-squish", "Snack Squish", "snacksquish.html?lang=nl&ads=0", "Puzzel", "Laat schattige snacks in een bentobox vallen. Twee dezelfde smelten samen tot een grotere, van erwtje tot gouden dumpling.", ""),
+        ("snake", "Snake", "snake.html?lang=nl&ads=0", "Klassieker", "De klassieke slang, met levels: eet, groei en raak jezelf niet.", ""),
+        ("geheugenspel", "Geheugenspel", "memory.html?lang=nl&ads=0", "Memory", "Draai de kaartjes om en vind alle paren met zo min mogelijk beurten.", ""),
+        ("tik-de-tegel", "Tik de tegel", "tegels.html?lang=nl&ads=0", "Reactiespel", "Tik zo snel mogelijk op de goede tegels. Hoe ver kom jij?", ""),
+        ("vlaggenquiz", "Vlaggenquiz", "vlaggen.html?lang=nl&ads=0", "Quiz", "Raad het land bij de vlag. Hoeveel landen ken jij?", ""),
+    ]
+    if not os.path.isfile(os.path.join(ROOT, "src", "games", "eiland-express", "index.html")):
+        SPELLEN = [x for x in SPELLEN if x[0] != "eiland-express"]
+    _app_slugs = {x["slug"] for x in APPS if x.get("publiceer")}
+    MEER_GAMES = "".join(f'<a class="game-tegel" href="spel-{sl}.html"><span>{e(soort)}</span><strong>{e(naam)}</strong></a>' for sl, naam, src, soort, kort, info in SPELLEN if sl not in _app_slugs)
+    MEER_GAMES_BLOK = (f'<div class="meer-games"><h3>Meer games, gratis te spelen in je browser</h3><div class="game-tegels">{MEER_GAMES}</div>'
+                       '<p><a class="knop knop-rand" href="spellen.html">Alle games by Collens</a></p></div>')
     pages.append(page("index.html", "Bedrijfswebsite vanaf €1.495, apps en AI | Collens Group",
         "Professionele bedrijfswebsite vanaf €1.495, webshop vanaf €2.450, app vanaf €4.950. Gratis concept vooraf, vaste prijs, onder het marktgemiddelde.",
         HERO_BP + f'''
@@ -1024,7 +1042,8 @@ def build():
 
 <section id="apps" class="wit" aria-labelledby="apps-kop"><div class="wrap">
 <div class="intro"><h2 id="apps-kop">Eigen apps, games en series</h2><p>Wat we voor onszelf maken, maken we ook voor jou. Zo testen we onze werkwijze eerst op onszelf.</p></div>
-{app_rijen()}</div></section>
+{app_rijen()}
+{MEER_GAMES_BLOK}</div></section>
 
 <section aria-labelledby="past-kop"><div class="wrap">
 <h2 id="past-kop">Past Collens Group bij jou?</h2>
@@ -1327,20 +1346,6 @@ def build():
         extra_ld=[{"@type": "ItemList", "name": "Collens Newspaper", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": CONFIG["base_url"] + "/" + x["u"].replace(".html", ""), "name": x["t"]} for n, x in enumerate(lijst)]}]))
 
     # SPELLEN: alle eigen spellen speelbaar in de browser (16-12-2026). Zonder advertenties op collensgroup.com.
-    SPELLEN = [
-        ("eiland-express", "Eiland Express", "eiland-express/index.html", "3D-rijgame", "Rij je songthaew over een tropisch eiland, pik passagiers op en breng ze heelhuids naar hun halte. Sturen met de pijltjestoetsen of WASD, op je telefoon met je duim.", "app-eiland-express.html"),
-        ("koffer-vol", "Koffer Vol!", "koffervol.html?lang=nl&ads=0", "Inpakpuzzel", "Pak voor elke reis precies de juiste spullen in en laat alles passen. 100 levels in 10 landen.", "app-koffer-vol.html"),
-        ("tuktuk-rush", "Tuk-tuk Rush", "tuktuk.html", "Puzzel", "Op het parkeerterrein in Krabi staat alles vast. Tik op een tuk-tuk om hem weg te laten rijden en laat reizigers van dezelfde kleur instappen.", ""),
-        ("eiland-match", "Eiland Match", "match.html", "Match-3", "Wissel schelpen en mango's, maak rijen van drie en breng het strand weer tot leven.", ""),
-        ("meetup-merge", "Meetup Merge", "merge.html", "Samenvoegen", "Voeg gelijke reisspullen samen tot iets nieuws en ontdek wat er allemaal te maken valt.", ""),
-        ("snack-squish", "Snack Squish", "snacksquish.html?lang=nl&ads=0", "Puzzel", "Laat schattige snacks in een bentobox vallen. Twee dezelfde smelten samen tot een grotere, van erwtje tot gouden dumpling.", ""),
-        ("snake", "Snake", "snake.html?lang=nl&ads=0", "Klassieker", "De klassieke slang, met levels: eet, groei en raak jezelf niet.", ""),
-        ("geheugenspel", "Geheugenspel", "memory.html?lang=nl&ads=0", "Memory", "Draai de kaartjes om en vind alle paren met zo min mogelijk beurten.", ""),
-        ("tik-de-tegel", "Tik de tegel", "tegels.html?lang=nl&ads=0", "Reactiespel", "Tik zo snel mogelijk op de goede tegels. Hoe ver kom jij?", ""),
-        ("vlaggenquiz", "Vlaggenquiz", "vlaggen.html?lang=nl&ads=0", "Quiz", "Raad het land bij de vlag. Hoeveel landen ken jij?", ""),
-    ]
-    if not os.path.isfile(os.path.join(ROOT, "src", "games", "eiland-express", "index.html")):
-        SPELLEN = [x for x in SPELLEN if x[0] != "eiland-express"]
     _kaartjes = "".join(
         f'<a class="spel-kaart" href="spel-{sl}.html"><span class="spel-soort">{e(soort)}</span><strong>{e(naam)}</strong><span>{e(kort)}</span><span class="spel-knop">▶ Speel nu</span></a>'
         for sl, naam, src, soort, kort, info in SPELLEN)
@@ -1447,8 +1452,9 @@ def build():
     pages.append(page("apps.html", "Eigen apps, games en series | Collens Group",
         "Wat Collens Group zelf maakt: de reisapp LubbyC, de games Koffer Vol! en Eiland Express en de animatieserie Manu en Khanun.",
         f'''<section><div class="wrap"><div class="intro"><h1 style="font-size:clamp(36px,5vw,56px)">Eigen apps, games en series</h1>
-<p style="margin-top:14px">We maken niet alleen dingen voor klanten, maar ook voor onszelf: een reisapp, twee games en een animatieserie. Zo weten we precies wat werkt, van ontwerp tot store.</p></div>
+<p style="margin-top:14px">We maken niet alleen dingen voor klanten, maar ook voor onszelf: een reisapp, {len(SPELLEN)} games en een animatieserie. Zo weten we precies wat werkt, van ontwerp tot store.</p></div>
 {app_rijen()}
+{MEER_GAMES_BLOK}
 <h2 style="margin-top:48px">Wat we met deze projecten in huis hebben</h2>
 <p>Elk eigen project voegde iets toe aan wat we voor klanten kunnen bouwen:</p>
 <ul class="kenmerken"><li><strong>LubbyC</strong>: accounts, betalingen via Mollie, een kaart met duizenden plekken, een database en 14 talen in één codebase die als website en als Android-app draait.</li>

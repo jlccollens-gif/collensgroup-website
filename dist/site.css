@@ -891,3 +891,11 @@ article.tekst>h1:first-child::after,article.tekst>h1:first-of-type::after{conten
 
 /* 16-12 nav: Websites, Webshops, Apps, Prijzen, Over ons */
 @media (min-width:1001px) and (max-width:1150px){.top .menu a[href^="over-ons"]{display:none}}
+/* Meer games op home en apps (16-12-2026) */
+.meer-games{margin-top:36px;padding-top:28px;border-top:1px solid var(--lijn,#DCE3EE)}
+.meer-games h3{margin:0 0 16px}
+.game-tegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.game-tegel{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--lijn,#DCE3EE);border-radius:14px;background:#fff;text-decoration:none;color:var(--nacht)}
+.game-tegel span{font-size:13px;color:var(--zacht)}
+.game-tegel strong{font-size:17px}
+.game-tegel:hover,.game-tegel:focus-visible{border-color:var(--blauw)}
