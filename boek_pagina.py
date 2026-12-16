@@ -21,6 +21,7 @@ _KOOP_PROD = {
  "deel2": ("Deel 2 — Programmeren met Claude AI", "4,99"),
  "deel3": ("Deel 3 — Ondernemen met Claude AI", "4,99"),
  "nl-leesboek": ("Claude, stap voor stap (het leesboek)", "4,99"),
+ "nl-100-vragen": ("100 slimme AI-vragen", "4,99"),
 }
 
 
@@ -77,7 +78,7 @@ _KOOP_HTML = (
  '<form id="koop-form" novalidate>'
  '<label>Je naam<input type="text" name="naam" autocomplete="name" placeholder="Voor- en achternaam"></label>'
  '<label>E-mailadres<input type="email" name="email" autocomplete="email" required placeholder="naam@voorbeeld.nl"></label>'
- '<p class="koop-lever">Je e-book (PDF + EPUB) wordt naar dit e-mailadres gestuurd.</p>'
+ '<p class="koop-lever">Je e-book (PDF) wordt naar dit e-mailadres gestuurd.</p>'
  '<div class="koop-coderij"><label>Kortingscode (optioneel)<input type="text" name="code" autocomplete="off" placeholder="Bijv. GRATIS-DEEL1-XXXX"></label><button type="button" class="koop-codebtn" data-code-toepassen>Toepassen</button></div>'
  '<p class="koop-codeok" id="koop-codeok" hidden></p>'
  '<details class="koop-cadeau"><summary>\U0001F381 Dit is een cadeau</summary><label>Naam van de ontvanger<input type="text" name="cnaam" autocomplete="off"></label><label>E-mailadres van de ontvanger<input type="email" name="cemail" autocomplete="off" placeholder="naam@voorbeeld.nl"></label><label>Persoonlijk bericht (optioneel)<textarea name="cbericht" maxlength="400"></textarea></label><p style="font-size:13px;margin:6px 0 0">Wij mailen het e-book naar de ontvanger, met jouw naam en bericht. Jij krijgt ook een kopie van de link.</p></details>'
@@ -144,13 +145,13 @@ def _kaart(img, deel, titel, sub, tekst, prijs, knoppen, koop=""):
 BOEKEN_HTML = ('<div class="boeken-lijst">'
  + _kaart("boek-deel1.jpg", "Deel 1", "Claude voor beginners", "Van je eerste vraag tot je eigen AI-assistent",
           "Voor iedereen die AI wil gebruiken zonder technische kennis. In gewoon Nederlands leer je Claude zo inwerken dat het je werk, je bedrijf en je toon kent, en elke dag tijd voor je bespaart.",
-          "€4,99 · PDF en EPUB", [("Lees meer", "boek-claude-voor-beginners.html", "knop-rand")], _koop("deel1", "Koop deel 1"))
+          "€4,99 · PDF, EPUB op verzoek", [("Lees meer", "boek-claude-voor-beginners.html", "knop-rand")], _koop("deel1", "Koop deel 1"))
  + _kaart("boek-deel2.jpg", "Deel 2", "Programmeren met Claude AI", "Van je eerste regel code tot meester in masterprompts",
           "Leer zelf websites en apps bouwen met AI als partner, en schrijf de instructies waarmee AI voorspelbaar en controleerbaar voor je werkt. Geen ervaring nodig.",
-          "€4,99 · 92 pagina's · PDF en EPUB", [], _koop("deel2", "Koop deel 2"))
+          "€4,99 · 92 pagina's · PDF", [], _koop("deel2", "Koop deel 2"))
  + _kaart("boek-deel3.jpg", "Deel 3", "Ondernemen met Claude AI", "Bouw je eigen AI-team dat elke dag voor je bedrijf werkt",
           "Het praktijkboek voor ondernemers: hoe je marketing, klanten, vindbaarheid en administratie laat voorbereiden door een klein AI-team, terwijl jij goedkeurt en beslist. Met 30 masterprompts, 20 werkinstructies en 12 sjablonen.",
-          "€4,99 · 139 pagina's · PDF en EPUB", [], _koop("deel3", "Koop deel 3"))
+          "€4,99 · 147 pagina's · editie december 2026", [], _koop("deel3", "Koop deel 3"))
  + '</div>')
 
 _DETAIL = [
@@ -165,7 +166,7 @@ _DETAIL = [
  (3, "Ondernemen met Claude AI", "Laat AI het werk doen. Jij houdt de regie.",
   "Voor ondernemers die Claude al gebruiken. Bouw een klein AI-team dat marketing, klanten, vindbaarheid en administratie voorbereidt, terwijl jij goedkeurt en beslist.",
   ["Een AI-team met geheugen, grenzen en dagrapporten", "Marketing, verkoop en SEO laten voorbereiden", "Heldere regels: wat AI zelf mag en wat nooit"],
-  ["139 pagina's", "30 masterprompts", "20 werkinstructies", "12 sjablonen"], "€4,99", BOEK3_URL or WINKEL),
+  ["147 pagina's", "Editie december 2026", "30 masterprompts", "20 werkinstructies", "12 sjablonen"], "€4,99", BOEK3_URL or WINKEL),
 ]
 
 
@@ -185,7 +186,8 @@ _INHOUD = {
       ("Deel 3 · Klanten en verkoop", ["Leads die bestaan", "Persoonlijke voorstellen die wél gelezen worden", "Koude mail met fatsoen", "Offertes en opvolging", "Klantenservice die altijd antwoordt"]),
       ("Deel 4 · Vindbaarheid en eigen producten", ["SEO met een AI-team", "Gevonden worden door AI-zoekmachines", "Digitale producten die verkopen", "Je webshop draaiend houden"]),
       ("Deel 5 · Operatie en geld", ["Mail en administratie op orde", "Geplande taken: je team werkt ook als jij slaapt", "Dagrapport en weekrapport", "Wat kost het en wat levert het op"]),
-      ("Deel 6 · Groeien", ["Je werkwijzen als dienst voor anderen", "Het 90-dagenplan"])]),
+      ("Deel 6 · Groeien", ["Je werkwijzen als dienst voor anderen", "Het 90-dagenplan"]),
+      ("Nieuw in editie december 2026", ["Tips, trucs en nieuwe regels voor ondernemers: de AI-verordening, reviews, toegankelijkheid, DAC7, KOR en btw op e-books"])]),
 }
 
 def _dialoog(n, titel, prijs, url, stats):
@@ -204,7 +206,7 @@ def _dialoog(n, titel, prijs, url, stats):
             f'<button class="dlg-x" type="button" aria-label="Sluiten" data-sluit>×</button>'
             f'<div class="dlg-kop"><img src="img/omslag-{n}.jpg" alt="Omslag van {titel}" width="400" height="600" loading="lazy">'
             f'<div><p class="boek-deel">Deel {n}</p><h3 id="dlg-t{n}">{titel}</h3><p>{besch}</p><ul class="boek-stats">{st}</ul>'
-            f'<div class="boek-koop"><div class="boek-prijs">{prijs}<small>PDF + EPUB · per e-mail</small></div><p class="knoppen">{_koop(f"deel{n}", f"Koop deel {n} met iDEAL")}</p></div></div></div>'
+            f'<div class="boek-koop"><div class="boek-prijs">{prijs}<small>PDF per e-mail · EPUB op verzoek</small></div><p class="knoppen">{_koop(f"deel{n}", f"Koop deel {n} met iDEAL")}</p></div></div></div>'
             f'<h4 class="dlg-sub">Wat er in staat</h4><div class="inh-grid">{blokken}</div>'
             f'<h4 class="dlg-sub">Een kijkje binnen</h4><div class="inkijk"><img src="img/inkijk-{n}a.jpg" alt="Binnenpagina uit {titel}" width="347" height="520" loading="lazy"><img src="img/inkijk-{n}b.jpg" alt="Tweede binnenpagina uit {titel}" width="347" height="520" loading="lazy"></div>'
             f'</div></dialog>')
@@ -221,7 +223,7 @@ def _detail(n, titel, kop, pitch, punten, stats, prijs, url):
     return (f'<article class="boek-paneel boek-p{n}" id="deel-{n}"><div class="boek-tekst">'
             f'<p class="boek-deel">Deel {n} · {titel}</p><h3>{kop}</h3><p class="boek-pitch">{pitch}</p>'
             f'<ul class="boek-punten">{li}</ul><ul class="boek-stats">{st}</ul>'
-            f'<div class="boek-koop"><div class="boek-prijs">{prijs}<small>PDF + EPUB · per e-mail</small></div>'
+            f'<div class="boek-koop"><div class="boek-prijs">{prijs}<small>PDF per e-mail · EPUB op verzoek</small></div>'
             f'<p class="knoppen">{_koop(f"deel{n}", f"Koop deel {n} met iDEAL")}{meer}</p></div></div>'
             f'<a class="boek-beeld" href="#inhoud-{n}" data-open="inhoud-{n}" aria-label="Bekijk de inhoud van {titel}"><img src="img/boek-visual-deel{n}.png" alt="Omslag en binnenpagina\'s van {titel}" width="960" height="900" loading="lazy"><span class="beeld-hint">Bekijk de inhoud</span></a></article>' + _dialoog(n, titel, prijs, url, stats))
 
@@ -260,6 +262,20 @@ LEESBOEK_PANEEL = (
  '<p style="font-size:14px;margin:8px 0 0">Ook als cadeau te bestellen, met je eigen bericht.</p></div></div>'
  '<div class="boek-beeld"><img src="img/boek-visual-leesboek.png" alt="Omslag en binnenpagina\'s van Claude, stap voor stap" width="960" height="900" loading="lazy"></div></article></div>')
 
+# 16-12-2026: 100 slimme AI-vragen (los te koop)
+VRAGEN_PANEEL = (
+ '<div class="boek-details"><article class="boek-paneel boek-p4" id="ai-vragen"><div class="boek-tekst">'
+ '<p class="boek-deel">Gereedschapskist · Los te koop</p><h3>100 slimme AI-vragen</h3>'
+ '<p class="boek-pitch">Honderd vragen om in Claude te plakken, aan te vullen en meteen te gebruiken, voor het werk dat zzp\'ers en kleine ondernemers elke week doen: klanten en mail, offertes en geld, marketing, je website, plannen, onderzoek, verkoop en veilig ondernemen.</p>'
+ '<ul class="boek-punten">' + "".join(f"<li>{_VINK}<span>{p}</span></li>" for p in [
+   "100 vragen in 10 groepen, klaar om te kopiëren",
+   "Met de drie regels die elk antwoord beter maken",
+   "Editie december 2026, inclusief de nieuwe regels voor AI in je bedrijf"]) + '</ul>'
+ '<ul class="boek-stats"><li>24 pagina\'s</li><li>100 vragen</li><li>10 groepen</li></ul>'
+ '<div class="boek-koop"><div class="boek-prijs">€4,99<small>PDF per e-mail</small></div>'
+ '<p class="knoppen">' + _koop("nl-100-vragen", "Bestel de 100 vragen") + '</p></div></div>'
+ '<div class="boek-beeld"><img src="img/boek-visual-100-vragen.png" alt="Omslag en binnenpagina van 100 slimme AI-vragen" width="960" height="900" loading="lazy"></div></article></div>')
+
 BOEK_PAGINAS = [
  {"slug": "boeken", "lang": "nl", "kort": "Boeken",
   "titel": "Boeken over Claude AI van Jeffrey Collens | Collens Group",
@@ -270,27 +286,28 @@ BOEK_PAGINAS = [
   "secties": [
    ("Nieuw: alles in één leesboek", "<p>Wil je alles leren in eenvoudig Nederlands, met een toets na elk hoofdstuk? Begin hier.</p>" + LEESBOEK_PANEEL),
    ("De boeken: welk deel past bij jou?", "<p>Drie boeken, drie stappen. Begin waar jij nu staat en koop alleen wat je nodig hebt. Elk deel staat vol figuren, praktijkvoorbeelden en opdrachten die je direct kunt toepassen.</p>" + DETAIL_HTML),
+   ("Los te koop: 100 slimme AI-vragen", "<p>Geen tijd voor een heel boek? Begin met de gereedschapskist: honderd vragen die je vandaag nog gebruikt.</p>" + VRAGEN_PANEEL),
    ("Waarom deze reeks?",
     "<p>Alles wat in deze boeken staat, gebruiken we zelf: voor onze eigen website, onze apps en het dagelijkse werk van ons bedrijf. Ook wat misging staat erin, met de regels die het voortaan voorkomen. De boeken bouwen op elkaar voort: deel 1 leert je AI gebruiken, deel 2 leert je ermee bouwen en deel 3 leert je er je bedrijf mee runnen.</p>"),
    ("Geef een boek cadeau", "<p>Op zoek naar een kerstcadeau voor iemand die meer met AI wil doen? Klik bij een boek op <strong>Bestel</strong> en open <strong>Dit is een cadeau</strong>. Vul de naam en het e-mailadres van de ontvanger in, en eventueel een persoonlijk bericht. Na je betaling krijgt de ontvanger het e-book binnen enkele minuten per e-mail, met jouw naam en bericht. Jij krijgt een kopie van de link, zodat je het ook zelf kunt printen of doorsturen.</p>"),
    ("Hoe koop je een boek?",
-    "<p>Je bestelt direct op deze pagina: klik op <strong>Koop</strong> bij het boek dat je wilt, vul je e-mailadres in en reken veilig af met <strong>iDEAL</strong>. Je hoeft geen account aan te maken. Je ontvangt je e-book (PDF én EPUB) per e-mail, met een betaalbevestiging erbij.</p>")],
+    "<p>Je bestelt direct op deze pagina: klik op <strong>Koop</strong> bij het boek dat je wilt, vul je e-mailadres in en reken veilig af met <strong>iDEAL</strong>. Je hoeft geen account aan te maken. Je ontvangt je e-book als PDF per e-mail, met een betaalbevestiging erbij. Wil je voor je e-reader ook de EPUB, mail ons dan; die krijg je kosteloos.</p>")],
   "faq": [
    ("Moet ik de boeken op volgorde lezen?", "Nee, elk boek is los te lezen en je koopt alleen het deel dat je nodig hebt. Ben je nieuw met AI, begin dan bij deel 1: daar leer je goede vragen stellen en een eigen assistent inrichten. Wil je zelf websites, apps of kleine programma's laten bouwen, dan is deel 2 de volgende stap; je hoeft daarvoor niet te kunnen programmeren. Deel 3 is voor ondernemers die Claude al gebruiken en werk structureel uit handen willen geven, met 30 masterprompts, 20 werkinstructies en 12 sjablonen."),
-   ("Hoe betaal ik en hoe krijg ik het boek?", "Je bestelt elk boek direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je je e-book (PDF én EPUB) per e-mail, samen met een betaalbevestiging, zodat je het later opnieuw kunt opslaan."),
+   ("Hoe betaal ik en hoe krijg ik het boek?", "Je bestelt elk boek direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je je e-book als PDF per e-mail, samen met een betaalbevestiging, zodat je het later opnieuw kunt opslaan. De EPUB voor je e-reader krijg je kosteloos op verzoek."),
    ("Mag ik de masterprompts en sjablonen gebruiken?", "Ja. Daar zijn ze voor gemaakt. Je mag de masterprompts, werkinstructies en sjablonen kopiëren, aanpassen aan je eigen bedrijf en gebruiken voor je eigen klanten en projecten, ook commercieel. Wat niet mag: het boek of de bestanden zelf doorsturen, delen in een groep of doorverkopen. Elk exemplaar is een persoonlijke licentie. Werk je met een team, dan koopt ieder teamlid een eigen exemplaar."),
-   ("In welk formaat krijg ik de boeken?", "Elk deel krijg je als PDF én als EPUB, zonder extra kosten. De PDF heeft de volledige opmaak met figuren en grafieken en leest prettig op een computer, tablet of telefoon. De EPUB past zich aan je scherm aan en is bedoeld voor e-readers zoals Kobo, of voor apps als Apple Boeken. Na je betaling ontvang je de bestanden per e-mail, zodat je ze altijd kunt bewaren. Er is geen gedrukte versie."),
+   ("In welk formaat krijg ik de boeken?", "Elk deel krijg je als PDF per e-mail; de EPUB krijg je kosteloos op verzoek. De PDF heeft de volledige opmaak met figuren en grafieken en leest prettig op een computer, tablet of telefoon. De EPUB past zich aan je scherm aan en is bedoeld voor e-readers zoals Kobo, of voor apps als Apple Boeken. Na je betaling ontvang je de bestanden per e-mail, zodat je ze altijd kunt bewaren. Er is geen gedrukte versie."),
    ("Heb ik een betaald Claude-abonnement nodig?", "Voor deel 1 kun je beginnen met de gratis versie van Claude. Sommige onderdelen, zoals koppelingen met je mail en agenda of geplande taken, vragen om een betaald abonnement. Voor deel 2 en deel 3 werk je het prettigst met een betaald abonnement, omdat je daar langere opdrachten en projecten laat uitvoeren. In elk boek staat per onderdeel wat je nodig hebt, zodat je niet voor niets betaalt."),
    ("Zijn de boeken van Anthropic?", "Nee. De boeken zijn geschreven door Jeffrey Collens, oprichter van Collens Group, en zijn niet verbonden aan Anthropic, het bedrijf dat Claude maakt. Ze zijn gebaseerd op wat hij dagelijks met Claude doet in zijn eigen bedrijf. Daardoor lees je hoe het in de praktijk werkt, inclusief wat misging, en niet alleen wat de handleiding belooft. Claude verandert snel; schermen en namen van knoppen kunnen dus afwijken van wat je in het boek ziet.")],
-  "offers": [("Claude, stap voor stap (leesboek)", 4.99), ("Claude voor beginners", 4.99), ("Programmeren met Claude AI", 4.99), ("Ondernemen met Claude AI", 4.99)],
+  "offers": [("Claude, stap voor stap (leesboek)", 4.99), ("Claude voor beginners", 4.99), ("Programmeren met Claude AI", 4.99), ("Ondernemen met Claude AI", 4.99), ("100 slimme AI-vragen", 4.99)],
   "ld": {"@type": "CollectionPage", "name": "Boeken: de reeks Claude AI Compleet", "inLanguage": "nl", "publisher": {"@id": "#org"}},
   "rel": [("boek-claude-voor-beginners.html", "Claude voor beginners"), ("over-ons.html", "Over ons"), ("ai-automatisering.html", "AI en automatisering")]},
 
  {"slug": "boek-claude-voor-beginners", "lang": "nl", "kort": "Boek: Claude voor beginners",
   "titel": "Boek: Claude voor beginners (€4,99) | Collens Group",
-  "desc": "Claude voor beginners: in gewoon Nederlands van je eerste vraag tot je eigen AI-assistent. 106 pagina's, PDF en EPUB, €4,99. Geen techniek nodig.",
+  "desc": "Claude voor beginners: in gewoon Nederlands van je eerste vraag tot je eigen AI-assistent. 106 pagina's, PDF, €4,99. Geen techniek nodig.",
   "h1": "Claude voor beginners",
-  "lead": "Van je eerste vraag tot je eigen AI-assistent. Een praktische gids in gewoon Nederlands, voor iedereen die AI wil gebruiken zonder technische kennis. Herziene editie november 2026: 106 pagina's, als PDF en EPUB, €4,99.",
+  "lead": "Van je eerste vraag tot je eigen AI-assistent. Een praktische gids in gewoon Nederlands, voor iedereen die AI wil gebruiken zonder technische kennis. Herziene editie november 2026: 106 pagina's, als PDF, €4,99.",
   "knop": ("Koop deel 1 met iDEAL", "#koop-deel1"),
   "secties": [
    ("Voor wie is dit boek?",
@@ -305,23 +322,23 @@ BOEK_PAGINAS = [
    ("Wat zit erin?",
     "<div class='scroll'><table class='tabel vergelijk'><tr><th>Onderdeel</th><th>Inhoud</th></tr>"
     "<tr><td>Omvang</td><td>18 hoofdstukken, 106 pagina's (herziene editie, november 2026)</td></tr>"
-    "<tr><td>Formaat</td><td>PDF en EPUB (voor e-readers), direct te downloaden</td></tr>"
+    "<tr><td>Formaat</td><td>PDF per e-mail; EPUB voor e-readers kosteloos op verzoek</td></tr>"
     "<tr><td>Extra's</td><td>17 figuren, een 7-dagenplan, een werkblad en 40 vragen om te kopiëren</td></tr>"
     "<tr><td>Per hoofdstuk</td><td>Een oefening, een samenvatting en een afvinklijst</td></tr>"
     "<tr><td>Prijs</td><td>€4,99, persoonlijk exemplaar</td></tr></table></div>"
     "<p>Dit is een onafhankelijke gids, niet verbonden aan Anthropic, het bedrijf achter Claude.</p>"
     "<p id=\"koop-deel1\" class='knoppen' style='margin-top:18px'>" + _koop("deel1", "Koop deel 1 met iDEAL") + "</p>"
-    "<p style='font-size:13px;color:#6b7280;margin-top:8px'>Veilig betalen met iDEAL · je ontvangt het e-book (PDF + EPUB) per e-mail.</p>" + KOOP_BLOK),
+    "<p style='font-size:13px;color:#6b7280;margin-top:8px'>Veilig betalen met iDEAL · je ontvangt het e-book (PDF) per e-mail.</p>" + KOOP_BLOK),
    ("Wie schreef het?",
     "<p>Jeffrey Collens, oprichter van Collens Group. Hij bouwt websites, apps en AI-automatiseringen en gebruikt Claude daar elke dag voor. Wat in het boek staat, past hij zelf toe in zijn bedrijf. Meer over hem lees je op <a href='over-ons.html'>Over ons</a>.</p>"
     "<p>Dit boek is deel 1 van de reeks Claude AI Compleet. <a href='boeken.html'>Bekijk alle boeken</a>. Wil je AI liever laten inrichten dan het zelf te leren? Kijk dan bij <a href='ai-automatisering.html'>AI en automatisering</a>.</p>")],
   "faq": [
    ("Heb ik technische kennis nodig?", "Nee. Het boek is geschreven voor mensen die nog nooit met AI hebben gewerkt. Elke stap staat in gewoon Nederlands uitgelegd, met schermvoorbeelden en figuren. Je leert eerst een goede vraag stellen en bouwt daarna stap voor stap verder, tot je een eigen assistent hebt die je bedrijf kent. Kun je mailen en een website bezoeken, dan kun je dit boek volgen. Vaktermen worden uitgelegd zodra ze voorkomen."),
-   ("In welk formaat krijg ik het boek?", "Je krijgt het boek als PDF en als EPUB. De PDF lees je op je computer, tablet of telefoon; de EPUB is voor e-readers. Na je betaling ontvang je beide bestanden per e-mail."),
+   ("In welk formaat krijg ik het boek?", "Je krijgt het boek als PDF per e-mail. De PDF lees je op je computer, tablet of telefoon. Wil je ook de EPUB voor je e-reader, mail ons dan; die krijg je kosteloos."),
    ("Hoe betaal ik?", "Je bestelt het boek direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je het boek per e-mail, samen met een betaalbevestiging. De prijs is €4,99."),
    ("Heb ik een betaald Claude-abonnement nodig?", "Je kunt beginnen met de gratis versie van Claude. Sommige functies die in het boek aan bod komen, zoals bepaalde koppelingen of geplande taken, vragen om een betaald abonnement. Het boek legt uit wat je waarvoor nodig hebt."),
    ("Is het boek van Anthropic?", "Nee. Dit is een onafhankelijke gids van Jeffrey Collens, oprichter van Collens Group. Het boek is niet verbonden aan Anthropic, het bedrijf dat Claude maakt. Alles wat erin staat, gebruikt hij zelf in zijn bedrijf. Claude krijgt regelmatig nieuwe functies; namen van knoppen en schermen kunnen daardoor wat afwijken van de voorbeelden, maar de werkwijze blijft hetzelfde.")],
-  "offers": [("Claude voor beginners (PDF + EPUB)", 4.99)],
+  "offers": [("Claude voor beginners (PDF)", 4.99)],
   "ld": {"@type": "Book", "name": "Claude voor beginners", "inLanguage": "nl", "bookFormat": "https://schema.org/EBook", "bookEdition": "Herziene editie, november 2026",
          "numberOfPages": 106, "author": {"@type": "Person", "name": "Jeffrey Collens"}, "publisher": {"@id": "#org"},
          "isPartOf": {"@type": "BookSeries", "name": "Claude AI Compleet"},

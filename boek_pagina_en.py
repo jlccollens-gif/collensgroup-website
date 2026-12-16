@@ -11,6 +11,7 @@ _PROD = {
  "en-deel3": ("Part 3 — Business with Claude AI", "4.99"),
  "en-deel4": ("Part 4 — My Masterprompts", "4.99"),
  "en-reader": ("Claude, Step by Step (the reader)", "4.99"),
+ "en-bonus-remote": ("Earning Remotely with Claude AI", "4.99"),
  "en-reader-klas": ("Claude, Step by Step: class licence (up to 25 learners)", "49.00"),
 }
 _MAP_JS = _json.dumps({k: {"naam": v[0], "prijs": v[1]} for k, v in _PROD.items()}, ensure_ascii=False)
@@ -89,19 +90,19 @@ _BOOKS = [
  (1, "Claude for Beginners", "Work smarter with AI. Starting today.",
   "For anyone who is just starting. In plain English you learn, step by step, how to use Claude in your work, until you have an assistant that knows your business.",
   ["Ask good questions with one simple formula", "Your own assistant that knows your business, prices and tone", "Connect email and calendar safely"],
-  ["106 pages", "80 prompts to copy", "30 workflows by profession"], "€4.99"),
+  ["112 pages", "December 2026 edition", "80 prompts to copy", "30 workflows by profession"], "€4.99"),
  (2, "Programming with Claude AI", "Build your own website or app. Even without experience.",
   "For anyone who wants to build. You learn the basics of HTML, CSS and JavaScript and let Claude do the heavy lifting, while you understand what is happening.",
   ["Your own website, built step by step", "Your own app, with Claude as your partner", "Masterprompts that make AI predictable"],
-  ["92 pages", "20 masterprompts", "Cheat sheets + example site"], "€4.99"),
+  ["97 pages", "December 2026 edition", "20 masterprompts", "Cheat sheets + example site"], "€4.99"),
  (3, "Business with Claude AI", "Let AI do the work. You stay in control.",
   "For entrepreneurs who already use Claude. Build a small AI team that prepares marketing, sales, search visibility and admin, while you approve and decide.",
   ["An AI team with memory, limits and daily reports", "Marketing, sales and SEO prepared for you", "Clear rules: what AI may do alone and what never"],
-  ["139 pages", "30 masterprompts", "20 work instructions", "12 templates"], "€4.99"),
+  ["143 pages", "December 2026 edition", "30 masterprompts", "20 work instructions", "12 templates"], "€4.99"),
  (4, "My Masterprompts", "The prompts I use myself, ready to copy.",
   "The complete prompt library behind Collens Group: the eleven masterprompts that run my agency, websites, SEO, marketing and client work, each with an explanation of when and how to use it.",
   ["11 complete masterprompts, ready to adapt", "Diagrams that show how autonomy stays safe", "Templates, a 30-minute method and a workbook"],
-  ["114 pages", "11 masterprompts", "13 diagrams and charts", "Templates"], "€4.99"),
+  ["118 pages", "December 2026 edition", "11 masterprompts", "13 diagrams and charts", "Templates"], "€4.99"),
 ]
 
 
@@ -123,6 +124,20 @@ _BUNDLE = ('<div class="bundels"><article class="bundel bundel-top"><img src="im
 
 DETAIL_EN = '<div class="boek-details">' + "".join(_panel(*b) for b in _BOOKS) + '</div>'
 
+# 16-12-2026: bonus guide sold separately
+BONUS_PANEL = (
+ '<div class="boek-details"><article class="boek-paneel boek-p4" id="earning-remotely"><div class="boek-tekst">'
+ '<p class="boek-deel">Guide · Sold separately</p><h3>Earning Remotely with Claude AI</h3>'
+ '<p class="boek-pitch">25 masterprompts, explained simply, to find, win and serve clients from anywhere: choose your path, package your offer, find real clients, deliver, get paid and stay safe.</p>'
+ '<ul class="boek-punten">' + "".join(f"<li>{_VINK}<span>{p}</span></li>" for p in [
+   "25 masterprompts in 8 steps, ready to copy",
+   "A 7-day plan to get started",
+   "December 2026 edition: ten money-saving tips and the new EU rules"]) + '</ul>'
+ '<ul class="boek-stats"><li>16 pages</li><li>25 masterprompts</li><li>7-day plan</li></ul>'
+ '<div class="boek-koop"><div class="boek-prijs">€4.99<small>English · PDF by email</small></div>'
+ f'<p class="knoppen">{_buy("en-bonus-remote", "Buy the guide")}</p></div></div>'
+ '<div class="boek-beeld"><img src="img/boek-visual-bonus.png" alt="Cover and inside page of Earning Remotely with Claude AI" width="960" height="900" loading="lazy"></div></article></div>')
+
 BOEK_PAGINAS_EN = [
  {"slug": "en-books", "lang": "en", "kort": "Books",
   "titel": "Books about Claude AI by Jeffrey Collens | Collens Group",
@@ -132,6 +147,7 @@ BOEK_PAGINAS_EN = [
   "knop": ("See the books", "#part-1"),
   "secties": [
    ("The books: which part fits you?", "<p>Four books, four steps. Start where you are now and buy only what you need. Every part is full of practical examples and exercises you can use straight away.</p>" + DETAIL_EN),
+   ("Sold separately: Earning Remotely with Claude AI", "<p>Want to earn with your skills from anywhere? This short guide gives you 25 masterprompts for the whole journey, from your first offer to repeat clients.</p>" + BONUS_PANEL),
    ("Why this series?",
     "<p>Everything in these books is something we use ourselves: for our own website, our apps and the daily work of our company. What went wrong is in there too, with the rules that prevent it now. Part 1 teaches you to use AI, part 2 to build with it, part 3 to run your business with it, and part 4 gives you the masterprompts behind it all.</p>"),
    ("How do I buy a book?",
@@ -142,7 +158,7 @@ BOEK_PAGINAS_EN = [
    ("Can I use the masterprompts and templates?", "Yes, that is what they are for. You may copy and adapt them for your own business and your own clients, also commercially. What is not allowed: sharing or reselling the book or the files themselves. Every copy is a personal licence."),
    ("Do I need a paid Claude subscription?", "You can start part 1 with the free version of Claude. Some features, such as connecting email and calendar or scheduled tasks, need a paid plan. Each book tells you what you need for which part."),
    ("Are these books made by Anthropic?", "No. The books are written by Jeffrey Collens, founder of Collens Group, and are not affiliated with Anthropic, the company that makes Claude. Claude changes quickly, so button names and screens may differ slightly from the book.")],
-  "offers": [("Claude, Step by Step (reader)", 4.99), ("Claude for Beginners", 4.99), ("Programming with Claude AI", 4.99), ("Business with Claude AI", 4.99), ("My Masterprompts", 4.99)],
+  "offers": [("Claude, Step by Step (reader)", 4.99), ("Claude for Beginners", 4.99), ("Programming with Claude AI", 4.99), ("Business with Claude AI", 4.99), ("My Masterprompts", 4.99), ("Earning Remotely with Claude AI", 4.99)],
   "ld": {"@type": "CollectionPage", "name": "Books: the Claude AI Complete series", "inLanguage": "en", "publisher": {"@id": "#org"}},
   "rel": [("en-about.html", "About us"), ("en-ai-automation.html", "AI automation"), ("en.html", "Home")]},
 ]
