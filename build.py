@@ -126,7 +126,11 @@ ORG = {"@type": "ProfessionalService", "@id": "#org", "name": CONFIG["naam"],
        "areaServed": "Worldwide",
        "priceRange": "€595 – €16.500+", "knowsLanguage": ["nl", "en"],
        "logo": CONFIG["base_url"] + "/img/collens-group-logo.png", "image": CONFIG["base_url"] + "/img/collens-group-logo.png",
-       "email": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contact.json")))["email"]}
+       "email": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contact.json")))["email"],
+       "founder": {"@type": "Person", "name": "Jeffrey Collens"},
+       "address": {"@type": "PostalAddress", "addressLocality": "Oudewater", "addressCountry": "NL"},
+       "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "81799470"},
+       "knowsAbout": ["Website laten maken", "Webshop laten maken", "App-ontwikkeling", "Game-ontwikkeling", "AI-automatisering", "AI-chatbots", "Claude AI"]}
 
 GLOBE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>'
 NL_NAAR_EN = {"website-laten-maken.html": "en-website-design.html", "goedkope-website-laten-maken.html": "en-website-design.html", "webshop-laten-maken.html": "en-web-shop.html", "prijzen.html": "en-pricing.html", "over-ons.html": "en-about.html", "game-laten-maken.html": "en-game-development.html", "merkgame-laten-maken-kerst.html": "en-game-development.html",
@@ -397,9 +401,9 @@ document.getElementById("aanvraag").addEventListener("submit", async e => {
 DIENSTEN = [
     {
         "slug": "website-laten-maken", "kort": "Websites", "kleur": "#2457D6",
-        "titel": "Website laten maken vanaf €795 | Collens Group",
+        "titel": "Website laten maken op maat vanaf €795 | Collens Group",
         "desc": "Website of webshop laten maken onder de marktprijs: one-page vanaf €795, bedrijfswebsite vanaf €1.495, webshop vanaf €2.450. Snel en vindbaar in Google.",
-        "h1": "Website laten maken", "intro": "Snelle, vindbare websites en webshops voor ondernemers. Vaste prijs vooraf, ruim onder wat bureaus vragen.",
+        "h1": "Website laten maken op maat", "intro": "Een zakelijke website die past bij jouw bedrijf, snel laadt en gevonden wordt. Vaste prijs vooraf, ruim onder wat bureaus vragen.",
         "markt": ("Een eenvoudige website kost volgens Trustoo gemiddeld €500 tot €2.000, een geavanceerde website €2.000 tot €5.000 en een maatwerkwebsite €10.000 of meer.",
                   "https://trustoo.nl/kosten/webdesign-kosten/", "Trustoo, Wat kost een website laten maken? (aangepast 03-11-2026)"),
         "pakketten": [
@@ -419,6 +423,13 @@ DIENSTEN = [
                 ("Kan ik de website later uitbreiden?", "Ja. Een extra pagina kost €95 per stuk, inclusief een SEO-tekst die op Google is afgestemd. Denk aan een pagina per dienst, een Engelstalige versie of een pagina met projecten. Begin je met een one-page website, dan kunnen we die later ook uitbouwen tot een bedrijfswebsite. Wat er al staat, blijft staan; je betaalt alleen voor wat erbij komt."),
                 ("Staat de btw erbij?", "Nee. Alle prijzen op onze site zijn eindprijzen: er komt geen btw bij. Wat je in de offerte ziet, is wat je betaalt voor ons werk. Externe kosten, zoals een domeinnaam of de kosten van een betaalprovider, betaal je rechtstreeks aan die partij. Die staan vooraf in de offerte, zodat je niet voor verrassingen komt te staan.")],
         "secties": [
+            ("Zakelijke website op maat: wat maakt het verschil?",
+             "<p>Een website op maat betekent niet dat alles vanaf nul wordt uitgevonden. Het betekent dat de site gebouwd is rond <strong>jouw klanten en jouw manier van werken</strong>, in plaats van rond een sjabloon dat ook duizend andere bedrijven gebruiken. Dat zie je terug in vier dingen:</p>"
+             "<ul><li><strong>De volgorde van de pagina's</strong> volgt de vragen van je klant. Een installateur begint met storingen en spoed, een adviesbureau met resultaten en werkwijze.</li>"
+             "<li><strong>De teksten</strong> schrijven we op de woorden die jouw klanten in Google typen, per dienst en per regio. Geen algemene zinnen over passie en kwaliteit.</li>"
+             "<li><strong>Het ontwerp</strong> krijgt jouw kleuren, je eigen foto's en een opbouw die past bij hoe je verkoopt: bellen, een offerte, een afspraak of direct bestellen.</li>"
+             "<li><strong>De techniek</strong> is licht en snel: geen zware plug-ins die je elke maand moet bijwerken, wel gestructureerde gegevens, een sitemap en een Search Console-koppeling.</li></ul>"
+             "<p>Je ziet het verschil vóór je betaalt: binnen 48 uur krijg je een gratis concept van je homepage. Bevalt het niet, dan stop je zonder kosten. Bevalt het wel, dan krijg je een vaste prijs.</p>"),
             ("Wat zit er wel en niet in de prijs?",
              "<div class='scroll'><table class='tabel vergelijk'><tr><th>Onderdeel</th><th>One-page</th><th>Bedrijfswebsite</th></tr>"
              "<tr><td>Aantal pagina's</td><td>1</td><td>tot 6</td></tr>"
