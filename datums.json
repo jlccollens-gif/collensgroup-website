@@ -62,7 +62,7 @@
  "artikelen.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "130d170ef28a104d"
+  "hash2": "18ca500f07c84162"
  },
  "bedankt.html": {
   "bijgewerkt": "2026-12-16",
@@ -97,7 +97,7 @@
  "chatbot-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "b5d3945252c29598"
+  "hash2": "dc77657fdb4cc032"
  },
  "de.html": {
   "bijgewerkt": "2026-12-08",
@@ -283,6 +283,11 @@
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
   "hash2": "693182af249e59ee"
+ },
+ "rag-chatbot-laten-bouwen.html": {
+  "bijgewerkt": "2026-12-16",
+  "gepubliceerd": "2026-12-16",
+  "hash2": "90f23172382a97bb"
  },
  "regels-website-ondernemer.html": {
   "bijgewerkt": "2026-12-16",

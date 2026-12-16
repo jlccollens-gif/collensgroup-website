@@ -256,6 +256,52 @@ ARTIKELEN.append({
  "rel": [("chatbot-laten-maken.html", "AI-chatbot laten maken"), ("bedrijf-automatiseren-met-ai.html", "Bedrijf automatiseren met AI"), ("regels-website-ondernemer.html", "Regels voor je website")],
 })
 
+# ---------------------------------------------------------------- RAG (16-12-2026)
+ARTIKELEN.insert(0, {
+ "slug": "rag-chatbot-laten-bouwen",
+ "datum": "2026-12-16",
+ "seo": "RAG-chatbot laten bouwen: uitleg, kosten en valkuilen",
+ "titel": "RAG-chatbot laten bouwen: een chatbot die antwoordt uit je eigen documenten",
+ "desc": "Wat is een RAG-chatbot, wanneer heb je er een nodig en wanneer niet, wat kost het en waar gaat het vaak mis? Een eerlijke uitleg voor ondernemers.",
+ "h1": "RAG-chatbot laten bouwen: zo werkt een chatbot op je eigen documenten",
+ "lead": "Een gewone AI-chatbot weet veel over de wereld, maar niets over jouw bedrijf. Een RAG-chatbot zoekt eerst in jouw eigen informatie en antwoordt pas daarna, met de bron erbij. In deze gids lees je hoe dat werkt, wanneer het de moeite waard is, wat het kost en welke fouten je voorkomt.",
+ "hero": ("rag-hero", "Schema van een RAG-chatbot: een klantvraag, zoeken in je eigen bronnen en een antwoord met bronvermelding"),
+ "secties": [
+  ("Wat is RAG, in gewone taal?", """<p>RAG staat voor <em>retrieval-augmented generation</em>: antwoorden maken met behulp van opgezochte informatie. Het werkt in drie stappen:</p>
+<ol><li><strong>Voorbereiden.</strong> Je documenten (website, prijslijst, handleidingen, voorwaarden) worden opgeknipt in korte stukken en doorzoekbaar gemaakt.</li><li><strong>Zoeken.</strong> Stelt een klant een vraag, dan zoekt het systeem de paar stukken die het beste bij die vraag passen.</li><li><strong>Antwoorden.</strong> Het AI-model krijgt de vraag én die stukken, en schrijft een antwoord dat daarop gebaseerd is. Een goede chatbot zet de bron erbij.</li></ol>
+<p>Het grote voordeel: de chatbot hoeft niets uit zijn hoofd te weten. Verandert je prijslijst, dan pas je het document aan en de chatbot gebruikt meteen de nieuwe versie. En omdat het antwoord op jouw tekst leunt, verzint hij minder.</p>"""),
+  ("Heb je RAG eigenlijk nodig?", """<p>Niet altijd. Dit is de vraag die veel aanbieders overslaan. Anthropic, de maker van Claude, schrijft het zelf: is je kennisbank kleiner dan ongeveer 200.000 tokens (ruwweg 500 pagina's), dan kun je alles gewoon in één keer aan het model meegeven, zonder zoeksysteem ervoor.</p>
+<p>Voor de meeste kleine bedrijven is dat genoeg: een website van tien pagina's, een prijslijst en een paar pagina's voorwaarden passen daar ruim in. Dat is eenvoudiger, goedkoper om te bouwen en er kan minder misgaan.</p>
+<div class='scroll'><table class='tabel'><tr><th>Situatie</th><th>Beste aanpak</th></tr>
+<tr><td>Website, prijslijst en FAQ (tientallen pagina's)</td><td>Alles direct meegeven aan het model</td></tr>
+<tr><td>Honderden producten, handleidingen of dossiers</td><td>RAG: eerst zoeken, dan antwoorden</td></tr>
+<tr><td>Informatie die per klant verschilt (orders, contracten)</td><td>RAG of een koppeling met je systeem, met strikte rechten per gebruiker</td></tr></table></div>"""),
+  ("Waar het vaak misgaat", """<p>Bij een RAG-chatbot zit de meeste ellende niet in het schrijven van het antwoord, maar in het <strong>zoeken</strong>. Vindt het systeem het verkeerde stuk tekst, dan krijg je een overtuigend maar fout antwoord. De bekendste valkuilen:</p>
+<ul><li><strong>Stukken zonder context.</strong> Een los stuk tekst als 'de levertijd is 3 dagen' zegt niet over welk product het gaat. Anthropic liet zien dat het toevoegen van een korte uitleg per stuk (contextual retrieval) het aantal mislukte zoekacties met 49% verlaagt, en met 67% als je daarna de resultaten nog eens laat herordenen.</li>
+<li><strong>Alleen op betekenis zoeken.</strong> Productcodes, artikelnummers en namen vind je beter met ouderwets zoeken op exacte woorden. De beste systemen combineren beide.</li>
+<li><strong>Oude documenten.</strong> Staan er drie versies van je voorwaarden in, dan kiest de chatbot er misschien de verkeerde. Ruim op voordat je begint.</li>
+<li><strong>Geen 'ik weet het niet'.</strong> Een chatbot moet mogen zeggen dat hij het niet zeker weet, en dan doorverwijzen naar een mens.</li></ul>"""),
+  ("Zo test je of hij goed werkt", """<p>Vertrouw niet op een demo met drie mooie vragen. Doe het zo:</p>
+<ol><li>Verzamel 30 tot 50 echte vragen van klanten, uit je mail of WhatsApp, inclusief lastige en rare.</li><li>Schrijf bij elke vraag op wat het goede antwoord is en uit welk document het komt.</li><li>Laat de chatbot alle vragen beantwoorden en controleer twee dingen: klopt het antwoord, en noemt hij de juiste bron?</li><li>Herhaal de test na elke wijziging in je documenten of instellingen.</li></ol>
+<p>Zo zie je in een uur of de chatbot klaar is voor je klanten, en waar hij nog de mist in gaat.</p>"""),
+  ("Privacy en de AI Act", """<p>Een chatbot moet sinds 2 augustus 2026 melden dat de bezoeker met een AI praat. Daarnaast gelden de privacyregels: vermeld de chatbot in je privacyverklaring en maak afspraken met de leverancier van het AI-model. Gaat het om informatie die per klant verschilt, zorg dan dat de chatbot alleen de gegevens van die ene klant kan zien. In onze gids <a href='ai-chatbot-website-regels.html'>AI-chatbot op je website: de regels</a> lees je precies wat er moet.</p>"""),
+  ("Wat kost een RAG-chatbot?", """<p>De kosten bestaan uit het inrichten (eenmalig) en het gebruik van het AI-model (per gesprek). Voor een klein bedrijf met een overzichtelijke kennisbank is dat gebruik meestal een paar euro tot enkele tientjes per maand. Het inrichten hangt vooral af van hoe netjes je documenten zijn en of er koppelingen met andere systemen nodig zijn.</p>
+<p>Bij Collens Group begint een AI-chatbot op je eigen informatie bij €1.495 eenmalig, eindprijs zonder btw erbij. Daarin zitten het verzamelen en opschonen van je informatie, de inrichting, een test met echte klantvragen en de plaatsing op je site. Bij een kleine kennisbank kiezen we de eenvoudige aanpak zonder zoeksysteem; RAG zetten we pas in als het echt nodig is. Meer weten? Bekijk <a href='chatbot-laten-maken.html'>AI-chatbot laten maken</a>.</p>
+<p class='bron'>Dit is algemene informatie. Prijzen van AI-modellen veranderen regelmatig; controleer de actuele tarieven van je leverancier.</p>"""),
+ ],
+ "faq": [
+  ("Wat is het verschil tussen een RAG-chatbot en ChatGPT?", "Een algemene chatbot zoals ChatGPT antwoordt uit wat hij tijdens zijn training heeft geleerd. Een RAG-chatbot zoekt eerst in jouw eigen documenten en baseert zijn antwoord daarop. Daardoor kent hij je prijzen en voorwaarden, en kun je zien waar een antwoord vandaan komt."),
+  ("Kan een RAG-chatbot nog steeds fouten maken?", "Ja. Als het zoeken het verkeerde stuk tekst oplevert of je documenten elkaar tegenspreken, kan het antwoord fout zijn. Daarom test je met echte klantvragen, laat je de chatbot zijn bron noemen en geef je hem de ruimte om te zeggen dat hij het niet weet."),
+  ("Welke documenten kan ik gebruiken?", "Vrijwel alles met tekst: je website, pdf's, handleidingen, prijslijsten, voorwaarden en veelgestelde vragen. Gescande documenten moeten eerst omgezet worden naar tekst. Gebruik alleen informatie die je klant ook mag zien."),
+  ("Hoe snel staat een chatbot op mijn site?", "Bij een overzichtelijke kennisbank meestal binnen ongeveer een week na de intake, inclusief de test met echte klantvragen. Met koppelingen naar andere systemen duurt het langer; dat hoor je vooraf."),
+ ],
+ "bronnen": [
+  ("Anthropic: Introducing Contextual Retrieval", "https://www.anthropic.com/news/contextual-retrieval"),
+  ("ICTRecht: AI Act transparency obligations now in effect", "https://www.ictrecht.nl/en/blog/heads-up-ai-act-transparency-obligations-now-in-effect"),
+ ],
+ "rel": [("chatbot-laten-maken.html", "AI-chatbot laten maken"), ("ai-chatbot-website-regels.html", "Regels voor een AI-chatbot"), ("bedrijf-automatiseren-met-ai.html", "Bedrijf automatiseren met AI")],
+})
+
 KRANT_SLUGS = {a["slug"] + ".html" for a in ARTIKELEN}
 
 
@@ -271,8 +317,8 @@ def _woorden(a):
 def bouw(page, e, faq_html, faq_ld, base_url):
     pages, items = [], []
     MND = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]
-    y, m, d = map(int, DATUM.split("-")); datum_nl = f"{d} {MND[m-1]} {y}"
     for a in ARTIKELEN:
+        dt = a.get("datum", DATUM); y, m, d = map(int, dt.split("-")); datum_nl = f"{d} {MND[m-1]} {y}"
         min_ = max(3, round(_woorden(a) / 220))
         toc = "".join(f"<li><a href='#{_id(h)}'>{e(h)}</a></li>" for h, _ in a["secties"])
         body = "".join(f'<h2 id="{_id(h)}">{e(h)}</h2>{html}' for h, html in a["secties"])
@@ -281,7 +327,7 @@ def bouw(page, e, faq_html, faq_ld, base_url):
         hero, hero_alt = a["hero"]
         html = f"""<article class="tekst breed kr-artikel"><p class="kr-rubriek"><a href="artikelen.html">Collens Newspaper</a> · Gids voor ondernemers</p>
 <h1>{e(a["h1"])}</h1>
-<p class="kr-byline">Door <strong>{AUTEUR}</strong> · <time datetime="{DATUM}">{datum_nl}</time> · {min_} minuten lezen</p>
+<p class="kr-byline">Door <strong>{AUTEUR}</strong> · <time datetime="{dt}">{datum_nl}</time> · {min_} minuten lezen</p>
 <p class="lead2">{e(a["lead"])}</p>
 <figure class='kr-fig kr-hero'><img src='img/krant/{hero}.jpg' alt='{e(hero_alt)}' width='1200' height='675' fetchpriority='high' decoding='async'></figure>
 <nav class="kr-toc" aria-label="Inhoud"><strong>In dit artikel</strong><ol>{toc}<li><a href='#veelgestelde-vragen'>Veelgestelde vragen</a></li><li><a href='#bronnen'>Bronnen</a></li></ol></nav>
@@ -291,7 +337,7 @@ def bouw(page, e, faq_html, faq_ld, base_url):
 <div class="kr-auteur"><strong>Over de auteur</strong><p>Jeffrey Collens is oprichter van Collens Group. Hij bouwt websites, webshops, apps en AI-toepassingen voor ondernemers, en eigen projecten zoals de reisapp LubbyC. In de Collens Newspaper schrijft hij praktische gidsen, zonder verkooppraat.</p></div>
 <p class="bron" style="margin-top:22px">Lees ook: {rel}</p></article>"""
         ld = {"@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": "nl",
-              "image": f"{base_url}/img/krant/{hero}.jpg", "datePublished": DATUM, "dateModified": DATUM,
+              "image": f"{base_url}/img/krant/{hero}.jpg", "datePublished": dt, "dateModified": dt,
               "author": {"@type": "Person", "name": AUTEUR}, "publisher": {"@id": "#org"},
               "mainEntityOfPage": f"{base_url}/{a['slug']}"}
         pages.append(page(f"{a['slug']}.html", a["seo"], a["desc"], html,

@@ -69,6 +69,7 @@
 - [website-laten-maken-afspraken.html](https://collensgroup.com/website-laten-maken-afspraken)
 - [wat-kost-een-website.html](https://collensgroup.com/wat-kost-een-website)
 - [wat-kost-een-webshop.html](https://collensgroup.com/wat-kost-een-webshop)
+- [rag-chatbot-laten-bouwen.html](https://collensgroup.com/rag-chatbot-laten-bouwen)
 - [regels-website-ondernemer.html](https://collensgroup.com/regels-website-ondernemer)
 - [google-bedrijfsprofiel-lokaal-gevonden-worden.html](https://collensgroup.com/google-bedrijfsprofiel-lokaal-gevonden-worden)
 - [website-snelheid-core-web-vitals.html](https://collensgroup.com/website-snelheid-core-web-vitals)
