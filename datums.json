@@ -2,102 +2,107 @@
  "404.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "147aa97a282f56ca"
+  "hash2": "a1a4843df6968fcf"
  },
  "actievoorwaarden.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "27b08fd04ddd4933"
+  "hash2": "5afc7ff179cb1525"
  },
  "ai-automatisering.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "3f755e864ee6cbd9"
+  "hash2": "22e425a6c22fdf00"
  },
  "ai-chatbot-website-regels.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-14",
-  "hash2": "960ccf270de32f9e"
+  "hash2": "289853728506c9c9"
  },
  "app-eiland-express.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "4da0295794d8482c"
+  "hash2": "92ad9b53093fdffb"
  },
  "app-koffer-vol.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "d8a844271edfe8a1"
+  "hash2": "839fc2e6aa9d6eb4"
  },
  "app-laten-maken-horeca.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "f62e99f5566a1e3d"
+  "hash2": "aadae434ee1e1543"
  },
  "app-laten-maken-kosten.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "194b572ec67709ae"
+  "hash2": "8d9dbcedd62b0f07"
  },
  "app-lubbyc.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "decfec9886544bb9"
+  "hash2": "b263bb77a249ea7b"
  },
  "app-manu-en-khanun.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "72c6c9a11683e7ac"
+  "hash2": "1d5947e37cbec44c"
  },
  "app-of-website.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "cd0b7bc934bf3bd1"
+  "hash2": "76921d56ffbe414e"
  },
  "apps.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "27f3e79b7d520ddf"
+  "hash2": "1e7e56ef45ed4e8e"
  },
  "artikelen.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "9b300146bd458e5d"
+  "hash2": "edd4b4d493da1184"
  },
  "bedankt.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "0e8f4958276fbc4c"
+  "hash2": "255a1a0db4f7978f"
  },
  "bedrijf-automatiseren-met-ai.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "991889ba639cba66"
+  "hash2": "6c7d7379e34c0294"
  },
  "bedrijfsapp-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "5f5de20e234a57e2"
+  "hash2": "b30a3c35e31fb15d"
  },
  "boek-claude-voor-beginners.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "4376069b553b5a52"
+  "hash2": "5090f7e336990333"
  },
  "boek-download.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-14",
-  "hash2": "70314c8021ab429a"
+  "hash2": "eab28c158cf7ae0c"
  },
  "boeken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "a43402ecec9387b7"
+  "hash2": "b940c61378083907"
  },
  "chatbot-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "dc77657fdb4cc032"
+  "hash2": "4481a165c3e647f9"
+ },
+ "contact.html": {
+  "bijgewerkt": "2026-12-16",
+  "gepubliceerd": "2026-12-16",
+  "hash2": "1829f1ec0b66cbf6"
  },
  "de.html": {
   "bijgewerkt": "2026-12-08",
@@ -107,7 +112,7 @@
  "dropshipping-webshop-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "ac44d564456455f8"
+  "hash2": "12b46dcad99e4ce8"
  },
  "en-about.html": {
   "bijgewerkt": "2026-12-14",
@@ -125,9 +130,9 @@
   "hash2": "e61645ba3d2d9af7"
  },
  "en-app-development.html": {
-  "bijgewerkt": "2026-12-14",
+  "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "e01c9a51ba740c84"
+  "hash2": "4ef6cb95af12d7d5"
  },
  "en-books.html": {
   "bijgewerkt": "2026-12-16",
@@ -155,9 +160,9 @@
   "hash2": "5f4e4bbfddc050b6"
  },
  "en-projects.html": {
-  "bijgewerkt": "2026-12-14",
+  "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "428d4143fbb36b50"
+  "hash2": "e3baa4420eafd153"
  },
  "en-web-shop.html": {
   "bijgewerkt": "2026-12-14",
@@ -207,47 +212,47 @@
  "game-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "09cb5d499ba981ee"
+  "hash2": "1a8e34b18a5bf6cc"
  },
  "goedkope-website-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "f852d11809387784"
+  "hash2": "9291702998889457"
  },
  "google-bedrijfsprofiel-lokaal-gevonden-worden.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-14",
-  "hash2": "935f4d0a5f0e928c"
+  "hash2": "71bbfc492ae42bfe"
  },
  "index.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "358d6d91e050071d"
+  "hash2": "a8516b9649b8739b"
  },
  "klantportaal-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-06",
-  "hash2": "d4298512782afe44"
+  "hash2": "1916c0266e74914d"
  },
  "kostencalculator.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "da38063feeb39592"
+  "hash2": "3c546f06683b9701"
  },
  "lubbyc-reis-app.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-01",
-  "hash2": "dc94288b45d7ce71"
+  "hash2": "f28e2d315b8997ef"
  },
  "merkgame-laten-maken-kerst.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "e10ae5a4b63da30d"
+  "hash2": "f88052115b429623"
  },
  "mvp-app-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "302562ebeb4a3c0d"
+  "hash2": "efc1ff18a106f2a0"
  },
  "my.html": {
   "bijgewerkt": "2026-12-08",
@@ -257,102 +262,102 @@
  "over-ons.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "6a07899224e7c060"
+  "hash2": "073d18bd2a54da7b"
  },
  "pakketkiezer.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "ca039cf6effadb26"
+  "hash2": "4d8dde7d622afaea"
  },
  "personeelsapp-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-06",
-  "hash2": "2266d560e8309a2a"
+  "hash2": "f8e84770adb7f60f"
  },
  "planning-app-buitendienst-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-06",
-  "hash2": "af2c9f8765bc14c7"
+  "hash2": "ed9cfbd9cdb95bd4"
  },
  "prijzen.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "cb4a635a164123e7"
+  "hash2": "4f4dfc778dd230e3"
  },
  "privacy.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "693182af249e59ee"
+  "hash2": "1ac6c024628d0247"
  },
  "rag-chatbot-laten-bouwen.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "90f23172382a97bb"
+  "hash2": "165de0b5e54a289b"
  },
  "regels-website-ondernemer.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-14",
-  "hash2": "275d25eea38510fb"
+  "hash2": "f3868dcd24757c17"
  },
  "spel-eiland-express.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "4f16e0ca73414e21"
+  "hash2": "50cdb1d27935cfaa"
  },
  "spel-eiland-match.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "b774a7e855bf7d01"
+  "hash2": "2230271277d0beaa"
  },
  "spel-geheugenspel.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "e454560d74ecc6b5"
+  "hash2": "4143c1a69d1418cb"
  },
  "spel-koffer-vol.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "0477a242020cbbdf"
+  "hash2": "8c1a582652af7c34"
  },
  "spel-meetup-merge.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "7caefd77f76b7638"
+  "hash2": "d959f4471a090690"
  },
  "spel-snack-squish.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "b2d276857df73fc1"
+  "hash2": "fa9cffa2cec8cef2"
  },
  "spel-snake.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "56cace31e6907138"
+  "hash2": "91c22226560b5f8d"
  },
  "spel-tik-de-tegel.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "532253b238998366"
+  "hash2": "45478b729ec30087"
  },
  "spel-tuktuk-rush.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "af96080f5c868600"
+  "hash2": "31211fa7db8b0303"
  },
  "spel-vlaggenquiz.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "e7d1f41c9d352a98"
+  "hash2": "2b581e312301f87c"
  },
  "spellen.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-16",
-  "hash2": "118575d5da600a89"
+  "hash2": "2cddb97a8cb43027"
  },
  "suismuis-home-webshop.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-01",
-  "hash2": "b7a5e1243aded91d"
+  "hash2": "d39ece7ca313a0ba"
  },
  "th.html": {
   "bijgewerkt": "2026-12-08",
@@ -362,96 +367,101 @@
  "urenregistratie-app-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-06",
-  "hash2": "100f9989e615103b"
+  "hash2": "17e052f636bf2148"
+ },
+ "voorwaarden.html": {
+  "bijgewerkt": "2026-12-16",
+  "gepubliceerd": "2026-12-16",
+  "hash2": "f6635370cd5d040c"
  },
  "wat-kost-een-webshop.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "0e1017af5346bfd2"
+  "hash2": "388e7d667d3ff1ea"
  },
  "wat-kost-een-website.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "78b97c6337cbf166"
+  "hash2": "26ea492d4c738ab0"
  },
  "webshop-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "cb59cc93f2e1629e"
+  "hash2": "78804a51287c3939"
  },
  "website-laten-maken-aannemer.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "8629d0ac48fd6578"
+  "hash2": "b8cbd363bd9a239e"
  },
  "website-laten-maken-afspraken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "68abbd45108c44ab"
+  "hash2": "0b72b62dc7898b95"
  },
  "website-laten-maken-autobedrijf.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "826ef56d0c6a4bc2"
+  "hash2": "86556d76d13f2121"
  },
  "website-laten-maken-belgie.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "3e96e2cc7e461a7f"
+  "hash2": "a467f4d6cd06f025"
  },
  "website-laten-maken-coach-zzp.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "60c2efda94fd1919"
+  "hash2": "b4111c4e232798f8"
  },
  "website-laten-maken-fotograaf.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "4379a46cc6252f0d"
+  "hash2": "3d8af07f7ec34b29"
  },
  "website-laten-maken-horeca.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "5e0148e6df094409"
+  "hash2": "6f387905a84ee797"
  },
  "website-laten-maken-kapper.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "5b082ef3ec2e8141"
+  "hash2": "de786536aa440550"
  },
  "website-laten-maken-personal-trainer.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "44723e532672ff12"
+  "hash2": "b220b6cab51749c5"
  },
  "website-laten-maken-schoonheidssalon.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "fd0bddb96ca6323c"
+  "hash2": "8375e28f124093ac"
  },
  "website-laten-maken-vakantiehuis.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "324fec83883fa9e7"
+  "hash2": "81b3ef6823c2a0c2"
  },
  "website-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "ed1e4905e6a39eb9"
+  "hash2": "53dd4e562fcc64fc"
  },
  "website-snelheid-core-web-vitals.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-14",
-  "hash2": "b9d9ea051c3ab745"
+  "hash2": "c01eb9286a8902a2"
  },
  "werkbon-app-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-12-06",
-  "hash2": "4cd4afc65fefe4e0"
+  "hash2": "06c965f81750fa9d"
  },
  "zelf-website-bouwen-of-laten-maken.html": {
   "bijgewerkt": "2026-12-16",
   "gepubliceerd": "2026-11-30",
-  "hash2": "618ac398e37e0f1d"
+  "hash2": "b9ee6d47f73c40fc"
  }
 }
