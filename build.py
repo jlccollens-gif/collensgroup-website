@@ -126,7 +126,7 @@ ORG = {"@type": "ProfessionalService", "@id": "#org", "name": CONFIG["naam"],
        "areaServed": "Worldwide",
        "priceRange": "€595 – €16.500+", "knowsLanguage": ["nl", "en"],
        "logo": CONFIG["base_url"] + "/img/collens-group-logo.png", "image": CONFIG["base_url"] + "/img/collens-group-logo.png",
-       "sameAs": ["https://www.facebook.com/1434160323117751", "https://www.instagram.com/c.ollen.s", "https://www.tiktok.com/@jeffersonjollens", "https://www.youtube.com/channel/UC04TZRQhdp84wankFSi8AIw", "https://www.pinterest.com/LubbycTravel/"],
+       "sameAs": ["https://www.facebook.com/1434160323117751", "https://www.instagram.com/c.ollen.s", "https://www.tiktok.com/@jeffersonjollens", "https://www.youtube.com/channel/UC04TZRQhdp84wankFSi8AIw", "https://www.pinterest.com/LubbycTravel/", "https://www.linkedin.com/in/jeffrey-collens-465874170/"],
        "email": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contact.json")))["email"],
        "founder": {"@type": "Person", "name": "Jeffrey Collens", "image": CONFIG["base_url"] + "/img/jeffrey-collens.jpg", "jobTitle": "Oprichter"},
        "address": {"@type": "PostalAddress", "addressLocality": "Oudewater", "addressCountry": "NL"},
@@ -152,7 +152,7 @@ FOOT = {
         "copy": "Prices in euros."},
 }
 
-SOCIAL_LINKS = [("Facebook", "https://www.facebook.com/1434160323117751"), ("Instagram", "https://www.instagram.com/c.ollen.s"), ("TikTok", "https://www.tiktok.com/@jeffersonjollens"), ("YouTube", "https://www.youtube.com/channel/UC04TZRQhdp84wankFSi8AIw"), ("Pinterest", "https://www.pinterest.com/LubbycTravel/")]
+SOCIAL_LINKS = [("Facebook", "https://www.facebook.com/1434160323117751"), ("Instagram", "https://www.instagram.com/c.ollen.s"), ("TikTok", "https://www.tiktok.com/@jeffersonjollens"), ("YouTube", "https://www.youtube.com/channel/UC04TZRQhdp84wankFSi8AIw"), ("Pinterest", "https://www.pinterest.com/LubbycTravel/"), ("LinkedIn", "https://www.linkedin.com/in/jeffrey-collens-465874170/")]
 VOLG_ONS = {"nl": "Volg ons", "en": "Follow us", "de": "Folgen", "fr": "Suivez-nous", "es": "Síguenos", "th": "ติดตามเรา", "my": "Follow us"}
 
 def footer_social(lang):
