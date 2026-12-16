@@ -6,13 +6,12 @@ import json as _json
 from boek_pagina import CG_API, _KOOP_CSS
 
 _PROD = {
- "en-deel1": ("Part 1 — Claude for Beginners", "29.99"),
- "en-deel2": ("Part 2 — Programming with Claude AI", "39.99"),
- "en-deel3": ("Part 3 — Business with Claude AI", "44.99"),
- "en-deel4": ("Part 4 — My Masterprompts", "34.99"),
- "en-bundel-compleet": ("Claude AI Complete (Part 1–4)", "84.95"),
- "en-reader": ("Claude, Step by Step (the reader)", "29.95"),
- "en-reader-klas": ("Claude, Step by Step: class licence (up to 25 learners)", "149.00"),
+ "en-deel1": ("Part 1 — Claude for Beginners", "4.99"),
+ "en-deel2": ("Part 2 — Programming with Claude AI", "4.99"),
+ "en-deel3": ("Part 3 — Business with Claude AI", "4.99"),
+ "en-deel4": ("Part 4 — My Masterprompts", "4.99"),
+ "en-reader": ("Claude, Step by Step (the reader)", "4.99"),
+ "en-reader-klas": ("Claude, Step by Step: class licence (up to 25 learners)", "49.00"),
 }
 _MAP_JS = _json.dumps({k: {"naam": v[0], "prijs": v[1]} for k, v in _PROD.items()}, ensure_ascii=False)
 
@@ -90,19 +89,19 @@ _BOOKS = [
  (1, "Claude for Beginners", "Work smarter with AI. Starting today.",
   "For anyone who is just starting. In plain English you learn, step by step, how to use Claude in your work, until you have an assistant that knows your business.",
   ["Ask good questions with one simple formula", "Your own assistant that knows your business, prices and tone", "Connect email and calendar safely"],
-  ["106 pages", "80 prompts to copy", "30 workflows by profession"], "€29.99"),
+  ["106 pages", "80 prompts to copy", "30 workflows by profession"], "€4.99"),
  (2, "Programming with Claude AI", "Build your own website or app. Even without experience.",
   "For anyone who wants to build. You learn the basics of HTML, CSS and JavaScript and let Claude do the heavy lifting, while you understand what is happening.",
   ["Your own website, built step by step", "Your own app, with Claude as your partner", "Masterprompts that make AI predictable"],
-  ["92 pages", "20 masterprompts", "Cheat sheets + example site"], "€39.99"),
+  ["92 pages", "20 masterprompts", "Cheat sheets + example site"], "€4.99"),
  (3, "Business with Claude AI", "Let AI do the work. You stay in control.",
   "For entrepreneurs who already use Claude. Build a small AI team that prepares marketing, sales, search visibility and admin, while you approve and decide.",
   ["An AI team with memory, limits and daily reports", "Marketing, sales and SEO prepared for you", "Clear rules: what AI may do alone and what never"],
-  ["139 pages", "30 masterprompts", "20 work instructions", "12 templates"], "€44.99"),
+  ["139 pages", "30 masterprompts", "20 work instructions", "12 templates"], "€4.99"),
  (4, "My Masterprompts", "The prompts I use myself, ready to copy.",
   "The complete prompt library behind Collens Group: the eleven masterprompts that run my agency, websites, SEO, marketing and client work, each with an explanation of when and how to use it.",
   ["11 complete masterprompts, ready to adapt", "Diagrams that show how autonomy stays safe", "Templates, a 30-minute method and a workbook"],
-  ["114 pages", "11 masterprompts", "13 diagrams and charts", "Templates"], "€34.99"),
+  ["114 pages", "11 masterprompts", "13 diagrams and charts", "Templates"], "€4.99"),
 ]
 
 
@@ -127,24 +126,23 @@ DETAIL_EN = '<div class="boek-details">' + "".join(_panel(*b) for b in _BOOKS) +
 BOEK_PAGINAS_EN = [
  {"slug": "en-books", "lang": "en", "kort": "Books",
   "titel": "Books about Claude AI by Jeffrey Collens | Collens Group",
-  "desc": "Claude AI Complete by Jeffrey Collens: practical books in plain English about using, building and doing business with AI. Order directly, delivered by email.",
+  "desc": "Practical books by Jeffrey Collens in plain English about Claude AI: using it, building with it and doing business with it. Every book \u20ac4.99, delivered by email.",
   "h1": "Learn it yourself: books about Claude AI",
-  "lead": "Practical books in plain English, written from the daily practice of Collens Group. Every part can be ordered on its own, you pay securely and receive your e-book by email.",
+  "lead": "Practical books in plain English, written from the daily practice of Collens Group. Every book costs \u20ac4.99, you pay securely and receive your e-book by email.",
   "knop": ("See the books", "#part-1"),
   "secties": [
    ("The books: which part fits you?", "<p>Four books, four steps. Start where you are now and buy only what you need. Every part is full of practical examples and exercises you can use straight away.</p>" + DETAIL_EN),
-   ("Better value as a bundle", "<p>Want more than one part? The bundle costs less than buying them separately, and includes a free bonus guide with 25 masterprompts for earning money remotely.</p>" + _BUNDLE + BUY_BLOCK),
    ("Why this series?",
     "<p>Everything in these books is something we use ourselves: for our own website, our apps and the daily work of our company. What went wrong is in there too, with the rules that prevent it now. Part 1 teaches you to use AI, part 2 to build with it, part 3 to run your business with it, and part 4 gives you the masterprompts behind it all.</p>"),
    ("How do I buy a book?",
-    "<p>Order directly on this page: click <strong>Buy</strong> next to the part or bundle you want, enter your email address and pay securely via Mollie (iDEAL, card and more). No account needed. Have a discount code? Enter it in the order window. You receive your e-book by email.</p>")],
+    "<p>Order directly on this page: click <strong>Buy</strong> next to the book you want, enter your email address and pay securely via Mollie (iDEAL, card and more). Every book costs \u20ac4.99. No account needed. Have a discount code? Enter it in the order window. You receive your e-book by email.</p>" + BUY_BLOCK)],
   "faq": [
    ("Do I need to read the books in order?", "No. Every book can be read on its own and you only buy the part you need. New to AI? Start with part 1. Want to build websites or apps? Part 2 is next, and you do not need to know how to code. Part 3 is for business owners who already use Claude. Part 4 is the prompt library itself, for anyone who wants to copy and adapt my masterprompts."),
    ("How do I pay and receive the book?", "You order on this page and pay securely via Mollie. No account is needed. After payment, you receive your English e-book by email."),
    ("Can I use the masterprompts and templates?", "Yes, that is what they are for. You may copy and adapt them for your own business and your own clients, also commercially. What is not allowed: sharing or reselling the book or the files themselves. Every copy is a personal licence."),
    ("Do I need a paid Claude subscription?", "You can start part 1 with the free version of Claude. Some features, such as connecting email and calendar or scheduled tasks, need a paid plan. Each book tells you what you need for which part."),
    ("Are these books made by Anthropic?", "No. The books are written by Jeffrey Collens, founder of Collens Group, and are not affiliated with Anthropic, the company that makes Claude. Claude changes quickly, so button names and screens may differ slightly from the book.")],
-  "offers": [("Claude, Step by Step (reader)", 29.95), ("Claude for Beginners", 29.99), ("Programming with Claude AI", 39.99), ("Business with Claude AI", 44.99), ("My Masterprompts", 34.99), ("Claude AI Complete bundle", 84.95)],
+  "offers": [("Claude, Step by Step (reader)", 4.99), ("Claude for Beginners", 4.99), ("Programming with Claude AI", 4.99), ("Business with Claude AI", 4.99), ("My Masterprompts", 4.99)],
   "ld": {"@type": "CollectionPage", "name": "Books: the Claude AI Complete series", "inLanguage": "en", "publisher": {"@id": "#org"}},
   "rel": [("en-about.html", "About us"), ("en-ai-automation.html", "AI automation"), ("en.html", "Home")]},
 ]
@@ -162,7 +160,7 @@ READER_PANEL = (
    "24 chapters, 24 tests, a final test and a word list",
    "Facts checked on 15 December 2026"]) + '</ul>'
  '<ul class="boek-stats"><li>157 pages</li><li>26 pictures</li><li>24 tests + answers</li></ul>'
- '<div class="boek-koop"><div class="boek-prijs">€29.95<small>English (B1) · PDF by email</small></div>'
+ '<div class="boek-koop"><div class="boek-prijs">€4.99<small>English (B1) · PDF by email</small></div>'
  f'<p class="knoppen">{_buy("en-reader", "Buy the reader")} <a class="knop" href="en-claude-step-by-step.html">Free quiz + free chapter</a></p></div></div>'
  '<div class="boek-beeld"><img src="img/boek-visual-reader.png" alt="Cover and inside pages of Claude, Step by Step" width="960" height="900" loading="lazy"></div></article></div>')
 
@@ -228,7 +226,7 @@ _LP_SCRIPT = (
 _BUYBOX = (
  '<div class="bundels" id="buy"><article class="bundel bundel-top"><img src="img/boek-visual-reader.png" alt="Claude, Step by Step: cover and inside pages" width="960" height="900" loading="lazy">'
  '<div class="bundel-tekst"><h3>Claude, Step by Step</h3><p>157 pages in simple English (B1). 24 chapters with clear steps, 26 pictures, a test after every chapter with the answers on the back, a final test and a word list. PDF, sent to your email after payment.</p>'
- '<div class="bundel-prijs"><strong>€29.95</strong><span>One payment, no subscription</span></div>'
+ '<div class="bundel-prijs"><strong>€4.99</strong><span>One payment, no subscription</span></div>'
  + _buy("en-reader", "Buy the book") + '</div></article></div>')
 
 READER_PAGE = {
@@ -237,7 +235,7 @@ READER_PAGE = {
  "desc": "Learn Claude AI step by step in simple English (B1): 24 chapters, pictures and a test after every chapter. Take the free 2-minute quiz and get chapter 1 free.",
  "h1": "Claude, Step by Step",
  "lead": "Learn Claude AI in simple English, one clear step at a time. From your first question to your own AI team, with a test after every chapter. Start with the free 2-minute quiz.",
- "knop": ("Get the book – €29.95", "#buy"),
+ "knop": ("Get the book – €4.99", "#buy"),
  "secties": [
   ("How well do you know Claude? Free quiz, 2 minutes",
    '<p class="lp-melding" id="lp-melding" hidden></p><p>Eight questions from the book. You see your score and, for every question, the chapter where you learn it.</p>' + _quiz_html()),
@@ -253,23 +251,23 @@ READER_PAGE = {
   ("Give it as a gift", '<p>Looking for a Christmas present for someone who wants to learn AI? Click <strong>Buy the book</strong> and open <strong>This is a gift</strong>. Fill in their name, their email address and, if you like, a personal message. After your payment they receive the e-book by email within minutes, with your name and message. You get a copy of the link as well, so you can also print it or forward it yourself.</p>'),
   ("For teachers and language schools", '<p>The book works well in class: simple English at level B1, short chapters and a test after every chapter with the answers on the back. With the <strong>class licence</strong> you may share the PDF with up to 25 learners in one course or group, for as long as that course runs. You may not post it publicly online.</p>'
    '<div class="bundels"><article class="bundel"><div class="bundel-tekst"><h3>Class licence</h3><p>One PDF for you and up to 25 learners in one course or group. You receive it by email after payment. Need an invoice for your school, or a licence for more learners? Email info@collensgroup.com.</p>'
-   '<div class="bundel-prijs"><strong>€149</strong><span>One payment, for one course or group</span></div>' + _buy("en-reader-klas", "Buy the class licence") + '</div></article></div>'),
+   '<div class="bundel-prijs"><strong>€49</strong><span>One payment, for one course or group</span></div>' + _buy("en-reader-klas", "Buy the class licence") + '</div></article></div>'),
   ("Questions before you buy?", '<p>Email <a href="mailto:info@collensgroup.com">info@collensgroup.com</a>. Jeffrey answers every email himself.</p>' + BUY_BLOCK + _LP_SCRIPT),
  ],
  "faq": [
   ("Who is this book for?", "For anyone who wants to learn Claude AI and prefers simple English: beginners, people who speak English as a second language, students, freelancers and small business owners. You do not need any technical knowledge."),
   ("What does level B1 mean?", "B1 is an intermediate level of English. The sentences are short, hard words are explained the first time you meet them, and you can find them again in the word list at the back."),
   ("How do the tests work?", "Every chapter ends with a test of 8 questions on its own page. The correct answers are on the back of that page, so you can answer first and then check. If you print the book on both sides of the paper, this works on paper too."),
-  ("Is this the same as the four separate books?", "It covers the content of all four books, but shorter and in simpler English, with tests. The separate books go deeper and have many more ready-made prompts. If you want all the details, the Claude AI Complete bundle is the better choice."),
+  ("Is this the same as the four separate books?", "It covers the content of all four books, but shorter and in simpler English, with tests. The separate books go deeper and have many more ready-made prompts. If you want all the details, get the separate books: they are \u20ac4.99 each too."),
   ("How do I receive the book?", "You pay securely via Mollie (iDEAL, card and more). After payment you get an email with a download link for the PDF. No account is needed."),
   ("Can I give the book as a gift?", "Yes. In the order window, open “This is a gift” and fill in the name and email address of the person who gets it. They receive the e-book by email with your name and an optional personal message."),
-  ("What is the class licence?", "For teachers and language schools: you may share the PDF with up to 25 learners in one course or group, for as long as that course runs. It costs €149, one payment. You may not post the PDF publicly online."),
+  ("What is the class licence?", "For teachers and language schools: you may share the PDF with up to 25 learners in one course or group, for as long as that course runs. It costs €49, one payment. You may not post the PDF publicly online."),
   ("Is this book made by Anthropic?", "No. It is written by Jeffrey Collens of Collens Group and is not affiliated with Anthropic, the company that makes Claude. Claude changes quickly; the facts in the book were checked on 15 December 2026."),
  ],
- "offers": [("Claude, Step by Step (PDF)", 29.95), ("Claude, Step by Step: class licence", 149.00)],
+ "offers": [("Claude, Step by Step (PDF)", 4.99), ("Claude, Step by Step: class licence", 49.00)],
  "ld": {"@type": "Book", "name": "Claude, Step by Step", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 157,
         "author": {"@type": "Person", "name": "Jeffrey Collens"}, "publisher": {"@id": "#org"},
-        "offers": {"@type": "Offer", "price": "29.95", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}},
+        "offers": {"@type": "Offer", "price": "4.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}},
  "rel": [("en-books.html", "All books"), ("en-ai-automation.html", "AI automation"), ("en.html", "Home")],
 }
 BOEK_PAGINAS_EN[0]["secties"].insert(0, ("New: everything in one easy-English reader", "<p>Want to learn it all in simple English, with a test after every chapter? Start here.</p>" + READER_PANEL))

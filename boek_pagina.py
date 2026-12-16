@@ -1,7 +1,7 @@
 """Boekenpagina's (reeks Claude AI Compleet).
 - boeken.html: overzicht met omslagen, korte omschrijving (bewust weinig inhoud prijsgegeven) en links naar de webshop.
 - boek-claude-voor-beginners.html: deel 1, herziene editie november 2026.
-Feiten deel 1 (Gumroad, bijgewerkt 22-11-2026): €29,99, 106 pagina's, PDF + EPUB, 18 hoofdstukken, 17 figuren, 40 vragen, 7-dagenplan.
+Feiten deel 1 (Gumroad, bijgewerkt 22-11-2026): €4,99, 106 pagina's, PDF + EPUB, 18 hoofdstukken, 17 figuren, 40 vragen, 7-dagenplan.
 Deel 2 en 3 zijn gepubliceerd op Gumroad (22-11-2026).
 """
 import json as _json
@@ -17,12 +17,10 @@ CG_API = "https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/collensgroup"
 
 # product-id -> (weergavenaam, prijs) voor de betaalpop-up
 _KOOP_PROD = {
- "deel1": ("Deel 1 — Claude voor beginners", "29,99"),
- "deel2": ("Deel 2 — Programmeren met Claude AI", "39,99"),
- "deel3": ("Deel 3 — Ondernemen met Claude AI", "44,99"),
- "bundel-compleet": ("Claude AI Compleet (deel 1 + 2 + 3)", "84,95"),
- "bundel-starter": ("AI Starter (deel 1 + 100 slimme AI-vragen)", "32,95"),
- "nl-leesboek": ("Claude, stap voor stap (het leesboek)", "29,95"),
+ "deel1": ("Deel 1 — Claude voor beginners", "4,99"),
+ "deel2": ("Deel 2 — Programmeren met Claude AI", "4,99"),
+ "deel3": ("Deel 3 — Ondernemen met Claude AI", "4,99"),
+ "nl-leesboek": ("Claude, stap voor stap (het leesboek)", "4,99"),
 }
 
 
@@ -146,28 +144,28 @@ def _kaart(img, deel, titel, sub, tekst, prijs, knoppen, koop=""):
 BOEKEN_HTML = ('<div class="boeken-lijst">'
  + _kaart("boek-deel1.jpg", "Deel 1", "Claude voor beginners", "Van je eerste vraag tot je eigen AI-assistent",
           "Voor iedereen die AI wil gebruiken zonder technische kennis. In gewoon Nederlands leer je Claude zo inwerken dat het je werk, je bedrijf en je toon kent, en elke dag tijd voor je bespaart.",
-          "€29,99 · PDF en EPUB", [("Lees meer", "boek-claude-voor-beginners.html", "knop-rand")], _koop("deel1", "Koop deel 1"))
+          "€4,99 · PDF en EPUB", [("Lees meer", "boek-claude-voor-beginners.html", "knop-rand")], _koop("deel1", "Koop deel 1"))
  + _kaart("boek-deel2.jpg", "Deel 2", "Programmeren met Claude AI", "Van je eerste regel code tot meester in masterprompts",
           "Leer zelf websites en apps bouwen met AI als partner, en schrijf de instructies waarmee AI voorspelbaar en controleerbaar voor je werkt. Geen ervaring nodig.",
-          "€39,99 · 92 pagina's · PDF en EPUB", [], _koop("deel2", "Koop deel 2"))
+          "€4,99 · 92 pagina's · PDF en EPUB", [], _koop("deel2", "Koop deel 2"))
  + _kaart("boek-deel3.jpg", "Deel 3", "Ondernemen met Claude AI", "Bouw je eigen AI-team dat elke dag voor je bedrijf werkt",
           "Het praktijkboek voor ondernemers: hoe je marketing, klanten, vindbaarheid en administratie laat voorbereiden door een klein AI-team, terwijl jij goedkeurt en beslist. Met 30 masterprompts, 20 werkinstructies en 12 sjablonen.",
-          "€44,99 · 139 pagina's · PDF en EPUB", [], _koop("deel3", "Koop deel 3"))
+          "€4,99 · 139 pagina's · PDF en EPUB", [], _koop("deel3", "Koop deel 3"))
  + '</div>')
 
 _DETAIL = [
  (1, "Claude voor beginners", "Werk slimmer met AI. Vanaf vandaag.",
   "Voor wie net begint. In gewoon Nederlands leer je stap voor stap hoe je Claude inzet in je werk, tot je een assistent hebt die jouw bedrijf kent.",
   ["Goede vragen stellen met één eenvoudige formule", "Een eigen assistent die je bedrijf, prijzen en toon kent", "Mail en agenda veilig koppelen"],
-  ["106 pagina's", "17 figuren", "40 vragen om te kopiëren"], "€29,99", GUMROAD),
+  ["106 pagina's", "17 figuren", "40 vragen om te kopiëren"], "€4,99", GUMROAD),
  (2, "Programmeren met Claude AI", "Bouw je eigen website of app. Ook zonder ervaring.",
   "Voor wie zelf wil bouwen. Je leert de basis van HTML, CSS en JavaScript en laat Claude het zware werk doen, terwijl jij begrijpt wat er gebeurt.",
   ["Je eigen website, stap voor stap gebouwd", "Een eigen app maken met Claude als partner", "Masterprompts waarmee AI voorspelbaar werkt"],
-  ["92 pagina's", "12 masterprompts", "14 werkinstructies"], "€39,99", BOEK2_URL or WINKEL),
+  ["92 pagina's", "12 masterprompts", "14 werkinstructies"], "€4,99", BOEK2_URL or WINKEL),
  (3, "Ondernemen met Claude AI", "Laat AI het werk doen. Jij houdt de regie.",
   "Voor ondernemers die Claude al gebruiken. Bouw een klein AI-team dat marketing, klanten, vindbaarheid en administratie voorbereidt, terwijl jij goedkeurt en beslist.",
   ["Een AI-team met geheugen, grenzen en dagrapporten", "Marketing, verkoop en SEO laten voorbereiden", "Heldere regels: wat AI zelf mag en wat nooit"],
-  ["139 pagina's", "30 masterprompts", "20 werkinstructies", "12 sjablonen"], "€44,99", BOEK3_URL or WINKEL),
+  ["139 pagina's", "30 masterprompts", "20 werkinstructies", "12 sjablonen"], "€4,99", BOEK3_URL or WINKEL),
 ]
 
 
@@ -257,43 +255,42 @@ LEESBOEK_PANEEL = (
    "24 hoofdstukken, 24 toetsen, een eindtoets en een woordenlijst",
    "Feiten gecontroleerd op 15 december 2026"]) + '</ul>'
  '<ul class="boek-stats"><li>158 bladzijden</li><li>26 afbeeldingen</li><li>24 toetsen + antwoorden</li></ul>'
- '<div class="boek-koop"><div class="boek-prijs">€ 29,95<small>Nederlands (B1) · PDF per e-mail</small></div>'
+ '<div class="boek-koop"><div class="boek-prijs">€4,99<small>Nederlands (B1) · PDF per e-mail</small></div>'
  '<p class="knoppen">' + _koop("nl-leesboek", "Bestel het leesboek") + '</p>'
- '<p style="font-size:14px;margin:8px 0 0">Ook als cadeau te bestellen. Wie het leesboek koopt, krijgt daarna € 29,95 korting op Claude AI Compleet.</p></div></div>'
+ '<p style="font-size:14px;margin:8px 0 0">Ook als cadeau te bestellen, met je eigen bericht.</p></div></div>'
  '<div class="boek-beeld"><img src="img/boek-visual-leesboek.png" alt="Omslag en binnenpagina\'s van Claude, stap voor stap" width="960" height="900" loading="lazy"></div></article></div>')
 
 BOEK_PAGINAS = [
  {"slug": "boeken", "lang": "nl", "kort": "Boeken",
   "titel": "Boeken over Claude AI van Jeffrey Collens | Collens Group",
-  "desc": "Claude AI Compleet van Jeffrey Collens: praktische boeken in gewoon Nederlands over AI gebruiken, bouwen en ondernemen. Direct bestellen, betalen met iDEAL.",
+  "desc": "Praktische boeken van Jeffrey Collens in gewoon Nederlands over Claude AI: gebruiken, bouwen en ondernemen. Elk boek €4,99. Direct bestellen, betalen met iDEAL.",
   "h1": "Leer het jezelf: boeken over Claude AI",
-  "lead": "Praktische boeken in gewoon Nederlands, geschreven vanuit de dagelijkse praktijk van Collens Group. Elk deel is los te bestellen, je betaalt veilig met iDEAL en ontvangt je e-book per e-mail.",
+  "lead": "Praktische boeken in gewoon Nederlands, geschreven vanuit de dagelijkse praktijk van Collens Group. Elk boek kost €4,99, je betaalt veilig met iDEAL en ontvangt je e-book per e-mail.",
   "knop": ("Bekijk de boeken", "#deel-1"),
   "secties": [
    ("Nieuw: alles in één leesboek", "<p>Wil je alles leren in eenvoudig Nederlands, met een toets na elk hoofdstuk? Begin hier.</p>" + LEESBOEK_PANEEL),
    ("De boeken: welk deel past bij jou?", "<p>Drie boeken, drie stappen. Begin waar jij nu staat en koop alleen wat je nodig hebt. Elk deel staat vol figuren, praktijkvoorbeelden en opdrachten die je direct kunt toepassen.</p>" + DETAIL_HTML),
-   ("Voordeliger in een bundel", "<p>Wil je meer dan één deel? Met een bundel betaal je minder dan los. Je krijgt dezelfde bestanden, als PDF en EPUB, per e-mail na je bestelling.</p>" + BUNDEL_HTML),
    ("Waarom deze reeks?",
     "<p>Alles wat in deze boeken staat, gebruiken we zelf: voor onze eigen website, onze apps en het dagelijkse werk van ons bedrijf. Ook wat misging staat erin, met de regels die het voortaan voorkomen. De boeken bouwen op elkaar voort: deel 1 leert je AI gebruiken, deel 2 leert je ermee bouwen en deel 3 leert je er je bedrijf mee runnen.</p>"),
-   ("Geef een boek cadeau", "<p>Op zoek naar een kerstcadeau voor iemand die meer met AI wil doen? Klik bij een boek of bundel op <strong>Bestel</strong> en open <strong>Dit is een cadeau</strong>. Vul de naam en het e-mailadres van de ontvanger in, en eventueel een persoonlijk bericht. Na je betaling krijgt de ontvanger het e-book binnen enkele minuten per e-mail, met jouw naam en bericht. Jij krijgt een kopie van de link, zodat je het ook zelf kunt printen of doorsturen.</p>"),
+   ("Geef een boek cadeau", "<p>Op zoek naar een kerstcadeau voor iemand die meer met AI wil doen? Klik bij een boek op <strong>Bestel</strong> en open <strong>Dit is een cadeau</strong>. Vul de naam en het e-mailadres van de ontvanger in, en eventueel een persoonlijk bericht. Na je betaling krijgt de ontvanger het e-book binnen enkele minuten per e-mail, met jouw naam en bericht. Jij krijgt een kopie van de link, zodat je het ook zelf kunt printen of doorsturen.</p>"),
    ("Hoe koop je een boek?",
-    "<p>Je bestelt direct op deze pagina: klik op <strong>Koop</strong> bij het deel of de bundel die je wilt, vul je e-mailadres in en reken veilig af met <strong>iDEAL</strong>. Je hoeft geen account aan te maken. Je ontvangt je e-book (PDF én EPUB) per e-mail, met een betaalbevestiging erbij.</p>")],
+    "<p>Je bestelt direct op deze pagina: klik op <strong>Koop</strong> bij het boek dat je wilt, vul je e-mailadres in en reken veilig af met <strong>iDEAL</strong>. Je hoeft geen account aan te maken. Je ontvangt je e-book (PDF én EPUB) per e-mail, met een betaalbevestiging erbij.</p>")],
   "faq": [
    ("Moet ik de boeken op volgorde lezen?", "Nee, elk boek is los te lezen en je koopt alleen het deel dat je nodig hebt. Ben je nieuw met AI, begin dan bij deel 1: daar leer je goede vragen stellen en een eigen assistent inrichten. Wil je zelf websites, apps of kleine programma's laten bouwen, dan is deel 2 de volgende stap; je hoeft daarvoor niet te kunnen programmeren. Deel 3 is voor ondernemers die Claude al gebruiken en werk structureel uit handen willen geven, met 30 masterprompts, 20 werkinstructies en 12 sjablonen."),
-   ("Hoe betaal ik en hoe krijg ik het boek?", "Je bestelt elk deel of elke bundel direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je je e-book (PDF én EPUB) per e-mail, samen met een betaalbevestiging, zodat je het later opnieuw kunt opslaan."),
+   ("Hoe betaal ik en hoe krijg ik het boek?", "Je bestelt elk boek direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je je e-book (PDF én EPUB) per e-mail, samen met een betaalbevestiging, zodat je het later opnieuw kunt opslaan."),
    ("Mag ik de masterprompts en sjablonen gebruiken?", "Ja. Daar zijn ze voor gemaakt. Je mag de masterprompts, werkinstructies en sjablonen kopiëren, aanpassen aan je eigen bedrijf en gebruiken voor je eigen klanten en projecten, ook commercieel. Wat niet mag: het boek of de bestanden zelf doorsturen, delen in een groep of doorverkopen. Elk exemplaar is een persoonlijke licentie. Werk je met een team, dan koopt ieder teamlid een eigen exemplaar."),
    ("In welk formaat krijg ik de boeken?", "Elk deel krijg je als PDF én als EPUB, zonder extra kosten. De PDF heeft de volledige opmaak met figuren en grafieken en leest prettig op een computer, tablet of telefoon. De EPUB past zich aan je scherm aan en is bedoeld voor e-readers zoals Kobo, of voor apps als Apple Boeken. Na je betaling ontvang je de bestanden per e-mail, zodat je ze altijd kunt bewaren. Er is geen gedrukte versie."),
    ("Heb ik een betaald Claude-abonnement nodig?", "Voor deel 1 kun je beginnen met de gratis versie van Claude. Sommige onderdelen, zoals koppelingen met je mail en agenda of geplande taken, vragen om een betaald abonnement. Voor deel 2 en deel 3 werk je het prettigst met een betaald abonnement, omdat je daar langere opdrachten en projecten laat uitvoeren. In elk boek staat per onderdeel wat je nodig hebt, zodat je niet voor niets betaalt."),
    ("Zijn de boeken van Anthropic?", "Nee. De boeken zijn geschreven door Jeffrey Collens, oprichter van Collens Group, en zijn niet verbonden aan Anthropic, het bedrijf dat Claude maakt. Ze zijn gebaseerd op wat hij dagelijks met Claude doet in zijn eigen bedrijf. Daardoor lees je hoe het in de praktijk werkt, inclusief wat misging, en niet alleen wat de handleiding belooft. Claude verandert snel; schermen en namen van knoppen kunnen dus afwijken van wat je in het boek ziet.")],
-  "offers": [("Claude voor beginners", 29.99), ("Programmeren met Claude AI", 39.99), ("Ondernemen met Claude AI", 44.99)],
+  "offers": [("Claude, stap voor stap (leesboek)", 4.99), ("Claude voor beginners", 4.99), ("Programmeren met Claude AI", 4.99), ("Ondernemen met Claude AI", 4.99)],
   "ld": {"@type": "CollectionPage", "name": "Boeken: de reeks Claude AI Compleet", "inLanguage": "nl", "publisher": {"@id": "#org"}},
   "rel": [("boek-claude-voor-beginners.html", "Claude voor beginners"), ("over-ons.html", "Over ons"), ("ai-automatisering.html", "AI en automatisering")]},
 
  {"slug": "boek-claude-voor-beginners", "lang": "nl", "kort": "Boek: Claude voor beginners",
-  "titel": "Boek: Claude voor beginners (€29,99) | Collens Group",
-  "desc": "Claude voor beginners: in gewoon Nederlands van je eerste vraag tot je eigen AI-assistent. 106 pagina's, PDF en EPUB, €29,99. Geen techniek nodig.",
+  "titel": "Boek: Claude voor beginners (€4,99) | Collens Group",
+  "desc": "Claude voor beginners: in gewoon Nederlands van je eerste vraag tot je eigen AI-assistent. 106 pagina's, PDF en EPUB, €4,99. Geen techniek nodig.",
   "h1": "Claude voor beginners",
-  "lead": "Van je eerste vraag tot je eigen AI-assistent. Een praktische gids in gewoon Nederlands, voor iedereen die AI wil gebruiken zonder technische kennis. Herziene editie november 2026: 106 pagina's, als PDF en EPUB, €29,99.",
+  "lead": "Van je eerste vraag tot je eigen AI-assistent. Een praktische gids in gewoon Nederlands, voor iedereen die AI wil gebruiken zonder technische kennis. Herziene editie november 2026: 106 pagina's, als PDF en EPUB, €4,99.",
   "knop": ("Koop deel 1 met iDEAL", "#koop-deel1"),
   "secties": [
    ("Voor wie is dit boek?",
@@ -311,7 +308,7 @@ BOEK_PAGINAS = [
     "<tr><td>Formaat</td><td>PDF en EPUB (voor e-readers), direct te downloaden</td></tr>"
     "<tr><td>Extra's</td><td>17 figuren, een 7-dagenplan, een werkblad en 40 vragen om te kopiëren</td></tr>"
     "<tr><td>Per hoofdstuk</td><td>Een oefening, een samenvatting en een afvinklijst</td></tr>"
-    "<tr><td>Prijs</td><td>€29,99, persoonlijk exemplaar</td></tr></table></div>"
+    "<tr><td>Prijs</td><td>€4,99, persoonlijk exemplaar</td></tr></table></div>"
     "<p>Dit is een onafhankelijke gids, niet verbonden aan Anthropic, het bedrijf achter Claude.</p>"
     "<p id=\"koop-deel1\" class='knoppen' style='margin-top:18px'>" + _koop("deel1", "Koop deel 1 met iDEAL") + "</p>"
     "<p style='font-size:13px;color:#6b7280;margin-top:8px'>Veilig betalen met iDEAL · je ontvangt het e-book (PDF + EPUB) per e-mail.</p>" + KOOP_BLOK),
@@ -321,13 +318,13 @@ BOEK_PAGINAS = [
   "faq": [
    ("Heb ik technische kennis nodig?", "Nee. Het boek is geschreven voor mensen die nog nooit met AI hebben gewerkt. Elke stap staat in gewoon Nederlands uitgelegd, met schermvoorbeelden en figuren. Je leert eerst een goede vraag stellen en bouwt daarna stap voor stap verder, tot je een eigen assistent hebt die je bedrijf kent. Kun je mailen en een website bezoeken, dan kun je dit boek volgen. Vaktermen worden uitgelegd zodra ze voorkomen."),
    ("In welk formaat krijg ik het boek?", "Je krijgt het boek als PDF en als EPUB. De PDF lees je op je computer, tablet of telefoon; de EPUB is voor e-readers. Na je betaling ontvang je beide bestanden per e-mail."),
-   ("Hoe betaal ik?", "Je bestelt het boek direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je het boek per e-mail, samen met een betaalbevestiging. De prijs is €29,99."),
+   ("Hoe betaal ik?", "Je bestelt het boek direct op deze pagina en betaalt veilig met iDEAL. Je hoeft geen account aan te maken. Na je betaling ontvang je het boek per e-mail, samen met een betaalbevestiging. De prijs is €4,99."),
    ("Heb ik een betaald Claude-abonnement nodig?", "Je kunt beginnen met de gratis versie van Claude. Sommige functies die in het boek aan bod komen, zoals bepaalde koppelingen of geplande taken, vragen om een betaald abonnement. Het boek legt uit wat je waarvoor nodig hebt."),
    ("Is het boek van Anthropic?", "Nee. Dit is een onafhankelijke gids van Jeffrey Collens, oprichter van Collens Group. Het boek is niet verbonden aan Anthropic, het bedrijf dat Claude maakt. Alles wat erin staat, gebruikt hij zelf in zijn bedrijf. Claude krijgt regelmatig nieuwe functies; namen van knoppen en schermen kunnen daardoor wat afwijken van de voorbeelden, maar de werkwijze blijft hetzelfde.")],
-  "offers": [("Claude voor beginners (PDF + EPUB)", 29.99)],
+  "offers": [("Claude voor beginners (PDF + EPUB)", 4.99)],
   "ld": {"@type": "Book", "name": "Claude voor beginners", "inLanguage": "nl", "bookFormat": "https://schema.org/EBook", "bookEdition": "Herziene editie, november 2026",
          "numberOfPages": 106, "author": {"@type": "Person", "name": "Jeffrey Collens"}, "publisher": {"@id": "#org"},
          "isPartOf": {"@type": "BookSeries", "name": "Claude AI Compleet"},
-         "offers": {"@type": "Offer", "price": "29.99", "priceCurrency": "EUR", "url": "https://collensgroup.com/boek-claude-voor-beginners.html", "availability": "https://schema.org/InStock"}},
+         "offers": {"@type": "Offer", "price": "4.99", "priceCurrency": "EUR", "url": "https://collensgroup.com/boek-claude-voor-beginners.html", "availability": "https://schema.org/InStock"}},
   "rel": [("boeken.html", "Alle boeken"), ("over-ons.html", "Over ons"), ("ai-automatisering.html", "AI en automatisering")]},
 ]
