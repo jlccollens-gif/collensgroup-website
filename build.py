@@ -965,10 +965,18 @@ def build():
 <div class="intro"><h2 id="diensten-kop">Wat we maken</h2><p>Eén partij voor je hele digitale aanwezigheid: van website tot app, met vaste prijzen onder het marktgemiddelde.</p></div>
 {diensten_blok()}</div></section>
 
+<section class="maker" aria-labelledby="maker-kop"><div class="wrap maker-grid">
+<picture><source srcset="img/jeffrey-collens.webp" type="image/webp"><img src="img/jeffrey-collens.jpg" width="560" height="700" alt="Jeffrey Collens, oprichter van Collens Group" loading="lazy" decoding="async"></picture>
+<div><h2 id="maker-kop">Je werkt rechtstreeks met de maker</h2>
+<p>Ik ben Jeffrey Collens, oprichter van Collens Group. Ik bouw je website, webshop, app of game zelf, met moderne AI-tools, en ik controleer elk concept en elke oplevering voordat het naar jou gaat. Geen accountmanager ertussen: je mailt of appt met mij.</p>
+<p>Wat ik voor klanten maak, maak ik ook voor mezelf, zoals de reisapp <a href="app-lubbyc.html">LubbyC</a> en de spellen op <a href="spellen.html">Games by Collens</a>. Voor klanten bouwde ik onder meer de webshop van <a href="suismuis-home-webshop.html">Suismuis Home</a>.</p>
+<p class="maker-knoppen"><a class="knop geel" href="#contact">Vraag je gratis concept aan</a><a class="knop wa-knop" href="https://wa.me/31616308229?text=Hoi%20Jeffrey%2C%20" rel="noopener">App mij: 06 16308229</a></p>
+</div></div></section>
+
 <section aria-labelledby="waarom"><div class="wrap">
 <div class="intro"><h2 id="waarom">Vakwerk, zonder bureauprijzen</h2>
 <p>Een simpele website van 1 tot 5 pagina's kost bij een freelancer meestal €750 tot €1.500 en bij een bureau €1.500 tot €3.500. Een eenvoudige app kost al snel €5.000 tot €25.000. Bij ons begint een website bij €795 en een app bij €4.950. Wij werken met moderne tools en veel automatisering en geven dat voordeel aan jou door. Op kwaliteit leveren we niet in. <a href="prijzen.html">Bekijk alle prijzen</a></p>
-<p class="bron">Marktprijzen: <a href="https://rudys.ai/nl/website-laten-maken-kosten" rel="nofollow noopener">Rudys.AI kostengids</a>, <a href="https://searchlab.nl/kosten/wat-kost-een-app-laten-maken" rel="nofollow noopener">Searchlab (2026)</a>, geraadpleegd december 2026..</p></div>
+<p class="bron">Marktprijzen: <a href="https://rudys.ai/nl/website-laten-maken-kosten" rel="nofollow noopener">Rudys.AI kostengids</a>, <a href="https://searchlab.nl/kosten/wat-kost-een-app-laten-maken" rel="nofollow noopener">Searchlab (2026)</a>, geraadpleegd december 2026.</p></div>
 <div class="feiten">
 <div><h3>Gebouwd om gevonden te worden</h3><p>Snelle laadtijd, nette code en technische SEO, zoals metadata en structured data, zitten standaard in elke site.</p></div>
 <div><h3>Eerst ontworpen voor mobiel</h3><p>Elke pagina ontwerpen en testen we eerst op de telefoon, want daar kijken de meeste bezoekers.</p></div>
@@ -1014,13 +1022,6 @@ def build():
 <div class="past"><div class="past-ja"><h3>Wel als je…</h3><ul><li>een vaste prijs vooraf wilt in plaats van uurtje-factuurtje;</li><li>snel live wilt: een one-page website in 3–5 dagen, een app-MVP in 3–5 weken;</li><li>eerst een gratis concept wilt zien voordat je iets betaalt.</li></ul></div>
 <div class="past-nee"><h3>Kies liever iets anders als je…</h3><ul><li>een grote 3D-game of online multiplayer zoekt;</li><li>onbeperkt werk voor een vast bedrag verwacht;</li><li>alles op locatie wilt bespreken: wij werken volledig online.</li></ul></div></div>
 </div></section>
-<section class="maker" aria-labelledby="maker-kop"><div class="wrap maker-grid">
-<picture><source srcset="img/jeffrey-collens.webp" type="image/webp"><img src="img/jeffrey-collens.jpg" width="560" height="700" alt="Jeffrey Collens, oprichter van Collens Group" loading="lazy" decoding="async"></picture>
-<div><h2 id="maker-kop">Je werkt rechtstreeks met de maker</h2>
-<p>Ik ben Jeffrey Collens, oprichter van Collens Group. Ik bouw je website, webshop, app of game zelf, met moderne AI-tools, en ik controleer elk concept en elke oplevering voordat het naar jou gaat. Geen accountmanager ertussen: je mailt of appt met mij.</p>
-<p>Wat ik voor klanten maak, maak ik ook voor mezelf, zoals de reisapp <a href="app-lubbyc.html">LubbyC</a> en de spellen op <a href="spellen.html">Games by Collens</a>. Voor klanten bouwde ik onder meer de webshop van <a href="suismuis-home-webshop.html">Suismuis Home</a>.</p>
-<p class="maker-knoppen"><a class="knop geel" href="#contact">Vraag je gratis concept aan</a><a class="knop wa-knop" href="https://wa.me/31616308229?text=Hoi%20Jeffrey%2C%20" rel="noopener">App mij: 06 16308229</a></p>
-</div></div></section>
 <section id="vragen" aria-labelledby="vragen-kop"><div class="wrap smal">
 <h2 id="vragen-kop">Veelgestelde vragen</h2>{faq_html(FAQ)}</div></section>
 {contact_section()}''', crumbs=[("Home", "index.html")], extra_ld=[SERVICE, faq_ld(FAQ)], alt=("index.html", "en.html")))
