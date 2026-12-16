@@ -144,7 +144,7 @@ FOOT = {
         "kol": [("Diensten", [("website-laten-maken.html", "Website laten maken"), ("webshop-laten-maken.html", "Webshop laten maken"), ("app-laten-maken-kosten.html", "App laten maken"), ("game-laten-maken.html", "Game laten maken"), ("ai-automatisering.html", "AI & automatisering"), ("chatbot-laten-maken.html", "AI-chatbot")]),
                 ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken by Collens"), ("spellen.html", "Games by Collens"), ("artikelen.html", "Collens Newspaper"), ("contact.html", "Contact"), ("privacy.html", "Privacy en cookies"), ("voorwaarden.html", "Voorwaarden"), ("actievoorwaarden.html", "Actievoorwaarden")]),
                 ("Contact", [("index.html#contact", "Offerte aanvragen"), ("mailto:" + CONFIG["email"], CONFIG["email"])] + ([("https://wa.me/" + CONFIG["whatsapp"], "WhatsApp")] if CONFIG["whatsapp"] else []))],
-        "copy": "Alle prijzen zijn eindprijzen: we rekenen geen btw."},
+        "copy": "Alle prijzen zijn exclusief 21% btw."},
  "en": {"tag": "Websites, apps, games and AI automation for businesses worldwide. Fixed price up front.",
         "kol": [("Services", [("en-website-design.html", "Website design"), ("en-app-development.html", "App development"), ("en-web-shop.html", "Web shop"), ("en-game-development.html", "Game development"), ("en-ai-automation.html", "AI automation"), ("en-ai-chatbot.html", "AI chatbot"), ("en-pricing.html", "Pricing")]),
                 ("More", [("en-books.html", "Books"), ("en-about.html", "About us"), ("en-projects.html", "Our work"), ("en-lubbyc-privacy.html", "LubbyC privacy")]),
@@ -267,14 +267,14 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
 
 # ---------- inhoud ----------
 FAQ = [
-    ("Wat kost een app laten maken bij Collens Group?", "Een Basis-app begint bij €4.950, een Standaard-app met accounts en database bij €8.950 en een Maatwerk-app bij €16.500, allemaal eindprijzen, geen btw erbij. Na een korte intake per mail krijg je een vaste prijs."),
+    ("Wat kost een app laten maken bij Collens Group?", "Een Basis-app begint bij €4.950, een Standaard-app met accounts en database bij €8.950 en een Maatwerk-app bij €16.500, allemaal exclusief 21% btw. Na een korte intake per mail krijg je een vaste prijs."),
     ("Waarom zijn jullie goedkoper dan andere bureaus?", "We bouwen één app voor iPhone en Android tegelijk, met bewezen bouwstenen en veel automatisering. Dat scheelt uren, en die besparing zie je terug in de prijs. Er zit ook geen accountmanager of grote organisatie tussen: je mailt rechtstreeks met de maker. De kwaliteit bewaken we zelf: elk concept, elke tekst en elke oplevering wordt gecontroleerd voordat je hem krijgt."),
     ("Ben ik eigenaar van mijn app?", "Ja. Na de laatste betaling is de broncode van jou. De app staat op jouw eigen Apple- en Google-account, dus de app, de reviews en de gebruikers blijven altijd bij jou. Wil je later met een andere ontwikkelaar verder, dan kan dat zonder opnieuw te beginnen. Je zit nergens aan vast, ook niet aan ons onderhoud."),
     ("Wat kost een app na de lancering?", "Er zijn drie soorten kosten. Apple rekent $99 per jaar voor een ontwikkelaarsaccount en Google $25 eenmalig; die betaal je rechtstreeks aan hen. Hosting en database kosten voor kleine apps vaak €0 tot €25 per maand. Ons onderhoud is optioneel: vanaf €85,50 per maand houden we de app werkend bij nieuwe iOS- en Android-versies. Al deze kosten staan vooraf in de offerte, zodat je weet waar je aan toe bent."),
     ("Hoe lang duurt het bouwen van een app?", "Een Basis-app duurt 3 tot 5 weken, een Standaard-app 6 tot 10 weken en een Maatwerk-app 10 tot 16 weken of langer. Daarna moet de app nog door de controle van Apple en Google, wat meestal een paar dagen duurt. Je krijgt vooraf een planning en tijdens het bouwen tussentijdse testversies, zodat je ziet hoe het vordert en op tijd kunt bijsturen."),
-    ("Hoe betaal ik?", "Bij apps in drie delen: 40% bij akkoord op de offerte, 40% als je een testversie hebt goedgekeurd en 20% bij oplevering. Zo betaal je nooit alles vooraf en zie je steeds eerst resultaat. Bij kleinere opdrachten, zoals een website of automatisering, staat de betaling vooraf in de offerte. Alle prijzen zijn eindprijzen: er komt geen btw bij."),
-    ("Maken jullie ook websites, games en automatiseringen?", "Ja. Websites beginnen bij €795, webshops bij €2.450, games bij €2.450 en AI-automatisering bij €595, allemaal eindprijzen zonder btw erbij. Alles komt uit één hand, dus je website, app en automatiseringen sluiten op elkaar aan en je hebt één aanspreekpunt. Op de pagina van elke dienst zie je wat er in de pakketten zit en hoe lang het duurt."),
-    ("Werken jullie ook in België en buiten Nederland?", "Ja. We werken volledig online, per mail en video, voor klanten in Nederland, België en de rest van de wereld. Dat kan in het Nederlands of het Engels, en de prijzen zijn overal dezelfde eindprijzen in euro."),
+    ("Hoe betaal ik?", "Bij apps in drie delen: 40% bij akkoord op de offerte, 40% als je een testversie hebt goedgekeurd en 20% bij oplevering. Zo betaal je nooit alles vooraf en zie je steeds eerst resultaat. Bij kleinere opdrachten, zoals een website of automatisering, staat de betaling vooraf in de offerte. Alle prijzen zijn exclusief 21% btw."),
+    ("Maken jullie ook websites, games en automatiseringen?", "Ja. Websites beginnen bij €795, webshops bij €2.450, games bij €2.450 en AI-automatisering bij €595, allemaal exclusief 21% btw. Alles komt uit één hand, dus je website, app en automatiseringen sluiten op elkaar aan en je hebt één aanspreekpunt. Op de pagina van elke dienst zie je wat er in de pakketten zit en hoe lang het duurt."),
+    ("Werken jullie ook in België en buiten Nederland?", "Ja. We werken volledig online, per mail en video, voor klanten in Nederland, België en de rest van de wereld. Dat kan in het Nederlands of het Engels, en de prijzen zijn overal dezelfde prijzen in euro, exclusief 21% btw."),
 ]
 
 def faq_html(items):
@@ -285,15 +285,15 @@ def faq_ld(items):
 
 PAKKETTEN = '''<div class="pakketten">
 <article class="pakket"><h3>Basis / MVP</h3><p class="voor">Je idee snel testen met echte gebruikers.</p>
-<div class="prijs">€4.950<small>vanaf, eindprijs, geen btw erbij</small></div>
+<div class="prijs">€4.950<small>vanaf, excl. 21% btw</small></div>
 <ul><li>Tot 5 schermen</li><li>Eenvoudige navigatie en content</li><li>Strak basisontwerp</li><li>Publicatieklaar voor iOS of Android</li></ul>
 <p class="duur">Klaar in 3–5 weken</p></article>
 <article class="pakket mid"><h3>Standaard</h3><p class="voor">Een complete app voor je klanten of team.</p>
-<div class="prijs">€8.950<small>vanaf, eindprijs, geen btw erbij</small></div>
+<div class="prijs">€8.950<small>vanaf, excl. 21% btw</small></div>
 <ul><li>5 tot 12 schermen</li><li>Accounts en inloggen</li><li>Eigen database en API-koppelingen</li><li>Pushmeldingen</li><li>Live in App Store én Google Play</li></ul>
 <p class="duur">Klaar in 6–10 weken</p></article>
 <article class="pakket"><h3>Maatwerk / Pro</h3><p class="voor">Een volledig digitaal platform.</p>
-<div class="prijs">€16.500<small>vanaf, eindprijs, geen btw erbij</small></div>
+<div class="prijs">€16.500<small>vanaf, excl. 21% btw</small></div>
 <ul><li>12+ schermen en complexe flows</li><li>Uitgebreide backend en beheerdashboard</li><li>Betalingen en abonnementen</li><li>Meerdere gebruikersrollen</li><li>Extra beveiliging</li></ul>
 <p class="duur">Klaar in 10–16+ weken</p></article></div>'''
 
@@ -308,7 +308,7 @@ def contact_section():
     return '''<section id="contact" class="donker" aria-labelledby="contact-kop"><div class="wrap contact">
 <div><h2 id="contact-kop">Vertel wat je wilt laten maken</h2>
 <p>Een paar zinnen zijn genoeg. Je krijgt binnen 48 uur een reactie met een paar korte vragen, en daarna een gratis concept en een vaste prijs. Alles per mail en zonder verplichtingen.</p>
-<ul class="vertrouwen-lijst"><li>Vaste prijs vooraf, eindprijs zonder btw erbij</li><li>Gratis concept voordat je iets betaalt</li><li>Garantie: niet blij met het ontwerp, dan je geld terug (<a href="voorwaarden.html#garantie" style="color:inherit">zo werkt het</a>)</li></ul>
+<ul class="vertrouwen-lijst"><li>Vaste prijs vooraf, excl. 21% btw</li><li>Gratis concept voordat je iets betaalt</li><li>Garantie: niet blij met het ontwerp, dan je geld terug (<a href="voorwaarden.html#garantie" style="color:inherit">zo werkt het</a>)</li></ul>
 <p class="wa-regel"><a class="knop wa-knop" href="https://wa.me/31616308229?text=Hoi%20Jeffrey%2C%20ik%20heb%20een%20vraag%20over%20" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>WhatsApp 06 16308229</a><span>Stuur gerust een appje. Jeffrey antwoordt zelf, meestal dezelfde dag. Alleen berichten, niet bellen.</span></p>
 <p id="kanaal" style="color:#AEBBD2"></p></div>
 <form id="aanvraag" name="aanvraag" method="POST" data-netlify="true" netlify-honeypot="bot-veld" novalidate>
@@ -422,15 +422,15 @@ DIENSTEN = [
         ],
         "extra": [("Website-onderhoud", "€29 / maand", "Updates, back-ups, kleine wijzigingen tot 30 min per maand"),
                   ("Extra pagina", "€95", "Per pagina, inclusief SEO-tekst")],
-        "faq": [("Wat kost een website laten maken?", "Bij ons begint een one-page website bij €795, een bedrijfswebsite met maximaal 6 pagina's bij €1.495 en een webshop bij €2.450. Alle prijzen zijn eindprijzen, er komt geen btw bij. Ter vergelijking: volgens Trustoo kost een eenvoudige website in Nederland gemiddeld €500 tot €2.000. Je krijgt eerst een gratis concept en daarna een vaste prijs, dus je weet vooraf precies wat je betaalt."),
+        "faq": [("Wat kost een website laten maken?", "Bij ons begint een one-page website bij €795, een bedrijfswebsite met maximaal 6 pagina's bij €1.495 en een webshop bij €2.450. Alle prijzen zijn exclusief 21% btw. Ter vergelijking: volgens Trustoo kost een eenvoudige website in Nederland gemiddeld €500 tot €2.000. Je krijgt eerst een gratis concept en daarna een vaste prijs, dus je weet vooraf precies wat je betaalt."),
                 ("Word ik gevonden in Google?", "Elke site bouwen we snel, mobielvriendelijk en met de technische basis die Google verwacht: duidelijke paginatitels, goede koppen, een sitemap en een koppeling met Google Search Console. We schrijven de teksten rond de zoekwoorden die jouw klanten echt gebruiken. Een toppositie kan niemand garanderen, want dat hangt ook af van je concurrentie en je reviews, maar je begint met een site die Google goed kan lezen."),
-                ("Wat kost een webshop laten maken?", "Volgens de kostengids van Searchlab (2026) betaal je bij een freelancer meestal €2.000 tot €8.000 en bij een bureau voor het mkb €5.000 tot €15.000. Bij ons begint een webshop bij €2.450 (geen btw erbij), met tot 50 producten ingericht. Platformkosten komen daar los bij en staan vooraf in de offerte."),
-                ("Wat kost een website laten maken in België?", "Volgens de prijsgids van Lunidev (2026) kost een professionele bedrijfswebsite in België €2.000 tot €6.000 en een webshop €4.000 tot €15.000 of meer. Bij ons begint een bedrijfswebsite bij €1.495 en een webshop bij €2.450. Alle prijzen zijn eindprijzen, er komt geen btw bij."),
+                ("Wat kost een webshop laten maken?", "Volgens de kostengids van Searchlab (2026) betaal je bij een freelancer meestal €2.000 tot €8.000 en bij een bureau voor het mkb €5.000 tot €15.000. Bij ons begint een webshop bij €2.450 (excl. 21% btw), met tot 50 producten ingericht. Platformkosten komen daar los bij en staan vooraf in de offerte."),
+                ("Wat kost een website laten maken in België?", "Volgens de prijsgids van Lunidev (2026) kost een professionele bedrijfswebsite in België €2.000 tot €6.000 en een webshop €4.000 tot €15.000 of meer. Bij ons begint een bedrijfswebsite bij €1.495 en een webshop bij €2.450. Alle prijzen zijn exclusief 21% btw."),
                 ("Wat kost een website per maand?", "Hosting kan voor de meeste kleine sites gratis. Een domeinnaam kost meestal €10 tot €25 per jaar, die betaal je rechtstreeks aan de registrar. Onderhoud is optioneel vanaf €29 per maand: daarvoor houden wij de site up-to-date, maken we back-ups en voeren we kleine wijzigingen tot 30 minuten per maand voor je door. Zonder onderhoud betaal je dus alleen je domeinnaam."),
                 ("Ben ik eigenaar van de website?", "Ja. De site, het domein en de inhoud staan op jouw naam. Je zit niet vast aan een websitebouwer of aan ons: wil je later met een andere partij verder, dan neem je alles mee. Teksten en foto's die we voor je maken of plaatsen, mag je ook elders gebruiken, bijvoorbeeld op social media of in een brochure."),
                 ("Hoe snel is mijn website klaar?", "Een one-page website is meestal binnen 3 tot 5 dagen klaar en een bedrijfswebsite binnen 2 tot 3 weken. Je krijgt eerst een gratis concept, daarna een vaste prijs en een planning. Hoe snel je teksten, foto's en feedback aanlevert, bepaalt mee hoe snel de site live staat. Heb je nog geen teksten, dan schrijven we die op basis van een korte intake."),
                 ("Kan ik de website later uitbreiden?", "Ja. Een extra pagina kost €95 per stuk, inclusief een SEO-tekst die op Google is afgestemd. Denk aan een pagina per dienst, een Engelstalige versie of een pagina met projecten. Begin je met een one-page website, dan kunnen we die later ook uitbouwen tot een bedrijfswebsite. Wat er al staat, blijft staan; je betaalt alleen voor wat erbij komt."),
-                ("Staat de btw erbij?", "Nee. Alle prijzen op onze site zijn eindprijzen: er komt geen btw bij. Wat je in de offerte ziet, is wat je betaalt voor ons werk. Externe kosten, zoals een domeinnaam of de kosten van een betaalprovider, betaal je rechtstreeks aan die partij. Die staan vooraf in de offerte, zodat je niet voor verrassingen komt te staan.")],
+                ("Staat de btw erbij?", "Ja. De prijzen op onze site zijn exclusief 21% btw; die komt op de offerte erbij. Externe kosten, zoals een domeinnaam of de kosten van een betaalprovider, betaal je rechtstreeks aan die partij. Die staan vooraf in de offerte, zodat je niet voor verrassingen komt te staan.")],
         "secties": [
             ("Zakelijke website op maat: wat maakt het verschil?",
              "<p>Een website op maat betekent niet dat alles vanaf nul wordt uitgevonden. Het betekent dat de site gebouwd is rond <strong>jouw klanten en jouw manier van werken</strong>, in plaats van rond een sjabloon dat ook duizend andere bedrijven gebruiken. Dat zie je terug in vier dingen:</p>"
@@ -478,7 +478,7 @@ DIENSTEN = [
         ],
         "extra": [("Extra level of spelmodus", "vanaf €595", "Na de eerste versie"),
                   ("Game-onderhoud", "€85,50 / maand", "Updates voor nieuwe iOS- en Android-versies")],
-        "faq": [("Wat kost een game laten maken?", "Een eenvoudige mobiele game begint in Nederland rond €10.000 (Juego Studios, 2026). Bij ons begint een merkgame voor de browser bij €2.450, een casual game bij €5.950 en een 2D-game met levels bij €11.950. Alle prijzen zijn eindprijzen, er komt geen btw bij."),
+        "faq": [("Wat kost een game laten maken?", "Een eenvoudige mobiele game begint in Nederland rond €10.000 (Juego Studios, 2026). Bij ons begint een merkgame voor de browser bij €2.450, een casual game bij €5.950 en een 2D-game met levels bij €11.950. Alle prijzen zijn exclusief 21% btw."),
                 ("Welke games maken jullie?", "Casual 2D-games: puzzels, quizzen, reactie- en arcadespellen. Dat kan een merkgame zijn die in de browser draait, bijvoorbeeld voor een actie of beurs, een casual game voor iPhone en Android, of een 2D-game met meerdere levels en eigen personages. Ons eigen voorbeeld is de puzzelgame Koffer Vol!. Grote 3D-games of online multiplayer doen we niet; daar zijn gespecialiseerde studio's beter voor."),
                 ("Kan ik geld verdienen met mijn game?", "Ja. We kunnen advertenties of aankopen in de game inbouwen, zoals extra levels, munten of het uitzetten van reclame. Dat doen we volgens de regels van Apple en Google, die een deel van de opbrengst van aankopen in de app inhouden. Wat goed werkt, hangt af van je spelers en je doel. In het concept laten we zien hoe het verdienmodel in de game past, zonder dat het spelplezier eronder lijdt."),
                 ("Ben ik eigenaar van de game?", "Ja. Na de laatste betaling zijn de code, de vormgeving en de game zelf van jou. Komt de game in de App Store of Google Play, dan publiceren we hem op jouw eigen ontwikkelaarsaccounts, zodat de spelers, reviews en opbrengsten altijd bij jou blijven. Wil je later met een andere partij verder, dan kan dat zonder dat je opnieuw hoeft te beginnen.")],
@@ -498,7 +498,7 @@ DIENSTEN = [
         ],
         "extra": [("Extra workflow", "vanaf €195", "Per extra automatisering"),
                   ("Beheer", "€49 / maand", "Monitoring en kleine aanpassingen")],
-        "faq": [("Wat kost een AI-chatbot laten maken?", "Een AI-chatbot die vragen op je website beantwoordt, getraind op je eigen teksten, begint bij ons bij €1.495 (geen btw erbij) en is in 1 week klaar. De kosten van de AI-dienst zelf hangen af van het gebruik en staan vooraf in de offerte."),
+        "faq": [("Wat kost een AI-chatbot laten maken?", "Een AI-chatbot die vragen op je website beantwoordt, getraind op je eigen teksten, begint bij ons bij €1.495 (excl. 21% btw) en is in 1 week klaar. De kosten van de AI-dienst zelf hangen af van het gebruik en staan vooraf in de offerte."),
                 ("Wat kost AI-automatisering per maand?", "Daarnaast betaal je het gebruik van de AI-dienst en de tools zelf. Bij de meeste kleine bedrijven is dat een paar euro tot enkele tientjes per maand, afhankelijk van het gebruik. We schatten het vooraf en zetten het in de offerte. Beheer door ons is optioneel vanaf €49 per maand."),
                 ("Is mijn data veilig?", "Ja, daar zorgen we voor. We werken alleen met officiële koppelingen van de tools die je al gebruikt en vragen nooit om je wachtwoorden: jij logt zelf in en geeft toestemming. We geven een workflow alleen toegang tot wat hij echt nodig heeft. Jij bepaalt welke informatie een chatbot of workflow gebruikt, en je kunt die toegang altijd zelf weer intrekken. Gaat het om persoonsgegevens van klanten, dan richten we het in volgens de AVG en spreken we vooraf af waar de gegevens worden opgeslagen."),
                 ("Hoe snel is het klaar?", "Een losse automatisering staat meestal binnen 2 tot 5 dagen, een AI-chatbot in ongeveer 1 week en een AI-assistent met meerdere koppelingen in 2 tot 4 weken. De klok begint te lopen na de intake, als we weten welke apps je gebruikt en hoe je werk nu verloopt. Voordat iets live gaat, testen we het met echte voorbeelden uit jouw bedrijf en laten we je zien wat er gebeurt."),
@@ -518,7 +518,7 @@ DIENSTEN = [
 
 def dienst_pagina(d):
     kaarten = "".join(f'''<article class="pakket{' mid' if i == 1 else ''}"><h3>{e(n)}</h3>
-<div class="prijs">€{f"{p:,}".replace(",", ".")}<small>vanaf, eindprijs, geen btw erbij</small></div>
+<div class="prijs">€{f"{p:,}".replace(",", ".")}<small>vanaf, excl. 21% btw</small></div>
 <ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul><p class="duur">Klaar in {e(t)}</p></article>'''
         for i, (n, p, t, items) in enumerate(d["pakketten"]))
     extra = "".join(f'<tr><td>{e(n)}<small>{e(s)}</small></td><td>{e(p)}</td></tr>' for n, p, s in d["extra"])
@@ -533,7 +533,7 @@ def dienst_pagina(d):
 <h2>Onze pakketten</h2><div class="pakketten">{kaarten}</div>
 <p style="margin-top:20px"><a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></p>
 <h2>Extra&rsquo;s en onderhoud</h2><table class="lijst">{extra}</table>
-<p class="noot">Alle prijzen zijn eindprijzen: er komt geen btw bij. Bij &ldquo;vanaf&rdquo; hoort het pakket zoals hierboven beschreven; wijkt jouw project daarvan af, dan krijg je vooraf een vaste prijs op maat. Externe kosten (zoals domein, tools of store-accounts) staan vooraf in de offerte.</p>
+<p class="noot">Alle prijzen zijn exclusief 21% btw. Bij &ldquo;vanaf&rdquo; hoort het pakket zoals hierboven beschreven; wijkt jouw project daarvan af, dan krijg je vooraf een vaste prijs op maat. Externe kosten (zoals domein, tools of store-accounts) staan vooraf in de offerte.</p>
 {"".join(f"<h2>{e(h)}</h2>{x}" for h, x in d.get("secties", []))}
 <h2>Veelgestelde vragen</h2>{faq_html(d["faq"])}
 <p style="margin-top:32px"><a class="knop geel" href="index.html#contact">Vraag een vaste prijs aan</a></p>
@@ -575,7 +575,7 @@ APP_LEER = {
 APP_BETEKENIS = {
     "App": ("Wat dit voor jouw app betekent",
         "<p>LubbyC is geen demo: het is een live product met accounts, betalingen, een database met duizenden plekken, een kaart, chat en 14 talen. Eén codebase draait als website en als Android-app, en is klaar voor de iPhone. Dezelfde bouwstenen gebruiken we voor klanten, dus je betaalt niet voor uitzoekwerk dat al gedaan is.</p>"
-        "<ul class='kenmerken'><li>Eén app voor iPhone én Android, dus niet dubbel betalen.</li><li>Vaste prijs vooraf: een basis-app vanaf €4.950, een standaard-app met accounts en database vanaf €8.950. Er komt geen btw bij.</li><li>Elke week een testversie op je telefoon, zodat je ziet wat je krijgt.</li><li>Eerst een gratis concept binnen 48 uur, voordat je iets beslist.</li></ul>"
+        "<ul class='kenmerken'><li>Eén app voor iPhone én Android, dus niet dubbel betalen.</li><li>Vaste prijs vooraf: een basis-app vanaf €4.950, een standaard-app met accounts en database vanaf €8.950. Er komt 21% btw bij.</li><li>Elke week een testversie op je telefoon, zodat je ziet wat je krijgt.</li><li>Eerst een gratis concept binnen 48 uur, voordat je iets beslist.</li></ul>"
         "<p>Meer over kosten en doorlooptijd lees je in <a href='app-laten-maken-kosten.html'>wat een app kost</a> en bij <a href='mvp-app-laten-maken.html'>een MVP laten maken</a>. Twijfel je tussen een app en een website? Kijk dan bij <a href='app-of-website.html'>app of website</a>.</p>"),
     "Game": ("Wat dit voor jouw game betekent",
         "<p>We maken games niet alleen voor onszelf. Een eigen game of een mini-game in jouw huisstijl werkt goed als actie, als beloning voor klanten of als product op zich.</p>"
@@ -623,8 +623,8 @@ EN_CONTACT_MAP = [
     ("Vertel wat je wilt laten maken", "Tell us about your project"),
     ("Een paar zinnen zijn genoeg. Je krijgt binnen 48 uur een reactie met een paar korte vragen, en daarna een gratis concept en een vaste prijs. Alles per mail en zonder verplichtingen.",
      "A few sentences are enough. Within 48 hours you get a reply with a few short questions, then a free concept and a fixed price. All by email, without obligation."),
-    ('<li>Vaste prijs vooraf, eindprijs zonder btw erbij</li><li>Gratis concept voordat je iets betaalt</li><li>Garantie: niet blij met het ontwerp, dan je geld terug (<a href="voorwaarden.html#garantie" style="color:inherit">zo werkt het</a>)</li>',
-     "<li>Fixed price up front, no VAT added</li><li>Free concept before you pay anything</li><li>Not happy with the design? Money back</li>"),
+    ('<li>Vaste prijs vooraf, excl. 21% btw</li><li>Gratis concept voordat je iets betaalt</li><li>Garantie: niet blij met het ontwerp, dan je geld terug (<a href="voorwaarden.html#garantie" style="color:inherit">zo werkt het</a>)</li>',
+     "<li>Fixed price up front, exclusive of 21% VAT</li><li>Free concept before you pay anything</li><li>Not happy with the design? Money back</li>"),
     ("Stuur gerust een appje. Jeffrey antwoordt zelf, meestal dezelfde dag. Alleen berichten, niet bellen.", "Send us a message. Jeffrey replies himself, usually the same day. Messages only, no calls."),
     ("WhatsApp 06 16308229", "WhatsApp +31 6 16308229"), ("Hoi%20Jeffrey%2C%20ik%20heb%20een%20vraag%20over%20", "Hi%20Jeffrey%2C%20"),
     ("<option>Website</option><option>Webshop</option>", "<option>Website</option><option>Web shop</option>"),
@@ -657,10 +657,10 @@ EN_PRICES = [
 ]
 EN_FAQ = [
     ("What if I am not happy with the result?", "You get your money back. After the free concept, if you are still not happy with the design after two rounds of changes, tell us before we start building: we stop and refund everything you have paid so far. Anything that does not work as agreed after delivery we fix free of charge within 30 days."),
-    ("Do you work with clients outside the Netherlands?", "Yes. We work fully online, by email and video, with clients worldwide, in English or Dutch. Prices are the same final prices in euros everywhere, with no VAT added. Time zones are rarely a problem: most of the work is done in writing, and calls are planned at a time that suits you."),
+    ("Do you work with clients outside the Netherlands?", "Yes. We work fully online, by email and video, with clients worldwide, in English or Dutch. Prices are the same in euros everywhere, exclusive of 21% VAT. Time zones are rarely a problem: most of the work is done in writing, and calls are planned at a time that suits you."),
     ("Why are your prices lower than most agencies?", "We build one app for iPhone and Android at once, reuse proven building blocks and automate a lot of the work. That saves hours, and you see the savings in the price."),
     ("Do I own the result?", "Yes. After the final payment the code, design and content are yours. Apps are published on your own Apple and Google accounts, and websites and domains are registered in your name. If you later want to work with someone else, you take everything with you."),
-    ("How do I pay?", "For apps, in three parts: 40% when you approve the quote, 40% when you approve the test version and 20% on delivery. That way you never pay everything up front and always see results first. For smaller jobs, such as a website or automation, the payment terms are stated in the quote. All prices are final prices in euros."),
+    ("How do I pay?", "For apps, in three parts: 40% when you approve the quote, 40% when you approve the test version and 20% on delivery. That way you never pay everything up front and always see results first. For smaller jobs, such as a website or automation, the payment terms are stated in the quote. All prices are exclusive of 21% VAT."),
     ("What does it cost after launch?", "Apple charges $99 per year and Google $25 once. Hosting for small projects is often free to $25 per month. Maintenance is optional. All of this is listed in your quote."),
     ("Can I see something before I pay?", "Yes. You get a free concept within 48 hours, designed specifically for your business, with no obligation. Only if you like it do we make a fixed price. If it is not for you, you have paid nothing and are not committed to anything."),
 ]
@@ -768,7 +768,7 @@ def schrijf_kennis():
     import re as _re
     r = [f"## Over Collens Group\nCollens Group maakt websites, webshops, apps (iPhone en Android tegelijk, met React Native), casual 2D-games en AI-chatbots en automatiseringen. "
          "Voor ondernemers in Nederland, België en wereldwijd (in het Nederlands of Engels). Volledig online, per mail en video. Vaste prijs vooraf, onder het marktgemiddelde. "
-         "Alle prijzen zijn eindprijzen: er komt geen btw bij. Contact: " + CONFIG["email"] + ".",
+         "Alle prijzen zijn exclusief 21% btw. Contact: " + CONFIG["email"] + ".",
          "## Werkwijze\n1. Intake per mail: een paar korte vragen over idee, doelgroep en budget, geen afspraak nodig.\n2. Gratis concept: een klikbaar concept van 1–3 schermen.\n"
          "3. Voorstel met vaste prijs, planning en precies wat erin zit.\n4. Ontwerp ter goedkeuring.\n5. Bouwen en testen, elke week een testversie.\n6. Live: hulp bij publicatie op het web, in de App Store en Google Play.\n"
          "Elke stap rond je af met een akkoord. Meerwerk alleen na akkoord van de klant.\n"
@@ -1012,7 +1012,7 @@ def build():
 </div></div></section>
 
 <section id="prijzen-kort" class="wit" aria-labelledby="prijzen-kort-kop"><div class="wrap">
-<div class="intro"><h2 id="prijzen-kort-kop">Prijzen in het kort</h2><p>Alle prijzen zijn eindprijzen: er komt geen btw bij. Na een korte intake krijg je een definitieve prijsopgave op maat.</p></div>
+<div class="intro"><h2 id="prijzen-kort-kop">Prijzen in het kort</h2><p>Alle prijzen zijn exclusief 21% btw. Na een korte intake krijg je een definitieve prijsopgave op maat.</p></div>
 <table class="lijst"><tr><td><a href="website-laten-maken.html">Bedrijfswebsite</a><small>Tot 6 pagina's, op Google afgestemd. Alleen één pagina nodig? One-page vanaf €795</small></td><td>vanaf €1.495</td></tr>
 <tr><td><a href="webshop-laten-maken.html">Webshop</a><small>Tot 50 producten, veilig afrekenen via iDEAL</small></td><td>vanaf €2.450</td></tr>
 <tr><td><a href="app-laten-maken-kosten.html">App voor iPhone en Android</a><small>Basis, Standaard en Maatwerk</small></td><td>vanaf €4.950</td></tr>
@@ -1056,9 +1056,9 @@ def build():
 
     # KOSTEN-GIDS
     kosten_faq = [
-        ("Wat kost een simpele app?", "Bij Nederlandse bureaus en freelancers kost een eenvoudige app of MVP volgens kostengidsen €5.000 tot €25.000. Bij Collens Group begint een Basis-app met maximaal 5 schermen bij €4.950, een eindprijs zonder btw erbij, en is hij in 3 tot 5 weken klaar. Daarnaast betaal je de store-accounts zelf: Apple rekent $99 per jaar en Google eenmalig $25. Je krijgt eerst een gratis concept, daarna een vaste prijs."),
+        ("Wat kost een simpele app?", "Bij Nederlandse bureaus en freelancers kost een eenvoudige app of MVP volgens kostengidsen €5.000 tot €25.000. Bij Collens Group begint een Basis-app met maximaal 5 schermen bij €4.950, een prijs exclusief 21% btw, en is hij in 3 tot 5 weken klaar. Daarnaast betaal je de store-accounts zelf: Apple rekent $99 per jaar en Google eenmalig $25. Je krijgt eerst een gratis concept, daarna een vaste prijs."),
         ("Wat kost een app per jaar aan onderhoud?", "Dat hangt af van hoeveel er na de lancering nog verandert. Bij ons is onderhoud een vast maandbedrag. Onderhoud Basis kost €85,50 per maand, met monitoring, kritieke fixes en updates voor nieuwe iOS- en Android-versies. Wil je de app blijven verbeteren, dan kies je Groei & Support voor €265,50 per maand, met tot 4 uur aanpassingen en voorrang bij storingen. Daarnaast betaal je zelf het Apple Developer-account ($99 per jaar) en eventueel hosting. Onderhoud is niet verplicht."),
-        ("Wat kost een MVP-app laten maken?", "Bij Collens Group begint een MVP (Basis-pakket, tot 5 schermen) bij €4.950 (geen btw erbij) en is hij klaar in 3–5 weken. Accounts, een database of betalingen vallen onder het Standaard-pakket vanaf €8.950."),
+        ("Wat kost een MVP-app laten maken?", "Bij Collens Group begint een MVP (Basis-pakket, tot 5 schermen) bij €4.950 (excl. 21% btw) en is hij klaar in 3–5 weken. Accounts, een database of betalingen vallen onder het Standaard-pakket vanaf €8.950."),
         ("Is een app voor iPhone én Android duurder?", "Bij aparte native apps vaak bijna het dubbele, omdat er dan twee apps los van elkaar worden gebouwd en onderhouden. Wij bouwen met React Native: één codebase die op iPhone én Android draait. Daardoor betaal je niet twee keer voor hetzelfde werk en zijn latere aanpassingen ook in één keer voor beide platforms klaar. Wel betaal je voor beide stores een eigen account."),
         ("Wat kost een app per maand?", "Na de bouw zijn de vaste kosten vaak laag. Apple rekent $99 per jaar (ruim $8 per maand), Google eenmalig $25 en hosting is voor de meeste kleine apps gratis tot $25 per maand. Kies je ons onderhoud, dan komt daar €85,50 per maand bij voor Onderhoud Basis of €265,50 per maand voor Groei & Support. Onderhoud is niet verplicht."),
         ("Kost het geld om een app in de App Store of Google Play te zetten?", "Ja, maar weinig. Voor de App Store heb je het Apple Developer Program nodig van $99 per jaar. Voor Google Play betaal je eenmalig $25. Het aanmelden en klaarzetten van je app in beide stores doen wij en zit in onze pakketten. Verkoop je digitale producten of abonnementen in de app, dan houden Apple en Google daar 15% of 30% commissie op in."),
@@ -1069,7 +1069,7 @@ def build():
         "Wat kost een app laten maken in 2026? Marktprijzen, alle bijkomende kosten (Apple, Google, hosting, onderhoud) en onze vaste prijzen vanaf €4.950.",
         f'''<article class="tekst breed">
 <h1>Wat kost een app laten maken in 2026?</h1>
-<p class="lead2">Kort antwoord: bij Nederlandse bureaus en freelancers betaal je voor een eenvoudige app meestal €5.000 tot €25.000. Bij Collens Group begint een Basis-app bij €4.950 en een complete app met accounts en database bij €8.950. Alle prijzen zijn eindprijzen, er komt geen btw bij. Hieronder vind je de kosten per functie, een rekenvoorbeeld, de totale kosten over 3 jaar en een checklist om offertes te vergelijken.</p>
+<p class="lead2">Kort antwoord: bij Nederlandse bureaus en freelancers betaal je voor een eenvoudige app meestal €5.000 tot €25.000. Bij Collens Group begint een Basis-app bij €4.950 en een complete app met accounts en database bij €8.950. Alle prijzen zijn exclusief 21% btw. Hieronder vind je de kosten per functie, een rekenvoorbeeld, de totale kosten over 3 jaar en een checklist om offertes te vergelijken.</p>
 <p class="bijgewerkt">Bijgewerkt op @@BIJGEWERKT_NL@@ · Geschreven door Jeffrey Collens, oprichter van Collens Group. Opgesteld met hulp van AI-tools en door Jeffrey gecontroleerd.</p>
 <p><a class="knop geel" href="kostencalculator.html">Bereken direct wat jouw app kost</a></p>
 <nav class="toc" aria-label="Inhoud"><a href="#markt">Marktprijzen</a> · <a href="#prijzen">Onze prijzen</a> · <a href="#bijkomend">Bijkomende kosten</a> · <a href="#prijsbepalers">Wat bepaalt de prijs</a> · <a href="#functies">Kosten per functie</a> · <a href="#rekenvoorbeeld">Rekenvoorbeeld</a> · <a href="#drie-jaar">Kosten over 3 jaar</a> · <a href="#iphone-android">iPhone of Android</a> · <a href="#bedrijfsapp">Bedrijfsapp</a> · <a href="#offerte">Offertes vergelijken</a> · <a href="#besparen">Besparen</a> · <a href="#faq">Vragen</a></nav>
@@ -1206,7 +1206,7 @@ def build():
 <table class="tabel"><tr><th>Onderdeel</th><th>Inbegrepen</th></tr>
 <tr><td>Schermen</td><td>Tot 5</td></tr><tr><td>Navigatie en content</td><td>Eenvoudig en duidelijk</td></tr>
 <tr><td>Ontwerp</td><td>Strak, met standaard componenten</td></tr><tr><td>Platform</td><td>Publicatieklaar voor iOS of Android</td></tr>
-<tr><td>Prijs</td><td>vanaf €4.950, eindprijs, geen btw erbij</td></tr><tr><td>Doorlooptijd</td><td>3 – 5 weken</td></tr></table>
+<tr><td>Prijs</td><td>vanaf €4.950, excl. 21% btw</td></tr><tr><td>Doorlooptijd</td><td>3 – 5 weken</td></tr></table>
 <p>Accounts, een database of betalingen nodig? Dan past het <a href="app-laten-maken-kosten.html">Standaard-pakket vanaf €8.950</a> beter. Is de app voor je eigen klanten of team, kijk dan bij <a href="bedrijfsapp-laten-maken.html">een bedrijfsapp laten maken</a>.</p>
 
 <h2>Zo verloopt het</h2>
@@ -1465,7 +1465,7 @@ def build():
 <p>Alle spellen speel je gratis op <a href="spellen.html">Games by Collens</a>.</p>
 <h2 style="margin-top:48px">Wat dit voor jouw project betekent</h2>
 <p>Alles wat je hier ziet, hebben we zelf ontworpen, gebouwd en gepubliceerd. Daardoor weten we uit ervaring wat een app, game of AI-oplossing kost en waar de valkuilen zitten. Die ervaring gebruiken we voor klanten.</p>
-<ul class="kenmerken"><li><strong>App:</strong> een basis-app vanaf €4.950 en een standaard-app vanaf €8.950, eindprijs, geen btw erbij. Zie <a href="app-laten-maken-kosten.html">wat een app kost</a>.</li><li><strong>Game:</strong> een game in jouw huisstijl vanaf €2.450. Zie <a href="game-laten-maken.html">game laten maken</a>.</li><li><strong>AI en automatisering:</strong> vanaf €595. Zie <a href="ai-automatisering.html">AI en automatisering</a>.</li><li><strong>Website of webshop:</strong> vanaf €795. Zie <a href="prijzen.html">alle prijzen</a>.</li></ul>
+<ul class="kenmerken"><li><strong>App:</strong> een basis-app vanaf €4.950 en een standaard-app vanaf €8.950, excl. 21% btw. Zie <a href="app-laten-maken-kosten.html">wat een app kost</a>.</li><li><strong>Game:</strong> een game in jouw huisstijl vanaf €2.450. Zie <a href="game-laten-maken.html">game laten maken</a>.</li><li><strong>AI en automatisering:</strong> vanaf €595. Zie <a href="ai-automatisering.html">AI en automatisering</a>.</li><li><strong>Website of webshop:</strong> vanaf €795. Zie <a href="prijzen.html">alle prijzen</a>.</li></ul>
 <p>Je begint altijd met een gratis concept binnen 48 uur, zodat je ziet wat je krijgt voordat je beslist.</p>
 <p><a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></p></div></section>''', crumbs=[("Home", "index.html"), ("Onze apps", "apps.html")]))
 
@@ -1553,7 +1553,7 @@ def build():
     pages.append(page("voorwaarden.html", "Voorwaarden | Collens Group", "De voorwaarden voor het gebruik van collensgroup.com: prijzen en offertes, boeken en reisgidsen, de gratis spellen, auteursrecht en aansprakelijkheid.",
         '''<article class="tekst"><h1>Voorwaarden</h1><p>Laatst bijgewerkt: 16-12-2026</p>
 <p>Deze voorwaarden gelden voor het gebruik van collensgroup.com. Deze website is van Collens Group, Oudewater, KvK 81799470.</p>
-<h2>Prijzen en offertes</h2><p>De prijzen op deze website zijn vanaf-prijzen en eindprijzen: er komt geen btw bij. Ze geven een richting. Een opdracht komt pas tot stand als je een schriftelijke offerte van ons accepteert. In die offerte staan de afspraken over wat we maken, de prijs, de planning, de betaling en wat er wel en niet in zit. Bij verschil gaat de offerte voor op deze website.</p>
+<h2>Prijzen en offertes</h2><p>De prijzen op deze website zijn vanaf-prijzen, exclusief 21% btw. Ze geven een richting. Een opdracht komt pas tot stand als je een schriftelijke offerte van ons accepteert. In die offerte staan de afspraken over wat we maken, de prijs, de planning, de betaling en wat er wel en niet in zit. Bij verschil gaat de offerte voor op deze website.</p>
 <h2 id="garantie">Garantie</h2><p>Bij een website, webshop, app of game laten maken krijg je twee garanties:</p><ul><li><strong>Ontwerpgarantie.</strong> Je krijgt eerst een gratis concept. Ga je daarna verder en ben je na twee correctierondes nog steeds niet tevreden met het ontwerp, laat het ons dan weten voordat we gaan bouwen. Dan stoppen we en krijg je alles terug wat je tot dan toe hebt betaald.</li><li><strong>Opleveringsgarantie.</strong> Werkt iets niet zoals in de offerte is afgesproken, dan herstellen we dat gratis als je het binnen 30 dagen na oplevering meldt.</li></ul><p>De garantie geldt niet voor externe kosten die je zelf aan andere partijen betaalt, zoals een domeinnaam of een store-account, en niet voor nieuwe wensen die niet in de offerte staan. Daarnaast heb je altijd je wettelijke rechten.</p>
 <h2>Boeken en reisgidsen</h2><p>Boeken van Boeken by Collens bestel en betaal je op deze website. Na je betaling ontvang je het e-book als pdf per e-mail. De reisgidsen koop je bij onze reisapp LubbyC; daarvoor gelden de voorwaarden van LubbyC. Gaat er iets mis met je bestelling of download, mail ons dan via de <a href="contact.html">contactpagina</a>. De boeken zijn voor eigen gebruik; je mag ze niet doorverkopen of openbaar delen.</p>
 <h2>Gratis spellen</h2><p>De spellen op <a href="spellen.html">Games by Collens</a> zijn gratis en zonder advertenties. Ze worden aangeboden zoals ze zijn. Je voortgang staat alleen in je eigen browser en kan verloren gaan als je je browsergegevens wist.</p>
@@ -1653,7 +1653,7 @@ def build():
                     "".join(f"<url><loc>{abs_url(p)}</loc><lastmod>{datums.get(p, {}).get('bijgewerkt', VANDAAG)}</lastmod></url>\n" for p in pages if "noindex" not in open(os.path.join(DIST, p), encoding="utf-8").read(6000)) + "</urlset>\n")
     with open(os.path.join(DIST, "llms.txt"), "w") as f:
         f.write(f"# {CONFIG['naam']}\n\n> Websites, apps, games en AI-automatisering voor ondernemers in Nederland, België en wereldwijd, tegen vaste prijzen onder het marktgemiddelde.\n\n"
-                "## Prijzen (geen btw)\n- Websites: one-page €795, bedrijfswebsite €1.495, webshop €2.450\n- Games: merkgame €2.450, casual game €5.950, 2D-game met levels €11.950\n- AI: automatisering €595, AI-chatbot €1.495, AI-assistent €2.450\n- Basis / MVP app: vanaf €4.950, 3–5 weken\n- Standaard app: vanaf €8.950, 6–10 weken\n- Maatwerk / Pro app: vanaf €16.500, 10–16+ weken\n- Uurtarief: €67,50\n- Onderhoud: €85,50 of €265,50 per maand\n\n"
+                "## Prijzen (exclusief 21% btw)\n- Websites: one-page €795, bedrijfswebsite €1.495, webshop €2.450\n- Games: merkgame €2.450, casual game €5.950, 2D-game met levels €11.950\n- AI: automatisering €595, AI-chatbot €1.495, AI-assistent €2.450\n- Basis / MVP app: vanaf €4.950, 3–5 weken\n- Standaard app: vanaf €8.950, 6–10 weken\n- Maatwerk / Pro app: vanaf €16.500, 10–16+ weken\n- Uurtarief: €67,50\n- Onderhoud: €85,50 of €265,50 per maand\n\n"
                 "## Pagina's\n" + "".join(f"- [{p}]({abs_url(p) or p})\n" for p in pages))
     print("Gebouwd:", ", ".join(pages))
 
