@@ -62,7 +62,7 @@ APPS = [
         "privacy": LUBBYC_PRIVACY,
     },
     {
-        "slug": "koffer-vol", "naam": "Koffer Vol!", "soort": "Game", "kleur": "#1F7A70", "letter": "🧳", "icoon": "img/koffervol-icon.png", "publiceer": True, "tester": "com.collensgroup.koffervol",
+        "slug": "koffer-vol", "naam": "Koffer Vol!", "soort": "Game", "kleur": "#1F7A70", "letter": "🧳", "icoon": "img/koffervol-icon.png", "publiceer": True, "tester": "com.collensgroup.koffervol", "speel": "spel-koffer-vol.html",
         "kort": "Pak de juiste spullen in voor elke reis. Een slimme, vrolijke inpakpuzzel met 100 levels in 10 landen.",
         "titel": "Koffer Vol! – inpakpuzzel met 100 levels in 10 landen",
         "kop": "Past alles in de koffer?",
@@ -75,7 +75,7 @@ APPS = [
         "privacy": "",
     },
     {
-        "slug": "eiland-express", "naam": "Eiland Express", "soort": "Game", "kleur": "#0F766E", "letter": "E", "icoon": "img/eiland-icon.jpg", "publiceer": True,
+        "slug": "eiland-express", "naam": "Eiland Express", "soort": "Game", "kleur": "#0F766E", "letter": "E", "icoon": "img/eiland-icon.jpg", "publiceer": True, "speel": "spel-eiland-express.html",
         "kort": "Rij je songthaew over een tropisch eiland en breng passagiers heelhuids naar hun halte.",
         "titel": "Eiland Express – 3D-rijgame door een tropisch eiland",
         "kop": "Rij je songthaew over het eiland.",
@@ -83,7 +83,7 @@ APPS = [
         "kenmerken": ["3D-rijden over een tropisch eiland", "Passagiers ophalen en afzetten bij haltes", "Munten verdienen en je beste dienst verbeteren", "Kies de kleur van je songthaew"],
         "beelden": [("img/eiland-menu.jpg", "Startscherm"), ("img/eiland-rood.jpg", "Langs de kust"), ("img/eiland-groen.jpg", "Door de heuvels"), ("img/eiland-weg.jpg", "Bij de halte")],
         "video": ("img/eiland-express.mp4", "img/eiland-poster.jpg"),
-        "status": "In ontwikkeling",
+        "status": "Speelbaar in je browser · Android volgt",
         "categorie": "GameApplication", "schema": "VideoGame",
         "appstore": "", "playstore": "",
         "privacy": "",
@@ -229,7 +229,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     else:
         head.append('</head><body><a class="skip" href="#inhoud">Naar de inhoud</a>')
         header = f'''<header class="top"><div class="wrap">
-<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a><a href="index.html">Home</a><a href="boeken.html">Boeken: leer het jezelf</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="over-ons.html">Over ons</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a><a class="krantlink" href="artikelen.html" title="Collens Newspaper">Newspaper</a><a class="krantlink" href="https://lubbyc.collensgroup.com/shop" rel="noopener" title="LubbyC Travel Shop">Travel Shop</a></div>
+<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a><a href="index.html">Home</a><a href="boeken.html">Boeken: leer het jezelf</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="spellen.html">Gratis spellen spelen</a><a href="over-ons.html">Over ons</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a><a class="krantlink" href="artikelen.html" title="Collens Newspaper">Newspaper</a><a class="krantlink" href="https://lubbyc.collensgroup.com/shop" rel="noopener" title="LubbyC Travel Shop">Travel Shop</a></div>
 <nav class="menu" aria-label="Hoofdmenu"><a href="boeken.html">Boeken</a><a href="website-laten-maken.html">Websites</a><a href="app-laten-maken-kosten.html">Apps</a><a href="game-laten-maken.html">Games</a><a href="ai-automatisering.html">AI</a><a href="prijzen.html">Prijzen</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
 </div></header>'''
     bc = ""
@@ -926,6 +926,7 @@ def build():
             _t = _re.sub(r'assets/(suismuis\.css|suismuis\.js|scouting\.js)(\?v=[0-9a-z]+)?"', lambda m: f'assets/{m.group(1)}?v={_v[m.group(1)]}"', _t)
             open(_f, "w", encoding="utf-8").write(_t)
     shutil.copytree(os.path.join(ROOT, "src", "tester"), os.path.join(DIST, "tester"))  # testerpagina + QR (13 talen)
+    if os.path.isdir(os.path.join(ROOT, "src", "games")): shutil.copytree(os.path.join(ROOT, "src", "games"), os.path.join(DIST, "games"))  # speelbare spellen, zonder advertenties
     if os.path.isdir(os.path.join(ROOT, "src", "gr")): shutil.copytree(os.path.join(ROOT, "src", "gr"), os.path.join(DIST, "gr"))  # productbeelden voor Gumroad (CORS)
     pages = []
 
@@ -1236,6 +1237,54 @@ def build():
         body, crumbs=[("Home", "index.html"), ("Collens Newspaper", "artikelen.html")],
         extra_ld=[{"@type": "ItemList", "name": "Collens Newspaper", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": CONFIG["base_url"] + "/" + x["u"].replace(".html", ""), "name": x["t"]} for n, x in enumerate(lijst)]}]))
 
+    # SPELLEN: alle eigen spellen speelbaar in de browser (16-12-2026). Zonder advertenties op collensgroup.com.
+    SPELLEN = [
+        ("eiland-express", "Eiland Express", "eiland-express/index.html", "3D-rijgame", "Rij je songthaew over een tropisch eiland, pik passagiers op en breng ze heelhuids naar hun halte. Sturen met de pijltjestoetsen of WASD, op je telefoon met je duim.", "app-eiland-express.html"),
+        ("koffer-vol", "Koffer Vol!", "koffervol.html?lang=nl&ads=0", "Inpakpuzzel", "Pak voor elke reis precies de juiste spullen in en laat alles passen. 100 levels in 10 landen.", "app-koffer-vol.html"),
+        ("tuktuk-rush", "Tuk-tuk Rush", "tuktuk.html", "Puzzel", "Op het parkeerterrein in Krabi staat alles vast. Tik op een tuk-tuk om hem weg te laten rijden en laat reizigers van dezelfde kleur instappen.", ""),
+        ("eiland-match", "Eiland Match", "match.html", "Match-3", "Wissel schelpen en mango's, maak rijen van drie en breng het strand weer tot leven.", ""),
+        ("meetup-merge", "Meetup Merge", "merge.html", "Samenvoegen", "Voeg gelijke reisspullen samen tot iets nieuws en ontdek wat er allemaal te maken valt.", ""),
+        ("snack-squish", "Snack Squish", "snacksquish.html?lang=nl&ads=0", "Puzzel", "Plet de snacks in de goede volgorde en haal elk level.", ""),
+        ("snake", "Snake", "snake.html?lang=nl&ads=0", "Klassieker", "De klassieke slang, met levels: eet, groei en raak jezelf niet.", ""),
+        ("geheugenspel", "Geheugenspel", "memory.html?lang=nl&ads=0", "Memory", "Draai de kaartjes om en vind alle paren met zo min mogelijk beurten.", ""),
+        ("tik-de-tegel", "Tik de tegel", "tegels.html?lang=nl&ads=0", "Reactiespel", "Tik zo snel mogelijk op de goede tegels. Hoe ver kom jij?", ""),
+        ("vlaggenquiz", "Vlaggenquiz", "vlaggen.html?lang=nl&ads=0", "Quiz", "Raad het land bij de vlag. Hoeveel landen ken jij?", ""),
+    ]
+    if not os.path.isfile(os.path.join(ROOT, "src", "games", "eiland-express", "index.html")):
+        SPELLEN = [x for x in SPELLEN if x[0] != "eiland-express"]
+    _kaartjes = "".join(
+        f'<a class="spel-kaart" href="spel-{sl}.html"><span class="spel-soort">{e(soort)}</span><strong>{e(naam)}</strong><span>{e(kort)}</span><span class="spel-knop">▶ Speel nu</span></a>'
+        for sl, naam, src, soort, kort, info in SPELLEN)
+    _spel_css = ('<style>.spel-lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:26px 0}'
+                 '.spel-kaart{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:#fff;border:1px solid #e3e6ee;text-decoration:none;color:#14213D;box-shadow:0 6px 20px rgba(20,33,61,.06);transition:transform .15s}'
+                 '.spel-kaart:hover{border-color:#E8B931;transform:translateY(-2px)}.spel-kaart strong{font-size:20px}.spel-soort{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0F766E;font-weight:600}'
+                 '.spel-knop{margin-top:auto;font-weight:600;color:#14213D;background:#E8B931;border-radius:999px;padding:8px 14px;align-self:flex-start}'
+                 '.spel-frame{width:100%;max-width:560px;height:min(82vh,900px);min-height:560px;margin:18px auto 0;border-radius:22px;overflow:hidden;border:6px solid #0E1830;background:#0E1830}'
+                 '.spel-frame iframe{width:100%;height:100%;border:0;display:block}.spel-acties{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}</style>')
+    pages.append(page("spellen.html", "Gratis spellen spelen in je browser | Collens Group",
+        "Speel gratis de spellen van Collens Group in je browser: " + ", ".join(x[1] for x in SPELLEN[:4]) + " en meer. Geen download, geen account, geen advertenties.",
+        _spel_css + '<section><div class="wrap"><div class="intro"><h1 style="font-size:clamp(36px,5vw,56px)">Speel onze spellen gratis</h1>'
+        '<p style="margin-top:14px">Alle spellen die we zelf maken, direct speelbaar in je browser. Geen download, geen account en geen advertenties. Werkt op je telefoon, tablet en computer.</p></div>'
+        f'<div class="spel-lijst">{_kaartjes}</div>'
+        '<h2 style="margin-top:40px">Zelf een spel laten maken?</h2><p>Deze spellen hebben we zelf ontworpen en gebouwd. Een spel in jouw huisstijl, bijvoorbeeld voor een actie of als beloning voor klanten, kan vanaf €2.450. Zie <a href="game-laten-maken.html">game laten maken</a>.</p>'
+        '<p><a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></p></div></section>',
+        crumbs=[("Home", "index.html"), ("Spellen", "spellen.html")],
+        extra_ld=[{"@type": "ItemList", "name": "Spellen van Collens Group", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": CONFIG["base_url"] + "/spel-" + x[0], "name": x[1]} for n, x in enumerate(SPELLEN)]}]))
+    for sl, naam, src, soort, kort, info in SPELLEN:
+        meer = f' <a class="knop knop-rand" href="{info}">Over {e(naam)}</a>' if info else ""
+        andere = "".join(f'<li><a href="spel-{x[0]}.html">{e(x[1])}</a></li>' for x in SPELLEN if x[0] != sl)
+        fs = "var f=document.querySelector('#spelframe iframe');(f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f)"
+        pages.append(page(f"spel-{sl}.html", f"{naam} gratis spelen in je browser | Collens Group",
+            f"Speel {naam} gratis in je browser: {soort.lower()} van Collens Group. Geen download, geen account en geen advertenties. Werkt op telefoon en computer.",
+            _spel_css + f'<section><div class="wrap" style="max-width:980px"><h1 style="font-size:clamp(30px,4vw,46px);text-align:center">{e(naam)}</h1>'
+            f'<p style="text-align:center;max-width:640px;margin:10px auto 0">{e(kort)}</p>'
+            f'<div class="spel-frame" id="spelframe"><iframe src="games/{e(src)}" title="{e(naam)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'
+            f'<div class="spel-acties"><button type="button" class="knop" onclick="{fs}">⛶ Volledig scherm</button>{meer} <a class="knop knop-rand" href="spellen.html">Alle spellen</a></div>'
+            '<p style="text-align:center;font-size:14px;color:#6b7280">Gratis en zonder advertenties. Je voortgang wordt alleen in je eigen browser bewaard.</p>'
+            f'<h2 style="margin-top:40px">Meer spellen</h2><ul class="kenmerken">{andere}</ul></div></section>',
+            crumbs=[("Home", "index.html"), ("Spellen", "spellen.html"), (naam, f"spel-{sl}.html")],
+            extra_ld=[{"@type": "VideoGame", "name": naam, "description": kort, "url": CONFIG["base_url"] + "/spel-" + sl, "author": {"@id": "#org"}, "playMode": "SinglePlayer", "applicationCategory": "Game", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]))
+
     # APPS-OVERZICHT
     pages.append(page("apps.html", "Eigen apps, games en series | Collens Group",
         "Wat Collens Group zelf maakt: de reisapp LubbyC, de games Koffer Vol! en Eiland Express en de animatieserie Manu en Khanun.",
@@ -1253,7 +1302,7 @@ def build():
         if not a.get("publiceer"): continue
         winkels = ""
         if a.get("website"): winkels += f'<a class="knop geel" href="{a["website"]}" target="_blank" rel="noopener">Open {e(a["naam"])} in je browser</a> '
-        if a.get("speel"): winkels += f'<a class="knop" href="{a["speel"]}" target="_blank" rel="noopener">▶ Speel de gratis spelletjes</a> '
+        if a.get("speel"): winkels += (f'<a class="knop geel" href="{a["speel"]}">▶ Speel nu gratis in je browser</a> ' if a["speel"].startswith("spel-") else f'<a class="knop" href="{a["speel"]}" target="_blank" rel="noopener">▶ Speel de gratis spelletjes</a> ')
         if a["appstore"]: winkels += f'<a class="knop" href="{a["appstore"]}">Download in de App Store</a> '
         if a["playstore"]: winkels += f'<a class="knop" href="{a["playstore"]}">Download in Google Play</a>'
         if a.get("social"): winkels += "".join(f'<a class="knop knop-licht" href="{u}" target="_blank" rel="noopener">Volg op {e(n)}</a> ' for n, u in a["social"])
