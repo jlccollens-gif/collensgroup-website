@@ -17,7 +17,7 @@ def bouw(page, e, faq_html, faq_ld, DIENSTEN, PAKKETTEN, VANDAAG, CONFIG):
     def kaart(n, p, t, it, href, mid=False):
         lis = "".join(f"<li>{e(x)}</li>" for x in it)
         return (f'<article class="pakket{" mid" if mid else ""}"><h3>{e(n)}</h3>'
-                f'<div class="prijs">{p}<small>vanaf, eindprijs, geen btw erbij</small></div>'
+                f'<div class="prijs">{p}<small>vanaf, excl. 21% btw</small></div>'
                 f'<ul>{lis}</ul><p class="duur">Klaar in {e(t)}</p>'
                 f'<a class="knop{" geel" if mid else " knop-rand"}" href="{href}">Bekijk wat je krijgt</a></article>')
     def extras(lijst):
@@ -47,16 +47,16 @@ def bouw(page, e, faq_html, faq_ld, DIENSTEN, PAKKETTEN, VANDAAG, CONFIG):
     snel = '<nav class="prijs-nav" aria-label="Spring naar">' + "".join(f'<a href="#{g[0]}">{e(g[1])}</a>' for g in groepen) + '<a href="boeken.html">Boeken</a></nav>'
     secties = "".join(f'<div class="prijs-groep" id="{g[0]}"><h2>{e(g[1])}</h2><p class="prijs-sub">{e(g[2])}</p>'
                       f'<div class="pakketten">{g[3]}</div><h3 class="extra-kop">Extra&rsquo;s en onderhoud</h3>{extras(g[4])}</div>' for g in groepen)
-    faq_p = [("Staat de btw erbij?", "Nee. Alle prijzen op onze site zijn eindprijzen: er komt geen btw bij. Wat je in de offerte ziet, is wat je betaalt voor ons werk. Externe kosten, zoals een domeinnaam of de kosten van een betaalprovider, betaal je rechtstreeks aan die partij. Die staan vooraf in de offerte, zodat je niet voor verrassingen komt te staan."),
+    faq_p = [("Staat de btw erbij?", "Ja. De prijzen op onze site zijn exclusief 21% btw; die komt op de offerte erbij. Externe kosten, zoals een domeinnaam of de kosten van een betaalprovider, betaal je rechtstreeks aan die partij. Die staan vooraf in de offerte, zodat je niet voor verrassingen komt te staan."),
              ("Wat betekent 'vanaf'?", "Bij 'vanaf' hoort het pakket zoals het op de pagina beschreven staat, met het aantal pagina's, schermen of producten dat erbij hoort. Past jouw project daarin, dan is dat je prijs. Wijkt het af, bijvoorbeeld omdat je een extra koppeling of meer pagina's wilt, dan krijg je vooraf een vaste prijs op maat. Meerwerk doen we alleen na jouw akkoord, dus je wordt nooit achteraf verrast."),
              ("Welke kosten komen er buiten jullie prijs bij?", "Externe kosten betaal je rechtstreeks aan de partij: een domeinnaam (meestal €10 tot €25 per jaar), Apple Developer Account ($99 per jaar), Google Play ($25 eenmalig) en eventuele hosting. Ze staan vooraf in de offerte."),
-             ("Hoe betaal ik?", "Bij apps in drie delen: 40% bij akkoord op de offerte, 40% als je een testversie hebt goedgekeurd en 20% bij oplevering. Zo betaal je nooit alles vooraf en zie je steeds eerst resultaat. Bij kleinere opdrachten, zoals een website of automatisering, staat de betaling vooraf in de offerte. Alle prijzen zijn eindprijzen: er komt geen btw bij."),
+             ("Hoe betaal ik?", "Bij apps in drie delen: 40% bij akkoord op de offerte, 40% als je een testversie hebt goedgekeurd en 20% bij oplevering. Zo betaal je nooit alles vooraf en zie je steeds eerst resultaat. Bij kleinere opdrachten, zoals een website of automatisering, staat de betaling vooraf in de offerte. Alle prijzen zijn exclusief 21% btw."),
              ("Wat als ik niet tevreden ben?", "Dan krijg je je geld terug. Je ziet eerst een gratis concept. Ga je verder en ben je na twee correctierondes nog niet blij met het ontwerp, dan stoppen we voordat we gaan bouwen en krijg je alles terug wat je hebt betaald. Werkt na oplevering iets niet zoals afgesproken, dan herstellen we dat binnen 30 dagen gratis. De precieze regels staan in de voorwaarden."),
              ("Is er echt een gratis concept?", "Ja. Binnen 48 uur krijg je een gratis concept dat speciaal voor jouw bedrijf is ontworpen, zonder verplichtingen. Zo zie je eerst hoe het eruit kan zien en of het bij je past. Pas als je het concept goed vindt, maken we een vaste prijs. Vind je het niets, dan heb je niets betaald en zit je nergens aan vast.")]
     pages.append(page("prijzen.html", "Prijzen website, app, game en AI | Collens Group",
-        "Alle prijzen op een rij: website vanaf €795, webshop vanaf €2.450, app vanaf €4.950, game vanaf €2.450 en AI vanaf €595. Eindprijzen, geen btw erbij.",
+        "Alle prijzen op een rij: website vanaf €795, webshop vanaf €2.450, app vanaf €4.950, game vanaf €2.450 en AI vanaf €595. Prijzen exclusief 21% btw.",
         f'''<article class="tekst breed"><h1>Prijzen: website, app, game en AI laten maken</h1>
-<p class="lead2">Weet vooraf precies wat je betaalt. Alle prijzen zijn eindprijzen, er komt geen btw bij.</p>
+<p class="lead2">Weet vooraf precies wat je betaalt. Alle prijzen zijn exclusief 21% btw.</p>
 <ul class="zeker"><li><strong>Eerst gratis concept</strong>Binnen 48 uur zie je hoe het eruitziet</li><li><strong>Vaste prijs</strong>Meerwerk alleen na jouw akkoord</li><li><strong>Betalen in delen</strong>Bij apps 40 / 40 / 20%, nooit alles vooraf</li><li><strong>Jij bent eigenaar</strong>Site, domein en inhoud op jouw naam</li></ul>
 {snel}{secties}
 <p class="noot">Bij &ldquo;vanaf&rdquo; hoort het pakket zoals beschreven. Wijkt jouw project daarvan af, dan krijg je vooraf een vaste prijs op maat.</p>
@@ -81,11 +81,11 @@ def bouw(page, e, faq_html, faq_ld, DIENSTEN, PAKKETTEN, VANDAAG, CONFIG):
 <p class="lead2">We maken websites, apps, games en AI-oplossingen voor ondernemers in Nederland, België en de rest van de wereld, met een vaste prijs vooraf en een gratis concept voordat je iets betaalt.</p>
 <h2>Wat we doen</h2><p>Collens Group is een klein, onafhankelijk digitaal bedrijf. We bouwen <a href="website-laten-maken.html">websites en webshops</a>, <a href="app-laten-maken-kosten.html">apps voor iPhone en Android</a>, <a href="game-laten-maken.html">games</a> en <a href="ai-automatisering.html">AI-automatisering en chatbots</a>. We werken volledig online, zodat je niet hoeft te reizen en wij onze prijzen laag kunnen houden.</p>
 <h2>Wie zit erachter?</h2><figure class="maker-foto"><picture><source srcset="img/jeffrey-collens.webp" type="image/webp"><img src="img/jeffrey-collens.jpg" width="560" height="700" alt="Jeffrey Collens, oprichter van Collens Group" loading="lazy" decoding="async"></picture><figcaption>Jeffrey Collens, oprichter. Bereikbaar via <a href="mailto:info@collensgroup.com">info@collensgroup.com</a> of WhatsApp <a href="https://wa.me/31616308229" rel="noopener">06 16308229</a>.</figcaption></figure><p>Collens Group is opgericht door Jeffrey Collens. Hij bouwt met moderne AI-tools en controleert elk concept, elke tekst en elke oplevering zelf voordat het naar een klant gaat. Je mailt dus rechtstreeks met de maker, niet met een accountmanager.</p>{boek_alinea()}
-<h2>Waar we werken</h2><p>Overal. We werken volledig online, per mail en video, met ondernemers in Nederland en België en daarbuiten, bijvoorbeeld in het Verenigd Koninkrijk, Ierland, de Verenigde Staten, Canada, Australië en Nieuw-Zeeland. Je kunt met ons in het Nederlands of het Engels werken. De prijzen zijn overal dezelfde eindprijzen in euro.</p>
+<h2>Waar we werken</h2><p>Overal. We werken volledig online, per mail en video, met ondernemers in Nederland en België en daarbuiten, bijvoorbeeld in het Verenigd Koninkrijk, Ierland, de Verenigde Staten, Canada, Australië en Nieuw-Zeeland. Je kunt met ons in het Nederlands of het Engels werken. De prijzen zijn overal dezelfde prijzen in euro, exclusief 21% btw.</p>
 <h2>Zo werken we</h2><ul class="kaart-lijst">
 <li><strong>Vaste prijs vooraf.</strong> Je weet wat je betaalt voordat we beginnen. Meerwerk doen we alleen na jouw akkoord.</li>
 <li><strong>Eerst een gratis concept.</strong> Binnen 48 uur zie je hoe het eruit kan zien, zonder verplichtingen.</li>
-<li><strong>Eindprijzen.</strong> Er komt geen btw bij.</li>
+<li><strong>Vaste prijs vooraf.</strong> Er komt 21% btw bij.</li>
 <li><strong>Jij blijft eigenaar.</strong> De site, het domein en de inhoud staan op jouw naam; apps staan in je eigen Apple- en Google-account en de broncode is na de laatste betaling van jou.</li>
 <li><strong>Eerlijk over wat we niet doen.</strong> We bouwen geen grote 3D-games of online multiplayer, en we werken niet op locatie.</li></ul>
 <h2>Wat we zelf bouwden</h2><p>Wat we voor onszelf maken, maken we ook voor jou. Zo testen we onze werkwijze eerst op onszelf:</p>
@@ -133,7 +133,7 @@ N.textContent=en?"Links stay valid for 14 days. Save the files on your device.":
 
     # ---------- PAKKETKIEZER ----------
     pages.append(page("pakketkiezer.html", "Pakketkiezer: welk pakket past bij mij? | Collens Group",
-        "Beantwoord drie korte vragen en zie welk pakket bij je past, met prijs en doorlooptijd. Eindprijzen vanaf €595, geen btw erbij.",
+        "Beantwoord drie korte vragen en zie welk pakket bij je past, met prijs en doorlooptijd. Prijzen vanaf €595, exclusief 21% btw.",
         '''<article class="tekst breed"><h1>Welk pakket past bij mij?</h1>
 <p class="lead2">Drie korte vragen. Je ziet direct welk pakket het beste past, met richtprijs en doorlooptijd. Het advies is een richting; je krijgt altijd eerst een gratis concept en een vaste prijs op maat.</p>
 <form id="kiezer" class="kiezer" onsubmit="return false">
@@ -163,7 +163,7 @@ function opties(){const s=f.soort.value;o.innerHTML=SOORTEN[s].v.map((t,i)=>`<la
 function toon(){const s=f.soort.value,i=+(f.groot&&f.groot.value||0),r=SOORTEN[s].r[Math.min(i,SOORTEN[s].r.length-1)];advies=r.n;laatsteprijs=r.p;
  const idee=encodeURIComponent("Ik heb interesse in: "+r.n+" ("+eur(r.p)+"). Mijn wens: "),pk=({website:"Website",webshop:"Webshop",app:"App",game:"Game",ai:"AI of automatisering"})[s];
  const tempo=f.tempo.value==="snel"?" Je wilt snel live; vertel in je aanvraag je gewenste datum.":"";
- a.innerHTML=`<h2>Ons advies: ${r.n}</h2><p class="kiezer-prijs">vanaf ${eur(r.p)} <small>eindprijs, geen btw erbij</small></p><p>Klaar in ${r.t}.${tempo}</p><p><a class="knop geel" href="index.html?pakket=${encodeURIComponent(pk)}&idee=${idee}#contact">Vraag je gratis concept aan</a> <a class="knop" href="${r.u}.html" style="margin-left:8px">Lees meer over dit pakket</a></p><p class="noot">Dit is een richting. Je krijgt altijd eerst een gratis concept en een vaste prijs op maat.</p>`}
+ a.innerHTML=`<h2>Ons advies: ${r.n}</h2><p class="kiezer-prijs">vanaf ${eur(r.p)} <small>excl. 21% btw</small></p><p>Klaar in ${r.t}.${tempo}</p><p><a class="knop geel" href="index.html?pakket=${encodeURIComponent(pk)}&idee=${idee}#contact">Vraag je gratis concept aan</a> <a class="knop" href="${r.u}.html" style="margin-left:8px">Lees meer over dit pakket</a></p><p class="noot">Dit is een richting. Je krijgt altijd eerst een gratis concept en een vaste prijs op maat.</p>`}
 f.addEventListener("change",e=>{if(e.target.name==="soort")opties();toon();if(!gebruikt){gebruikt=true;if(window.cgEvent)cgEvent("pakketkiezer_gebruikt",{})}});opties();toon();
 a.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEvent)cgEvent("pakketkiezer_cta",{advies:advies,value:laatsteprijs,currency:"EUR"})});
 </script><h2>Hoe komt dit advies tot stand?</h2>
@@ -175,9 +175,9 @@ a.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEven
 
     # ---------- KOSTENCALCULATOR ----------
     pages.append(page("kostencalculator.html", "Kostencalculator website en webshop | Collens Group",
-        "Reken zelf uit wat je website of webshop kost: kies het type, extra pagina's en onderhoud. Eindprijzen, geen btw erbij.",
+        "Reken zelf uit wat je website of webshop kost: kies het type, extra pagina's en onderhoud. Prijzen exclusief 21% btw.",
         '''<article class="tekst breed"><h1>Kostencalculator website en webshop</h1>
-<p class="lead2">Stel je website samen en zie direct wat het kost. Alle bedragen zijn eindprijzen: er komt geen btw bij. Je krijgt altijd eerst een gratis concept en een vaste prijs op maat.</p>
+<p class="lead2">Stel je website samen en zie direct wat het kost. Alle bedragen zijn exclusief 21% btw. Je krijgt altijd eerst een gratis concept en een vaste prijs op maat.</p>
 <form id="calc" class="kiezer" onsubmit="return false">
 <fieldset><legend>1. Wat heb je nodig?</legend>
 <label><input type="radio" name="type" value="795|3–5 dagen|One-page website" checked> One-page website (alles op één pagina)</label>
@@ -195,7 +195,7 @@ let gebruikt=false,laatsteTot=0;
 const eur=n=>"€"+n.toLocaleString("nl-NL");
 function reken(){const [p,t,n]=c.type.value.split("|"),ex=Math.max(0,Math.min(30,+x.value||0)),m=+c.zorg.value,tot=+p+ex*95;laatsteTot=tot;
  const idee=encodeURIComponent("Ik heb interesse in: "+n+(ex?" met "+ex+" extra pagina's":"")+(m?" en onderhoud":"")+" (richtprijs "+eur(tot)+"). Mijn wens: ");
- u.innerHTML=`<h2>Jouw richtprijs</h2><p class="kiezer-prijs">${eur(tot)} <small>eenmalig, eindprijs, geen btw erbij</small></p>${m?`<p>Plus ${eur(m)} per maand voor onderhoud.</p>`:""}<p>${n}${ex?` + ${ex} extra pagina's`:""}. Klaar in ongeveer ${t}.</p><p><a class="knop geel" href="index.html?pakket=Website&idee=${idee}#contact">Vraag je gratis concept aan</a> <a class="knop" href="prijzen.html" style="margin-left:8px">Alle prijzen</a></p><p class="noot">Dit is een richtprijs. Externe kosten zoals een domeinnaam staan altijd apart in je offerte. Niet zeker wat past? Probeer de <a href="pakketkiezer.html">pakketkiezer</a>.</p>`}
+ u.innerHTML=`<h2>Jouw richtprijs</h2><p class="kiezer-prijs">${eur(tot)} <small>eenmalig, excl. 21% btw</small></p>${m?`<p>Plus ${eur(m)} per maand voor onderhoud.</p>`:""}<p>${n}${ex?` + ${ex} extra pagina's`:""}. Klaar in ongeveer ${t}.</p><p><a class="knop geel" href="index.html?pakket=Website&idee=${idee}#contact">Vraag je gratis concept aan</a> <a class="knop" href="prijzen.html" style="margin-left:8px">Alle prijzen</a></p><p class="noot">Dit is een richtprijs. Externe kosten zoals een domeinnaam staan altijd apart in je offerte. Niet zeker wat past? Probeer de <a href="pakketkiezer.html">pakketkiezer</a>.</p>`}
 c.addEventListener("input",()=>{reken();if(!gebruikt){gebruikt=true;if(window.cgEvent)cgEvent("kostencalculator_gebruikt",{})}});reken();
 u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEvent)cgEvent("kostencalculator_cta",{value:laatsteTot,currency:"EUR"})});
 </script><h2>Wat zit er in deze prijs?</h2>
@@ -206,12 +206,12 @@ u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEven
         crumbs=[("Home", "index.html"), ("Kostencalculator", "kostencalculator.html")]))
 
     # ---------- VERGELIJK: APP OF WEBSITE ----------
-    faq_aw = [("Wat is goedkoper: een app of een website?", "Een website. Bij ons begint een website bij €795 en een app bij €4.950, allemaal eindprijzen zonder btw erbij. Een website heeft ook lagere vaste kosten: geen store-accounts, en hosting kan voor kleine sites gratis. Een app is pas de investering waard als gebruikers vaak terugkomen, een account nodig hebben of meldingen moeten krijgen. Twijfel je? Dan adviseren we je eerlijk welke van de twee bij je doel past."),
+    faq_aw = [("Wat is goedkoper: een app of een website?", "Een website. Bij ons begint een website bij €795 en een app bij €4.950, allemaal exclusief 21% btw. Een website heeft ook lagere vaste kosten: geen store-accounts, en hosting kan voor kleine sites gratis. Een app is pas de investering waard als gebruikers vaak terugkomen, een account nodig hebben of meldingen moeten krijgen. Twijfel je? Dan adviseren we je eerlijk welke van de twee bij je doel past."),
               ("Kan een website ook op een telefoon werken?", "Ja. Elke website die wij bouwen is mobielvriendelijk en ontwerpen we eerst voor de telefoon, omdat de meeste bezoekers daar binnenkomen. Bezoekers hoeven niets te installeren: ze openen gewoon een link. Je kunt een website zelfs als icoon op het beginscherm laten zetten. Alleen voor pushmeldingen, offline gebruik of functies als de camera is een echte app meestal beter."),
               ("Wanneer heb ik toch een app nodig?", "Als gebruikers dagelijks of wekelijks terugkomen, een eigen account nodig hebben, pushmeldingen moeten krijgen of functies van de telefoon gebruiken, zoals de camera of locatie. Denk aan een spaarkaart, vooraf bestellen of een platform waar mensen elkaar ontmoeten, zoals onze eigen reisapp LubbyC. Gaat het vooral om informatie geven en gevonden worden in Google, dan is een website meestal slimmer en goedkoper."),
               ("Kan ik eerst met een website beginnen?", "Ja, en vaak is dat verstandig. Veel ondernemers testen hun idee eerst met een website of een kleine app (MVP) en breiden later uit als blijkt dat er vraag naar is. Teksten, foto's en huisstijl die je voor de website laat maken, gebruiken we later gewoon opnieuw voor de app. Zo betaal je pas voor een grotere stap als je zeker weet dat die zich terugverdient.")]
     pages.append(page("app-of-website.html", "App of website: wat past bij jou? | Collens Group",
-        "App of website laten maken? Zo kies je: kosten, doorlooptijd en wanneer een app echt nodig is. Website vanaf €795, app vanaf €4.950, eindprijzen.",
+        "App of website laten maken? Zo kies je: kosten, doorlooptijd en wanneer een app echt nodig is. Website vanaf €795, app vanaf €4.950, exclusief 21% btw.",
         f'''<article class="tekst breed"><h1>App of website: wat past bij jou?</h1>
 <p class="lead2">Kort antwoord: begin met een website, tenzij je gebruikers dagelijks terugkomen, meldingen nodig hebben of functies van de telefoon gebruiken. Dan loont een app.</p>
 <p class="bijgewerkt">Bijgewerkt op @@BIJGEWERKT_NL@@</p>
@@ -234,7 +234,7 @@ u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEven
     # ---------- VERGELIJK: WIX OF LATEN MAKEN ----------
     faq_wx = [("Is een zelfbouw-website goedkoper?", "Aan de start vaak wel, zeker als je je eigen tijd niet meetelt. Maar reken verder dan de eerste maand. Bij een websitebouwer betaal je elke maand een abonnement, zolang je site online staat. Daarnaast ben je zelf uren kwijt aan ontwerp, teksten, foto's en techniek, en aan leren hoe de bouwer werkt. Tel die kosten op over twee of drie jaar en vergelijk dat met een vaste prijs voor een site die van jou is."),
               ("Kan ik mijn site later meenemen naar een andere partij?", "Dat hangt af van de bouwer. Bij sommige websitebouwers en bureaus staat de site of het domein op hun naam en kun je niet zomaar vertrekken. Controleer dat dus vooraf. Bij ons staan site, domein en inhoud op jouw naam, en krijg je bij vertrek alles mee. Je zit niet vast aan ons onderhoud."),
-              ("Wat kost een website laten maken bij Collens Group?", "Een one-page website begint bij €795, een bedrijfswebsite met maximaal 6 pagina's bij €1.495 en een webshop bij €2.450, allemaal eindprijzen zonder btw erbij. Daarna betaal je alleen een domeinnaam (meestal €10 tot €25 per jaar) en eventueel onderhoud vanaf €29 per maand. Je krijgt eerst een gratis concept en pas daarna een vaste prijs."),
+              ("Wat kost een website laten maken bij Collens Group?", "Een one-page website begint bij €795, een bedrijfswebsite met maximaal 6 pagina's bij €1.495 en een webshop bij €2.450, allemaal exclusief 21% btw. Daarna betaal je alleen een domeinnaam (meestal €10 tot €25 per jaar) en eventueel onderhoud vanaf €29 per maand. Je krijgt eerst een gratis concept en pas daarna een vaste prijs."),
               ("Kan ik beginnen met zelf bouwen en later laten maken?", "Ja, dat kan. Bewaar je teksten, foto's en logo goed, dan hoef je ze later niet opnieuw te maken. Let wel op dat je je domeinnaam op je eigen naam registreert, zodat je hem kunt meenemen. Stap je over, dan zetten we je bestaande inhoud over en verbeteren we de teksten voor Google, zodat je niet opnieuw begint.")]
     pages.append(page("zelf-website-bouwen-of-laten-maken.html", "Zelf een website bouwen of laten maken? | Collens Group",
         "Zelf een website bouwen (Wix, WordPress, Squarespace) of laten maken? Kosten, tijd, eigendom en vindbaarheid vergeleken. Website laten maken vanaf €795.",
@@ -265,7 +265,7 @@ u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEven
         f'''<article class="tekst breed"><h1>Website laten maken: 8 afspraken die je vooraf vastlegt</h1>
 <p class="lead2">De meeste teleurstellingen bij een nieuwe website zijn geen kwestie van ontwerp, maar van afspraken die niemand vooraf maakte. Dit zijn de acht dingen waar je naar vraagt voordat je tekent.</p>
 <p class="bijgewerkt">Bijgewerkt op @@BIJGEWERKT_NL@@</p>
-<h2>1. Wat kost het, en staat de btw erbij?</h2><p>Vraag om één eindbedrag. Prijzen zonder btw lijken lager dan ze zijn. Bij Collens Group zijn alle prijzen eindprijzen: er komt geen btw bij.</p>
+<h2>1. Wat kost het, en staat de btw erbij?</h2><p>Vraag altijd of de btw erbij komt, zodat je bedragen eerlijk vergelijkt. Bij Collens Group zijn alle prijzen exclusief 21% btw; die staat ook duidelijk in de offerte.</p>
 <h2>2. Wat zit er wel en niet in de prijs?</h2><p>Aantal pagina's, teksten, foto's, formulieren, koppelingen en aanpassingsrondes. Wat niet genoemd wordt, kost meestal extra. Laat het opschrijven.</p>
 <h2>3. Wie is eigenaar van de website en het domein?</h2><p>De site, het domein en de inhoud horen op jouw naam te staan. Zo zit je niet vast aan één partij en kun je later verhuizen.</p>
 <h2>4. Hoe lang duurt het?</h2><p>Vraag naar een datum, en wat jij moet aanleveren om die te halen. Bij ons is een one-page website meestal in 3–5 dagen klaar, een bedrijfswebsite in 2–3 weken en een webshop in 3–5 weken, afhankelijk van hoe snel teksten en foto's binnenkomen.</p>
@@ -279,13 +279,13 @@ u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEven
     items.append(("website-laten-maken-afspraken.html", "Website laten maken: 8 afspraken vooraf", "Prijs, btw, eigendom, levertijd, hosting, onderhoud, teksten en vindbaarheid: waar je vooraf naar vraagt."))
 
     # ---------- ARTIKEL: WAT KOST EEN WEBSITE ----------
-    faq_k = [("Wat kost een website laten maken gemiddeld?", "Volgens Trustoo kost een eenvoudige website in Nederland gemiddeld €500 tot €2.000, en een uitgebreidere site al snel €2.000 tot €5.000. Het verschil zit vooral in het aantal pagina's, maatwerk in het ontwerp en wie de teksten schrijft. Bij ons begint een one-page website bij €795 en een bedrijfswebsite bij €1.495, eindprijzen zonder btw erbij, inclusief teksten die op Google zijn afgestemd."),
+    faq_k = [("Wat kost een website laten maken gemiddeld?", "Volgens Trustoo kost een eenvoudige website in Nederland gemiddeld €500 tot €2.000, en een uitgebreidere site al snel €2.000 tot €5.000. Het verschil zit vooral in het aantal pagina's, maatwerk in het ontwerp en wie de teksten schrijft. Bij ons begint een one-page website bij €795 en een bedrijfswebsite bij €1.495, exclusief 21% btw erbij, inclusief teksten die op Google zijn afgestemd."),
              ("Wat kost een website per jaar?", "Naast de bouw betaal je een domeinnaam, meestal €10 tot €25 per jaar. Hosting kan voor kleine sites gratis. Onderhoud is optioneel, bij ons vanaf €29 per maand, inclusief updates, back-ups en kleine wijzigingen tot 30 minuten per maand. Zonder onderhoud ben je dus vaak minder dan €25 per jaar kwijt, met onderhoud ongeveer €350 per jaar plus je domeinnaam."),
-             ("Wat kost een website in België?", "Volgens Lunidev (2026) kost een professionele bedrijfswebsite in België €2.000 tot €6.000. Bij ons gelden voor Belgische bedrijven dezelfde prijzen als in Nederland: een one-page website vanaf €795 en een bedrijfswebsite vanaf €1.495, als eindprijs. We werken volledig online, dus afstand speelt geen rol. Lees meer op onze pagina over een website laten maken in België.")]
+             ("Wat kost een website in België?", "Volgens Lunidev (2026) kost een professionele bedrijfswebsite in België €2.000 tot €6.000. Bij ons gelden voor Belgische bedrijven dezelfde prijzen als in Nederland: een one-page website vanaf €795 en een bedrijfswebsite vanaf €1.495, exclusief 21% btw. We werken volledig online, dus afstand speelt geen rol. Lees meer op onze pagina over een website laten maken in België.")]
     pages.append(page("wat-kost-een-website.html", "Wat kost een website laten maken in 2026? | Collens Group",
         "Wat kost een website laten maken in 2026? Marktprijzen voor freelancers en bureaus, bijkomende kosten per jaar en onze vaste prijzen vanaf €795.",
         f'''<article class="tekst breed"><h1>Wat kost een website laten maken in 2026?</h1>
-<p class="lead2">Kort antwoord: een eenvoudige zakelijke website kost bij Nederlandse freelancers meestal €800 tot €3.000 en bij bureaus €2.500 tot €12.000. Bij Collens Group begint een one-page website bij €795 en een bedrijfswebsite bij €1.495, allemaal eindprijzen.</p>
+<p class="lead2">Kort antwoord: een eenvoudige zakelijke website kost bij Nederlandse freelancers meestal €800 tot €3.000 en bij bureaus €2.500 tot €12.000. Bij Collens Group begint een one-page website bij €795 en een bedrijfswebsite bij €1.495, allemaal exclusief 21% btw.</p>
 <p class="bijgewerkt">Bijgewerkt op @@BIJGEWERKT_NL@@</p>
 <h2>Wat kost het op de markt?</h2>
 <div class="scroll"><table class="tabel vergelijk"><tr><th>Soort</th><th>Marktprijs</th><th>Bron</th></tr>
@@ -295,7 +295,7 @@ u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEven
 <tr><td>Bedrijfswebsite in België</td><td>€2.000 tot €6.000</td><td><a href="https://lunidev.com/nl/blog/website-kosten-2026-complete-prijsgids-belgie" rel="nofollow noopener">Lunidev (2026)</a></td></tr></table></div>
 <h2>Onze prijzen</h2><div class="scroll"><table class="tabel vergelijk"><tr><th>Pakket</th><th>Klaar in</th><th>Vanaf</th></tr>
 <tr><td>One-page website</td><td>3–5 dagen</td><td>€795</td></tr><tr><td>Bedrijfswebsite (tot 6 pagina's)</td><td>2–3 weken</td><td>€1.495</td></tr><tr><td>Webshop (tot 50 producten)</td><td>3–5 weken</td><td>€2.450</td></tr></table></div>
-<p>Alle prijzen zijn eindprijzen: er komt geen btw bij. Bekijk <a href="prijzen.html">alle prijzen</a>.</p>
+<p>Alle prijzen zijn exclusief 21% btw. Bekijk <a href="prijzen.html">alle prijzen</a>.</p>
 <h2>Welke kosten komen er na de bouw?</h2><ul><li><strong>Domeinnaam:</strong> meestal €10 tot €25 per jaar.</li><li><strong>Hosting:</strong> voor de meeste kleine sites gratis.</li><li><strong>Onderhoud (optioneel):</strong> bij ons vanaf €29 per maand, inclusief kleine wijzigingen tot 30 minuten.</li><li><strong>Extra pagina:</strong> €95, inclusief SEO-tekst.</li></ul>
 <h2>Wat bepaalt de prijs?</h2><ul><li>Het aantal pagina's en de functies, zoals formulieren of een webshop.</li><li>Of je teksten en foto's zelf aanlevert.</li><li>Koppelingen, bijvoorbeeld met een agenda of betaalprovider.</li><li>Meertaligheid.</li></ul>
 <p>Lees ook <a href="website-laten-maken-afspraken.html">8 afspraken die je vooraf vastlegt</a> en <a href="zelf-website-bouwen-of-laten-maken.html">zelf bouwen of laten maken</a>.</p>
@@ -304,13 +304,13 @@ u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEven
     items.append(("wat-kost-een-website.html", "Wat kost een website laten maken in 2026?", "Marktprijzen, bijkomende kosten per jaar en onze vaste prijzen vanaf €795."))
 
     # ---------- ARTIKEL: WAT KOST EEN WEBSHOP ----------
-    faq_w = [("Wat kost een webshop laten maken?", "Volgens Searchlab (2026) betaal je bij een freelancer meestal €2.000 tot €8.000 en bij een bureau voor het mkb €5.000 tot €15.000. Bij ons begint een webshop bij €2.450 (geen btw erbij), met tot 50 producten ingericht."),
+    faq_w = [("Wat kost een webshop laten maken?", "Volgens Searchlab (2026) betaal je bij een freelancer meestal €2.000 tot €8.000 en bij een bureau voor het mkb €5.000 tot €15.000. Bij ons begint een webshop bij €2.450 (excl. 21% btw), met tot 50 producten ingericht."),
              ("Welke kosten komen er bij een webshop bij?", "Denk aan een domeinnaam (meestal €10 tot €25 per jaar), de kosten van je betaalprovider per transactie en eventuele abonnementskosten van het webshopplatform. Die betaal je rechtstreeks aan die partijen en staan vooraf in de offerte. Onderhoud door ons is optioneel, vanaf €29 per maand, voor updates, back-ups en kleine wijzigingen."),
              ("Kan ik zelf producten toevoegen?", "Ja. Je beheert zelf je producten, prijzen, foto's en voorraad in een overzichtelijk beheer, zonder technische kennis. Bij de oplevering laten we zien hoe het werkt. De eerste 50 producten richten we bij het webshoppakket al voor je in, zodat je meteen kunt verkopen. Liever niet zelf? Dan kan het ook via ons onderhoud.")]
     pages.append(page("wat-kost-een-webshop.html", "Wat kost een webshop laten maken? | Collens Group",
-        "Wat kost een webshop laten maken? Marktprijzen voor freelancers en bureaus, bijkomende kosten en onze vaste prijs vanaf €2.450. Eindprijzen, geen btw erbij.",
+        "Wat kost een webshop laten maken? Marktprijzen voor freelancers en bureaus, bijkomende kosten en onze vaste prijs vanaf €2.450. Prijzen exclusief 21% btw.",
         f'''<article class="tekst breed"><h1>Wat kost een webshop laten maken?</h1>
-<p class="lead2">Kort antwoord: een webshop kost bij een freelancer meestal €2.000 tot €8.000 en bij een bureau voor het mkb €5.000 tot €15.000. Bij Collens Group begint een webshop bij €2.450, een eindprijs zonder btw erbij.</p>
+<p class="lead2">Kort antwoord: een webshop kost bij een freelancer meestal €2.000 tot €8.000 en bij een bureau voor het mkb €5.000 tot €15.000. Bij Collens Group begint een webshop bij €2.450, een prijs exclusief 21% btw.</p>
 <p class="bijgewerkt">Bijgewerkt op @@BIJGEWERKT_NL@@</p>
 <h2>Marktprijzen</h2><div class="scroll"><table class="tabel vergelijk"><tr><th>Wie bouwt</th><th>Prijs</th></tr><tr><td>Freelancer</td><td>€2.000 tot €8.000</td></tr><tr><td>Bureau, voor het mkb</td><td>€5.000 tot €15.000</td></tr><tr><td>Collens Group</td><td>vanaf €2.450</td></tr></table></div>
 <p class="bron">Bron marktbedragen: <a href="https://searchlab.nl/kosten/wat-kost-een-webshop-laten-maken" rel="nofollow noopener">Searchlab, Wat kost een webshop laten maken (2026)</a>.</p>

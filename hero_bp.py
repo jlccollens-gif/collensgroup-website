@@ -16,7 +16,7 @@ HERO_BP = r'''<section class="bp-hero" aria-labelledby="kop">
 </div>
 </form>
 <div class="bp-door"><a class="knop geel" id="bp-stuur" href="#contact">Stuur dit idee en ontvang je echte concept</a><a class="bp-zacht" href="#diensten">Bekijk wat we maken</a></div>
-<p class="bp-klein">Website vanaf €795, app vanaf €4.950, eindprijzen zonder btw. Vragen? App Jeffrey: <a href="https://wa.me/31616308229" rel="noopener" style="color:#fff">06 16308229</a>.</p>
+<p class="bp-klein">Website vanaf €795, app vanaf €4.950, exclusief 21% btw. Vragen? App Jeffrey: <a href="https://wa.me/31616308229" rel="noopener" style="color:#fff">06 16308229</a>.</p>
 </div>
 <div class="bp-rechts">
 <div class="bp-vel" aria-live="polite">
