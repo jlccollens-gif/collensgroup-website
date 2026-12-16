@@ -234,8 +234,8 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     else:
         head.append('</head><body><a class="skip" href="#inhoud">Naar de inhoud</a>')
         header = f'''<header class="top"><div class="wrap">
-<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a><a href="index.html">Home</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a><a class="krantlink" href="artikelen.html" title="Collens Newspaper">Newspaper</a><a class="krantlink" href="https://lubbyc.collensgroup.com/shop" rel="noopener" title="LubbyC Travel Shop">Travel Shop</a><a class="krantlink" href="spellen.html" title="Gratis spellen spelen">Games by Collens</a></div>
-<nav class="menu" aria-label="Hoofdmenu"><a href="boeken.html">Boeken by Collens</a><a href="website-laten-maken.html">Websites</a><a href="app-laten-maken-kosten.html">Apps</a><a href="game-laten-maken.html">Games</a><a href="ai-automatisering.html">AI</a><a href="prijzen.html">Prijzen</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
+<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="index.html">Home</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a><a href="apps.html">Onze apps & games</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a></div>
+<nav class="menu" aria-label="Hoofdmenu"><a href="website-laten-maken.html">Websites</a><a href="webshop-laten-maken.html">Webshops</a><a href="app-laten-maken-kosten.html">Apps</a><a href="prijzen.html">Prijzen</a><a href="over-ons.html">Over ons</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
 </div></header>'''
     bc = ""
     if crumbs and len(crumbs) > 1:
@@ -310,7 +310,7 @@ def contact_section():
 <div class="rij2"><label>Bedrijf (optioneel)<input name="bedrijf" autocomplete="organization"></label>
 <label>Wat wil je laten maken?<select name="pakket"><option>Weet ik nog niet</option><option>Website</option><option>Webshop</option><option>App</option><option>Game</option><option>AI of automatisering</option></select></label></div>
 <label>Je idee<textarea name="idee" required placeholder="Wat wil je laten maken, en voor wie? Bijvoorbeeld: een website voor mijn kapsalon met online afspraken."></textarea></label>
-<p class="hulp-idee" data-chat-blok hidden><button type="button" class="hulp-knop" data-chat-open data-chat-vraag="Kun je me helpen mijn aanvraag goed te omschrijven?"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 2l1.6 4.4L16 8l-4.4 1.6L10 14l-1.6-4.4L4 8l4.4-1.6z" fill="currentColor"/></svg>Hulp bij het omschrijven? Laat Jeff meedenken</button></p>
+<p class="hulp-idee" data-chat-blok hidden><button type="button" class="hulp-knop" data-chat-open data-chat-vraag="Kun je me helpen mijn aanvraag goed te omschrijven?"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 2l1.6 4.4L16 8l-4.4 1.6L10 14l-1.6-4.4L4 8l4.4-1.6z" fill="currentColor"/></svg>Hulp bij het omschrijven? Laat de Collens-assistent meedenken</button></p>
 <details class="fotos-veld"><summary>Voorbeelden van je smaak meesturen (optioneel)</summary>
 <p class="fotos-uitleg">Upload tot 6 foto's of screenshots van websites of apps die je mooi vindt, of je logo en huisstijl. Zo weten we welke stijl je zoekt. We gebruiken ze alleen als inspiratie.</p>
 <label class="uploadknop" for="fotos">Foto's kiezen</label><input class="verborgen-invoer" id="fotos" name="fotos" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple>
@@ -592,7 +592,7 @@ def app_rijen():
 
 # ---------- English (worldwide) ----------
 EN_CONTACT_MAP = [
-    ("Hulp bij het omschrijven? Laat Jeff meedenken", "Need help describing it? Let the advisor help"),
+    ("Hulp bij het omschrijven? Laat de Collens-assistent meedenken", "Need help describing it? Let the advisor help"),
     ("Kun je me helpen mijn aanvraag goed te omschrijven?", "Can you help me describe my request well?"),
     ("Vertel over je app-idee", "Tell us about your project"),
     ("Beschrijf kort wat je wilt bouwen. Je krijgt snel een reactie met een paar korte vragen, en daarna een vaste prijs. Alles per mail, gratis en zonder verplichtingen.",
@@ -791,7 +791,7 @@ def schrijf_kennis():
         f.write("// Automatisch gemaakt door build.py (schrijf_kennis). Niet met de hand bewerken.\nexport const KENNIS = " + json.dumps(tekst, ensure_ascii=False) + ";\n")
 
 CHAT_BLOK = {
-    "nl": ("Weet je nog niet precies wat je nodig hebt?", "Geen probleem, daar is Jeff voor, onze AI-adviseur. Vertel wat je wilt bereiken; hij stelt een paar vragen, denkt met je mee en adviseert welke oplossing en welk pakket bij je passen. Dag en nacht, gratis en zonder verplichtingen.", "Vraag het Jeff", "AI-adviseur · 24/7 online · antwoord binnen seconden"),
+    "nl": ("Weet je nog niet precies wat je nodig hebt?", "Geen probleem, daar is de Collens-assistent voor, onze AI-adviseur. Vertel wat je wilt bereiken; hij stelt een paar vragen, denkt met je mee en adviseert welke oplossing en welk pakket bij je passen. Dag en nacht, gratis en zonder verplichtingen.", "Vraag het de assistent", "AI-adviseur · 24/7 online · antwoord binnen seconden"),
     "en": ("Not sure exactly what you need?", "No problem, that's what our online advisor is for. Tell it what you want to achieve; it asks a few questions, thinks along with you and recommends the solution and package that fit. Day and night, free and without obligation.", "Ask our advisor", "Online 24/7 · answers in seconds"),
     "de": ("Sie wissen noch nicht genau, was Sie brauchen?", "Kein Problem, dafür gibt es unseren Online-Berater. Erzählen Sie, was Sie erreichen möchten; er stellt ein paar Fragen, denkt mit und empfiehlt die passende Lösung und das passende Paket. Rund um die Uhr, kostenlos und unverbindlich.", "Fragen Sie unseren Berater", "24/7 online · Antwort in Sekunden"),
     "fr": ("Vous ne savez pas encore exactement ce qu'il vous faut ?", "Pas de souci, c'est le rôle de notre conseiller en ligne. Dites-lui ce que vous voulez accomplir ; il pose quelques questions, réfléchit avec vous et recommande la solution et la formule adaptées. Jour et nuit, gratuit et sans engagement.", "Demandez à notre conseiller", "En ligne 24h/24 · réponse en quelques secondes"),
@@ -800,7 +800,7 @@ CHAT_BLOK = {
     "my": ("ဘာလိုအပ်သလဲ မသေချာသေးဘူးလား။", "ပြဿနာမရှိပါ၊ ကျွန်ုပ်တို့၏ အွန်လိုင်းအကြံပေးက ကူညီပါမည်။ သင်ရရှိလိုသည်ကို ပြောပြပါ၊ မေးခွန်းအနည်းငယ်မေးပြီး အတူစဉ်းစားကာ သင့်တော်သော ဖြေရှင်းချက်နှင့် ပက်ကေ့ချ်ကို အကြံပြုပါမည်။ နေ့ရောညပါ၊ အခမဲ့ဖြစ်ပြီး တာဝန်ဝတ္တရား မရှိပါ။", "အကြံပေးကို မေးရန်", "24/7 အွန်လိုင်း · စက္ကန့်ပိုင်းအတွင်း ဖြေကြားသည်"),
 }
 CHAT_CONTACT = {
-    "nl": ("Weet je nog niet precies wat je nodig hebt? Jeff, onze AI-adviseur, denkt met je mee.", "Vraag het Jeff"),
+    "nl": ("Weet je nog niet precies wat je nodig hebt? De Collens-assistent, onze AI-adviseur, denkt met je mee.", "Vraag het de assistent"),
     "en": ("Not sure exactly what you need? Our online advisor will help you choose.", "Ask the advisor"),
     "de": ("Sie wissen noch nicht genau, was Sie brauchen? Unser Online-Berater hilft Ihnen.", "Berater fragen"),
     "fr": ("Vous ne savez pas encore ce qu'il vous faut ? Notre conseiller en ligne vous aide.", "Demander au conseiller"),

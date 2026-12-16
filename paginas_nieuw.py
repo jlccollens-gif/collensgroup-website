@@ -57,8 +57,8 @@ def bouw(page, e, faq_html, faq_ld, DIENSTEN, PAKKETTEN, VANDAAG, CONFIG):
 {snel}{secties}
 <p class="noot">Bij &ldquo;vanaf&rdquo; hoort het pakket zoals beschreven. Wijkt jouw project daarvan af, dan krijg je vooraf een vaste prijs op maat.</p>
 <div class="info-duo">
-<div class="info-kaart"><h2>Twijfel je welk pakket past?</h2><p>Beantwoord drie korte vragen en zie direct welk pakket bij jouw plannen en budget hoort. Liever even sparren? Stel je vraag aan Jeff, onze AI-adviseur. Hij kent alle pakketten en prijzen en is dag en nacht bereikbaar.</p>
-<p class="knoppen"><a class="knop geel" href="pakketkiezer.html">Start de pakketkiezer</a><a class="knop knop-rand" href="index.html#contact" data-chat-open>Vraag het Jeff</a></p></div>
+<div class="info-kaart"><h2>Twijfel je welk pakket past?</h2><p>Beantwoord drie korte vragen en zie direct welk pakket bij jouw plannen en budget hoort. Liever even sparren? Stel je vraag aan de Collens-assistent, onze AI-adviseur. Hij kent alle pakketten en prijzen en is dag en nacht bereikbaar.</p>
+<p class="knoppen"><a class="knop geel" href="pakketkiezer.html">Start de pakketkiezer</a><a class="knop knop-rand" href="index.html#contact" data-chat-open>Vraag het de assistent</a></p></div>
 <div class="info-kaart donker"><h2>Waarom zijn we goedkoper?</h2><p>We bouwen met moderne tools en veel automatisering. Dat scheelt uren, en dat voordeel geven we aan jou door.</p>
 <table class="vgl"><tr><th></th><th>Markt (NL)</th><th>Bij ons</th></tr>
 <tr><td>Simpele website (1–5 pagina's)</td><td>freelancer €750 – €1.500<br>bureau €1.500 – €3.500</td><td>vanaf €795</td></tr>
