@@ -127,7 +127,7 @@ ORG = {"@type": "ProfessionalService", "@id": "#org", "name": CONFIG["naam"],
        "priceRange": "€595 – €16.500+", "knowsLanguage": ["nl", "en"],
        "logo": CONFIG["base_url"] + "/img/collens-group-logo.png", "image": CONFIG["base_url"] + "/img/collens-group-logo.png",
        "email": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contact.json")))["email"],
-       "founder": {"@type": "Person", "name": "Jeffrey Collens"},
+       "founder": {"@type": "Person", "name": "Jeffrey Collens", "image": CONFIG["base_url"] + "/img/jeffrey-collens.jpg", "jobTitle": "Oprichter"},
        "address": {"@type": "PostalAddress", "addressLocality": "Oudewater", "addressCountry": "NL"},
        "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "81799470"},
        "knowsAbout": ["Website laten maken", "Webshop laten maken", "App-ontwikkeling", "Game-ontwikkeling", "AI-automatisering", "AI-chatbots", "Claude AI"]}
@@ -1014,6 +1014,13 @@ def build():
 <div class="past"><div class="past-ja"><h3>Wel als je…</h3><ul><li>een vaste prijs vooraf wilt in plaats van uurtje-factuurtje;</li><li>snel live wilt: een one-page website in 3–5 dagen, een app-MVP in 3–5 weken;</li><li>eerst een gratis concept wilt zien voordat je iets betaalt.</li></ul></div>
 <div class="past-nee"><h3>Kies liever iets anders als je…</h3><ul><li>een grote 3D-game of online multiplayer zoekt;</li><li>onbeperkt werk voor een vast bedrag verwacht;</li><li>alles op locatie wilt bespreken: wij werken volledig online.</li></ul></div></div>
 </div></section>
+<section class="maker" aria-labelledby="maker-kop"><div class="wrap maker-grid">
+<picture><source srcset="img/jeffrey-collens.webp" type="image/webp"><img src="img/jeffrey-collens.jpg" width="560" height="700" alt="Jeffrey Collens, oprichter van Collens Group" loading="lazy" decoding="async"></picture>
+<div><h2 id="maker-kop">Je werkt rechtstreeks met de maker</h2>
+<p>Ik ben Jeffrey Collens, oprichter van Collens Group. Ik bouw je website, webshop, app of game zelf, met moderne AI-tools, en ik controleer elk concept en elke oplevering voordat het naar jou gaat. Geen accountmanager ertussen: je mailt of appt met mij.</p>
+<p>Wat ik voor klanten maak, maak ik ook voor mezelf, zoals de reisapp <a href="app-lubbyc.html">LubbyC</a> en de spellen op <a href="spellen.html">Games by Collens</a>. Voor klanten bouwde ik onder meer de webshop van <a href="suismuis-home-webshop.html">Suismuis Home</a>.</p>
+<p class="maker-knoppen"><a class="knop geel" href="#contact">Vraag je gratis concept aan</a><a class="knop wa-knop" href="https://wa.me/31616308229?text=Hoi%20Jeffrey%2C%20" rel="noopener">App mij: 06 16308229</a></p>
+</div></div></section>
 <section id="vragen" aria-labelledby="vragen-kop"><div class="wrap smal">
 <h2 id="vragen-kop">Veelgestelde vragen</h2>{faq_html(FAQ)}</div></section>
 {contact_section()}''', crumbs=[("Home", "index.html")], extra_ld=[SERVICE, faq_ld(FAQ)], alt=("index.html", "en.html")))

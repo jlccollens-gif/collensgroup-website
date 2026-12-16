@@ -880,3 +880,14 @@ article.tekst>h1:first-child::after,article.tekst>h1:first-of-type::after{conten
 .wa-regel span{color:#AEBBD2;font-size:15px;max-width:34ch}
 .knop.wa-knop{display:inline-flex;align-items:center;gap:8px;background:#1FA855;color:#fff;border-color:#1FA855}
 .knop.wa-knop:hover,.knop.wa-knop:focus-visible{background:#178A45;border-color:#178A45}
+/* Maker-blok homepage + foto over-ons (16-12-2026) */
+.maker{background:#fff;padding:72px 0}
+.maker-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
+.maker-grid img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 18px 40px -24px rgba(20,33,61,.45)}
+.maker-grid h2{margin-top:0}
+.maker-grid p{max-width:60ch}
+.maker-knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.maker-foto{float:right;width:min(280px,42%);margin:4px 0 16px 28px}
+.maker-foto img{width:100%;height:auto;border-radius:12px;display:block}
+.maker-foto figcaption{font-size:14px;line-height:1.45;margin-top:8px;color:#5A6680}
+@media (max-width:760px){.maker{padding:48px 0}.maker-grid{grid-template-columns:1fr;gap:24px}.maker-grid picture{max-width:260px}.maker-foto{float:none;width:100%;max-width:320px;margin:8px 0 18px}}
