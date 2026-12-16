@@ -278,9 +278,9 @@ VRAGEN_PANEEL = (
 
 BOEK_PAGINAS = [
  {"slug": "boeken", "lang": "nl", "kort": "Boeken",
-  "titel": "Boeken by Collens: boeken over Claude AI en reisgidsen | Collens Group",
+  "titel": "Claude AI boek in het Nederlands | Boeken by Collens",
   "desc": "Praktische boeken van Jeffrey Collens in gewoon Nederlands over Claude AI: gebruiken, bouwen en ondernemen. Elk boek €4,99. Direct bestellen, betalen met iDEAL.",
-  "h1": "Boeken by Collens",
+  "h1": "Boeken by Collens: Claude AI-boeken en reisgidsen",
   "lead": "Praktische boeken in gewoon Nederlands, geschreven vanuit de dagelijkse praktijk van Collens Group. Elk boek kost €4,99, je betaalt veilig met iDEAL en ontvangt je e-book per e-mail.",
   "knop": ("Bekijk de boeken", "#deel-1"),
   "secties": [
