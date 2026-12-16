@@ -136,7 +136,7 @@ EN_NAAR_NL = {"en-website-design.html": "website-laten-maken.html", "en-app-deve
 FOOT = {
  "nl": {"tag": "Websites, apps, games en AI-automatisering voor ondernemers in Nederland, België en wereldwijd. Vaste prijs vooraf.",
         "kol": [("Diensten", [("website-laten-maken.html", "Website laten maken"), ("webshop-laten-maken.html", "Webshop laten maken"), ("app-laten-maken-kosten.html", "App laten maken"), ("game-laten-maken.html", "Game laten maken"), ("ai-automatisering.html", "AI & automatisering"), ("chatbot-laten-maken.html", "AI-chatbot")]),
-                ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken"), ("artikelen.html", "Collens Newspaper"), ("privacy.html", "Privacy"), ("actievoorwaarden.html", "Actievoorwaarden")]),
+                ("Meer", [("prijzen.html", "Prijzen"), ("pakketkiezer.html", "Pakketkiezer"), ("kostencalculator.html", "Kostencalculator"), ("over-ons.html", "Over ons"), ("apps.html", "Onze apps & games"), ("boeken.html", "Boeken by Collens"), ("spellen.html", "Games by Collens"), ("artikelen.html", "Collens Newspaper"), ("privacy.html", "Privacy"), ("actievoorwaarden.html", "Actievoorwaarden")]),
                 ("Contact", [("index.html#contact", "Offerte aanvragen"), ("mailto:" + CONFIG["email"], CONFIG["email"])] + ([("https://wa.me/" + CONFIG["whatsapp"], "WhatsApp")] if CONFIG["whatsapp"] else []))],
         "copy": "Alle prijzen zijn eindprijzen: we rekenen geen btw."},
  "en": {"tag": "Websites, apps, games and AI automation for businesses worldwide. Fixed price up front.",
@@ -229,8 +229,8 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     else:
         head.append('</head><body><a class="skip" href="#inhoud">Naar de inhoud</a>')
         header = f'''<header class="top"><div class="wrap">
-<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a><a href="index.html">Home</a><a href="boeken.html">Boeken: leer het jezelf</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="spellen.html">Gratis spellen spelen</a><a href="over-ons.html">Over ons</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a><a class="krantlink" href="artikelen.html" title="Collens Newspaper">Newspaper</a><a class="krantlink" href="https://lubbyc.collensgroup.com/shop" rel="noopener" title="LubbyC Travel Shop">Travel Shop</a></div>
-<nav class="menu" aria-label="Hoofdmenu"><a href="boeken.html">Boeken</a><a href="website-laten-maken.html">Websites</a><a href="app-laten-maken-kosten.html">Apps</a><a href="game-laten-maken.html">Games</a><a href="ai-automatisering.html">AI</a><a href="prijzen.html">Prijzen</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
+<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a><a href="index.html">Home</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="apps.html">Onze apps & games</a><a href="over-ons.html">Over ons</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a><a class="krantlink" href="artikelen.html" title="Collens Newspaper">Newspaper</a><a class="krantlink" href="https://lubbyc.collensgroup.com/shop" rel="noopener" title="LubbyC Travel Shop">Travel Shop</a><a class="krantlink" href="spellen.html" title="Gratis spellen spelen">Games by Collens</a></div>
+<nav class="menu" aria-label="Hoofdmenu"><a href="boeken.html">Boeken by Collens</a><a href="website-laten-maken.html">Websites</a><a href="app-laten-maken-kosten.html">Apps</a><a href="game-laten-maken.html">Games</a><a href="ai-automatisering.html">AI</a><a href="prijzen.html">Prijzen</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
 </div></header>'''
     bc = ""
     if crumbs and len(crumbs) > 1:
@@ -1261,14 +1261,14 @@ def build():
                  '.spel-knop{margin-top:auto;font-weight:600;color:#14213D;background:#E8B931;border-radius:999px;padding:8px 14px;align-self:flex-start}'
                  '.spel-frame{width:100%;max-width:560px;height:min(82vh,900px);min-height:560px;margin:18px auto 0;border-radius:22px;overflow:hidden;border:6px solid #0E1830;background:#0E1830}'
                  '.spel-frame iframe{width:100%;height:100%;border:0;display:block}.spel-acties{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}</style>')
-    pages.append(page("spellen.html", "Gratis spellen spelen in je browser | Collens Group",
+    pages.append(page("spellen.html", "Games by Collens: gratis spellen spelen in je browser",
         "Speel gratis de spellen van Collens Group in je browser: " + ", ".join(x[1] for x in SPELLEN[:4]) + " en meer. Geen download, geen account, geen advertenties.",
-        _spel_css + '<section><div class="wrap"><div class="intro"><h1 style="font-size:clamp(36px,5vw,56px)">Speel onze spellen gratis</h1>'
+        _spel_css + '<section><div class="wrap"><div class="intro"><h1 style="font-size:clamp(36px,5vw,56px)">Games by Collens</h1>'
         '<p style="margin-top:14px">Alle spellen die we zelf maken, direct speelbaar in je browser. Geen download, geen account en geen advertenties. Werkt op je telefoon, tablet en computer.</p></div>'
         f'<div class="spel-lijst">{_kaartjes}</div>'
         '<h2 style="margin-top:40px">Zelf een spel laten maken?</h2><p>Deze spellen hebben we zelf ontworpen en gebouwd. Een spel in jouw huisstijl, bijvoorbeeld voor een actie of als beloning voor klanten, kan vanaf €2.450. Zie <a href="game-laten-maken.html">game laten maken</a>.</p>'
         '<p><a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></p></div></section>',
-        crumbs=[("Home", "index.html"), ("Spellen", "spellen.html")],
+        crumbs=[("Home", "index.html"), ("Games by Collens", "spellen.html")],
         extra_ld=[{"@type": "ItemList", "name": "Spellen van Collens Group", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": CONFIG["base_url"] + "/spel-" + x[0], "name": x[1]} for n, x in enumerate(SPELLEN)]}]))
     for sl, naam, src, soort, kort, info in SPELLEN:
         meer = f' <a class="knop knop-rand" href="{info}">Over {e(naam)}</a>' if info else ""
@@ -1279,10 +1279,10 @@ def build():
             _spel_css + f'<section><div class="wrap" style="max-width:980px"><h1 style="font-size:clamp(30px,4vw,46px);text-align:center">{e(naam)}</h1>'
             f'<p style="text-align:center;max-width:640px;margin:10px auto 0">{e(kort)}</p>'
             f'<div class="spel-frame" id="spelframe"><iframe src="games/{e(src)}" title="{e(naam)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'
-            f'<div class="spel-acties"><button type="button" class="knop" onclick="{fs}">⛶ Volledig scherm</button>{meer} <a class="knop knop-rand" href="spellen.html">Alle spellen</a></div>'
+            f'<div class="spel-acties"><button type="button" class="knop" onclick="{fs}">⛶ Volledig scherm</button>{meer} <a class="knop knop-rand" href="spellen.html">Alle Games by Collens</a></div>'
             '<p style="text-align:center;font-size:14px;color:#6b7280">Gratis en zonder advertenties. Je voortgang wordt alleen in je eigen browser bewaard.</p>'
             f'<h2 style="margin-top:40px">Meer spellen</h2><ul class="kenmerken">{andere}</ul></div></section>',
-            crumbs=[("Home", "index.html"), ("Spellen", "spellen.html"), (naam, f"spel-{sl}.html")],
+            crumbs=[("Home", "index.html"), ("Games by Collens", "spellen.html"), (naam, f"spel-{sl}.html")],
             extra_ld=[{"@type": "VideoGame", "name": naam, "description": kort, "url": CONFIG["base_url"] + "/spel-" + sl, "author": {"@id": "#org"}, "playMode": "SinglePlayer", "applicationCategory": "Game", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]))
 
     # APPS-OVERZICHT

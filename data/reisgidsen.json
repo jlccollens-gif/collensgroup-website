@@ -1,0 +1,929 @@
+[
+{
+"key": "agra",
+"name": "Agra & Taj Mahal",
+"country": "IN",
+"tagline": "De Taj Mahal en de schatten van het Mogolrijk",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/960px-Taj_Mahal_%28Edited%29.jpeg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_%28Edited%29.jpeg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "algarve",
+"name": "Algarve",
+"country": "PT",
+"tagline": "Gouden kliffen, grotten en meer dan 300 zonnige dagen per jaar",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Praia_da_Marinha_%282012-09-27%29%2C_by_Klugschnacker_in_Wikipedia_%2886%29.JPG/960px-Praia_da_Marinha_%282012-09-27%29%2C_by_Klugschnacker_in_Wikipedia_%2886%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Praia_da_Marinha_%282012-09-27%29%2C_by_Klugschnacker_in_Wikipedia_%2886%29.JPG",
+"checked_on": "2026-12-06"
+},
+{
+"key": "amalfi",
+"name": "Amalfikust & Napels",
+"country": "IT",
+"tagline": "Kleurrijke dorpen aan de kliffen en de chaos van Napels",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Positano_Sunset.JPG/960px-Positano_Sunset.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Positano_Sunset.JPG",
+"checked_on": "2026-12-06"
+},
+{
+"key": "amritsar",
+"name": "Amritsar",
+"country": "IN",
+"tagline": "De Gouden Tempel, de gemeenschapskeuken en de grensceremonie bij Wagah",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/960px-The_Golden_Temple_of_Amrithsar_7.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:The_Golden_Temple_of_Amrithsar_7.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "amsterdam",
+"name": "Amsterdam",
+"country": "NL",
+"tagline": "Grachten, wereldberoemde musea en een stad die je per fiets ontdekt",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png/960px-Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png",
+"checked_on": "2026-12-02"
+},
+{
+"key": "antalya",
+"name": "Antalya",
+"country": "TR",
+"tagline": "Turquoise kust, Romeinse steden en bergen tot in de zee",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Antalya_kalei%C3%A7i_2.jpg/960px-Antalya_kalei%C3%A7i_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Antalya_kalei%C3%A7i_2.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "athens",
+"name": "Athene",
+"country": "GR",
+"tagline": "De Akropolis, eindeloze opgravingen en levendige tavernes",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg/960px-1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "ayutthaya",
+"name": "Ayutthaya",
+"country": "TH",
+"tagline": "De oude koningsstad vol tempelruïnes, op een dagtrip van Bangkok",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Wat_Chaiwatthanaram_by_drone.jpg/960px-Wat_Chaiwatthanaram_by_drone.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram_by_drone.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "bangkok",
+"name": "Bangkok",
+"country": "TH",
+"tagline": "Gouden tempels, drijvende markten en de beste streetfood van Azië",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg/960px-%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "barcelona",
+"name": "Barcelona",
+"country": "ES",
+"tagline": "Gaudí, stranden en tapas aan de Middellandse Zee",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SF_maig_2_cropped.jpg/960px-SF_maig_2_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "bath",
+"name": "Bath & Stonehenge",
+"country": "GB",
+"tagline": "Romeinse baden, Georgiaanse gebouwen en warme bronnen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Royal.crescent.aerial.bath.arp.jpg/960px-Royal.crescent.aerial.bath.arp.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Royal.crescent.aerial.bath.arp.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "berlin",
+"name": "Berlijn",
+"country": "DE",
+"tagline": "Geschiedenis, kunst en nachtleven in de stad die nooit stilstaat",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Berlin_reichstag_west_panorama_2.jpg/960px-Berlin_reichstag_west_panorama_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Berlin_reichstag_west_panorama_2.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "bordeaux",
+"name": "Bordeaux",
+"country": "FR",
+"tagline": "Wijnhoofdstad met gouden gevels aan de Garonne",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Bordeaux_place_de_la_bourse_with_tram.JPG/960px-Bordeaux_place_de_la_bourse_with_tram.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Bordeaux_place_de_la_bourse_with_tram.JPG",
+"checked_on": "2026-12-06"
+},
+{
+"key": "brighton",
+"name": "Brighton & South Downs",
+"country": "GB",
+"tagline": "Vrolijke badplaats met een pier, het Royal Pavilion en The Lanes",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Coastguard_Cottages_-_view_towards_the_Seven_Sisters_-_geograph.org.uk_-_6833312.jpg/960px-Coastguard_Cottages_-_view_towards_the_Seven_Sisters_-_geograph.org.uk_-_6833312.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Coastguard_Cottages_-_view_towards_the_Seven_Sisters_-_geograph.org.uk_-_6833312.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "cambridge",
+"name": "Cambridge",
+"country": "GB",
+"tagline": "Colleges aan de rivier, punteren langs The Backs en King's College Chapel",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/KingsCollegeChapel.jpg/960px-KingsCollegeChapel.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:KingsCollegeChapel.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "cappadocia",
+"name": "Cappadocië",
+"country": "TR",
+"tagline": "Sprookjesschoorstenen, rotskerken en honderden ballonnen bij zonsopkomst",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/G%C3%B6reme_town_and_valley_2015.JPG/960px-G%C3%B6reme_town_and_valley_2015.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:G%C3%B6reme_town_and_valley_2015.JPG",
+"checked_on": "2026-12-06"
+},
+{
+"key": "cardiff",
+"name": "Cardiff & South Wales",
+"country": "GB",
+"tagline": "Welshe hoofdstad met een kasteel in het centrum en een vernieuwde baai",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Cardiff_Castle_-_2022-08-18_%2818%29.jpg/960px-Cardiff_Castle_-_2022-08-18_%2818%29.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Cardiff_Castle_-_2022-08-18_%2818%29.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "chennai",
+"name": "Chennai & Puducherry",
+"country": "IN",
+"tagline": "Poort naar Zuid-India: tempels, Marina Beach en Tamil-cultuur",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg/960px-Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "chiang-mai",
+"name": "Chiang Mai",
+"country": "TH",
+"tagline": "Tempels, bergen en de relaxte cultuurhoofdstad van het noorden",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg/960px-Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "chiang-rai",
+"name": "Chiang Rai",
+"country": "TH",
+"tagline": "Witte tempel, blauwe tempel en de Gouden Driehoek",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Wat_Rong_Khun_-_Chiang_Rai.jpg/960px-Wat_Rong_Khun_-_Chiang_Rai.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Wat_Rong_Khun_-_Chiang_Rai.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "clare",
+"name": "Clare & Cliffs of Moher",
+"country": "IE",
+"tagline": "Cliffs of Moher, de Burren en de muziekdorpen van de westkust",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Cliffs-Of-Moher-OBriens-From-South.JPG/960px-Cliffs-Of-Moher-OBriens-From-South.JPG",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Cliffs-Of-Moher-OBriens-From-South.JPG",
+"checked_on": "2026-12-02"
+},
+{
+"key": "cologne",
+"name": "Keulen",
+"country": "DE",
+"tagline": "Gotische Dom, Kölsch en het vrolijkste carnaval van Duitsland",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg/960px-K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "connemara",
+"name": "Connemara",
+"country": "IE",
+"tagline": "Wilde bergen, venen, meren en witte stranden in het westen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Kylemore_October_2014-1a.jpg/960px-Kylemore_October_2014-1a.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Kylemore_October_2014-1a.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "cork",
+"name": "Cork",
+"country": "IE",
+"tagline": "Ierlands tweede stad: markten, eten, Blarney en de kust van West Cork",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Kinsale_%284693044621%29.jpg/960px-Kinsale_%284693044621%29.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Kinsale_%284693044621%29.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "cornwall",
+"name": "Cornwall & Devon",
+"country": "GB",
+"tagline": "Surfstranden, vissersdorpjes en een ruige kust in het uiterste zuidwesten",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/St_Michael%27s_Mount_View.jpg/960px-St_Michael%27s_Mount_View.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:St_Michael%27s_Mount_View.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "crete",
+"name": "Kreta",
+"country": "GR",
+"tagline": "Het grootste Griekse eiland: Minoïsche paleizen, kloven en roze stranden",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Aerial_view_of_the_Old_Venetian_Harbour_in_Chania%2C_Greece.jpg/960px-Aerial_view_of_the_Old_Venetian_Harbour_in_Chania%2C_Greece.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Old_Venetian_Harbour_in_Chania%2C_Greece.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "darjeeling",
+"name": "Darjeeling & Sikkim",
+"country": "IN",
+"tagline": "Theetuinen, de Toy Train en uitzicht op de Kangchenjunga",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/DarjeelingTrainFruitshop_%282%29.jpg/960px-DarjeelingTrainFruitshop_%282%29.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:DarjeelingTrainFruitshop_%282%29.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "delhi",
+"name": "Delhi",
+"country": "IN",
+"tagline": "Mogolmonumenten, drukke bazaars en de poort naar Noord-India",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Tomb_of_Humayun%2C_Delhi.jpg/960px-Tomb_of_Humayun%2C_Delhi.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Tomb_of_Humayun%2C_Delhi.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "den-haag",
+"name": "Den Haag, Scheveningen & Delft",
+"country": "NL",
+"tagline": "Regeringsstad aan zee, met het Mauritshuis en Scheveningen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Den_Haag_Binnenhof_02.jpg/960px-Den_Haag_Binnenhof_02.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Den_Haag_Binnenhof_02.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "dingle",
+"name": "Dingle",
+"country": "IE",
+"tagline": "Het meest westelijke schiereiland, met Slea Head en een gezellig havenstadje",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/SleaHead.jpg/960px-SleaHead.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:SleaHead.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "donegal",
+"name": "Donegal",
+"country": "IE",
+"tagline": "Ruigste kust van Ierland, met Slieve League en eindeloze stranden",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Slieve_League%2C_Ireland_%2817219489569%29.jpg/960px-Slieve_League%2C_Ireland_%2817219489569%29.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Slieve_League%2C_Ireland_%2817219489569%29.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "dublin",
+"name": "Dublin",
+"country": "IE",
+"tagline": "Literaire hoofdstad met pubs, Georgian pleinen en de zee om de hoek",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/HalfPennyBridge.jpg/960px-HalfPennyBridge.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:HalfPennyBridge.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "edinburgh",
+"name": "Edinburgh",
+"country": "GB",
+"tagline": "Kasteel op een rots, middeleeuwse steegjes en uitzicht vanaf een vulkaan",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Edinburgh_Castle_from_Esplanade_20211019.jpg/960px-Edinburgh_Castle_from_Esplanade_20211019.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Esplanade_20211019.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "florence",
+"name": "Florence & Toscane",
+"country": "IT",
+"tagline": "Renaissance, Toscaanse heuvels en wijn",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg/960px-Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "friesland",
+"name": "Friesland",
+"country": "NL",
+"tagline": "Meren, elf historische steden en een eigen taal",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/20080504_Church_Hindeloopen_NL.jpg/960px-20080504_Church_Hindeloopen_NL.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:20080504_Church_Hindeloopen_NL.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "galway",
+"name": "Galway",
+"country": "IE",
+"tagline": "Muziek in de pubs, kleurrijke straten en de poort naar het wilde westen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Dun_Aonghasa_%28cropped%29.JPG/960px-Dun_Aonghasa_%28cropped%29.JPG",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Dun_Aonghasa_%28cropped%29.JPG",
+"checked_on": "2026-12-02"
+},
+{
+"key": "giethoorn",
+"name": "Giethoorn & Overijssel",
+"country": "NL",
+"tagline": "Het dorp zonder straten, met rietgedekte boerderijen en vaarten",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Giethoorn_Netherlands_flckr05.jpg/960px-Giethoorn_Netherlands_flckr05.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Giethoorn_Netherlands_flckr05.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "glasgow",
+"name": "Glasgow & Loch Lomond",
+"country": "GB",
+"tagline": "Schotlands grootste stad: architectuur, gratis musea en live muziek",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Loch_Lomond_2013_2.JPG/960px-Loch_Lomond_2013_2.JPG",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Loch_Lomond_2013_2.JPG",
+"checked_on": "2026-12-02"
+},
+{
+"key": "goa",
+"name": "Goa",
+"country": "IN",
+"tagline": "Stranden, Portugese kerken en een relaxte kustcultuur",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Palolem_Beach%2C_South_Goa.jpg/960px-Palolem_Beach%2C_South_Goa.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Palolem_Beach%2C_South_Goa.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "groningen",
+"name": "Groningen",
+"country": "NL",
+"tagline": "Bruisende studentenstad in het noorden, met wad en wierden in de buurt",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Martini_Toren.JPG/960px-Martini_Toren.JPG",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Martini_Toren.JPG",
+"checked_on": "2026-12-02"
+},
+{
+"key": "hampi",
+"name": "Hampi & Karnataka",
+"country": "IN",
+"tagline": "Ruïnes van een middeleeuws rijk tussen gigantische rotsblokken",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Complex_of_Virupaksha_Temple%2C_Hampi_%2804%29.jpg/960px-Complex_of_Virupaksha_Temple%2C_Hampi_%2804%29.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Complex_of_Virupaksha_Temple%2C_Hampi_%2804%29.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "highlands",
+"name": "Highlands & Loch Ness",
+"country": "GB",
+"tagline": "Bergen, lochs, kastelen en de beroemde North Coast 500",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Glenfinnan_Viaduct_-_2022.jpg/960px-Glenfinnan_Viaduct_-_2022.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Glenfinnan_Viaduct_-_2022.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "himachal",
+"name": "Himachal (Manali, Dharamshala)",
+"country": "IN",
+"tagline": "Bergdorpen, de Dalai Lama in McLeod Ganj en avontuur in Manali",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Manali_City.jpg/960px-Manali_City.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Manali_City.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "hua-hin",
+"name": "Hua Hin",
+"country": "TH",
+"tagline": "Koninklijke badplaats met lange stranden en nachtmarkten",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Hua_Hin_Railway_Station_20240113_09.jpg/960px-Hua_Hin_Railway_Station_20240113_09.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Hua_Hin_Railway_Station_20240113_09.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "isaan",
+"name": "Isaan",
+"country": "TH",
+"tagline": "Het authentieke noordoosten: Khmer-tempels, de Mekong en pittig eten",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B0_%D0%B2%D0%B5%D0%B6%D0%B0_%D0%9F%D1%85%D0%B0%D0%BD%D0%BE%D0%BC%D1%80%D1%83%D0%BD%D0%B3.jpg/960px-%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B0_%D0%B2%D0%B5%D0%B6%D0%B0_%D0%9F%D1%85%D0%B0%D0%BD%D0%BE%D0%BC%D1%80%D1%83%D0%BD%D0%B3.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B0_%D0%B2%D0%B5%D0%B6%D0%B0_%D0%9F%D1%85%D0%B0%D0%BD%D0%BE%D0%BC%D1%80%D1%83%D0%BD%D0%B3.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "istanbul",
+"name": "Istanbul",
+"country": "TR",
+"tagline": "Twee continenten, één stad vol moskeeën, bazaars en Bosporus",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/960px-Hagia_Sophia_%28228968325%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_%28228968325%29.jpeg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "jaipur",
+"name": "Jaipur",
+"country": "IN",
+"tagline": "De roze stad: forten, paleizen en kleurrijke bazaars",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "kanchanaburi",
+"name": "Kanchanaburi",
+"country": "TH",
+"tagline": "Brug over de rivier de Kwai, oorlogsgeschiedenis en watervallen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg/960px-Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Erawan_Waterfall%2C_Kanchanaburi_Province%2C_Thailand_-_June_2004.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "kerala",
+"name": "Kerala (Kochi, Backwaters, Munnar)",
+"country": "IN",
+"tagline": "Backwaters, theeplantages en palmstranden in \"God's Own Country\"",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/House_Boat_DSW.jpg/960px-House_Boat_DSW.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:House_Boat_DSW.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "kerry",
+"name": "Kerry & Killarney",
+"country": "IE",
+"tagline": "De Ring of Kerry, Killarney National Park en de hoogste bergen van Ierland",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Gap_of_Dunloe%2C_facing_South.jpg/960px-Gap_of_Dunloe%2C_facing_South.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Gap_of_Dunloe%2C_facing_South.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "khao-sok",
+"name": "Khao Sok",
+"country": "TH",
+"tagline": "Oerwoud, kalkrotsen en een smaragdgroen stuwmeer",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/1022_KhaoSokNationalPark_2.jpg/960px-1022_KhaoSokNationalPark_2.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:1022_KhaoSokNationalPark_2.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "kilkenny",
+"name": "Kilkenny",
+"country": "IE",
+"tagline": "Middeleeuwse stad met een kasteel, ambachten en gezellige pubs",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Kilkenny-castle.jpg/960px-Kilkenny-castle.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Kilkenny-castle.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "koh-chang",
+"name": "Koh Chang",
+"country": "TH",
+"tagline": "Groen jungle-eiland met watervallen en rustige stranden",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Panoramic_view_of_the_west_coast_of_Ko_Chang%2C_Thailand.jpg/960px-Panoramic_view_of_the_west_coast_of_Ko_Chang%2C_Thailand.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_the_west_coast_of_Ko_Chang%2C_Thailand.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "koh-lanta",
+"name": "Koh Lanta",
+"country": "TH",
+"tagline": "Lange, rustige stranden en een relaxt eiland voor iedereen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/KoKradanisland.jpg/960px-KoKradanisland.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:KoKradanisland.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "koh-lipe",
+"name": "Koh Lipe",
+"country": "TH",
+"tagline": "Klein eiland met wit zand en het helderste water van de Andamanzee",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Koh_Lipe_island_coast.jpg/960px-Koh_Lipe_island_coast.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Koh_Lipe_island_coast.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "koh-phangan",
+"name": "Koh Phangan",
+"country": "TH",
+"tagline": "Van de Full Moon Party tot verlaten jungle-baaien",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Koh_Phangan01.jpg/500px-Koh_Phangan01.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Koh_Phangan01.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "koh-samui",
+"name": "Koh Samui",
+"country": "TH",
+"tagline": "Palmen, witte stranden en een eiland vol tempels en watervallen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Mu_Ko_Ang_Thong%2C_Islands_in_the_sea_2%2C_Thailand.jpg/960px-Mu_Ko_Ang_Thong%2C_Islands_in_the_sea_2%2C_Thailand.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong%2C_Islands_in_the_sea_2%2C_Thailand.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "koh-tao",
+"name": "Koh Tao",
+"country": "TH",
+"tagline": "Duikparadijs met helder water, koraal en schildpadden",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Ban_Mae_Haad_Ko_Tao.jpg/960px-Ban_Mae_Haad_Ko_Tao.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Ban_Mae_Haad_Ko_Tao.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "kolkata",
+"name": "Kolkata",
+"country": "IN",
+"tagline": "Culturele hoofdstad van India, met koloniale grandeur en Bengaals eten",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Howrah_bridge_at_night.jpg/960px-Howrah_bridge_at_night.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Howrah_bridge_at_night.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "krabi",
+"name": "Krabi & Ao Nang",
+"country": "TH",
+"tagline": "Kalkrotsen, smaragdgroen water en eilanden voor de deur",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Railay_Beach_5.jpg/960px-Railay_Beach_5.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "ladakh",
+"name": "Ladakh (Leh)",
+"country": "IN",
+"tagline": "\"Klein Tibet\": kloosters, hoge passen en turquoise meren",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Thikse_Monastery_.jpg/960px-Thikse_Monastery_.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Thikse_Monastery_.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "lake-district",
+"name": "Lake District",
+"country": "GB",
+"tagline": "Meren, fells en de inspiratie van Wordsworth en Beatrix Potter",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Derwent-water.jpg/960px-Derwent-water.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Derwent-water.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "leiden",
+"name": "Leiden & Bollenstreek",
+"country": "NL",
+"tagline": "Oudste universiteitsstad met grachten, molens en Rembrandt",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/26Y_1599_2.jpg/960px-26Y_1599_2.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:26Y_1599_2.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "limburg",
+"name": "Maastricht & Limburg",
+"country": "NL",
+"tagline": "Heuvels, mergelgrotten en Bourgondisch Maastricht",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Vrijthof_-_Maastricht%2C_Holland_-_panoramio.jpg/960px-Vrijthof_-_Maastricht%2C_Holland_-_panoramio.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Vrijthof_-_Maastricht%2C_Holland_-_panoramio.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "lisbon",
+"name": "Lissabon",
+"country": "PT",
+"tagline": "Zeven heuvels, gele trams, fado en pastéis de nata",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Lisbon_%2836831596786%29_%28cropped%29.jpg/960px-Lisbon_%2836831596786%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Lisbon_%2836831596786%29_%28cropped%29.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "liverpool",
+"name": "Liverpool",
+"country": "GB",
+"tagline": "De stad van The Beatles, de haven en voetbal",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Royal_Albert_Dock_2023.jpg/960px-Royal_Albert_Dock_2023.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Royal_Albert_Dock_2023.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "london",
+"name": "London",
+"country": "GB",
+"tagline": "Koninklijke paleizen, gratis musea en een eindeloze mix van wijken",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Tower_Bridge_at_Dawn.jpg/960px-Tower_Bridge_at_Dawn.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "los-angeles",
+"name": "Los Angeles",
+"country": "US",
+"tagline": "Hollywood, stranden en eindeloze zon",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/960px-Hollywood_sign_%288485145044%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Hollywood_sign_%288485145044%29.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "madrid",
+"name": "Madrid",
+"country": "ES",
+"tagline": "Kunst van wereldklasse, tapas en een stad die nooit slaapt",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg/960px-Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "mallorca",
+"name": "Mallorca",
+"country": "ES",
+"tagline": "Turquoise baaien, bergdorpen en een levendige hoofdstad",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Kathedrale_von_Palma_II.jpg/960px-Kathedrale_von_Palma_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Kathedrale_von_Palma_II.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "manchester",
+"name": "Manchester",
+"country": "GB",
+"tagline": "Industriestad vol muziek, voetbal en nieuwe energie",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Manchester_Town_Hall_from_Lloyd_St.jpg/960px-Manchester_Town_Hall_from_Lloyd_St.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Manchester_Town_Hall_from_Lloyd_St.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "miami",
+"name": "Miami",
+"country": "US",
+"tagline": "Art deco, Latijnse ritmes en tropische stranden",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ocean_drive_day_2009j.JPG/960px-Ocean_drive_day_2009j.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Ocean_drive_day_2009j.JPG",
+"checked_on": "2026-12-06"
+},
+{
+"key": "mumbai",
+"name": "Mumbai",
+"country": "IN",
+"tagline": "Bollywood, koloniale architectuur en de energie van India's grootste stad",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/960px-Mumbai_03-2016_30_Gateway_of_India.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Mumbai_03-2016_30_Gateway_of_India.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "munich",
+"name": "München",
+"country": "DE",
+"tagline": "Biertuinen, Beierse tradities en de Alpen om de hoek",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Rathaus_and_Marienplatz_from_Peterskirche_-_August_2006.jpg/960px-Rathaus_and_Marienplatz_from_Peterskirche_-_August_2006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Rathaus_and_Marienplatz_from_Peterskirche_-_August_2006.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "new-york",
+"name": "New York",
+"country": "US",
+"tagline": "Wolkenkrabbers, musea en wijken met een eigen wereld",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Luchtfoto_van_Lower_Manhattan.jpg/960px-Luchtfoto_van_Lower_Manhattan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Luchtfoto_van_Lower_Manhattan.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "nice",
+"name": "Nice & Côte d\\",
+"country": "FR",
+"tagline": "Azuurblauwe zee, oude stadjes en de Rivièra",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Promenade_des_Anglais_Nice_IMG_1255.jpg/960px-Promenade_des_Anglais_Nice_IMG_1255.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_Nice_IMG_1255.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "noord-holland",
+"name": "Haarlem, Zaanse Schans & Volendam",
+"country": "NL",
+"tagline": "Molens, kaasmarkten, oude vissersdorpen en duinen vlak bij Amsterdam",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Zaanstad_Zaanse_Schans_22.jpg/960px-Zaanstad_Zaanse_Schans_22.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Zaanstad_Zaanse_Schans_22.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "northern-ireland",
+"name": "Belfast & Causeway Coast",
+"country": "GB",
+"tagline": "Giant's Causeway, Belfast en de Causeway Coastal Route",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Causeway-code_poet-4.jpg/960px-Causeway-code_poet-4.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "oxford",
+"name": "Oxford & Cotswolds",
+"country": "GB",
+"tagline": "Universiteitsstad van \"dromende torens\", colleges en boekenwinkels",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Radcliffe_Camera%2C_Oxford_-_Oct_2006.jpg/960px-Radcliffe_Camera%2C_Oxford_-_Oct_2006.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Radcliffe_Camera%2C_Oxford_-_Oct_2006.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "pai",
+"name": "Pai",
+"country": "TH",
+"tagline": "Bergdorp met canyons, warme bronnen en een relaxte sfeer",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Pai_In_Colors_2009_%28128417933%29.jpeg/960px-Pai_In_Colors_2009_%28128417933%29.jpeg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Pai_In_Colors_2009_%28128417933%29.jpeg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "paris",
+"name": "Parijs",
+"country": "FR",
+"tagline": "Musea, cafés en boulevards langs de Seine",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/960px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "pattaya",
+"name": "Pattaya",
+"country": "TH",
+"tagline": "Badplaats aan de Golf van Thailand, met eilanden, attracties en uitgaansleven",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Santuaryoftruth2.jpg/960px-Santuaryoftruth2.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Santuaryoftruth2.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "phuket",
+"name": "Phuket",
+"country": "TH",
+"tagline": "Het grootste eiland van Thailand: stranden, uitzichtpunten en een kleurrijke oude stad",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Dramatic_karst_landscape_of_Phang_Nga_Bay%2C_Thailand.jpg/960px-Dramatic_karst_landscape_of_Phang_Nga_Bay%2C_Thailand.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Dramatic_karst_landscape_of_Phang_Nga_Bay%2C_Thailand.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "porto",
+"name": "Porto",
+"country": "PT",
+"tagline": "Portwijn, azulejos en een oude stad aan de Douro",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Dom_Lu%C3%ADs_I_Bridge_%2836961760686%29.jpg/960px-Dom_Lu%C3%ADs_I_Bridge_%2836961760686%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Dom_Lu%C3%ADs_I_Bridge_%2836961760686%29.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "rajasthan-desert",
+"name": "Jodhpur & Jaisalmer",
+"country": "IN",
+"tagline": "Gouden fort, blauwe stad en nachten in de Thar-woestijn",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Jaisalmer_forteresse.jpg/960px-Jaisalmer_forteresse.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Jaisalmer_forteresse.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "rishikesh",
+"name": "Rishikesh & Haridwar",
+"country": "IN",
+"tagline": "Yoga-hoofdstad van de wereld aan de heilige Ganges in de uitlopers van de Himalaya",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Ramjhula_-_bridge_over_the_Ganga.jpg/500px-Ramjhula_-_bridge_over_the_Ganga.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Ramjhula_-_bridge_over_the_Ganga.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "rome",
+"name": "Rome",
+"country": "IT",
+"tagline": "De Eeuwige Stad: 2.700 jaar geschiedenis op elke hoek",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "rotterdam",
+"name": "Rotterdam & Kinderdijk",
+"country": "NL",
+"tagline": "Moderne architectuur, de grootste haven van Europa en een stoere stadssfeer",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Erasmusbrug%2C_September_2019.jpg/960px-Erasmusbrug%2C_September_2019.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Erasmusbrug%2C_September_2019.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "san-francisco",
+"name": "San Francisco",
+"country": "US",
+"tagline": "Heuvels, cable cars en de Golden Gate in de mist",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/960px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "santorini",
+"name": "Santorini",
+"country": "GR",
+"tagline": "Witte dorpjes op een vulkaanrand en de mooiste zonsondergang van Griekenland",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Oia_sunset_-_panoramio_%282%29.jpg/960px-Oia_sunset_-_panoramio_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Oia_sunset_-_panoramio_%282%29.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "sevilla",
+"name": "Sevilla & Andalusië",
+"country": "ES",
+"tagline": "Flamenco, Moorse paleizen en sinaasappelbomen",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg/960px-Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "skye",
+"name": "Isle of Skye",
+"country": "GB",
+"tagline": "Mystiek eiland met rotspieken, feeënpoelen en kliffen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/North_over_the_Quiraing%2C_Isle_of_Skye.jpg/960px-North_over_the_Quiraing%2C_Isle_of_Skye.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:North_over_the_Quiraing%2C_Isle_of_Skye.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "snowdonia",
+"name": "Eryri (Snowdonia) & North Wales",
+"country": "GB",
+"tagline": "De hoogste berg van Wales, kastelen en leisteenlandschappen",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Snowdon_massif.jpg/960px-Snowdon_massif.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Snowdon_massif.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "sukhothai",
+"name": "Sukhothai",
+"country": "TH",
+"tagline": "De eerste hoofdstad van Siam, met tempelruïnes tussen lotusvijvers",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Wat_srichum_03.jpg/960px-Wat_srichum_03.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Wat_srichum_03.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "udaipur",
+"name": "Udaipur",
+"country": "IN",
+"tagline": "De romantische merenstad van Rajasthan, met paleizen op het water",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Udaipur_City_Palace.jpg/960px-Udaipur_City_Palace.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Udaipur_City_Palace.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "utrecht",
+"name": "Utrecht",
+"country": "NL",
+"tagline": "Grachten met werfkelders en de hoogste kerktoren van Nederland",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Utrecht_Canals_Aerial_View_-_July_2006.jpg/960px-Utrecht_Canals_Aerial_View_-_July_2006.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Utrecht_Canals_Aerial_View_-_July_2006.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "varanasi",
+"name": "Varanasi",
+"country": "IN",
+"tagline": "Heiligste stad van India, met ghats en ceremonies aan de Ganges",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg/960px-Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "veluwe",
+"name": "Veluwe & Arnhem",
+"country": "NL",
+"tagline": "Het grootste natuurgebied van Nederland, met heide, bossen en Van Gogh",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Sand_Area_Hoge_Veluwe.jpg/960px-Sand_Area_Hoge_Veluwe.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Sand_Area_Hoge_Veluwe.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "venice",
+"name": "Venetië",
+"country": "IT",
+"tagline": "Een stad op het water, zonder auto's",
+"cover": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/View_of_the_Grand_Canal_from_Rialto_to_Ca%27Foscari.jpg/960px-View_of_the_Grand_Canal_from_Rialto_to_Ca%27Foscari.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"cover_page": "https://commons.wikimedia.org/wiki/File:View_of_the_Grand_Canal_from_Rialto_to_Ca%27Foscari.jpg",
+"checked_on": "2026-12-06"
+},
+{
+"key": "wadden",
+"name": "Waddeneilanden",
+"country": "NL",
+"tagline": "Autoluwe eilanden met eindeloze stranden, duinen en zeehonden",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Texel_island.jpg/500px-Texel_island.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Texel_island.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "wicklow",
+"name": "Wicklow & Glendalough",
+"country": "IE",
+"tagline": "De \"tuin van Ierland\": bergen, meren en Glendalough vlak bij Dublin",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/St._Kevin%27s_Kitchen%2C_Glendalough%2C_Co._Wicklow_%282023%29.jpg/960px-St._Kevin%27s_Kitchen%2C_Glendalough%2C_Co._Wicklow_%282023%29.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:St._Kevin%27s_Kitchen%2C_Glendalough%2C_Co._Wicklow_%282023%29.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "york",
+"name": "York & Yorkshire",
+"country": "GB",
+"tagline": "Middeleeuwse muren, York Minster en de Vikinggeschiedenis",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/York_Minster_%282797690%29.jpg/960px-York_Minster_%282797690%29.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:York_Minster_%282797690%29.jpg",
+"checked_on": "2026-12-02"
+},
+{
+"key": "zeeland",
+"name": "Zeeland",
+"country": "NL",
+"tagline": "Eilanden, Deltawerken en de zonnigste stranden van Nederland",
+"cover": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Vista_de_Veere.jpg/960px-Vista_de_Veere.jpg",
+"cover_page": "https://commons.wikimedia.org/wiki/File:Vista_de_Veere.jpg",
+"checked_on": "2026-12-02"
+}
+]

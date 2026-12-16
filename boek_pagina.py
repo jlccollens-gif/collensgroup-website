@@ -278,9 +278,9 @@ VRAGEN_PANEEL = (
 
 BOEK_PAGINAS = [
  {"slug": "boeken", "lang": "nl", "kort": "Boeken",
-  "titel": "Boeken over Claude AI van Jeffrey Collens | Collens Group",
+  "titel": "Boeken by Collens: boeken over Claude AI en reisgidsen | Collens Group",
   "desc": "Praktische boeken van Jeffrey Collens in gewoon Nederlands over Claude AI: gebruiken, bouwen en ondernemen. Elk boek €4,99. Direct bestellen, betalen met iDEAL.",
-  "h1": "Leer het jezelf: boeken over Claude AI",
+  "h1": "Boeken by Collens",
   "lead": "Praktische boeken in gewoon Nederlands, geschreven vanuit de dagelijkse praktijk van Collens Group. Elk boek kost €4,99, je betaalt veilig met iDEAL en ontvangt je e-book per e-mail.",
   "knop": ("Bekijk de boeken", "#deel-1"),
   "secties": [
@@ -345,3 +345,77 @@ BOEK_PAGINAS = [
          "offers": {"@type": "Offer", "price": "4.99", "priceCurrency": "EUR", "url": "https://collensgroup.com/boek-claude-voor-beginners.html", "availability": "https://schema.org/InStock"}},
   "rel": [("boeken.html", "Alle boeken"), ("over-ons.html", "Over ons"), ("ai-automatisering.html", "AI en automatisering")]},
 ]
+
+
+# ---- Reisgidsen by LubbyC (16-12-2026): alle PDF-reisgidsen, per land als subcategorie ----
+# Bron: data/reisgidsen.json = snapshot van https://lubbyc.collensgroup.com/gids/index.json.
+# Kopen en afleveren loopt via LubbyC (bestaande checkout en levering), prijs € 1,95 per gids.
+import os as _os, html as _html
+_LANDEN = {"TH": ("🇹🇭", "Thailand"), "IN": ("🇮🇳", "India"), "GB": ("🇬🇧", "Verenigd Koninkrijk"), "NL": ("🇳🇱", "Nederland"),
+           "IE": ("🇮🇪", "Ierland"), "IT": ("🇮🇹", "Italië"), "ES": ("🇪🇸", "Spanje"), "US": ("🇺🇸", "Verenigde Staten"),
+           "PT": ("🇵🇹", "Portugal"), "TR": ("🇹🇷", "Turkije"), "GR": ("🇬🇷", "Griekenland"), "DE": ("🇩🇪", "Duitsland"),
+           "FR": ("🇫🇷", "Frankrijk"), "AE": ("🇦🇪", "Verenigde Arabische Emiraten"), "MA": ("🇲🇦", "Marokko"),
+           "VN": ("🇻🇳", "Vietnam"), "ID": ("🇮🇩", "Indonesië"), "JP": ("🇯🇵", "Japan"), "AU": ("🇦🇺", "Australië"),
+           "KZ": ("🇰🇿", "Kazachstan"), "BE": ("🇧🇪", "België"), "MX": ("🇲🇽", "Mexico")}
+GIDS_PRIJS = "€1,95"
+try:
+    _GIDSEN = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "reisgidsen.json"), encoding="utf-8"))
+except Exception:
+    _GIDSEN = []
+
+def _gids_kaart(g):
+    e = _html.escape
+    koop = f"https://lubbyc.collensgroup.com/reisgids?region={e(g['key'])}&utm_source=collensgroup&utm_medium=boeken&utm_campaign=boeken-by-collens"
+    lok = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "src", "img", "reisgidsen", g["key"] + ".jpg")
+    vlag = _LANDEN.get(g["country"], ("🧭", ""))[0]
+    img = (f'<img src="img/reisgidsen/{e(g["key"])}.jpg" alt="Reisgids {e(g["name"])}" loading="lazy" width="480" height="130">' if _os.path.exists(lok)
+           else f'<span class="rg-leeg" aria-hidden="true">{vlag}</span>')
+    return (f'<a class="rg-kaart" href="{koop}" rel="noopener">{img}<span class="rg-tekst"><strong>{e(g["name"])}</strong>'
+            f'<span>{e(g.get("tagline") or "")}</span><span class="rg-prijs">PDF · {GIDS_PRIJS} <b>Bekijk en koop</b></span></span></a>')
+
+def _bronnen():
+    e = _html.escape
+    li = "".join(f'<li><a href="{e(g["cover_page"])}" rel="noopener nofollow" target="_blank">{e(g["name"])}</a></li>' for g in sorted(_GIDSEN, key=lambda x: x["name"]) if g.get("cover_page"))
+    return ('<details style="margin-top:14px;font-size:13px;color:#6b7280"><summary>Fotobronnen</summary><p>De foto\'s komen van Wikimedia Commons. '
+            'Klik op een plaats voor de maker en de licentie van die foto.</p><ul style="columns:3;font-size:13px">' + li + '</ul></details>')
+
+def _reisgids_html():
+    if not _GIDSEN: return "<p>De reisgidsen vind je op <a href=\"https://lubbyc.collensgroup.com/reisgidsen\">lubbyc.collensgroup.com/reisgidsen</a>.</p>"
+    per = {}
+    for g in _GIDSEN: per.setdefault(g["country"], []).append(g)
+    landen = sorted(per, key=lambda c: (-len(per[c]), _LANDEN.get(c, ("", c))[1]))
+    chips = "".join(f'<a class="rg-chip" href="#gidsen-{c.lower()}">{_LANDEN.get(c, ("", c))[0]} {_LANDEN.get(c, ("", c))[1]} <span>{len(per[c])}</span></a>' for c in landen)
+    blokken = ""
+    for n, c in enumerate(landen):
+        vlag, naam = _LANDEN.get(c, ("", c))
+        kaarten = "".join(_gids_kaart(g) for g in sorted(per[c], key=lambda x: x["name"]))
+        blokken += (f'<details class="rg-land" id="gidsen-{c.lower()}"{" open" if n == 0 else ""}><summary><span>{vlag} {_html.escape(naam)}</span>'
+                    f'<span class="rg-aantal">{len(per[c])} gidsen</span></summary><div class="rg-lijst">{kaarten}</div></details>')
+    css = ('<style>.rg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}.rg-chip{background:#fff;border:1px solid #e3e6ee;border-radius:999px;padding:7px 13px;text-decoration:none;color:#14213D;font-size:15px}'
+           '.rg-chip span{color:#6b7280;margin-left:3px}.rg-chip:hover{border-color:#E8B931}'
+           '.rg-land{background:#fff;border:1px solid #e3e6ee;border-radius:16px;margin:10px 0;overflow:hidden}.rg-land>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-weight:600;font-size:18px;color:#14213D}'
+           '.rg-land>summary::-webkit-details-marker{display:none}.rg-land>summary::after{content:"+";font-size:22px;color:#6b7280;margin-left:12px}.rg-land[open]>summary::after{content:"–"}.rg-aantal{margin-left:auto;font-weight:500;font-size:14px;color:#6b7280}'
+           '.rg-lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:4px 20px 20px}'
+           '.rg-kaart{display:flex;flex-direction:column;border:1px solid #e3e6ee;border-radius:14px;overflow:hidden;text-decoration:none;color:#14213D;background:#fbfcfe}.rg-kaart:hover{border-color:#E8B931}'
+           '.rg-kaart img{width:100%;height:130px;object-fit:cover;display:block;background:#e9edf5}.rg-leeg{height:130px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(135deg,#14213D,#0F766E)}.rg-tekst{display:flex;flex-direction:column;gap:5px;padding:12px 14px 14px;font-size:14px;color:#4b5563;flex:1}'
+           '.rg-tekst strong{font-size:16px;color:#14213D}.rg-prijs{margin-top:auto;padding-top:6px;color:#14213D;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center}'
+           '.rg-prijs b{background:#E8B931;border-radius:999px;padding:5px 11px;font-size:13px}</style>')
+    return (css + f'<p>{len(_GIDSEN)} complete reisgidsen in {len(landen)} landen, geschreven en gecontroleerd door het team van onze reisapp LubbyC. '
+            f'Elke gids is een PDF van {GIDS_PRIJS}: hoogtepunten, waar je eet en slaapt, praktische tips en de beste reistijd. Je bekijkt eerst gratis een voorproefje en daarna staat de gids offline op je telefoon. Kies een land:</p>'
+            f'<div class="rg-chips">{chips}</div>{blokken}{_bronnen()}'
+            '<script>document.querySelectorAll(".rg-chip").forEach(function(a){a.addEventListener("click",function(){var d=document.querySelector(a.getAttribute("href"));if(d)d.open=true;});});'
+            'if(location.hash.indexOf("#gidsen-")===0){var d=document.querySelector(location.hash);if(d)d.open=true;}</script>')
+
+REISGIDS_HTML = _reisgids_html()
+CAT_NAV = ('<div class="rg-chips" style="margin-top:4px"><a class="rg-chip" href="#ai-boeken">📘 Boeken over Claude AI</a>'
+           f'<a class="rg-chip" href="#reisgidsen">🧭 Reisgidsen <span>{len(_GIDSEN)}</span></a></div>')
+
+_BP = BOEK_PAGINAS[0]
+_BP["desc"] = "Boeken by Collens: praktische boeken over Claude AI (€4,99) en " + str(len(_GIDSEN)) + " PDF-reisgidsen per land (€1,95). Direct bestellen, betalen met iDEAL."
+_BP["lead"] = "Alles wat we schrijven, op één plek. Praktische boeken over Claude AI in gewoon Nederlands (€4,99 per boek) en complete reisgidsen per land van onze reisapp LubbyC (€1,95 per gids). Je betaalt veilig met iDEAL en ontvangt alles als PDF."
+_S = _BP["secties"]
+_S.insert(0, ("Kies een categorie", "<p>Boeken by Collens heeft twee afdelingen. Spring direct naar wat je zoekt:</p>" + CAT_NAV))
+_S[1] = (_S[1][0], '<span id="ai-boeken" style="display:block;scroll-margin-top:150px"></span>' + _S[1][1])
+_i = next(n for n, (h, _) in enumerate(_S) if h.startswith("Los te koop: 100"))
+_S.insert(_i + 1, ("Reisgidsen by LubbyC, per land", '<span id="reisgidsen" style="display:block;scroll-margin-top:150px"></span>' + REISGIDS_HTML))
+_BP["faq"].append(("Hoe koop ik een reisgids?", f"Klik bij de gids op Bekijk en koop. Je komt op de pagina van die gids bij onze reisapp LubbyC, waar je eerst gratis een voorproefje ziet. Daarna koop je de complete PDF voor {GIDS_PRIJS} en bewaar je hem offline op je telefoon. Je hebt geen account nodig."))
