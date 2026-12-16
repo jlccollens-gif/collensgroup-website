@@ -126,7 +126,7 @@ ORG = {"@type": "ProfessionalService", "@id": "#org", "name": CONFIG["naam"],
        "areaServed": "Worldwide",
        "priceRange": "€595 – €16.500+", "knowsLanguage": ["nl", "en"],
        "logo": CONFIG["base_url"] + "/img/collens-group-logo.png", "image": CONFIG["base_url"] + "/img/collens-group-logo.png",
-       "sameAs": ["https://www.facebook.com/1434160323117751", "https://www.instagram.com/c.ollen.s", "https://www.tiktok.com/@jeffersonjollens", "https://www.youtube.com/channel/UC04TZRQhdp84wankFSi8AIw"],
+       "sameAs": ["https://www.facebook.com/1434160323117751", "https://www.instagram.com/c.ollen.s", "https://www.tiktok.com/@jeffersonjollens", "https://www.youtube.com/channel/UC04TZRQhdp84wankFSi8AIw", "https://www.pinterest.com/LubbycTravel/"],
        "email": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contact.json")))["email"],
        "founder": {"@type": "Person", "name": "Jeffrey Collens", "image": CONFIG["base_url"] + "/img/jeffrey-collens.jpg", "jobTitle": "Oprichter"},
        "address": {"@type": "PostalAddress", "addressLocality": "Oudewater", "addressCountry": "NL"},
@@ -152,6 +152,13 @@ FOOT = {
         "copy": "Prices in euros."},
 }
 
+SOCIAL_LINKS = [("Facebook", "https://www.facebook.com/1434160323117751"), ("Instagram", "https://www.instagram.com/c.ollen.s"), ("TikTok", "https://www.tiktok.com/@jeffersonjollens"), ("YouTube", "https://www.youtube.com/channel/UC04TZRQhdp84wankFSi8AIw"), ("Pinterest", "https://www.pinterest.com/LubbycTravel/")]
+VOLG_ONS = {"nl": "Volg ons", "en": "Follow us", "de": "Folgen", "fr": "Suivez-nous", "es": "Síguenos", "th": "ติดตามเรา", "my": "Follow us"}
+
+def footer_social(lang):
+    links = " · ".join(f'<a href="{u}" target="_blank" rel="noopener me">{e(n)}</a>' for n, u in SOCIAL_LINKS)
+    return f'<span class="voet-social">{e(VOLG_ONS.get(lang, "Follow us"))}: {links}</span>'
+
 def footer_html(lang, kvk=""):
     if lang in TALEN:
         T = TALEN[lang]
@@ -162,7 +169,7 @@ def footer_html(lang, kvk=""):
         F = FOOT[lang]; home = "en.html" if lang == "en" else "index.html"
     kols = "".join(f'<div class="voet-kol"><h2>{e(k)}</h2><ul>' + "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in links) + '</ul></div>' for k, links in F["kol"])
     return (f'<footer class="voet"><div class="wrap voet-grid"><div class="voet-merk"><a class="merk merk-licht" href="{home}">{LOGO}{CONFIG["naam"]}</a><p>{e(F["tag"])}</p></div>{kols}</div>'
-            f'<div class="wrap voet-onder"><span>© {datetime.date.today().year} {CONFIG["naam"]}{kvk}</span><span>{e(F["copy"])}</span></div></footer>')
+            f'<div class="wrap voet-onder"><span>© {datetime.date.today().year} {CONFIG["naam"]}{kvk}</span>{footer_social(lang)}<span>{e(F["copy"])}</span></div></footer>')
 
 SNEL_JS = """<script>(()=>{const t=document.querySelector('[data-terug]');if(t){t.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){e.preventDefault();history.back()}}catch(_){}})}document.querySelectorAll('details.snel,details.taalkeuze').forEach(d=>{document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});d.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{d.open=false}))})})();</script>"""
 
