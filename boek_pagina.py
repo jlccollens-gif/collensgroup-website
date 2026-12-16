@@ -48,6 +48,10 @@ _KOOP_CSS = (
  ".koop-lever{font-size:13px;color:#555;margin:-4px 0 14px}"
  ".koop-check{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:400;line-height:1.45}"
  ".koop-check input{margin-top:3px;flex:none}"
+ ".koop-box label,.koop-box .koop-check span{color:#14213D}.koop-box input[type=text],.koop-box input[type=email],.koop-box textarea{background:#fff!important;color:#14213D!important;border:1px solid #C9D3E1!important}.koop-box input::placeholder,.koop-box textarea::placeholder{color:#8a93a6}.koop-cadeau summary::after{content:none!important}.koop-cadeau summary{list-style:none}.koop-cadeau summary::-webkit-details-marker{display:none}"
+ ".koop-cadeau{border:1px dashed #E8B931;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}"
+ ".koop-cadeau summary{cursor:pointer;font-weight:700}.koop-cadeau label{margin-top:8px}.koop-cadeau textarea{width:100%;min-height:60px;font:inherit;padding:8px;border-radius:8px;border:1px solid #C9D3E1}"
+
  ".koop-fout{background:#fde8e8;color:#9b1c1c;padding:9px 12px;border-radius:8px;font-size:14px;margin:6px 0 0}"
  ".koop-betaal{width:100%;margin-top:14px;font-size:16px;padding:13px}"
  ".koop-veilig{text-align:center;font-size:12px;color:#8a8f99;margin:10px 0 0}"
@@ -77,6 +81,7 @@ _KOOP_HTML = (
  '<p class="koop-lever">Je e-book (PDF + EPUB) wordt naar dit e-mailadres gestuurd.</p>'
  '<div class="koop-coderij"><label>Kortingscode (optioneel)<input type="text" name="code" autocomplete="off" placeholder="Bijv. GRATIS-DEEL1-XXXX"></label><button type="button" class="koop-codebtn" data-code-toepassen>Toepassen</button></div>'
  '<p class="koop-codeok" id="koop-codeok" hidden></p>'
+ '<details class="koop-cadeau"><summary>\U0001F381 Dit is een cadeau</summary><label>Naam van de ontvanger<input type="text" name="cnaam" autocomplete="off"></label><label>E-mailadres van de ontvanger<input type="email" name="cemail" autocomplete="off" placeholder="naam@voorbeeld.nl"></label><label>Persoonlijk bericht (optioneel)<textarea name="cbericht" maxlength="400"></textarea></label><p style="font-size:13px;margin:6px 0 0">Wij mailen het e-book naar de ontvanger, met jouw naam en bericht. Jij krijgt ook een kopie van de link.</p></details>'
  '<label class="koop-check"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord met de <a href="actievoorwaarden.html" target="_blank" rel="noopener">voorwaarden</a> en dat mijn e-book digitaal wordt geleverd.</span></label>'
  '<p class="koop-fout" id="koop-fout" role="alert" hidden></p>'
  '<button type="submit" class="knop geel koop-betaal">Betaal met iDEAL</button>'
@@ -87,6 +92,8 @@ _KOOP_HTML = (
 _KOOP_SCRIPT = (
  "<script>(function(){"
  "var API=" + _json.dumps(CG_API) + ";var P=" + _KOOP_MAP_JS + ";"
+ "try{var rq=new URLSearchParams(location.search).get('ref');if(rq&&/^[a-z0-9-]{2,40}$/i.test(rq))localStorage.setItem('cg_ref',JSON.stringify({r:rq.toLowerCase(),t:Date.now()}));}catch(x){}"
+ "function refNu(){try{var o=JSON.parse(localStorage.getItem('cg_ref')||'null');if(o&&Date.now()-o.t<30*864e5)return o.r;}catch(x){}return '';}"
  "var m=document.getElementById('koop-modal');if(!m)return;"
  "var form=document.getElementById('koop-form');var fout=document.getElementById('koop-fout');var codeOk=document.getElementById('koop-codeok');var huidig=null;var toegepast=null;var bedrag=0;"
  "function komma(s){return String(s).replace('.',',');}"
@@ -109,9 +116,10 @@ _KOOP_SCRIPT = (
  "var email=(form.email.value||'').trim();var naam=(form.naam.value||'').trim();"
  "if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){fout.textContent='Vul een geldig e-mailadres in.';fout.hidden=false;return;}"
  "if(!form.akkoord.checked){fout.textContent='Ga akkoord met de voorwaarden om te bestellen.';fout.hidden=false;return;}"
+ "var cad=null;var ce=(form.cemail&&form.cemail.value||'').trim();if(ce){if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(ce)){fout.textContent='Vul een geldig e-mailadres in voor het cadeau.';fout.hidden=false;return;}cad={naam:(form.cnaam.value||'').trim(),email:ce,bericht:(form.cbericht.value||'').trim()};}"
  "var btn=form.querySelector('.koop-betaal');btn.disabled=true;var oud=btn.textContent;btn.textContent='Moment\\u2026';"
  "try{sessionStorage.setItem('cg_boek',JSON.stringify({id:huidig,naam:(P[huidig]||{}).naam||huidig,bedrag:bedrag}));}catch(x){}"
- "fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actie:'bestel',items:[{id:huidig,aantal:1}],klant:{naam:naam,email:email},akkoord:true,code:(toegepast?toegepast.code:'')})})"
+ "fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actie:'bestel',items:[{id:huidig,aantal:1}],klant:{naam:naam,email:email},akkoord:true,code:(toegepast?toegepast.code:''),cadeau:cad,ref:refNu(),terug:(location.pathname.replace(/^\\/|\\.html$/g,'')||'')})})"
  ".then(function(r){return r.json().catch(function(){return{};});})"
  ".then(function(j){if(j&&j.gratis){window.location.href='boeken?betaald=1&nr='+encodeURIComponent(j.nr||'');}else if(j&&j.checkout){window.location.href=j.checkout;}else{fout.textContent=(j&&j.fout)||'Betalen lukt nu even niet. Probeer het later opnieuw.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;}})"
  ".catch(function(){fout.textContent='Geen verbinding. Probeer het opnieuw.';fout.hidden=false;btn.disabled=false;btn.textContent=oud;});});"
@@ -249,6 +257,7 @@ BOEK_PAGINAS = [
    ("Voordeliger in een bundel", "<p>Wil je meer dan één deel? Met een bundel betaal je minder dan los. Je krijgt dezelfde bestanden, als PDF en EPUB, per e-mail na je bestelling.</p>" + BUNDEL_HTML),
    ("Waarom deze reeks?",
     "<p>Alles wat in deze boeken staat, gebruiken we zelf: voor onze eigen website, onze apps en het dagelijkse werk van ons bedrijf. Ook wat misging staat erin, met de regels die het voortaan voorkomen. De boeken bouwen op elkaar voort: deel 1 leert je AI gebruiken, deel 2 leert je ermee bouwen en deel 3 leert je er je bedrijf mee runnen.</p>"),
+   ("Geef een boek cadeau", "<p>Op zoek naar een kerstcadeau voor iemand die meer met AI wil doen? Klik bij een boek of bundel op <strong>Bestel</strong> en open <strong>Dit is een cadeau</strong>. Vul de naam en het e-mailadres van de ontvanger in, en eventueel een persoonlijk bericht. Na je betaling krijgt de ontvanger het e-book binnen enkele minuten per e-mail, met jouw naam en bericht. Jij krijgt een kopie van de link, zodat je het ook zelf kunt printen of doorsturen.</p>"),
    ("Hoe koop je een boek?",
     "<p>Je bestelt direct op deze pagina: klik op <strong>Koop</strong> bij het deel of de bundel die je wilt, vul je e-mailadres in en reken veilig af met <strong>iDEAL</strong>. Je hoeft geen account aan te maken. Je ontvangt je e-book (PDF én EPUB) per e-mail, met een betaalbevestiging erbij.</p>")],
   "faq": [
