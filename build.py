@@ -1251,7 +1251,7 @@ def build():
         ("tuktuk-rush", "Tuk-tuk Rush", "tuktuk.html", "Puzzel", "Op het parkeerterrein in Krabi staat alles vast. Tik op een tuk-tuk om hem weg te laten rijden en laat reizigers van dezelfde kleur instappen.", ""),
         ("eiland-match", "Eiland Match", "match.html", "Match-3", "Wissel schelpen en mango's, maak rijen van drie en breng het strand weer tot leven.", ""),
         ("meetup-merge", "Meetup Merge", "merge.html", "Samenvoegen", "Voeg gelijke reisspullen samen tot iets nieuws en ontdek wat er allemaal te maken valt.", ""),
-        ("snack-squish", "Snack Squish", "snacksquish.html?lang=nl&ads=0", "Puzzel", "Plet de snacks in de goede volgorde en haal elk level.", ""),
+        ("snack-squish", "Snack Squish", "snacksquish.html?lang=nl&ads=0", "Puzzel", "Laat schattige snacks in een bentobox vallen. Twee dezelfde smelten samen tot een grotere, van erwtje tot gouden dumpling.", ""),
         ("snake", "Snake", "snake.html?lang=nl&ads=0", "Klassieker", "De klassieke slang, met levels: eet, groei en raak jezelf niet.", ""),
         ("geheugenspel", "Geheugenspel", "memory.html?lang=nl&ads=0", "Memory", "Draai de kaartjes om en vind alle paren met zo min mogelijk beurten.", ""),
         ("tik-de-tegel", "Tik de tegel", "tegels.html?lang=nl&ads=0", "Reactiespel", "Tik zo snel mogelijk op de goede tegels. Hoe ver kom jij?", ""),
@@ -1277,6 +1277,39 @@ def build():
         '<p><a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></p></div></section>',
         crumbs=[("Home", "index.html"), ("Games by Collens", "spellen.html")],
         extra_ld=[{"@type": "ItemList", "name": "Spellen van Collens Group", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": CONFIG["base_url"] + "/spel-" + x[0], "name": x[1]} for n, x in enumerate(SPELLEN)]}]))
+
+    SPEL_INFO = {
+     "eiland-express": (["Je rijdt een songthaew, de open taxi-pick-up die je overal in Thailand ziet, over een tropisch eiland.", "Stuur met de pijltjestoetsen of WASD. Op je telefoon stuur je met je duim op het scherm.", "Pik passagiers op en breng ze naar hun halte. Elke rit levert munten op."],
+                        ["Rustig rijden loont: passagiers willen heelhuids aankomen.", "Leer de route kennen: de haltes liggen steeds op dezelfde plekken op het eiland.", "Speel op een computer of een nieuwere telefoon: het is een 3D-spel en vraagt wat meer rekenkracht."],
+                        "Eiland Express is ons eerste 3D-spel, gebouwd met de open-source game-engine Godot. De browserversie die je hier speelt is dezelfde game als de Android-versie, zonder advertenties."),
+     "koffer-vol": (["Je krijgt een bestemming en een stapel spullen. Pak alleen in wat je daar echt nodig hebt.", "Elk land heeft zijn eigen klimaat en gewoontes: in de woestijn regent het bijna nooit, in de jungle is het nat, in de sneeuw wil je warme voeten.", "Er zijn 100 levels verdeeld over 10 landen."],
+                    ["Lees eerst wat je gaat doen: ga je de stad in, de jungle of lange tochten lopen?", "Twijfel je over een voorwerp? Bij elk voorwerp staat waarom het handig is.", "Pak niet te veel: alles wat niet nodig is, kost je punten."],
+                    "Koffer Vol! begon als spel binnen onze reisapp LubbyC. Je leert er spelenderwijs wat je per land echt nodig hebt."),
+     "tuktuk-rush": (["Op een volle parkeerplaats in Krabi staan tuk-tuks kriskras door elkaar.", "Tik op een tuk-tuk om hem weg te laten rijden. Hij rijdt alleen als de weg vrij is.", "Reizigers stappen in de tuk-tuk met hun eigen kleur."],
+                     ["Begin met de tuk-tuks die nergens tegen aan staan.", "Vast komen te zitten? Probeer een andere volgorde: elk level is op te lossen.", "Kijk vooruit naar welke kleuren reizigers er staan te wachten."],
+                     "Tuk-tuk Rush is een puzzelspel van Collens Group in het thema van onze reisapp LubbyC."),
+     "eiland-match": (["Wissel twee schelpen, mango's of andere tropische schatten van plek.", "Maak een rij van drie of meer dezelfde: ze verdwijnen en je krijgt punten.", "Met elk level herstel je een stukje van het strand."],
+                      ["Werk van onderaf: nieuwe stukken vallen van boven en maken soms vanzelf nieuwe rijen.", "Een rij van vier of vijf levert meer op dan twee losse rijen van drie.", "Kijk na elk level wat er nieuw op het strand staat."],
+                      "Een eerlijk spel: geen lootboxen en geen betaalmuren. Je speelt het hier gratis en zonder advertenties."),
+     "meetup-merge": (["Sleep twee dezelfde reisspullen op elkaar: ze smelten samen tot iets nieuws.", "Combineer steeds verder om nieuwe voorwerpen te ontdekken.", "Hou ruimte vrij op het speelveld, anders loopt het vast."],
+                      ["Voeg kleine dingen snel samen, zodat je ruimte overhoudt.", "Bewaar een paar plekken voor nieuwe voorwerpen.", "Elke nieuwe ontdekking komt in je verzameling."],
+                      "Ook Meetup Merge is een eerlijk spel: geen lootboxen en geen betaalmuren."),
+     "snack-squish": (["Laat schattige snacks in een bentobox vallen.", "Twee dezelfde snacks smelten samen tot een grotere: van erwtje tot gouden dumpling.", "Het spel is voorbij als de doos te vol raakt."],
+                      ["Leg kleine snacks aan de zijkanten en bewaar het midden voor samensmelten.", "Kijk naar de volgende snack voordat je hem laat vallen.", "Ketens van samensmeltingen achter elkaar geven combo-punten."],
+                      "Snack Squish vraagt bij het begin je geboortejaar om het spel bij je leeftijd te laten passen. Dat jaar bewaren we niet. Na een tijdje spelen stelt het spel zelf een pauze voor."),
+     "snake": (["Stuur de slang met de pijltjestoetsen, of veeg op je telefoon.", "Eet de vruchten: de slang groeit en je scoort.", "Raak je een muur of je eigen staart, dan begin je het level opnieuw."],
+               ["Gouden vruchten zijn vijf keer zoveel waard, maar verdwijnen snel.", "Blijf in het midden zolang de slang nog kort is.", "Plan een bocht vooruit: hoe langer de slang, hoe minder ruimte."],
+               "De klassieke Snake, met levels. Een van de gratis spellen van onze reisapp LubbyC."),
+     "geheugenspel": (["Draai twee kaartjes om en zoek de paren.", "Twee dezelfde? Dan blijven ze open liggen.", "Vind alle paren voordat de tijd op is, anders probeer je het level opnieuw."],
+                      ["Onthoud waar elk kaartje lag, ook als het geen paar was.", "Snel achter elkaar paren vinden geeft een combobonus.", "Werk rij voor rij, dan raak je minder snel de draad kwijt."],
+                      "Een rustig geheugenspel voor jong en oud, ook gemaakt voor onze reisapp LubbyC."),
+     "tik-de-tegel": (["Tik zo snel mogelijk op de groene tegel.", "Elke goede tik is een punt en het tempo gaat steeds omhoog.", "Mis je, of tik je te laat, dan is het spel voorbij."],
+                      ["Kijk naar het midden van het veld, dan zie je alle tegels tegelijk.", "Blijf ritmisch tikken in plaats van te haasten.", "Probeer je eigen record te verbreken."],
+                      "Een kort reactiespel voor tussendoor, gratis en zonder advertenties."),
+     "vlaggenquiz": (["Je ziet een vlag en kiest bij welk land hij hoort.", "Je score laat zien hoeveel vlaggen je goed had.", "Elke ronde komen er andere landen langs."],
+                     ["Let op details: veel vlaggen lijken op elkaar, zoals die van Nederland en Luxemburg.", "Twijfel je? Sluit eerst de landen uit die het zeker niet zijn.", "Speel vaker: je onthoudt de vlaggen steeds beter."],
+                     "Een quiz die past bij reizen: een van de gratis spellen van onze reisapp LubbyC."),
+    }
     for sl, naam, src, soort, kort, info in SPELLEN:
         meer = f' <a class="knop knop-rand" href="{info}">Over {e(naam)}</a>' if info else ""
         andere = "".join(f'<li><a href="spel-{x[0]}.html">{e(x[1])}</a></li>' for x in SPELLEN if x[0] != sl)
@@ -1288,7 +1321,8 @@ def build():
             f'<div class="spel-frame" id="spelframe"><iframe src="games/{e(src)}" title="{e(naam)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'
             f'<div class="spel-acties"><button type="button" class="knop" onclick="{fs}">⛶ Volledig scherm</button>{meer} <a class="knop knop-rand" href="spellen.html">Alle Games by Collens</a></div>'
             '<p style="text-align:center;font-size:14px;color:#6b7280">Gratis en zonder advertenties. Je voortgang wordt alleen in je eigen browser bewaard.</p>'
-            f'<h2 style="margin-top:40px">Meer spellen</h2><ul class="kenmerken">{andere}</ul></div></section>',
+            + (lambda hi: (f'<div class="tekst" style="max-width:720px;margin:40px auto 0"><h2>Zo speel je {e(naam)}</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in hi[0]) + '</ul><h2>Tips</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in hi[1]) + f'</ul><h2>Over dit spel</h2><p>{e(hi[2])}</p><p>Zelf een spel in je eigen huisstijl, bijvoorbeeld voor een actie of als beloning voor klanten? Lees wat een <a href="game-laten-maken.html">game laten maken</a> kost.</p></div>') if hi else '')(SPEL_INFO.get(sl))
+            + f'<h2 style="margin-top:40px">Meer spellen</h2><ul class="kenmerken">{andere}</ul></div></section>',
             crumbs=[("Home", "index.html"), ("Games by Collens", "spellen.html"), (naam, f"spel-{sl}.html")],
             extra_ld=[{"@type": "VideoGame", "name": naam, "description": kort, "url": CONFIG["base_url"] + "/spel-" + sl, "author": {"@id": "#org"}, "playMode": "SinglePlayer", "applicationCategory": "Game", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]))
 

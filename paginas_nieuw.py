@@ -161,7 +161,11 @@ function toon(){const s=f.soort.value,i=+(f.groot&&f.groot.value||0),r=SOORTEN[s
  a.innerHTML=`<h2>Ons advies: ${r.n}</h2><p class="kiezer-prijs">vanaf ${eur(r.p)} <small>eindprijs, geen btw erbij</small></p><p>Klaar in ${r.t}.${tempo}</p><p><a class="knop geel" href="index.html?pakket=${encodeURIComponent(pk)}&idee=${idee}#contact">Vraag je gratis concept aan</a> <a class="knop" href="${r.u}.html" style="margin-left:8px">Lees meer over dit pakket</a></p><p class="noot">Dit is een richting. Je krijgt altijd eerst een gratis concept en een vaste prijs op maat.</p>`}
 f.addEventListener("change",e=>{if(e.target.name==="soort")opties();toon();if(!gebruikt){gebruikt=true;if(window.cgEvent)cgEvent("pakketkiezer_gebruikt",{})}});opties();toon();
 a.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEvent)cgEvent("pakketkiezer_cta",{advies:advies,value:laatsteprijs,currency:"EUR"})});
-</script></article>''',
+</script><h2>Hoe komt dit advies tot stand?</h2>
+<p>De pakketkiezer koppelt je antwoorden aan onze vaste pakketten. Een website met alles op één pagina past bij een starter of een zzp'er met één dienst. Heb je meerdere diensten, een team of wil je per dienst gevonden worden in Google, dan past een bedrijfswebsite tot 6 pagina's beter. Verkoop je producten online, dan kom je uit bij een webshop. Voor een app tellen vooral het aantal schermen, of gebruikers moeten inloggen en of er betalingen in zitten.</p>
+<p>Het advies is een startpunt, geen offerte. Twijfel je tussen twee pakketten, kies dan het kleinste: uitbreiden kan altijd, en je betaalt dan alleen het verschil. Wil je het precies weten, reken het dan door met de <a href="kostencalculator.html">kostencalculator</a> of bekijk <a href="prijzen.html">alle prijzen</a>.</p>
+<h2>Wat gebeurt er na je aanvraag?</h2>
+<p>Je krijgt binnen 48 uur een paar korte vragen en daarna een gratis concept. Pas als je tevreden bent, spreken we een vaste prijs af. Je zit nergens aan vast tot je zelf ja zegt.</p></article>''',
         crumbs=[("Home", "index.html"), ("Pakketkiezer", "pakketkiezer.html")]))
 
     # ---------- KOSTENCALCULATOR ----------
@@ -189,7 +193,11 @@ function reken(){const [p,t,n]=c.type.value.split("|"),ex=Math.max(0,Math.min(30
  u.innerHTML=`<h2>Jouw richtprijs</h2><p class="kiezer-prijs">${eur(tot)} <small>eenmalig, eindprijs, geen btw erbij</small></p>${m?`<p>Plus ${eur(m)} per maand voor onderhoud.</p>`:""}<p>${n}${ex?` + ${ex} extra pagina's`:""}. Klaar in ongeveer ${t}.</p><p><a class="knop geel" href="index.html?pakket=Website&idee=${idee}#contact">Vraag je gratis concept aan</a> <a class="knop" href="prijzen.html" style="margin-left:8px">Alle prijzen</a></p><p class="noot">Dit is een richtprijs. Externe kosten zoals een domeinnaam staan altijd apart in je offerte. Niet zeker wat past? Probeer de <a href="pakketkiezer.html">pakketkiezer</a>.</p>`}
 c.addEventListener("input",()=>{reken();if(!gebruikt){gebruikt=true;if(window.cgEvent)cgEvent("kostencalculator_gebruikt",{})}});reken();
 u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEvent)cgEvent("kostencalculator_cta",{value:laatsteTot,currency:"EUR"})});
-</script></article>''',
+</script><h2>Wat zit er in deze prijs?</h2>
+<p>De calculator rekent met onze vaste pakketprijzen. Daarin zitten het ontwerp, de teksten op basis van een korte intake, een mobielvriendelijke en snelle opbouw, een contactformulier en de technische basis voor Google. Bij een webshop zitten ook het inrichten van tot 50 producten, veilig betalen via iDEAL en de verzendinstellingen erbij.</p>
+<h2>Wat zit er niet in?</h2>
+<ul><li>Je domeinnaam: meestal €10 tot €25 per jaar, op jouw eigen naam.</li><li>Kosten van een betaalprovider per transactie, bij een webshop.</li><li>Fotografie op locatie en het schrijven van blogs, tenzij we dat apart afspreken.</li></ul>
+<p>Hosting kan voor de meeste kleine sites gratis. Onderhoud is een keuze, geen verplichting. Wil je weten hoe dit zich verhoudt tot de markt, lees dan <a href="wat-kost-een-website.html">wat een website kost</a>.</p></article>''',
         crumbs=[("Home", "index.html"), ("Kostencalculator", "kostencalculator.html")]))
 
     # ---------- VERGELIJK: APP OF WEBSITE ----------
