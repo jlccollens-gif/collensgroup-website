@@ -588,10 +588,11 @@ APP_BETEKENIS = {
 }
 
 
-def app_rijen():
+def app_rijen(zonder_games=False):
     rows = ""
     for a in APPS:
         if not a.get("publiceer"): continue
+        if zonder_games and a.get("soort") == "Game": continue
         ico = f'<img src="{a["icoon"]}" alt="" width="76" height="76" style="border-radius:20px">' if a.get("icoon") else f'<div class="app-ico" style="background:{a["kleur"]};color:#fff" aria-hidden="true">{a["letter"]}</div>'
         rows += f'''<div class="app-rij">{ico}
 <div><span class="soort">{e(a["soort"])} · {e(a["status"])}</span><h3>{e(a["naam"])}</h3><p style="margin:6px 0 0;color:var(--zacht)">{e(a["kort"])}</p></div>
@@ -982,9 +983,11 @@ def build():
     if not os.path.isfile(os.path.join(ROOT, "src", "games", "eiland-express", "index.html")):
         SPELLEN = [x for x in SPELLEN if x[0] != "eiland-express"]
     _app_slugs = {x["slug"] for x in APPS if x.get("publiceer")}
-    MEER_GAMES = "".join(f'<a class="game-tegel" href="spel-{sl}.html"><span>{e(soort)}</span><strong>{e(naam)}</strong></a>' for sl, naam, src, soort, kort, info in SPELLEN if sl not in _app_slugs)
-    MEER_GAMES_BLOK = (f'<div class="meer-games"><h3>Meer games, gratis te spelen in je browser</h3><div class="game-tegels">{MEER_GAMES}</div>'
-                       '<p><a class="knop knop-rand" href="spellen.html">Alle games by Collens</a></p></div>')
+    def _gthumb(sl, naam):
+        return (f'<picture><source srcset="img/games/{sl}.webp" type="image/webp"><img src="img/games/{sl}.jpg" alt="Startscherm van {e(naam)}" width="360" height="480" loading="lazy"></picture>')
+    MEER_GAMES = "".join(f'<a class="game-tegel" href="spel-{sl}.html">{_gthumb(sl, naam)}<span class="gt-tekst"><strong>{e(naam)}</strong><span>{e(soort)}</span></span></a>' for sl, naam, src, soort, kort, info in SPELLEN)
+    MEER_GAMES_BLOK = (f'<div class="meer-games"><div class="mg-kop"><h3>Games by Collens</h3><p>Alle {len(SPELLEN)} games, gratis te spelen in je browser. Geen download en geen advertenties.</p></div><div class="game-tegels">{MEER_GAMES}</div>'
+                       '<p><a class="knop knop-rand" href="spellen.html">Naar Games by Collens</a></p></div>')
     pages.append(page("index.html", "Bedrijfswebsite vanaf €1.495, apps en AI | Collens Group",
         "Professionele bedrijfswebsite vanaf €1.495, webshop vanaf €2.450, app vanaf €4.950. Gratis concept vooraf, vaste prijs, onder het marktgemiddelde.",
         HERO_BP + f'''
@@ -1042,7 +1045,7 @@ def build():
 
 <section id="apps" class="wit" aria-labelledby="apps-kop"><div class="wrap">
 <div class="intro"><h2 id="apps-kop">Eigen apps, games en series</h2><p>Wat we voor onszelf maken, maken we ook voor jou. Zo testen we onze werkwijze eerst op onszelf.</p></div>
-{app_rijen()}
+{app_rijen(zonder_games=True)}
 {MEER_GAMES_BLOK}</div></section>
 
 <section aria-labelledby="past-kop"><div class="wrap">
@@ -1347,12 +1350,18 @@ def build():
 
     # SPELLEN: alle eigen spellen speelbaar in de browser (16-12-2026). Zonder advertenties op collensgroup.com.
     _kaartjes = "".join(
-        f'<a class="spel-kaart" href="spel-{sl}.html"><span class="spel-soort">{e(soort)}</span><strong>{e(naam)}</strong><span>{e(kort)}</span><span class="spel-knop">▶ Speel nu</span></a>'
+        f'<a class="spel-kaart" href="spel-{sl}.html"><span class="sk-beeld"><picture><source srcset="img/games/{sl}.webp" type="image/webp"><img src="img/games/{sl}.jpg" alt="Startscherm van {e(naam)}" width="360" height="480" loading="lazy"></picture></span>'
+        f'<span class="sk-tekst"><span class="spel-soort">{e(soort)}</span><strong>{e(naam)}</strong><span class="sk-kort">{e(kort)}</span><span class="spel-knop">Speel nu</span></span></a>'
         for sl, naam, src, soort, kort, info in SPELLEN)
-    _spel_css = ('<style>.spel-lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:26px 0}'
-                 '.spel-kaart{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:#fff;border:1px solid #e3e6ee;text-decoration:none;color:#14213D;box-shadow:0 6px 20px rgba(20,33,61,.06);transition:transform .15s}'
-                 '.spel-kaart:hover{border-color:#E8B931;transform:translateY(-2px)}.spel-kaart strong{font-size:20px}.spel-soort{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0F766E;font-weight:600}'
-                 '.spel-knop{margin-top:auto;font-weight:600;color:#14213D;background:#E8B931;border-radius:999px;padding:8px 14px;align-self:flex-start}'
+    _spel_css = ('<style>.spel-lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin:32px 0 8px}'
+                 '.spel-kaart{display:flex;flex-direction:column;border-radius:12px;background:#fff;border:1px solid #DCE3EE;text-decoration:none;color:#14213D;overflow:hidden;transition:border-color .15s}'
+                 '.spel-kaart:hover,.spel-kaart:focus-visible{border-color:#14213D}.sk-beeld{display:block;aspect-ratio:1/1;overflow:hidden;background:#0E1830;border-bottom:1px solid #DCE3EE}'
+                 '.sk-beeld img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}'
+                 '.sk-tekst{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}.spel-kaart strong{font-size:18px;line-height:1.25}'
+                 '.spel-soort{font-size:13px;color:#5B6478;font-weight:500}.sk-kort{font-size:15px;line-height:1.5;color:#3C4558;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
+                 '.spel-knop{margin-top:auto;padding-top:10px;font-weight:600;font-size:15px;color:#14213D}.spel-knop::before{content:"";display:inline-block;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;margin-right:8px;vertical-align:1px}'
+                 '.spel-kaart:hover .spel-knop{text-decoration:underline;text-underline-offset:3px}'
+                 '@media(max-width:560px){.spel-lijst{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sk-tekst{padding:12px 12px 14px;gap:4px}.spel-kaart strong{font-size:16px}.sk-kort{display:none}.spel-knop{font-size:14px;padding-top:6px}}'
                  '.spel-frame{width:100%;max-width:560px;height:min(82vh,900px);min-height:560px;margin:18px auto 0;border-radius:22px;overflow:hidden;border:6px solid #0E1830;background:#0E1830}'
                  '.spel-frame iframe{width:100%;height:100%;border:0;display:block}.spel-acties{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}</style>')
     pages.append(page("spellen.html", "Games by Collens: gratis spellen spelen in je browser",
