@@ -14,7 +14,7 @@ CONFIG = {
     "naam": "Collens Group",
     "base_url": os.environ.get("BASE_URL", "https://collensgroup.com").rstrip("/"),   # gekozen domein
     "email": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contact.json")))["email"],  # contactadres staat in contact.json
-    "whatsapp": "",         # bv. 31612345678
+    "whatsapp": "31616308229",  # akkoord Jeffrey 16-12-2026 (alleen WhatsApp, hij zit in het buitenland)
     "gsc_verificatie": "",  # Google Search Console HTML-tag content-waarde
     "pinterest_verificatie": "c61d56a6c23ae7636164775ca8de1df8",  # Pinterest domeinclaim (29-11-2026)
     "adsense": "ca-pub-9818708135470865",  # Google AdSense publisher-ID (eigendomsverificatie via meta-tag + ads.txt, 30-11-2026). Geen advertenties op de site zelf; alleen verificatie.
@@ -300,7 +300,8 @@ def contact_section():
     return '''<section id="contact" class="donker" aria-labelledby="contact-kop"><div class="wrap contact">
 <div><h2 id="contact-kop">Vertel wat je wilt laten maken</h2>
 <p>Een paar zinnen zijn genoeg. Je krijgt binnen 48 uur een reactie met een paar korte vragen, en daarna een gratis concept en een vaste prijs. Alles per mail en zonder verplichtingen.</p>
-<ul class="vertrouwen-lijst"><li>Vaste prijs vooraf, eindprijs zonder btw erbij</li><li>Gratis concept voordat je iets betaalt</li><li>Snel live, zonder lange trajecten</li></ul>
+<ul class="vertrouwen-lijst"><li>Vaste prijs vooraf, eindprijs zonder btw erbij</li><li>Gratis concept voordat je iets betaalt</li><li>Garantie: niet blij met het ontwerp, dan je geld terug (<a href="voorwaarden.html#garantie" style="color:inherit">zo werkt het</a>)</li></ul>
+<p class="wa-regel"><a class="knop wa-knop" href="https://wa.me/31616308229?text=Hoi%20Jeffrey%2C%20ik%20heb%20een%20vraag%20over%20" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>WhatsApp 06 16308229</a><span>Stuur gerust een appje. Jeffrey antwoordt zelf, meestal dezelfde dag. Alleen berichten, niet bellen.</span></p>
 <p id="kanaal" style="color:#AEBBD2"></p></div>
 <form id="aanvraag" name="aanvraag" method="POST" data-netlify="true" netlify-honeypot="bot-veld" novalidate>
 <input type="hidden" name="form-name" value="aanvraag"><p hidden><label>Niet invullen<input name="bot-veld"></label></p>
@@ -614,8 +615,10 @@ EN_CONTACT_MAP = [
     ("Vertel wat je wilt laten maken", "Tell us about your project"),
     ("Een paar zinnen zijn genoeg. Je krijgt binnen 48 uur een reactie met een paar korte vragen, en daarna een gratis concept en een vaste prijs. Alles per mail en zonder verplichtingen.",
      "A few sentences are enough. Within 48 hours you get a reply with a few short questions, then a free concept and a fixed price. All by email, without obligation."),
-    ("<li>Vaste prijs vooraf, eindprijs zonder btw erbij</li><li>Gratis concept voordat je iets betaalt</li><li>Snel live, zonder lange trajecten</li>",
-     "<li>Fixed price up front, no VAT added</li><li>Free concept before you pay anything</li><li>Live fast, no long projects</li>"),
+    ('<li>Vaste prijs vooraf, eindprijs zonder btw erbij</li><li>Gratis concept voordat je iets betaalt</li><li>Garantie: niet blij met het ontwerp, dan je geld terug (<a href="voorwaarden.html#garantie" style="color:inherit">zo werkt het</a>)</li>',
+     "<li>Fixed price up front, no VAT added</li><li>Free concept before you pay anything</li><li>Not happy with the design? Money back</li>"),
+    ("Stuur gerust een appje. Jeffrey antwoordt zelf, meestal dezelfde dag. Alleen berichten, niet bellen.", "Send us a message. Jeffrey replies himself, usually the same day. Messages only, no calls."),
+    ("WhatsApp 06 16308229", "WhatsApp +31 6 16308229"), ("Hoi%20Jeffrey%2C%20ik%20heb%20een%20vraag%20over%20", "Hi%20Jeffrey%2C%20"),
     ("<option>Website</option><option>Webshop</option>", "<option>Website</option><option>Web shop</option>"),
     ("Wat wil je laten maken, en voor wie? Bijvoorbeeld: een website voor mijn kapsalon met online afspraken.", "What do you need, and for whom? For example: a website for my hair salon with online booking."),
     (">Foto's kiezen<", ">Choose photos<"),
@@ -1515,9 +1518,10 @@ def build():
         '''<article class="tekst"><h1>Contact</h1>
 <p class="lead2">Een vraag, een idee of een offerte nodig? We werken volledig online, in het Nederlands en het Engels, met klanten in Nederland, België en daarbuiten.</p>
 <h2>Mail ons</h2><p><a href="mailto:info@collensgroup.com">info@collensgroup.com</a>. We beantwoorden elke mail binnen 48 uur op werkdagen, meestal sneller.</p>
+<h2>WhatsApp</h2><p>Liever even appen? Stuur een bericht naar <a href="https://wa.me/31616308229" rel="noopener">06 16308229</a>. Jeffrey Collens, de oprichter, leest en beantwoordt de berichten zelf. Omdat hij veel in het buitenland werkt, gaat contact via dit nummer alleen per WhatsApp-bericht, niet via bellen.</p>
 <h2>Een website, app of game laten maken?</h2><p>Gebruik het formulier hieronder. Een paar zinnen over je idee zijn genoeg. Je krijgt eerst een paar korte vragen, daarna een gratis concept en een vaste prijs. Je zit nergens aan vast.</p>
 <h2>Vragen over een bestelling</h2><p>Heb je een boek of reisgids gekocht en is er iets mis met je bestelling of je download? Mail ons met je bestelnummer, dan lossen we het op. Voor reisgidsen van LubbyC kun je ook terecht via de helpdesk in de app.</p>
-<h2>Bedrijfsgegevens</h2><ul><li>Collens Group, Oudewater, Nederland</li><li>KvK 81799470</li><li>E-mail: info@collensgroup.com</li></ul>
+<h2>Bedrijfsgegevens</h2><ul><li>Collens Group, Oudewater, Nederland</li><li>KvK 81799470</li><li>E-mail: info@collensgroup.com</li><li>WhatsApp: 06 16308229 (alleen berichten)</li></ul>
 <p>Lees ook hoe we met je gegevens omgaan in onze <a href="privacy.html">privacyverklaring</a>, en onze <a href="voorwaarden.html">voorwaarden</a>.</p></article>''' + contact_section(),
         crumbs=[("Home", "index.html"), ("Contact", "contact.html")],
         extra_ld=[{"@type": "ContactPage", "name": "Contact Collens Group", "about": {"@id": "#org"}}]))
@@ -1527,6 +1531,7 @@ def build():
         '''<article class="tekst"><h1>Voorwaarden</h1><p>Laatst bijgewerkt: 16-12-2026</p>
 <p>Deze voorwaarden gelden voor het gebruik van collensgroup.com. Deze website is van Collens Group, Oudewater, KvK 81799470.</p>
 <h2>Prijzen en offertes</h2><p>De prijzen op deze website zijn vanaf-prijzen en eindprijzen: er komt geen btw bij. Ze geven een richting. Een opdracht komt pas tot stand als je een schriftelijke offerte van ons accepteert. In die offerte staan de afspraken over wat we maken, de prijs, de planning, de betaling en wat er wel en niet in zit. Bij verschil gaat de offerte voor op deze website.</p>
+<h2 id="garantie">Garantie</h2><p>Bij een website, webshop, app of game laten maken krijg je twee garanties:</p><ul><li><strong>Ontwerpgarantie.</strong> Je krijgt eerst een gratis concept. Ga je daarna verder en ben je na twee correctierondes nog steeds niet tevreden met het ontwerp, laat het ons dan weten voordat we gaan bouwen. Dan stoppen we en krijg je alles terug wat je tot dan toe hebt betaald.</li><li><strong>Opleveringsgarantie.</strong> Werkt iets niet zoals in de offerte is afgesproken, dan herstellen we dat gratis als je het binnen 30 dagen na oplevering meldt.</li></ul><p>De garantie geldt niet voor externe kosten die je zelf aan andere partijen betaalt, zoals een domeinnaam of een store-account, en niet voor nieuwe wensen die niet in de offerte staan. Daarnaast heb je altijd je wettelijke rechten.</p>
 <h2>Boeken en reisgidsen</h2><p>Boeken van Boeken by Collens bestel en betaal je op deze website. Na je betaling ontvang je het e-book als pdf per e-mail. De reisgidsen koop je bij onze reisapp LubbyC; daarvoor gelden de voorwaarden van LubbyC. Gaat er iets mis met je bestelling of download, mail ons dan via de <a href="contact.html">contactpagina</a>. De boeken zijn voor eigen gebruik; je mag ze niet doorverkopen of openbaar delen.</p>
 <h2>Gratis spellen</h2><p>De spellen op <a href="spellen.html">Games by Collens</a> zijn gratis en zonder advertenties. Ze worden aangeboden zoals ze zijn. Je voortgang staat alleen in je eigen browser en kan verloren gaan als je je browsergegevens wist.</p>
 <h2>Teksten en beelden</h2><p>De teksten, afbeeldingen, spellen en boeken op deze website zijn van Collens Group, tenzij anders vermeld. Je mag naar onze pagina's linken en ze delen. Overnemen of hergebruiken van inhoud mag alleen met onze toestemming. Bij afbeeldingen van anderen vermelden we de bron.</p>

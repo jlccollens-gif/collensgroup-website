@@ -146,6 +146,13 @@ def contact_lang(contact_section, T, code=None):
              ('"Selecteer de tekst hierboven en kopieer"', '"' + c["selecteer"] + '"')]
     for a, b in zip(nl_opts, c["opts"]):
         pairs.append((f"<option>{a}</option>", f"<option>{b}</option>"))
+    wa = {"de": "Schreiben Sie gern eine Nachricht. Jeffrey antwortet selbst, meist am selben Tag. Nur Nachrichten, keine Anrufe.",
+          "fr": "Envoyez-nous un message. Jeffrey répond lui-même, souvent le jour même. Messages uniquement, pas d'appels.",
+          "es": "Escríbenos un mensaje. Jeffrey responde él mismo, normalmente el mismo día. Solo mensajes, sin llamadas.",
+          "th": "ส่งข้อความหาเราได้เลย Jeffrey ตอบเอง ส่วนใหญ่ภายในวันเดียวกัน รับเฉพาะข้อความ ไม่รับสาย",
+          "my": "မက်ဆေ့ချ် ပို့နိုင်ပါသည်။ Jeffrey ကိုယ်တိုင် ပြန်ဖြေပြီး အများအားဖြင့် တစ်နေ့တည်းတွင် ပြန်ဖြေပါသည်။ မက်ဆေ့ချ်သာ၊ ဖုန်းမခေါ်ရ။"}
+    pairs += [("Stuur gerust een appje. Jeffrey antwoordt zelf, meestal dezelfde dag. Alleen berichten, niet bellen.", wa.get(code, "Send us a message. Jeffrey replies himself, usually the same day. Messages only, no calls.")),
+              ("WhatsApp 06 16308229", "WhatsApp +31 6 16308229"), ("Hoi%20Jeffrey%2C%20ik%20heb%20een%20vraag%20over%20", "Hi%20Jeffrey%2C%20")]
     for a, b in pairs:
         h = h.replace(a, b)
     return h
