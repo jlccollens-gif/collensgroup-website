@@ -863,3 +863,15 @@ section.art-groep{padding:0;background:none}
 @media (max-width:420px){.bp-hero h1{white-space:normal}}
 @media (max-width:520px){.bp-invoer{flex-direction:column}.bp-invoer .knop{width:100%;justify-content:center}.bp-lead{font-size:17px}}
 @media (prefers-reduced-motion:reduce){#bp-svg .bp-f{opacity:1}#bp-svg .bp-l{stroke-opacity:.25}}
+
+/* ===== Bouwtekening-stijl doorgetrokken naar alle dienstpagina's (16-12-2026) ===== */
+.kopblok{position:relative;background-color:#0B2350;color:#F4F7FD;border-radius:22px;padding:44px 44px 44px;margin:6px 0 34px;overflow:hidden;
+  background-image:linear-gradient(rgba(140,184,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(140,184,255,.15) 1px,transparent 1px),linear-gradient(rgba(140,184,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,184,255,.06) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:-1px -1px}
+.kopblok h1{color:#fff}
+.kopblok .lead2{color:#C9D8F2}
+.kopblok .kop-tekst::after{content:"";display:block;height:9px;margin-top:22px;max-width:260px;border-left:1px solid #8CB8FF;border-right:1px solid #8CB8FF;background:linear-gradient(#8CB8FF,#8CB8FF) center/100% 1px no-repeat;opacity:.8}
+.kopblok .illu{filter:drop-shadow(0 24px 40px rgba(0,8,30,.45))}
+@media (max-width:820px){.kopblok{padding:30px 22px;border-radius:18px}.kopblok .lead2{font-size:17px;line-height:1.55}.kopblok h1{font-size:clamp(32px,8vw,44px)}}
+/* maatlijn onder de titel van artikel- en infopagina's: het herkenningsteken van de site */
+article.tekst>h1:first-child::after,article.tekst>h1:first-of-type::after{content:"";display:block;height:9px;margin-top:18px;width:min(260px,60%);border-left:1px solid #2457D6;border-right:1px solid #2457D6;background:linear-gradient(#2457D6,#2457D6) center/100% 1px no-repeat;opacity:.55}
