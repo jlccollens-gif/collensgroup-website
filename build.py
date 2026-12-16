@@ -4,6 +4,7 @@ Bewerk CONFIG en APPS, run `python3 build.py`, de site staat in ./dist.
 """
 import json, os, re, shutil, html, datetime
 from talen import TALEN, taal_paginas
+from hero_bp import HERO_BP
 from boek import boek_rel
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -933,12 +934,7 @@ def build():
     # HOME
     pages.append(page("index.html", "Bedrijfswebsite vanaf €1.495, apps en AI | Collens Group",
         "Professionele bedrijfswebsite vanaf €1.495, webshop vanaf €2.450, app vanaf €4.950. Gratis concept vooraf, vaste prijs, onder het marktgemiddelde.",
-        f'''<section class="hero" aria-labelledby="kop"><div class="wrap"><div>
-<h1 id="kop">Jouw idee.<br>Razendsnel live.</h1>
-<p class="lead">Professionele websites, webshops en apps voor ondernemers. Gratis concept binnen 48 uur, daarna een vaste prijs.</p>
-<div class="acties"><a class="knop geel" href="#contact">Vraag je gratis concept aan</a><a class="zacht" href="#diensten">Bekijk wat we maken</a></div><ul class="vertrouwen"><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3EBFA"/><path d="M6 10.3l2.6 2.6L14.2 7.4" fill="none" stroke="#2457D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vaste prijs vooraf</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3EBFA"/><path d="M6 10.3l2.6 2.6L14.2 7.4" fill="none" stroke="#2457D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Eerst een gratis concept</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E3EBFA"/><path d="M6 10.3l2.6 2.6L14.2 7.4" fill="none" stroke="#2457D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Jij blijft eigenaar</li></ul><p class="bewijs">Zelf ontworpen en gebouwd: <a href="apps.html">3 apps en games</a> en <a href="boeken.html">een boekenreeks over AI</a>. Geen sjablonen, alles op maat.</p></div>
-<div class="etalage"><figure class="tel-links"><img src="img/hero-webshop.jpg" alt="Conceptwebshop voor woonaccessoires, een voorbeeld van een webshop van ons" width="240" height="427"></figure><figure class="tel-midden"><img src="img/lubbyc-kaart.jpg" alt="Reisapp LubbyC" width="240" height="480" fetchpriority="high"></figure><figure class="tel-rechts"><img src="img/eiland-rood.jpg" alt="Rijgame Eiland Express" width="240" height="480"></figure></div></div></section>
-
+        HERO_BP + f'''
 <section id="diensten" class="wit" aria-labelledby="diensten-kop"><div class="wrap">
 <div class="intro"><h2 id="diensten-kop">Wat we maken</h2><p>Eén partij voor je hele digitale aanwezigheid: van website tot app, met vaste prijzen onder het marktgemiddelde.</p></div>
 {diensten_blok()}</div></section>
