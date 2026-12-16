@@ -1,18 +1,18 @@
 {
- "gemaakt": "2026-12-16T01:06:16Z",
- "van": "2026-11-18T01:06:16Z",
- "tot": "2026-12-16T01:06:16Z",
+ "gemaakt": "2026-12-16T15:56:58Z",
+ "van": "2026-11-18T15:56:58Z",
+ "tot": "2026-12-16T15:56:58Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 98,
+ "rijen": 113,
  "per_soort": {
   "site": {
-   "weergaven": 810,
-   "bezoeken": 560
+   "weergaven": 1000,
+   "bezoeken": 740
   },
   "concept": {
-   "weergaven": 530,
-   "bezoeken": 180
+   "weergaven": 450,
+   "bezoeken": 170
   },
   "tester": {
    "weergaven": 20,
@@ -21,8 +21,8 @@
  },
  "per_dag": {
   "2026-11-18": {
-   "weergaven": 50,
-   "bezoeken": 10,
+   "weergaven": 10,
+   "bezoeken": 0,
    "zoekmachine": 0
   },
   "2026-11-19": {
@@ -126,43 +126,57 @@
    "zoekmachine": 0
   },
   "2026-12-16": {
-   "weergaven": 10,
-   "bezoeken": 10,
+   "weergaven": 240,
+   "bezoeken": 200,
    "zoekmachine": 0
   }
  },
  "paginas": {
-  "/": 310,
+  "/": 290,
   "/over-ons": 60,
-  "/boeken": 40,
-  "/app-laten-maken-kosten": 40,
+  "/boeken": 50,
+  "/app-laten-maken-kosten": 50,
   "/prijzen": 40,
-  "/website-laten-maken": 30,
+  "/apps": 30,
   "/privacy": 30,
   "/artikelen": 20,
   "/ai-automatisering": 20,
-  "/apps": 20,
+  "/en-website-roofing-company": 20,
   "/kostencalculator": 20,
+  "/actievoorwaarden": 20,
+  "/website-laten-maken": 20,
+  "/es": 20,
   "/th": 20,
+  "/en-pricing": 20,
+  "/spel-eiland-express": 20,
   "/game-laten-maken": 10,
-  "/en-website-roofing-company": 10,
   "/app-koffer-vol": 10,
   "/app-eiland-express": 10,
-  "/actievoorwaarden": 10,
   "/app-manu-en-khanun": 10,
   "/en": 10,
-  "/en-game-development": 10,
   "/dropshipping-webshop-laten-maken": 10,
   "/website-laten-maken-horeca": 10,
-  "/bedrijfsapp-laten-maken": 10,
-  "/es": 10,
+  "/en-game-development": 10,
   "/en-projects": 10,
+  "/bedrijfsapp-laten-maken": 10,
   "/webshop-laten-maken": 10,
   "/boek-download": 10,
-  "/my": 10
+  "/my": 10,
+  "/de": 10,
+  "/en-ai-automation": 10,
+  "/games/memory": 10,
+  "/zelf-website-bouwen-of-laten-maken": 10,
+  "/spellen": 10,
+  "/spel-koffer-vol": 10,
+  "/google-bedrijfsprofiel-lokaal-gevonden-worden": 10,
+  "/reels-laten-maken": 10,
+  "/chatbot-laten-maken": 10,
+  "/spel-eiland-match": 10,
+  "/spel-vlaggenquiz": 10,
+  "/games/match": 10
  },
  "landen": {
-  "US": 350,
+  "US": 530,
   "TH": 70,
   "CN": 50,
   "NL": 40,
@@ -172,12 +186,12 @@
   "SG": 0
  },
  "apparaten": {
-  "desktop": 320,
+  "desktop": 500,
   "mobile": 230,
   "tablet": 10
  },
  "bronnen": {
-  "direct/intern": 430,
+  "direct/intern": 610,
   "andere site": 90,
   "zoekmachine": 40
  },
