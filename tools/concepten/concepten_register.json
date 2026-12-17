@@ -534,5 +534,13 @@
   "token": "cgc-jasper-de-jong-hoveniers-604cba75",
   "h1": "Uw tuin, het visitekaartje van uw huis of bedrijf.",
   "lead": "Ontwerp, aanleg en onderhoud van tuinen voor particulieren en bedrijven. Van stadstuin in Amsterdam tot villatuin in Montfoort, met duurzame materialen van de hoogste kwaliteit."
+ },
+ "hp-bouwers": {
+  "bedrijf": "HP Bouw- en Aannemersbedrijf B.V.",
+  "site": "https://hpbouwers.nl",
+  "mail": "info@hpbouwers.nl",
+  "token": "cgc-hp-bouwers-6fa92888",
+  "h1": "Nieuwbouw, verbouw en renovatie. Op maat, uit Woerden.",
+  "lead": "Van een vrijstaande villa in Waterrijk tot een gerenoveerde hooiberg en een nieuwe dakopbouw. Samen met een vast netwerk van elektricien, loodgieter, stukadoor, tegelzetter, interieurbouwer en hovenier."
  }
 }
