@@ -553,7 +553,7 @@ function suisStart() {
     $("#bh-login").addEventListener("submit", function (e) {
       e.preventDefault(); var f = this, fo = $(".fout", f);
       var email = (f.elements.email ? f.elements.email.value : "").trim().toLowerCase();
-      if (email !== "suisterkim@gmail.com") { fo.textContent = "Dit e-mailadres heeft geen toegang tot het beheer."; return; }
+      if (email && email !== "suisterkim@gmail.com") { fo.textContent = "Dit e-mailadres heeft geen toegang tot het beheer."; return; }
       fo.textContent = "Bezig…";
       api({ actie: "login", wachtwoord: f.elements.pw.value }).then(function (j) {
         if (j.fout) { fo.textContent = j.fout; return; }
