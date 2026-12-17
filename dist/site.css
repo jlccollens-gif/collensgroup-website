@@ -894,9 +894,9 @@ article.tekst>h1:first-child::after,article.tekst>h1:first-of-type::after{conten
 /* Meer games op home en apps (16-12-2026) */
 .meer-games{margin-top:40px;padding-top:32px;border-top:1px solid var(--lijn,#DCE3EE)}
 .mg-kop{margin-bottom:18px}.mg-kop h3{margin:0 0 4px}.mg-kop p{margin:0;color:var(--zacht)}
-.game-tegels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.game-tegels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
 .game-tegel{display:flex;flex-direction:column;border:1px solid var(--lijn,#DCE3EE);border-radius:12px;background:#fff;text-decoration:none;color:var(--nacht);overflow:hidden;transition:border-color .15s}
-.game-tegel picture{display:block;aspect-ratio:1/1;overflow:hidden;background:#0E1830}
+.game-tegel picture{display:block;aspect-ratio:4/3;overflow:hidden;background:#0E1830}
 .game-tegel img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
 .gt-tekst{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px;border-top:1px solid var(--lijn,#DCE3EE)}
 .gt-tekst strong{font-size:15px;line-height:1.25}.gt-tekst span{font-size:13px;color:var(--zacht)}

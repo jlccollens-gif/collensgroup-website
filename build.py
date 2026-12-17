@@ -934,9 +934,9 @@ def beacon_inbouwen(dist):
     /concept/suismuis), concept (/concept/...), collensgroup (collensgroup.com); andere hosts (tests,
     previews) tellen niet mee. Geen persoonsgegevens; faalt stil."""
     import glob
-    snip = ("<script>try{var h=location.hostname,q=location.pathname,s=(h.indexOf('suismuis')>=0||q.indexOf('/concept/suismuis')===0)?'suismuis':(q.indexOf('/concept/')===0?'concept':(/(^|\.)collensgroup\.com$/.test(h)?'collensgroup':''));if(s)"
+    snip = ("<script>(function(){try{var h=location.hostname,q=location.pathname,s=(h.indexOf('suismuis')>=0||q.indexOf('/concept/suismuis')===0)?'suismuis':(q.indexOf('/concept/')===0?'concept':(/(^|\.)collensgroup\.com$/.test(h)?'collensgroup':''));if(s)"
             "new Image().src='https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/hit?site='+s"
-            "+'&p='+encodeURIComponent(location.pathname);}catch(e){}</script>")
+            "+'&p='+encodeURIComponent(location.pathname);}catch(e){}})()</script>")
     for pad in glob.glob(os.path.join(dist, "**", "*.html"), recursive=True):
         h = open(pad, encoding="utf-8").read()
         if "functions/v1/hit" in h:
@@ -971,14 +971,20 @@ def build():
     SPELLEN = [
         ("eiland-express", "Eiland Express", "eiland-express/index.html", "3D-rijgame", "Rij je songthaew over een tropisch eiland, pik passagiers op en breng ze heelhuids naar hun halte. Sturen met de pijltjestoetsen of WASD, op je telefoon met je duim.", "app-eiland-express.html"),
         ("koffer-vol", "Koffer Vol!", "koffervol.html?lang=nl&ads=0", "Inpakpuzzel", "Pak voor elke reis precies de juiste spullen in en laat alles passen. 100 levels in 10 landen.", "app-koffer-vol.html"),
-        ("tuktuk-rush", "Tuk-tuk Rush", "tuktuk.html", "Puzzel", "Op het parkeerterrein in Krabi staat alles vast. Tik op een tuk-tuk om hem weg te laten rijden en laat reizigers van dezelfde kleur instappen.", ""),
-        ("eiland-match", "Eiland Match", "match.html", "Match-3", "Wissel schelpen en mango's, maak rijen van drie en breng het strand weer tot leven.", ""),
-        ("meetup-merge", "Meetup Merge", "merge.html", "Samenvoegen", "Voeg gelijke reisspullen samen tot iets nieuws en ontdek wat er allemaal te maken valt.", ""),
+        ("tuktuk-rush", "Tuk-tuk Rush", "tuktuk.html?lang=nl&ads=0", "Puzzel", "Op het parkeerterrein in Krabi staat alles vast. Tik op een tuk-tuk om hem weg te laten rijden en laat reizigers van dezelfde kleur instappen.", ""),
+        ("eiland-match", "Eiland Match", "match.html?lang=nl&ads=0", "Match-3", "Wissel schelpen en mango's, maak rijen van drie en breng het strand weer tot leven.", ""),
+        ("meetup-merge", "Meetup Merge", "merge.html?lang=nl&ads=0", "Samenvoegen", "Voeg gelijke reisspullen samen tot iets nieuws en ontdek wat er allemaal te maken valt.", ""),
         ("snack-squish", "Snack Squish", "snacksquish.html?lang=nl&ads=0", "Puzzel", "Laat schattige snacks in een bentobox vallen. Twee dezelfde smelten samen tot een grotere, van erwtje tot gouden dumpling.", ""),
         ("snake", "Snake", "snake.html?lang=nl&ads=0", "Klassieker", "De klassieke slang, met levels: eet, groei en raak jezelf niet.", ""),
         ("geheugenspel", "Geheugenspel", "memory.html?lang=nl&ads=0", "Memory", "Draai de kaartjes om en vind alle paren met zo min mogelijk beurten.", ""),
         ("tik-de-tegel", "Tik de tegel", "tegels.html?lang=nl&ads=0", "Reactiespel", "Tik zo snel mogelijk op de goede tegels. Hoe ver kom jij?", ""),
         ("vlaggenquiz", "Vlaggenquiz", "vlaggen.html?lang=nl&ads=0", "Quiz", "Raad het land bij de vlag. Hoeveel landen ken jij?", ""),
+        ("bullseye-beach", "Bullseye Beach", "darts.html?lang=nl&ads=0", "Darts", "Een dartbord aan een strandtent. Houd je hand stil, mik en gooi de roos. Haal de score van elk level.", ""),
+        ("strike-island", "Strike Island", "bowling.html?lang=nl&ads=0", "Bowlen", "Bowlen op een tropisch eiland. Veeg de bal over de baan, gooi strikes en spares en haal de doelscore.", ""),
+        ("jungle-bolt", "Jungle Bolt", "crossbow.html?lang=nl&ads=0", "Schieten", "Trek je kruisboog terug, let op de wind en raak de schijven en het fruit in de jungle.", ""),
+        ("bolt-bay", "Bolt Bay", "screw.html?lang=nl&ads=0", "3D-puzzel", "Draai de schroeven los, sorteer ze op kleur in de kistjes en laat de plaatjes vallen.", ""),
+        ("longtail-jam", "Longtail Jam", "boatjam.html?lang=nl&ads=0", "Schuifpuzzel", "Schuif de longtail-bootjes door de haven naar de uitgang met dezelfde kleur, voordat de tijd op is.", ""),
+        ("beach-hole", "Beach Hole", "hole.html?lang=nl&ads=0", "3D-arcade", "Stuur een gat over het strand, slok schelpen, ballen en ligstoelen op en word steeds groter.", ""),
     ]
     if not os.path.isfile(os.path.join(ROOT, "src", "games", "eiland-express", "index.html")):
         SPELLEN = [x for x in SPELLEN if x[0] != "eiland-express"]

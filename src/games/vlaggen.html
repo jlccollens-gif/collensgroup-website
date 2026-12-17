@@ -56,6 +56,7 @@ canvas.confetti{position:fixed;inset:0;z-index:40;pointer-events:none;}
     </style>
 <script src="adslot.js"></script>
 <script src="lcads.js"></script>
+<script src="three.min.js"></script>
 </head>
 <body>
 <div class="bgfx"></div><div class="blob a"></div><div class="blob b"></div>
@@ -150,6 +151,28 @@ function _cloop(){
     }
     start();
     
+</script>
+<script>
+/* 3D wapperende vlag (three.js). De quiz zelf blijft ongewijzigd; zonder WebGL blijft de oude vlag staan. */
+(function(){try{if(!window.THREE)return;var T=THREE,el=document.getElementById('flag');if(!el)return;
+ var R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(240,200);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+ var wrap=el.parentNode;wrap.style.position='relative';el.style.display='none';R.domElement.style.cssText='display:block;margin:0 auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))';wrap.appendChild(R.domElement);
+ var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,240/200,.1,50);cam.position.set(.15,.05,4.4);cam.lookAt(.15,0,0);
+ sc.add(new T.HemisphereLight(0xFFFFFF,0xC9B89A,1.3));var sun=new T.DirectionalLight(0xFFF4E0,1.6);sun.position.set(-2,2,4);sc.add(sun);
+ var cvs=document.createElement('canvas');cvs.width=512;cvs.height=384;var c=cvs.getContext('2d');var tex=new T.CanvasTexture(cvs);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+ function paint(){var e=el.textContent||'';c.clearRect(0,0,512,384);c.fillStyle='#F4EFE6';c.fillRect(0,0,512,384);c.font='330px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';
+  // vergroot zodat de vlag het doek vult
+  c.save();c.translate(256,200);c.scale(1.55,1.62);c.fillText(e,0,0);c.restore();tex.needsUpdate=true;}
+ var geo=new T.PlaneGeometry(1.9,1.35,32,20),base=geo.attributes.position.array.slice();
+ var cloth=new T.Mesh(geo,new T.MeshStandardMaterial({map:tex,side:T.DoubleSide,roughness:.75}));sc.add(cloth);
+ var pole=new T.Mesh(new T.CylinderGeometry(.035,.04,2.6,12),new T.MeshStandardMaterial({color:0xB8975A,metalness:.7,roughness:.3}));pole.position.set(-.98,-.55,0);sc.add(pole);
+ var knob=new T.Mesh(new T.SphereGeometry(.07,16,12),new T.MeshStandardMaterial({color:0xE7D3A4,metalness:.8,roughness:.25}));knob.position.set(-.98,.78,0);sc.add(knob);
+ new MutationObserver(function(){paint();pop=1;}).observe(el,{childList:true,characterData:true,subtree:true});paint();
+ var pop=1,t0=performance.now();
+ (function loop(){requestAnimationFrame(loop);if(!R.domElement.isConnected||R.domElement.offsetParent===null)return;var t=(performance.now()-t0)/1000,p=geo.attributes.position;
+  for(var i=0;i<p.count;i++){var x=base[i*3],y=base[i*3+1],k=(x+.95)/1.9;p.setZ(i,Math.sin(x*3.2-t*4.2+y*.8)*.12*k+Math.sin(x*6-t*6.5)*.03*k);p.setY(i,y-k*k*.06);}
+  p.needsUpdate=true;geo.computeVertexNormals();if(pop>0)pop=Math.max(0,pop-.04);var s=1+Math.sin(pop*Math.PI)*.08;cloth.scale.setScalar(s);cloth.position.set(0,.1,0);R.render(sc,cam);})();
+}catch(e){var f=document.getElementById('flag');if(f)f.style.display='';}})();
 </script>
 </body>
 </html>

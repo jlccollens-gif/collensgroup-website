@@ -62,6 +62,24 @@ body{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum",
 .combo{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold2);text-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none;opacity:0;z-index:4}
 .combo.go{animation:pop 1s ease forwards}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.9)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+
+/* 3D-tafel: kaarten liggen schuin op tafel, hebben dikte en komen omhoog bij omdraaien */
+.stage{perspective:1300px;perspective-origin:50% 30%}
+.grid{transform:rotateX(14deg) scale(.88);transform-origin:50% 45%;transform-style:preserve-3d}
+.c{transform-style:preserve-3d}
+.c .in{transform-style:preserve-3d}
+.c::after{content:'';position:absolute;left:4%;right:4%;bottom:-7px;height:14px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(6px);transform:translateZ(-2px);transition:transform .45s,opacity .45s}
+.c.up::after,.c.ok::after{transform:translateZ(-2px) scale(.8);opacity:.55}
+.c.up .in,.c.ok .in{transform:translateZ(10px) rotateY(180deg)}
+.c.up .in{animation:lift .45s cubic-bezier(.3,.7,.3,1)}
+@keyframes lift{0%{transform:translateZ(0) rotateY(0)}50%{transform:translateZ(46px) rotateY(90deg)}100%{transform:translateZ(10px) rotateY(180deg)}}
+.f{transform-style:preserve-3d}
+.back{box-shadow:0 1px 0 #0A1F1A,0 2px 0 #0A1F1A,0 3px 0 #091A16,0 4px 0 #C9A96E,0 5px 0 #8A6A38,0 12px 20px rgba(0,0,0,.45),inset 0 0 0 3px #0E2A23,inset 0 0 0 4px rgba(201,169,110,.35)}
+.back::before,.front::before{content:'';position:absolute;inset:0;border-radius:6px;background:linear-gradient(130deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%,rgba(0,0,0,.12));pointer-events:none}
+.front{box-shadow:0 1px 0 #D9C9A3,0 2px 0 #CDBB92,0 3px 0 #C2AE84,0 4px 0 #B8975A,0 12px 20px rgba(0,0,0,.4),inset 0 0 0 3px #FBF7EE,inset 0 0 0 4px rgba(184,151,90,.5)}
+.c.ok .front{box-shadow:0 4px 0 #B8975A,0 0 0 2px var(--gold2),0 0 26px rgba(231,211,164,.6),inset 0 0 0 3px #FBF7EE,inset 0 0 0 4px rgba(184,151,90,.5)}
+.c.no .in{animation:shk3 .35s ease}
+@keyframes shk3{25%{transform:translateZ(18px) rotateY(180deg) translateX(-5px)}75%{transform:translateZ(18px) rotateY(180deg) translateX(5px)}}
 </style>
 </head>
 <body>

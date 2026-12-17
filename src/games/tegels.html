@@ -61,7 +61,15 @@ canvas.confetti{position:fixed;inset:0;z-index:40;pointer-events:none;}
     #fx{position:absolute;inset:0;pointer-events:none;z-index:4;}
     .board{position:relative;margin-top:2px;}
     .center{text-align:center;margin-top:14px;position:relative;z-index:2;}
-    </style>
+    
+/* 3D: schuin bord, tegels met dikte die je echt indrukt */
+.board{perspective:1000px;perspective-origin:50% 0%}
+.grid{transform:rotateX(24deg);transform-origin:50% 100%;transform-style:preserve-3d}
+.tile{transform-style:preserve-3d;box-shadow:0 2px 0 #D6CBB6,0 4px 0 #CBBFA7,0 6px 0 #BFB297,0 8px 0 #B3A587,0 14px 18px rgba(0,0,0,.18),inset 0 2px 5px rgba(255,255,255,.7);transform:translateY(-4px);transition:transform .08s,box-shadow .08s}
+.tile:active{transform:translateY(2px) scale(.98);box-shadow:0 1px 0 #CBBFA7,0 2px 0 #BFB297,0 4px 8px rgba(0,0,0,.15),inset 0 2px 5px rgba(255,255,255,.7)}
+.tile.on{transform:translateY(-10px) translateZ(14px);box-shadow:0 2px 0 #2A5248,0 4px 0 #234840,0 6px 0 #1D3D36,0 8px 0 #17332D,0 10px 0 #C9A96E,0 26px 30px rgba(31,61,54,.55)}
+.tile::before{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%,rgba(0,0,0,.08));pointer-events:none}
+</style>
 <script src="adslot.js"></script>
 <script src="lcads.js"></script>
 </head>
