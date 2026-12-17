@@ -414,6 +414,7 @@ DIENSTEN = [
         "desc": "Animatievideo laten maken met AI-animatie: clip vanaf €495, uitlegvideo of merkfilm vanaf €1.495, eigen personage met mini-serie vanaf €3.950.",
         "h1": "Animatiefilm laten maken", "intro": "Een eigen animatiefilm voor je merk, product of kinderen, met personages, stem en muziek. Dezelfde werkwijze als onze eigen kinderserie Manu en Khanun, voor een fractie van wat een studio vraagt.",
         "voorbeeld": ("Bekijk Manu en Khanun, onze eigen animatieserie", "app-manu-en-khanun.html"),
+        "video": "<figure class='showreel'><video src='img/manu-showreel.mp4' poster='img/manu-showreel-poster.jpg' autoplay muted loop playsinline preload='metadata' width='960' height='540' aria-label='Fragmenten uit Manu en Khanun: Manu kijkt uit het vliegtuigraam naar Thailand en ontmoet babyolifant Khanun bij de tempel'></video><figcaption>Echte fragmenten uit onze serie, zonder geluid.</figcaption></figure>",
         "markt": ("Eenvoudige 2D-animatie en motion graphics kosten bij studio's volgens Darvideo meestal 1.500 tot 4.000 dollar per minuut, en karakteranimatie al snel meer. Wij werken met AI-animatie, en daardoor kan het veel goedkoper.",
                   "https://darvideo.tv/blog/animated-video-cost-in-2026/", "Darvideo, Animated Video Cost in 2026"),
         "pakketten": [
@@ -591,6 +592,7 @@ def dienst_pagina(d):
 <h1>{e(d["h1"])}</h1>
 <p class="lead2">{e(d["intro"])}</p>
 {f'<p><a href="{d["voorbeeld"][1]}">{e(d["voorbeeld"][0])}</a></p>' if d.get("voorbeeld") else ""}
+{d.get("video", "") + "<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.showreel video').forEach(v=>{v.removeAttribute('autoplay');v.pause()})</script>" if d.get("video") else ""}
 <h2>Vergeleken met de markt</h2><p>{e(tekst)} <span class="bron">Bron: <a href="{url}" rel="nofollow noopener">{e(bron)}</a>.</span></p>
 <h2>Onze pakketten</h2><div class="pakketten">{kaarten}</div>
 <p style="margin-top:20px"><a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></p>

@@ -906,3 +906,4 @@ article.tekst>h1:first-child::after,article.tekst>h1:first-of-type::after{conten
 .game-tegel:hover,.game-tegel:focus-visible{border-color:var(--nacht)}
 @media(max-width:900px){.game-tegels{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.game-tegels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.showreel{margin:10px 0 22px}.showreel video{width:100%;height:auto;border-radius:14px;display:block;background:#0e1830;box-shadow:0 10px 30px rgba(14,24,48,.18)}.showreel figcaption{font-size:14px;color:#5b6476;margin-top:8px}@media (prefers-reduced-motion:reduce){.showreel video{animation:none}}
