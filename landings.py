@@ -232,3 +232,5 @@ from boek_pagina_en import BOEK_PAGINAS_EN as _BOEK_EN
 LANDINGS += _BOEK_EN
 from landings_reels import REELS_PAGINAS as _REELS
 LANDINGS += _REELS
+from landings_ads import ADS_PAGINAS as _ADS
+LANDINGS += _ADS

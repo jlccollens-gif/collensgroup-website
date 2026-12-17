@@ -64,6 +64,7 @@
 - [en-books.html](https://collensgroup.com/en-books)
 - [en-claude-step-by-step.html](https://collensgroup.com/en-claude-step-by-step)
 - [reels-laten-maken.html](https://collensgroup.com/reels-laten-maken)
+- [advertenties-laten-maken.html](https://collensgroup.com/advertenties-laten-maken)
 - [prijzen.html](https://collensgroup.com/prijzen)
 - [over-ons.html](https://collensgroup.com/over-ons)
 - [pakketkiezer.html](https://collensgroup.com/pakketkiezer)

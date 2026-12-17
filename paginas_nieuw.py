@@ -44,6 +44,11 @@ def bouw(page, e, faq_html, faq_ld, DIENSTEN, PAKKETTEN, VANDAAG, CONFIG):
         kaart("Reels-pakket", "€295", "5 werkdagen", ["4 video's van 15 tot 30 seconden", "Ondertitels, muziek en je logo", "1 correctieronde per video"], "reels-laten-maken.html")
         + kaart("Reels per maand", "€495 per maand", "4 weken, elke maand opnieuw", ["8 video's per maand", "Vaste planning en maandelijkse terugblik", "Maandelijks opzegbaar"], "reels-laten-maken.html", True),
         [("Losse bewerking", "€67,50 per uur", "Inkorten, ondertitelen of omzetten naar staand formaat")], "reels-laten-maken.html"))
+    groepen.append(("advertenties", "Advertenties (Meta en Google)", "Advertenties en campagnes voor Facebook, Instagram en Google. Je advertentiebudget betaal je rechtstreeks aan het platform.",
+        kaart("Advertenties maken", "€195", "5 werkdagen", ["3 varianten beeld of video, met kop en tekst", "Klaar om te plaatsen", "1 correctieronde"], "advertenties-laten-maken.html")
+        + kaart("Campagne opzetten", "€395 eenmalig", "1 week", ["Account en meting klaarzetten", "Doelgroepen of zoekwoorden bepalen", "1 campagne live op jouw account"], "advertenties-laten-maken.html", True)
+        + kaart("Advertenties en beheer per maand", "€295 per maand", "doorlopend", ["Campagnes bijhouden en bijsturen", "Nieuwe advertenties per maand", "Maandelijkse terugblik, maandelijks opzegbaar"], "advertenties-laten-maken.html"),
+        [("Losse aanpassing", "€67,50 per uur", "Extra variant of kleine wijziging in de campagne")], "advertenties-laten-maken.html"))
     snel = '<nav class="prijs-nav" aria-label="Spring naar">' + "".join(f'<a href="#{g[0]}">{e(g[1])}</a>' for g in groepen) + '<a href="boeken.html">Boeken</a></nav>'
     secties = "".join(f'<div class="prijs-groep" id="{g[0]}"><h2>{e(g[1])}</h2><p class="prijs-sub">{e(g[2])}</p>'
                       f'<div class="pakketten">{g[3]}</div><h3 class="extra-kop">Extra&rsquo;s en onderhoud</h3>{extras(g[4])}</div>' for g in groepen)
