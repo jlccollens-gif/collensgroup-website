@@ -302,6 +302,59 @@ ARTIKELEN.insert(0, {
  "rel": [("chatbot-laten-maken.html", "AI-chatbot laten maken"), ("ai-chatbot-website-regels.html", "Regels voor een AI-chatbot"), ("bedrijf-automatiseren-met-ai.html", "Bedrijf automatiseren met AI")],
 })
 
+
+# ---------------------------------------------------------------- Animatie (17-12-2026)
+ARTIKELEN.insert(0, {
+ "slug": "animatievideo-laten-maken-kosten",
+ "datum": "2026-12-17",
+ "seo": "Wat kost een animatievideo laten maken? Prijzen 2027",
+ "titel": "Wat kost een animatievideo laten maken? Prijzen en keuzes in 2027",
+ "desc": "Wat kost een animatievideo of uitlegvideo laten maken? Echte vanaf-prijzen van Nederlandse aanbieders, prijzen per minuut per stijl en waar je op let.",
+ "h1": "Wat kost een animatievideo laten maken in 2027?",
+ "lead": "Een animatievideo laten maken kost tussen een paar honderd en een paar duizend euro per video, en voor uitgebreid 3D- of personagewerk nog meer. Het verschil zit vooral in de stijl, de lengte, de personages en het aantal correctierondes. In deze gids zie je wat aanbieders openlijk vragen, wat de prijs opdrijft en hoe je zelf de goede keuze maakt.",
+ "hero": ("animatie-hero", "Still uit de animatieserie Manu en Khanun: Manu en babyolifant Khanun bij een Thaise tempel"),
+ "secties": [
+  ("Prijzen in Nederland: wat aanbieders zelf noemen", """<p>Searchlab zette op 9 november 2026 de vanaf-prijzen op een rij die Nederlandse aanbieders op hun eigen website noemen. Een greep daaruit, allemaal vanaf-prijzen en geen offertes:</p>
+<div class='scroll'><table class='tabel'><tr><th>Soort video</th><th>Vanaf-prijs</th></tr>
+<tr><td>Korte AI-video-advertentie</td><td>vanaf €199 per video</td></tr>
+<tr><td>AI- of animatievideo, full service</td><td>vanaf €499 excl. btw</td></tr>
+<tr><td>Klassieke animatie van 30 seconden</td><td>€1.950 excl. btw</td></tr>
+<tr><td>Klassieke animatie van 60 seconden</td><td>€2.950 excl. btw (met script €3.500)</td></tr>
+<tr><td>Grotere AI-videoprojecten</td><td>vaak rond €10.000</td></tr></table></div>
+<p>De grote spreiding komt doordat 'animatievideo' heel verschillende dingen kan zijn: van een korte bewegende advertentie tot een complete film met eigen personages en stemmen.</p>"""),
+  ("Prijs per minuut per stijl", """<p>Internationaal rekenen studio's vaak per minuut. Het Amerikaanse bureau Darvideo geeft voor 2026 deze gemiddelden:</p>
+<div class='scroll'><table class='tabel'><tr><th>Stijl</th><th>Per minuut (USD)</th></tr>
+<tr><td>Motion graphics (eenvoudige 2D)</td><td>$1.500 tot $4.000</td></tr>
+<tr><td>Op maat gemaakte 2D</td><td>$2.500 tot $8.000</td></tr>
+<tr><td>2D met personages</td><td>$4.000 tot $10.000 en meer</td></tr>
+<tr><td>3D</td><td>$6.000 tot $15.000 en meer</td></tr></table></div>
+<p>Let op: een korte video is per minuut vaak duurder, omdat het voorwerk (idee, script, stijl) niet kleiner wordt als de film korter is.</p>"""),
+  ("Wat maakt een animatie duurder?", """<ul><li><strong>Personages.</strong> Een figuur die praat, emoties toont en in elke scène hetzelfde moet blijven, kost het meeste werk.</li>
+<li><strong>Aantal scènes.</strong> Elke nieuwe plek of situatie moet bedacht en getekend worden.</li>
+<li><strong>Stem en geluid.</strong> Een professionele voice-over, muziek en geluidseffecten maken de film af, maar tellen mee.</li>
+<li><strong>Correctierondes.</strong> Spreek vooraf af hoeveel rondes erin zitten. Elke extra ronde kost tijd.</li>
+<li><strong>Talen.</strong> Een tweede taal betekent een nieuwe voice-over en vaak nieuwe ondertiteling.</li></ul>"""),
+  ("AI-animatie: goedkoper, maar let op", """<p>Met AI kan een animatie sneller en goedkoper gemaakt worden. Maar AI maakt ook fouten: een personage dat er per shot anders uitziet, een dier met een poot te veel of vreemde vormen op de achtergrond. Het verschil tussen goed en slecht zit in de controle achteraf. Vraag een aanbieder daarom hoe hij elk shot nakijkt en wat er gebeurt als je een fout ziet.</p>
+<p>Bij onze eigen kinderserie <a href='app-manu-en-khanun.html'>Manu en Khanun</a> lopen we elk fragment beeld voor beeld na en gooien we shots weg waarin het personage niet klopt. Hieronder zie je fragmenten die die controle hebben doorstaan.</p>
+<figure class='showreel'><video src='img/manu-showreel.mp4' poster='img/manu-showreel-poster.jpg' muted loop playsinline controls preload='none' width='960' height='540' aria-label='Fragmenten uit Manu en Khanun'></video><figcaption>Fragmenten uit Manu en Khanun, gemaakt door Collens Group.</figcaption></figure>
+<p>Over de rechten: in Nederland en de EU is nog niet uitgekristalliseerd of beelden die grotendeels door AI zijn gemaakt auteursrechtelijk beschermd zijn. Spreek daarom vooraf af wie wat mag gebruiken.</p>"""),
+  ("Zo kies je de juiste aanbieder", """<ol><li>Bekijk echt werk, liefst bewegend en niet alleen stilstaande plaatjes.</li><li>Vraag wat er in de prijs zit: script, stem, muziek, correctierondes, formaten voor social media.</li><li>Vraag naar levertijd en wanneer je een eerste versie ziet.</li><li>Vraag wie de eigenaar is van de film en van de personages.</li><li>Vergelijk prijzen altijd voor dezelfde lengte en hetzelfde soort video.</li></ol>"""),
+  ("Wat kost een animatie bij Collens Group?", """<p>Wij maken animaties met dezelfde werkwijze als onze eigen serie. Een korte animatieclip tot 30 seconden kost vanaf €495, een uitlegvideo of merkfilm tot 90 seconden met voice-over vanaf €1.495, en een eigen personage met een mini-serie van drie afleveringen vanaf €3.950. Alle prijzen exclusief 21% btw. Bekijk de pakketten op <a href='animatie-laten-maken.html'>animatiefilm laten maken</a>.</p>
+<p class='bron'>Prijzen van andere aanbieders kunnen sinds de genoemde datum veranderd zijn; controleer ze altijd op hun eigen website.</p>"""),
+ ],
+ "faq": [
+  ("Wat kost een uitlegvideo van 60 seconden?", "Bij Nederlandse aanbieders zie je voor een klassieke animatie van 60 seconden vanaf-prijzen rond €2.950 excl. btw. Met AI-animatie kan het goedkoper; bij Collens Group begint een uitlegvideo tot 90 seconden met voice-over bij €1.495 excl. btw."),
+  ("Hoe lang duurt het maken van een animatievideo?", "Een korte clip kan in ongeveer een week klaar zijn. Een uitlegvideo met script en voice-over duurt meestal twee tot drie weken, een serie met eigen personages vier tot zes weken."),
+  ("Is AI-animatie net zo goed als klassieke animatie?", "Dat hangt af van de controle. AI maakt sneller beelden, maar ook fouten. Goede aanbieders kijken elk shot na en vervangen wat niet klopt. Vraag altijd om bewegend voorbeeldwerk."),
+  ("Kan ik een eigen mascotte laten maken?", "Ja. Een vast personage dat er in elke video hetzelfde uitziet, kun je terug laten komen in advertenties, uitlegvideo's en op social media. Dat vraagt wel extra werk bij het ontwerp."),
+ ],
+ "bronnen": [
+  ("Searchlab: Wat kost een AI-video laten maken in 2026? (9 november 2026)", "https://searchlab.nl/kosten/wat-kost-een-ai-video"),
+  ("Darvideo: Animated Video Cost in 2026", "https://darvideo.tv/blog/animated-video-cost-in-2026/"),
+ ],
+ "rel": [("animatie-laten-maken.html", "Animatiefilm laten maken"), ("app-manu-en-khanun.html", "Manu en Khanun"), ("reels-laten-maken.html", "Reels laten maken")],
+})
+
 KRANT_SLUGS = {a["slug"] + ".html" for a in ARTIKELEN}
 
 
