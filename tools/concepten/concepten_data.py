@@ -1486,3 +1486,53 @@ SITES_W17 = {"hp-bouwers": "https://hpbouwers.nl"}
 C += C_W17
 EXTRA.update(EXTRA_W17); SITES.update(SITES_W17)
 for c in C_W17: c.update(EXTRA[c["slug"]]); c.setdefault("site", SITES.get(c["slug"], ""))
+
+# ---- W18: NL BV's Alphen aan den Rijn en Gouda (17-12-2026) ----
+C_W18 = [
+ dict(slug="etb-hogenes", taal="nl", naam="ETB Hogenes", kort="Hogenes", juridisch="Elektro Technisch Bureau A. Hogenes B.V.", init="H", font="Manrope",
+      kleur=dict(bg="#1f3a78", ink="#14244a", acc="#f5b800", licht="#f3f5f9", held="#1f3a78"),
+      titel="elektrotechniek in Alphen aan den Rijn", eyebrow="Elektrotechnisch specialist in Alphen aan den Rijn · sinds 1960",
+      h1="Van meterkast tot laadplein. Elektrotechniek sinds 1960.", lead="Zwak- en krachtstroom, energieopslag, laadpalen en besturingen voor bedrijven, woningcorporaties, VvE's en overheden. Van advies tot installatie en onderhoud, met een vaste projectleider per opdracht.",
+      feiten=[("Sinds 1960", "ruim 65 jaar elektrotechniek"), ("InstallQ", "en VCA gecertificeerd"), ("NEN 1010", "gecertificeerde monteurs"), ("48 uur", "reactie op uw aanvraag")],
+      diensten=[("opslag", "Energieopslag", "Batterijsystemen en energiemonitoring voor bedrijven."), ("auto", "Laadpalen", "Van één AC-laadpunt tot complete DC-laadpleinen."),
+                ("isolatie", "Energietransitie", "Verduurzamen van complete installaties, LED-verlichting en sensoren."), ("tandwiel", "Nieuwbouw en renovatie", "Elektrotechniek voor utiliteit, industrie en woningbouw."),
+                ("klok", "Service en storingen", "Snelle diagnose en veilig herstel, ook van noodverlichting."), ("schild", "Veiligheid en keuringen", "Inspecties en keuringen voor een veilige installatie.")],
+      waarom_intro="Geen standaard installateur: wij denken mee van de meterkast tot de eindgebruiker.",
+      waarom=["Vaste projectleider per opdracht", "Lid van Techniek Nederland, InstallQ-gecertificeerd", "Voor woningcorporaties, VvE's, overheden en bedrijven", "Familiebedrijf, sinds 2005 in Alphen aan den Rijn"],
+      tel="0172 – 74 55 50", mail="info@etbhogenes.nl", adres="Distributieweg 21, 2404 CM Alphen aan den Rijn"),
+ dict(slug="bol-vermeulen", taal="nl", naam="Bol & Vermeulen", kort="Bol & Vermeulen", juridisch="Bol B.V. Installatietechniek en Vermeulen B.V. Loodgietersbedrijf", init="B", font="Sora",
+      kleur=dict(bg="#0d3b66", ink="#0a2540", acc="#e4572e", licht="#f4f6f8", held="#0d3b66"),
+      titel="installateur en loodgieter in Gouda", eyebrow="Installateur en loodgieter in Gouda · sinds 1976 in Gouda",
+      h1="Storing aan uw cv of een lekkage? Eén telefoontje.", lead="Cv-ketels, onderhoud, riolering, loodgieterswerk en dakwerk in Gouda en omgeving. Twee familiebedrijven onder één dak aan de Nijverheidsstraat, voor particulieren, VvE's en woningcorporaties.",
+      feiten=[("Sinds 1976", "in Gouda gevestigd"), ("40+ jaar", "ervaring loodgieterswerk"), ("2 bedrijven", "cv én loodgieter"), ("Gouda", "Nijverheidsstraat 20")],
+      diensten=[("klok", "Cv-ketel", "Advies, vervanging en onderhoud van alle merken cv-ketels."), ("tandwiel", "Service en onderhoud", "Onderhoudsabonnement voor cv, ventilatie en warmtepomp."),
+                ("druppel", "Loodgieter", "Lekkages, badkamers, water en gas."), ("weg", "Riolering", "Verstoppingen, camera-inspectie en vervanging."),
+                ("goot", "Dakwerk", "Dakgoten repareren en reinigen."), ("isolatie", "Duurzaam", "Zonnepanelen, zonneboilers en slimme thermostaten.")],
+      waarom_intro="U belt één nummer, wij sturen de juiste vakman.",
+      waarom=["Sinds 1976 in Gouda", "Cv én loodgieterswerk onder één dak", "Voor particulieren, VvE's en woningcorporaties", "Onderhoudsabonnement zodat storingen uitblijven"],
+      tel="0182 54 10 41", mail="planning@bol-vermeulen.nl", adres="Nijverheidsstraat 20, 2802 AL Gouda"),
+]
+EXTRA_W18 = {
+ "etb-hogenes": dict(logo="tandwiel", velden=[["Waarmee kunnen we helpen?", "Laadpalen", "Energieopslag", "Nieuwbouw of renovatie", "Service of storing", "Keuring", "Anders"], "Bedrijfsnaam", "Plaats van het project"],
+   certs=["InstallQ / VCA", "Lid Techniek Nederland"],
+   faq=[("Werken jullie ook buiten Alphen aan den Rijn?", "Ja. We werken in heel Nederland, bijvoorbeeld aan laadpleinen in Veghel, Winkel en Lelystad."),
+        ("Kunnen jullie een laadplein met energieopslag combineren?", "Ja. Van één laadpunt tot complete laadpleinen met DC-laders en energieopslag."),
+        ("Hoe snel reageren jullie op een aanvraag?", "Binnen 48 uur nemen we contact met u op.")],
+   verbeterd=["Sneller: uw homepage laadt op mobiel in 6 à 7 seconden; dit concept in een fractie daarvan",
+              "Eén duidelijke hoofdkop bovenaan, zodat ook Google direct ziet wat u doet",
+              "Laadpalen en energieopslag direct zichtbaar als specialisme",
+              "Offerteknop die op mobiel altijd in beeld blijft"]),
+ "bol-vermeulen": dict(logo="druppel", velden=[["Waarmee kunnen we helpen?", "Storing cv-ketel", "Lekkage", "Onderhoud", "Riolering", "Dakgoot", "Anders"], "Postcode", "Toelichting"],
+   certs=["Sinds 1976 in Gouda", "Cv én loodgieter"],
+   faq=[("Wat doe ik bij een storing aan mijn cv-ketel?", "Bel 0182 54 10 41, dan helpen we u zo snel mogelijk verder."),
+        ("Hebben jullie een onderhoudsabonnement?", "Ja, voor cv-ketel, warmwatertoestel, mechanische ventilatie, warmteterugwinning en warmtepomp."),
+        ("Werken jullie ook voor VvE's?", "Ja. Naast particulieren werken we voor VvE's, woningcorporaties en bedrijven.")],
+   verbeterd=["Op mobiel zijn uw telefoonnummers nu niet aan te tikken; hier belt een klant met één tik",
+              "Een storingsknop die op mobiel altijd in beeld blijft",
+              "Duidelijk welk nummer voor cv (Bol) en welk voor loodgieterswerk (Vermeulen)",
+              "Sneller laden, ook bij het eerste bezoek"]),
+}
+SITES_W18 = {"etb-hogenes": "https://etbhogenes.nl", "bol-vermeulen": "https://www.bol-vermeulen.nl"}
+C += C_W18
+EXTRA.update(EXTRA_W18); SITES.update(SITES_W18)
+for c in C_W18: c.update(EXTRA[c["slug"]]); c.setdefault("site", SITES.get(c["slug"], ""))
