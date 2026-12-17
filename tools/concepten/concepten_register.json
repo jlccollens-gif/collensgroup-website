@@ -494,5 +494,45 @@
   "token": "cgc-johns-moving-f3cc6584",
   "h1": "Raleigh movers since 1998.",
   "lead": "Local and long-distance moves, packing, secure storage, piano moving and business relocations across Raleigh and the Triangle."
+ },
+ "hartog-installatietechniek": {
+  "bedrijf": "Installatietechniek Hartog BV",
+  "site": "https://installatietechniekhartog.nl",
+  "mail": "info@installatietechniekhartog.nl",
+  "token": "cgc-hartog-installatietechniek-13f13383",
+  "h1": "Warm water, een droog dak en een ketel die het gewoon doet.",
+  "lead": "Warmtepompen, cv, sanitair, dakbedekking, zink- en loodwerk en mechanische ventilatie. Vakmonteurs uit IJsselstein, en bij een storing dag en nacht bereikbaar."
+ },
+ "kooijman-aannemersbedrijf": {
+  "bedrijf": "R. Kooijman B.V.",
+  "site": "https://rkooijman.nl",
+  "mail": "info@rkooijman.nl",
+  "token": "cgc-kooijman-aannemersbedrijf-b9edf46b",
+  "h1": "Grondwerk, straatwerk en sloopwerk. Van één vaste partij.",
+  "lead": "Voor bedrijven en particulieren: grond- en rioleringswerk, bestrating van parkeerterrein tot oprit, sloop en montage. Al meer dan 45 jaar uit Montfoort."
+ },
+ "van-nimwegen-de-vries": {
+  "bedrijf": "Installatiebedrijf Van Nimwegen de Vries B.V.",
+  "site": "https://www.vannimwegendevries.nl",
+  "mail": "info@vannimwegendevries.nl",
+  "token": "cgc-van-nimwegen-de-vries-0d1ced75",
+  "h1": "Uw installateur in Woerden, van cv tot zonnepanelen.",
+  "lead": "Centrale verwarming, gas en water, sanitair, ventilatie, zink- en dakwerk en duurzame oplossingen zoals zonnepanelen. Sinds 2004 samen onder één dak."
+ },
+ "camokoeriers": {
+  "bedrijf": "Camokoeriers B.V.",
+  "site": "https://camokoeriers.nl",
+  "mail": "info@camokoeriers.nl",
+  "token": "cgc-camokoeriers-524306ef",
+  "h1": "Uw zending vandaag nog op de plek van bestemming.",
+  "lead": "Spoedritten, vaste ritten en een 24-uursdienst voor bedrijven. Een representatief team dat pas weggaat als u tevreden bent. Uw eerste rit is gratis (tot 200 km)."
+ },
+ "jasper-de-jong-hoveniers": {
+  "bedrijf": "Hoveniersbedrijf Jasper de Jong B.V.",
+  "site": "https://jasperdejong.nl",
+  "mail": "info@jasperdejong.nl",
+  "token": "cgc-jasper-de-jong-hoveniers-604cba75",
+  "h1": "Uw tuin, het visitekaartje van uw huis of bedrijf.",
+  "lead": "Ontwerp, aanleg en onderhoud van tuinen voor particulieren en bedrijven. Van stadstuin in Amsterdam tot villatuin in Montfoort, met duurzame materialen van de hoogste kwaliteit."
  }
 }
