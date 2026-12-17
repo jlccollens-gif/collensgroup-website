@@ -485,9 +485,11 @@ details.fotos-veld[open] summary{margin-bottom:8px}
 :focus-visible{outline:3px solid #2457D6;outline-offset:3px;border-radius:4px}
 .donker :focus-visible{outline-color:var(--signaal)}
 small,.noot,.bron,.duur,td small{font-size:max(14px,.875rem)}
-.vastecta{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--lijn);box-shadow:0 -6px 20px rgba(14,24,48,.08)}
+.vastecta{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;align-items:center;padding:8px 76px calc(8px + env(safe-area-inset-bottom)) 12px;background:rgba(255,255,255,.97);border-top:1px solid var(--lijn)}
 .vastecta[hidden]{display:none}
-.vastecta .knop{flex:1;text-align:center;justify-content:center;max-width:360px}
+.vastecta a{display:flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border-radius:10px;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none}
+.vastecta .vc-wa{flex:0 0 auto;color:#14213D;border:1px solid var(--lijn);background:#fff}
+.vastecta .vc-cta{flex:1;max-width:260px;background:#F2B705;color:#14213D}
 @media (min-width:761px){.vastecta{display:none!important}}
 @media (max-width:760px){.cg-fab{bottom:78px!important}body{padding-bottom:0}}
 @media (max-width:480px){
