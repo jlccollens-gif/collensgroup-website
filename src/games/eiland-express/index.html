@@ -215,6 +215,37 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<script>
+/* Watermerk: klein, klikbaar label in de hoek zodat spelers weten waar het spel vandaan komt.
+   Op collensgroup.com: "Games by Collens"; overal anders (LubbyC, of als het spel elders draait): LubbyC.
+   Niet in de LubbyC-app zelf (WebView). */
+(function () {
+  if (window.__cgwm || window.ReactNativeWebView) return; window.__cgwm = 1;
+  try {
+    var h = location.hostname, cg = /(^|\.)collensgroup\.com$/.test(h) && !/^lubbyc\./.test(h);
+    var nl = !/[?&]lang=(?!nl)/.test(location.search);
+    var url = cg ? 'https://collensgroup.com/spellen' : 'https://lubbyc.collensgroup.com/spellen/';
+    var txt = cg ? 'Games by Collens' : (nl ? 'LubbyC · meer gratis spellen' : 'LubbyC · more free games');
+    var add = function () {
+      var a = document.createElement('a'); a.href = url; a.target = '_top'; a.rel = 'noopener'; a.textContent = txt; a.id = 'cg-watermerk';
+      a.style.cssText = 'position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2147483000;font:600 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:rgba(14,24,48,.6);padding:5px 9px;border-radius:999px;text-decoration:none;letter-spacing:.2px;-webkit-tap-highlight-color:transparent';
+      document.body.appendChild(a);
+      // botst het label met een knop of balk onderin, dan schuift het erboven
+      var fit = function () {
+        a.style.bottom = 'calc(8px + env(safe-area-inset-bottom,0px))';
+        var r = a.getBoundingClientRect(), top = Infinity;
+        document.querySelectorAll('button,a,[role=button],input,select,.foot,footer').forEach(function (el) {
+          if (el === a || !el.offsetParent) return; var q = el.getBoundingClientRect();
+          if (q.width && q.height && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top) top = Math.min(top, q.top);
+        });
+        if (top !== Infinity) a.style.bottom = (innerHeight - top + 6) + 'px';
+      };
+      setTimeout(fit, 300); addEventListener('resize', fit);
+    };
+    if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+  } catch (e) {}
+})();
+</script>
+</body>
 </html>
 
