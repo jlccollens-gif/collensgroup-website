@@ -1,17 +1,17 @@
 {
- "gemaakt": "2026-12-16T15:56:58Z",
- "van": "2026-11-18T15:56:58Z",
- "tot": "2026-12-16T15:56:58Z",
+ "gemaakt": "2026-12-17T11:38:23Z",
+ "van": "2026-11-19T11:38:23Z",
+ "tot": "2026-12-17T11:38:23Z",
  "dagen_periode": 28,
  "fout": null,
- "rijen": 113,
+ "rijen": 122,
  "per_soort": {
   "site": {
-   "weergaven": 1000,
-   "bezoeken": 740
+   "weergaven": 1120,
+   "bezoeken": 880
   },
   "concept": {
-   "weergaven": 450,
+   "weergaven": 440,
    "bezoeken": 170
   },
   "tester": {
@@ -20,16 +20,6 @@
   }
  },
  "per_dag": {
-  "2026-11-18": {
-   "weergaven": 10,
-   "bezoeken": 0,
-   "zoekmachine": 0
-  },
-  "2026-11-19": {
-   "weergaven": 10,
-   "bezoeken": 0,
-   "zoekmachine": 0
-  },
   "2026-11-20": {
    "weergaven": 40,
    "bezoeken": 0,
@@ -129,54 +119,64 @@
    "weergaven": 240,
    "bezoeken": 200,
    "zoekmachine": 0
+  },
+  "2026-12-17": {
+   "weergaven": 140,
+   "bezoeken": 140,
+   "zoekmachine": 0
   }
  },
  "paginas": {
-  "/": 290,
-  "/over-ons": 60,
+  "/": 310,
+  "/app-laten-maken-kosten": 70,
   "/boeken": 50,
-  "/app-laten-maken-kosten": 50,
+  "/over-ons": 50,
+  "/apps": 40,
   "/prijzen": 40,
-  "/apps": 30,
   "/privacy": 30,
+  "/actievoorwaarden": 30,
   "/artikelen": 20,
   "/ai-automatisering": 20,
   "/en-website-roofing-company": 20,
+  "/app-eiland-express": 20,
   "/kostencalculator": 20,
-  "/actievoorwaarden": 20,
   "/website-laten-maken": 20,
+  "/website-laten-maken-horeca": 20,
   "/es": 20,
   "/th": 20,
-  "/en-pricing": 20,
   "/spel-eiland-express": 20,
+  "/en-pricing": 20,
   "/game-laten-maken": 10,
   "/app-koffer-vol": 10,
-  "/app-eiland-express": 10,
   "/app-manu-en-khanun": 10,
   "/en": 10,
   "/dropshipping-webshop-laten-maken": 10,
-  "/website-laten-maken-horeca": 10,
   "/en-game-development": 10,
   "/en-projects": 10,
   "/bedrijfsapp-laten-maken": 10,
   "/webshop-laten-maken": 10,
   "/boek-download": 10,
   "/my": 10,
-  "/de": 10,
+  "/spel-koffer-vol": 10,
   "/en-ai-automation": 10,
-  "/games/memory": 10,
+  "/de": 10,
   "/zelf-website-bouwen-of-laten-maken": 10,
   "/spellen": 10,
-  "/spel-koffer-vol": 10,
-  "/google-bedrijfsprofiel-lokaal-gevonden-worden": 10,
-  "/reels-laten-maken": 10,
   "/chatbot-laten-maken": 10,
-  "/spel-eiland-match": 10,
   "/spel-vlaggenquiz": 10,
-  "/games/match": 10
+  "/games/memory": 10,
+  "/google-bedrijfsprofiel-lokaal-gevonden-worden": 10,
+  "/spel-eiland-match": 10,
+  "/reels-laten-maken": 10,
+  "/games/match": 10,
+  "/planning-app-buitendienst-laten-maken": 10,
+  "/rag-chatbot-laten-bouwen": 10,
+  "/en-website-design": 10,
+  "/regels-website-ondernemer": 10,
+  "/wat-kost-een-webshop": 10
  },
  "landen": {
-  "US": 530,
+  "US": 670,
   "TH": 70,
   "CN": 50,
   "NL": 40,
@@ -186,12 +186,12 @@
   "SG": 0
  },
  "apparaten": {
-  "desktop": 500,
+  "desktop": 640,
   "mobile": 230,
   "tablet": 10
  },
  "bronnen": {
-  "direct/intern": 610,
+  "direct/intern": 750,
   "andere site": 90,
   "zoekmachine": 40
  },

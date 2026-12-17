@@ -1,7 +1,24 @@
 {
  "fout": null,
- "gemaakt": "2026-12-16T15:56:55Z",
+ "gemaakt": "2026-12-17T11:38:22Z",
  "per_concept": {
+  "hp-bouwers": {
+   "apparaten": {
+    "mobile": 3
+   },
+   "bezoeken": 1,
+   "dagen": {
+    "2026-12-17": 3
+   },
+   "landen": {
+    "VN": 3
+   },
+   "verwijzers": {
+    "collensgroup.com": 2,
+    "www.google.com": 1
+   },
+   "weergaven": 3
+  },
   "suismuis": {
    "apparaten": {
     "mobile": 1
@@ -31,6 +48,6 @@
    "weergaven": 1
   }
  },
- "tot": "2026-12-16T15:56:55Z",
- "van": "2026-12-09T15:56:55Z"
+ "tot": "2026-12-17T11:38:22Z",
+ "van": "2026-12-10T11:38:22Z"
 }
