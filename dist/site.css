@@ -193,6 +193,7 @@ footer a{color:#C9D3E1}
 .galerij{display:grid;gap:16px;margin:10px 0 30px}
 .galerij.tel{grid-template-columns:repeat(4,1fr)}
 .galerij.breed{grid-template-columns:1fr 1fr}
+.galerij.drie{grid-template-columns:repeat(3,1fr)}.galerij.drie img{width:100%;height:auto;border-radius:12px;display:block}.galerij.drie figcaption{font-size:14px;color:var(--grijs,#5b6476);margin-top:6px}@media (max-width:640px){.galerij.drie{grid-template-columns:1fr}}
 .galerij.breed figure:first-child{grid-column:1/-1}
 .galerij figure{margin:0}
 .galerij img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 10px 30px rgba(20,33,61,.15)}

@@ -242,7 +242,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     else:
         head.append('</head><body><a class="skip" href="#inhoud">Naar de inhoud</a>')
         header = f'''<header class="top"><div class="wrap">
-<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="index.html">Home</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="reels-laten-maken.html">Reels laten maken</a><a href="snelle-klussen.html">Snelle klussen vanaf €95</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a><a href="apps.html">Onze apps & games</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a></div>
+<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="index.html">Home</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="reels-laten-maken.html">Reels laten maken</a><a href="animatie-laten-maken.html">Animatiefilm laten maken</a><a href="snelle-klussen.html">Snelle klussen vanaf €95</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a><a href="apps.html">Onze apps & games</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a></div>
 <nav class="menu" aria-label="Hoofdmenu"><a href="website-laten-maken.html">Websites</a><a href="webshop-laten-maken.html">Webshops</a><a href="app-laten-maken-kosten.html">Apps</a><a href="prijzen.html">Prijzen</a><a href="over-ons.html">Over ons</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
 </div></header>'''
     bc = ""
@@ -408,6 +408,46 @@ document.getElementById("aanvraag").addEventListener("submit", async e => {
 
 # ---------- extra diensten: websites, games, AI ----------
 DIENSTEN = [
+    {
+        "slug": "animatie-laten-maken", "kort": "Animatie", "kleur": "#B45309",
+        "titel": "Animatiefilm laten maken vanaf €495 | Collens Group",
+        "desc": "Animatievideo laten maken met AI-animatie: clip vanaf €495, uitlegvideo of merkfilm vanaf €1.495, eigen personage met mini-serie vanaf €3.950.",
+        "h1": "Animatiefilm laten maken", "intro": "Een eigen animatiefilm voor je merk, product of kinderen, met personages, stem en muziek. Dezelfde werkwijze als onze eigen kinderserie Manu en Khanun, voor een fractie van wat een studio vraagt.",
+        "voorbeeld": ("Bekijk Manu en Khanun, onze eigen animatieserie", "app-manu-en-khanun.html"),
+        "markt": ("Eenvoudige 2D-animatie en motion graphics kosten bij studio's volgens Darvideo meestal 1.500 tot 4.000 dollar per minuut, en karakteranimatie al snel meer. Wij werken met AI-animatie, en daardoor kan het veel goedkoper.",
+                  "https://darvideo.tv/blog/animated-video-cost-in-2026/", "Darvideo, Animated Video Cost in 2026"),
+        "pakketten": [
+            ("Animatieclip", 495, "1 week", ["Tot 30 seconden", "Voor social media, reels of je website", "Eigen personage of jouw product in beeld", "Muziek en geluid erbij", "Formaat staand en liggend"]),
+            ("Uitlegvideo of merkfilm", 1495, "2–3 weken", ["Tot 90 seconden", "Script samen met jou geschreven", "Nederlandse of Engelse voice-over", "Ondertiteling", "2 correctierondes"]),
+            ("Eigen personage + mini-serie", 3950, "4–6 weken", ["Een eigen mascotte of personage, alleen van jou", "3 afleveringen van 1 tot 2 minuten", "Vaste stemmen en muziek", "Ook stills voor social media en print", "Plan voor meer afleveringen"]),
+        ],
+        "extra": [("Extra taal voice-over", "€195", "Per taal, per video"),
+                  ("Extra 30 seconden", "€395", "Bij een clip of uitlegvideo"),
+                  ("Ondertiteling in extra taal", "€95", "Per video")],
+        "faq": [("Hoe maken jullie de animaties?", "We werken met AI voor beeld, stem en muziek, en sturen alles zelf bij: script, personages, regie en montage. Zo hebben we ook onze eigen kinderserie Manu en Khanun gemaakt. Je ziet eerst een schets van de personages en een storyboard, voordat we de film maken."),
+                ("Is de animatie van mij?", "Ja. Je mag de film en de stills vrij gebruiken voor je bedrijf, online en offline. We gebruiken nooit bestaande tekenfilmfiguren of merken van anderen. Let op: bij AI-beeld is het auteursrecht op de beelden zelf in Nederland nog niet altijd duidelijk; jouw naam, logo en het script blijven gewoon van jou."),
+                ("Kunnen jullie een vast personage voor mijn merk maken?", "Ja. Met het pakket eigen personage ontwerpen we een mascotte die in elke aflevering hetzelfde blijft, met een vaste stem. Die kun je daarna ook op je website, verpakking of social media gebruiken."),
+                ("Wat kan AI-animatie niet?", "Lange, complexe actiescènes of exacte bewegingen van echte producten zijn lastiger. Dat zeggen we vooraf eerlijk. Past AI-animatie niet bij je idee, dan hoor je dat voordat je iets betaalt."),
+                ("Staat de btw erbij?", "De prijzen zijn exclusief 21% btw. Je krijgt vooraf een vaste prijs.")],
+        "secties": [
+            ("Voorbeeld: Manu en Khanun",
+             "<p>Manu en Khanun is onze eigen Nederlandstalige kinderserie over een jongen uit Nederland en een babyolifant in het noorden van Thailand. Beeld, stem en muziek zijn gemaakt met AI; het verhaal, de personages en de regie doen we zelf.</p>"
+             "<div class='galerij drie'><figure><img src='img/manu-en-khanun.jpg' alt='Manu en Khanun in de rijstvelden' width='1100' height='619' loading='lazy'><figcaption>Manu en Khanun in de rijstvelden</figcaption></figure>"
+             "<figure><img src='img/manu-personages.jpg' alt='De personages van Manu en Khanun' width='1100' height='619' loading='lazy'><figcaption>De personages</figcaption></figure>"
+             "<figure><img src='img/manu-lantaarnfeest.jpg' alt='Lantaarnfeest in de serie Manu en Khanun' width='1100' height='619' loading='lazy'><figcaption>Lantaarnfeest</figcaption></figure></div>"
+             "<p><a class='knop knop-rand' href='https://www.youtube.com/watch?v=V03vnjoI8xk' rel='noopener'>Bekijk de video op YouTube</a></p>"),
+            ("Waarvoor gebruik je een animatie?",
+             "<ul><li><strong>Uitleg:</strong> laat in 60 seconden zien hoe je dienst of product werkt.</li>"
+             "<li><strong>Social media:</strong> korte clips vallen op tussen gewone foto's.</li>"
+             "<li><strong>Merk:</strong> een eigen mascotte die klanten herkennen.</li>"
+             "<li><strong>Kinderen en onderwijs:</strong> verhalen en lesmateriaal, zoals onze eigen serie.</li></ul>"),
+            ("Zo werkt het",
+             "<ol class='stappen-licht'><li>Je vertelt wat je wilt laten zien en voor wie.</li>"
+             "<li>Je krijgt gratis een eerste schets van de personages en een kort storyboard.</li>"
+             "<li>Je krijgt een vaste prijs. Na akkoord maken we de film.</li>"
+             "<li>Je kijkt mee en geeft feedback, daarna leveren we de film op in de formaten die je nodig hebt.</li></ol>")],
+        "rel": [("app-manu-en-khanun.html", "Manu en Khanun"), ("reels-laten-maken.html", "Reels laten maken"), ("game-laten-maken.html", "Game laten maken"), ("prijzen.html", "Alle prijzen")],
+    },
     {
         "slug": "snelle-klussen", "kort": "Snelle klussen", "kleur": "#0E8A6A",
         "titel": "Snelle websiteklussen vanaf €95 | Collens Group",
@@ -604,7 +644,7 @@ APP_BETEKENIS = {
         "<ul class='kenmerken'><li>Een game in jouw merk, bijvoorbeeld voor een campagne, vanaf €2.450.</li><li>Een speelbare versie die je op je telefoon kunt proberen voordat je goedkeurt.</li><li>Vaste prijs en vaste planning: je weet vooraf wat het kost en wanneer het klaar is.</li><li>Hulp bij publicatie in Google Play of als webversie.</li></ul>"
         "<p>Bekijk de mogelijkheden op de pagina <a href='game-laten-maken.html'>game laten maken</a>, of lees hoe een <a href='merkgame-laten-maken-kerst.html'>merkgame</a> werkt.</p>"),
     "Kinderserie": ("Wat dit voor jouw project betekent",
-        "<p>Manu en Khanun laat zien wat er met AI-animatie mogelijk is voor een klein team. Diezelfde kennis van AI en automatisering zetten we in voor bedrijven die tijd willen besparen.</p>"
+        "<p>Manu en Khanun laat zien wat er met AI-animatie mogelijk is voor een klein team. Wil je zelf een animatiefilm, een uitlegvideo of een eigen mascotte? Dat kan vanaf €495: zie <a href='animatie-laten-maken.html'>animatiefilm laten maken</a>.</p>"
         "<ul class='kenmerken'><li>AI-oplossingen zoals een chatbot op je eigen website, vanaf €1.495.</li><li>Automatisering van terugkerend werk, vanaf €595.</li><li>Vaste prijs, geen verrassingen achteraf.</li><li>Eerst een gratis kennismaking en een voorstel op maat.</li></ul>"
         "<p>Lees meer over <a href='chatbot-laten-maken.html'>een chatbot laten maken</a> of over <a href='ai-automatisering.html'>AI en automatisering</a>. Alle prijzen staan op de <a href='prijzen.html'>prijzenpagina</a>.</p>"),
 }
