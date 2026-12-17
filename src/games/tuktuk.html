@@ -2,9 +2,13 @@
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Tuk-tuk Rush</title>
-<style>html,body{margin:0;height:100%;background:#123047;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block;margin:0 auto}</style>
+<link rel="canonical" href="https://lubbyc.collensgroup.com/spellen/tuktuk-rush">
+<style>html,body{margin:0;height:100%;background:#123047;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{display:block;margin:0 auto}#c{position:relative;z-index:2}#c3{position:absolute;top:0}</style>
+<script src="lcads.js"></script>
 </head><body><canvas id="c"></canvas>
-<script>/* ===== Collens game-kit: geluid, juice, advertenties, opslag, LubbyC-kaarten =====
+<script src="three.min.js"></script>
+<script>window.KIT_GAME = 'tuktuk';
+/* ===== Collens game-kit: geluid, juice, advertenties, opslag, LubbyC-kaarten =====
    Eerlijk ontwerp: geen lootboxen, geen nep-haast, geen betaalmuren.
    Advertenties: tussenadvertentie max 1 per 2 min tussen levels; beloningsadvertentie altijd vrijwillig en zo genoemd. */
 const KIT = (() => {
@@ -21,24 +25,31 @@ const KIT = (() => {
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d);
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .03);
   }
+  function noise(d = .05, vol = .05, freq = 2000, q = 1, type = 'bandpass', delay = 0) {
+    const a = ac(); if (!a || muted) return; const t = a.currentTime + delay, n = Math.floor(a.sampleRate * d);
+    const b = a.createBuffer(1, n, a.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + d + .02);
+  }
   function chime(step, vol = .08) { const f = note(step); tone(f, .18, 'triangle', vol); tone(f * 2, .1, 'sine', vol * .35); tone(f * 3, .06, 'sine', vol * .15); }
   const SFX = {
-    tap: () => tone(880, .05, 'sine', .05),
-    pop: (combo = 0) => chime(combo),                                  // stijgt per combo
-    whoosh: () => tone(300, .22, 'sawtooth', .025, 900),
-    thud: () => tone(140, .12, 'square', .05, 70),
-    coin: (i = 0) => { tone(1318.5 * (1 + i * .02), .07, 'square', .035); tone(1975.5, .12, 'triangle', .04, 0, .05); },
-    merge: (lvl = 0) => { chime(lvl + 2, .09); tone(note(lvl + 4), .12, 'sine', .04, 0, .07); },
-    fail: () => { tone(330, .25, 'triangle', .07, 220); tone(262, .35, 'triangle', .06, 165, .2); },
+    tap: () => { noise(.025, .05, 3200, 2); tone(1250, .035, 'sine', .025); },                       // zacht klikje
+    pop: (combo = 0) => { const f = 480 * Math.pow(2, Math.min(combo, 12) / 12); tone(f, .09, 'sine', .07, f * 1.9); noise(.02, .035, 2600, 3); if (combo >= 2) chime(combo, .05); },   // belletje-plop, stijgt per combo
+    whoosh: () => { noise(.28, .03, 900, .7, 'bandpass'); tone(260, .22, 'sine', .02, 620); },
+    thud: () => { tone(130, .12, 'sine', .07, 70); noise(.05, .025, 300, 1, 'lowpass'); },             // zachte plof
+    coin: (i = 0) => { tone(1318.5 * (1 + i * .02), .08, 'triangle', .05); tone(1975.5, .14, 'sine', .04, 0, .05); },
+    merge: (lvl = 0) => { tone(170, .1, 'sine', .06, 95); noise(.06, .03, 450, 1, 'lowpass'); chime(lvl + 2, .08); tone(note(lvl + 4), .14, 'sine', .04, 0, .07); },   // squish + belletje
+    fail: () => { tone(392, .22, 'sine', .05, 330); tone(330, .3, 'sine', .045, 262, .16); },         // zacht 'oh-oh', niet straffend
     win: () => [0, 2, 4, 5, 7, 9].forEach((s, i) => setTimeout(() => chime(s, .1), i * 95)),
     big: () => { [0, 4, 7, 12].forEach((s, i) => setTimeout(() => chime(s + 2, .11), i * 60)); tone(110, .5, 'sine', .08, 55); },
-    star: (i) => chime(5 + i * 2, .11),
+    star: (i) => { chime(5 + i * 2, .11); tone(note(9 + i * 2), .2, 'sine', .03, 0, .05); },
   };
-  /* korte prijzende stem (browser-spraak; valt stil als die er niet is) */
-  const PRAISE = ['Lekker!', 'Top!', 'Mooi zo!', 'Wauw!', 'Sawasdee!'];
+  /* beloningsgeluid (geen spraak): stijgend belletje + sprankel, groter bij een hoger niveau */
   function praise(level = 0) {
-    if (muted || !window.speechSynthesis) return;
-    try { const u = new SpeechSynthesisUtterance(PRAISE[Math.min(level, PRAISE.length - 1)]); u.lang = 'nl-NL'; u.rate = 1.05; u.pitch = 1.25; u.volume = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+    if (muted) return; const n = 3 + Math.min(level, 4);
+    tone(220, .16, 'sine', .05, 440);
+    for (let i = 0; i < n; i++) setTimeout(() => chime([2, 4, 5, 7, 9, 10, 12][i], .075), 60 + i * 55);
+    tone(2093, .26, 'sine', .022, 3136, .08 + n * .05); tone(2637, .2, 'triangle', .016, 0, .14 + n * .05);
   }
   /* zachte achtergrondmuziek, uit te zetten */
   let mT = 0, mI = 0; const MEL = [0, 2, 4, 2, 5, 4, 2, 0, 3, 4, 5, 7, 5, 4, 2, null];
@@ -71,16 +82,40 @@ const KIT = (() => {
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
   /* ---------- advertenties (AdMob via de app; in de browser een testvenster) ---------- */
-  const AD_GAP = 120000; let lastAd = 0, adSeq = 0; const adCb = {};
+  const AD_GAP = 180000, SESSION_CALM = 120000, T0 = Date.now(); let lastAd = 0, adSeq = 0; const adCb = {};   // max 1 tussenadvertentie per 3 min, nooit in de eerste 2 min
   window.kvAdDone = (id, ok) => { const f = adCb[id]; delete adCb[id]; f && f(!!ok); };
+  let adBusy = false;
   function showAd(kind, cb) {                         // kind: 'i' tussen levels, 'r' beloning
-    const id = ++adSeq; adCb[id] = cb || (() => {});
-    if (window.ReactNativeWebView) { window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'ad', k: kind, id })); return; } setTimeout(() => window.kvAdDone(id, true), 0); return; /* collensgroup.com: geen advertenties */
+    if (adBusy) return; adBusy = true;               // één advertentie tegelijk
+    const id = ++adSeq, user = cb || (() => {}); adCb[id] = ok => { adBusy = false; user(ok); };
+    if (window.ReactNativeWebView) { window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'ad', k: kind, id, child: !!window.KIT_CHILD })); return; }
+    if (window.LCAds) {                                  // website: echte AdSense via lcads.js; kinderen/onbekende leeftijd: geen advertenties
+      const done = adCb[id]; delete adCb[id];
+      if (window.KIT_CHILD) { done(kind !== 'r'); return; }
+      if (kind === 'r') window.LCAds.reward(window.KIT_GAME || 'spel', ok => done(ok)); else window.LCAds.brk(window.KIT_GAME || 'spel', () => done(true));
+      return;
+    }
     const o = document.createElement('div'); o.className = 'kit-ad'; o.innerHTML = `<div><b>Testadvertentie</b><br><small>${kind === 'r' ? 'Beloningsvideo' : 'Tussenadvertentie'} · in de app komt hier AdMob</small><div class="kit-bar"><i></i></div></div>`;
     document.body.appendChild(o); setTimeout(() => { o.remove(); window.kvAdDone(id, true); }, 1800);
   }
-  function interstitialThen(next) { const now = Date.now(); if (now - lastAd < AD_GAP || (KIT.save.get('levelsDone', 0) < 2)) { next(); return; } lastAd = now; showAd('i', () => next()); }
-  function rewarded(cb) { showAd('r', ok => cb(ok)); }
+  /* ---------- aankopen (alleen in de app via Google Play; op de website niet zichtbaar) ----------
+     Eerlijk: prijs altijd in euro's zichtbaar (komt uit de Play Store), geen toeval, niets om te winnen.
+     De app zet window.KV_IAP = { prices: {sku: '€ 2,99'}, owned: [sku] } en roept kvIapUpdate() aan. */
+  let buySeq = 0; const buyCb = {};
+  window.kvBuyDone = (id, ok, sku) => { const f = buyCb[id]; delete buyCb[id]; if (ok && sku) markOwned(sku); f && f(!!ok); };
+  window.kvIapUpdate = () => { const o = (window.KV_IAP && window.KV_IAP.owned) || []; o.forEach(markOwned); };
+  function ownedList() { try { return JSON.parse(localStorage.getItem('cg_owned') || '[]'); } catch (e) { return []; } }
+  function markOwned(sku) { const l = ownedList(); if (!l.includes(sku)) { l.push(sku); try { localStorage.setItem('cg_owned', JSON.stringify(l)); } catch (e) {} } }
+  function owned(sku) { return ownedList().includes(sku); }
+  // website (LubbyC): alleen "Geen reclame" per spel, afrekenen via Mollie op de spelpagina (lcads.js)
+  function webBuy() { return !window.ReactNativeWebView && !window.KIT_CHILD && window.LCAds && typeof window.LCAds.buy === 'function' && !window.LCAds.off; }
+  function canBuy(sku) { if (sku === 'noads' && webBuy()) return true; return !window.KIT_CHILD_NOBUY && !!window.ReactNativeWebView && !!window.KV_IAP && !!window.KV_IAP.prices && !!window.KV_IAP.prices[sku]; }
+  function price(sku) { if (sku === 'noads' && webBuy()) return window.LCAds.price || '€2,99'; return (window.KV_IAP && window.KV_IAP.prices && window.KV_IAP.prices[sku]) || ''; }
+  function buy(sku, cb) { if (sku === 'noads' && webBuy()) { window.LCAds.buy(); cb && cb(false); return; } if (!canBuy(sku) || owned(sku)) { cb && cb(owned(sku)); return; } const id = ++buySeq; buyCb[id] = cb || (() => {}); window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'buy', sku, id })); }
+  function noAds() { return owned('noads') || owned('starter') || !!(window.LCAds && window.LCAds.off); }
+  function payer() { return ownedList().length > 0 || noAds(); }   // wie iets kocht, krijgt geen tussenadvertenties meer
+  function interstitialThen(next) { if (payer()) { next(); return; } const now = Date.now(); if (now - T0 < SESSION_CALM || now - lastAd < AD_GAP || (KIT.save && KIT.save.get('levelsDone', 0) < 2)) { next(); return; } lastAd = now; showAd('i', () => next()); }
+  function rewarded(cb) { if (window.KIT_CHILD) { cb(false); return; } showAd('r', ok => cb(ok)); }   // nooit beloningsadvertenties voor kinderen
 
   /* ---------- opslag ---------- */
   function store(ns) { let d = {}; try { d = JSON.parse(localStorage.getItem(ns) || '{}'); } catch (e) {}
@@ -90,6 +125,18 @@ const KIT = (() => {
   function dailyGift(save) { const today = new Date().toISOString().slice(0, 10); if (save.get('lastGift') === today) return 0;
     const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); const streak = save.get('lastGift') === y ? Math.min(7, save.get('streak', 0) + 1) : 1;
     save.set('lastGift', today); save.set('streak', streak); return streak; }
+  /* dagcadeau-venster: 1x per dag, vrijwillig verdubbelen met een video (kinderen: geen video) */
+  function daily(save, give, unit = 20) {
+    const d = dailyGift(save); if (!d) return; const n = unit * d;
+    const o = document.createElement('div'); o.className = 'kit-ad kit-daily';
+    const vid = !window.KIT_CHILD && !(window.LCAds && window.LCAds.off);
+    o.innerHTML = `<div><div style="font-size:42px">🎁</div><b style="font-size:22px">Dagcadeau</b><br><small>Dag ${d} op rij · +${n} munten</small><br>
+      ${vid ? `<button class="kd-x2">x2 met video · +${n * 2}</button><br>` : ''}<button class="kd-ok">Pak ${n} munten</button></div>`;
+    document.body.appendChild(o); let done = false;
+    const fin = m => { if (done) return; done = true; o.remove(); give(n * m); try { SFX.coin(m > 1 ? 4 : 2); } catch (e) {} };
+    o.querySelector('.kd-ok').onclick = e => { e.stopPropagation(); fin(1); };
+    if (vid) o.querySelector('.kd-x2').onclick = e => { e.stopPropagation(); if (done) return; o.style.visibility = 'hidden'; setTimeout(() => fin(1), 70000); showAd('r', ok => fin(ok ? 2 : 1)); };   // vangnet: nooit vastlopen
+  }
 
   /* ---------- LubbyC-plekkaarten (echte plekken rond Krabi) ---------- */
   const PLACES = [
@@ -106,18 +153,23 @@ const KIT = (() => {
   .kit-ad>div{background:#1d2340;padding:22px 26px;border-radius:18px;border:1px solid rgba(255,255,255,.15)}
   .kit-bar{margin-top:12px;height:6px;width:220px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
   .kit-bar i{display:block;height:100%;width:0;background:#FFC93C;animation:kitbar 1.8s linear forwards}
-  @keyframes kitbar{to{width:100%}}`; document.head.appendChild(css);
+  @keyframes kitbar{to{width:100%}}
+  .kit-daily button{display:block;margin:12px auto 0;min-width:230px;padding:12px 18px;border:0;border-radius:14px;font:800 17px "Trebuchet MS",system-ui;cursor:pointer;color:#1d2340;background:#FFC93C}
+  .kit-daily .kd-ok{background:rgba(255,255,255,.14);color:#fff}`; document.head.appendChild(css);
 
-  return { ac, SFX, chime, tone, note, praise, music, setSound, get muted() { return muted; }, get musicOn() { return musicOn; },
-    burst, popText, shake, updateFx, drawFx, shakeOffset, ease, rr, starPath, showAd, interstitialThen, rewarded, store, dailyGift, placeCard, PLACES, save: null };
+  return { iap: { owned, canBuy, price, buy, noAds, payer }, ac, SFX, chime, tone, note, noise, praise, music, setSound, get muted() { return muted; }, get musicOn() { return musicOn; },
+    burst, popText, shake, updateFx, drawFx, shakeOffset, ease, rr, starPath, showAd, interstitialThen, rewarded, store, dailyGift, daily, placeCard, PLACES, save: null };
 })();
 </script>
 <script>
 'use strict';
+let doubled = false;   // 'Munten x2' kan maar één keer per level
 /* ===== Tuk-tuk Rush: stuur de tuk-tuks uit de file naar de halte en laat de reizigers instappen ===== */
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const W = 540, H = 960; let SC = 1, DPR = 1;
-function resize() { DPR = Math.min(2, devicePixelRatio || 1); SC = Math.min(innerWidth / W, innerHeight / H); cv.style.width = W * SC + 'px'; cv.style.height = H * SC + 'px'; cv.width = W * SC * DPR; cv.height = H * SC * DPR; }
+let R3 = null; try { R3 = new THREE.WebGLRenderer({ antialias: true }); R3.domElement.id = 'c3'; R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.outputColorSpace = THREE.SRGBColorSpace; R3.toneMapping = THREE.ACESFilmicToneMapping; document.body.insertBefore(R3.domElement, cv); } catch (e) { R3 = null; }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); SC = Math.min(innerWidth / W, innerHeight / H); cv.style.width = W * SC + 'px'; cv.style.height = H * SC + 'px'; cv.width = W * SC * DPR; cv.height = H * SC * DPR;
+  if (R3) { R3.setPixelRatio(Math.min(DPR, 1.75)); R3.setSize(Math.round(W * SC), Math.round(H * SC)); R3.domElement.style.left = ((innerWidth - W * SC) / 2) + 'px'; } }
 addEventListener('resize', resize); resize();
 const save = KIT.store('tuktuk'); KIT.save = save;
 const COLORS = [['#E5484D', '#A8262B'], ['#F2B544', '#B57F12'], ['#3FBF6A', '#1F8A45'], ['#4B8BF0', '#2456B5'], ['#B07CC6', '#7A4895'], ['#F07FA8', '#B8456E'], ['#2FB5B0', '#17807C']];
@@ -165,7 +217,7 @@ let L, bays, queue, state = 'menu', combo = 0, comboT = 0, coins = save.get('coi
 let LV = save.get('level', 1);
 const BAYX = i => 60 + i * 105, BAYY = 300;
 function lotGeom() { const top = 430, bot = 900, cs = Math.min((W - 60) / L.GW, (bot - top) / L.GH); return { cs, ox: (W - cs * L.GW) / 2, oy: top + ((bot - top) - cs * L.GH) / 2 }; }
-function start(n) {
+function start(n) { doubled = false;
   L = makeLevel(n); queue = L.queue.map((c, i) => ({ c, x: W + 40 + i * 34, tx: 0, hop: 0, board: null })); bays = [null, null, null, null, null];
   extraBay = false; adUsedRevive = false; bumps = 0; combo = 0; levelCoins = 0; state = 'play'; msg = `Level ${n}`; msgT = 1.6; KIT.SFX.whoosh();
 }
@@ -259,14 +311,8 @@ function txt(t, x, y, size, col = '#fff', w = 900) { g.font = `${w} ${size}px "T
 
 function render() {
   ui = []; g.setTransform(SC * DPR, 0, 0, SC * DPR, 0, 0); const [sx, sy] = KIT.shakeOffset(); g.translate(sx, sy);
-  // achtergrond: lucht, zee en straat
-  const sk = g.createLinearGradient(0, 0, 0, H); sk.addColorStop(0, '#5EC8E5'); sk.addColorStop(.22, '#9BE0EE'); sk.addColorStop(.23, '#F6E3B4'); sk.addColorStop(1, '#E9D29A'); g.fillStyle = sk; g.fillRect(-20, -20, W + 40, H + 40);
-  g.fillStyle = '#2E8FB8'; g.beginPath(); g.moveTo(0, 150); for (let x = 0; x <= W; x += 20) g.lineTo(x, 150 + Math.sin(x * .03 + tm * 1.5) * 4); g.lineTo(W, 0); g.lineTo(0, 0); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse((i * 160 + tm * 12) % (W + 100) - 50, 60 + i * 18, 40, 9, 0, 0, 7); g.fill(); }
-  // palmen
-  for (const px of [30, 510]) { g.strokeStyle = '#8A5A35'; g.lineWidth = 7; g.beginPath(); g.moveTo(px, 250); g.quadraticCurveTo(px + 6, 180, px - 4, 120); g.stroke(); g.fillStyle = '#2F9A5A'; for (let k = 0; k < 5; k++) { g.beginPath(); g.ellipse(px - 4 + Math.cos(k * 1.3) * 22, 118 + Math.sin(k * 1.3) * 8, 26, 8, k * 1.3 + Math.sin(tm) * .05, 0, 7); g.fill(); } }
-  // stoep + halte
-  g.fillStyle = '#D9C08A'; g.fillRect(0, 205, W, 50); g.fillStyle = '#7D8794'; g.fillRect(0, 255, W, 120); g.fillStyle = 'rgba(255,255,255,.6)'; for (let x = 0; x < W; x += 50) g.fillRect(x + 10, 313, 26, 4);
+  if (R3) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.restore(); draw3D(sx, sy); }
+  else { g.fillStyle = '#E9D29A'; g.fillRect(-20, -20, W + 40, H + 40); }
   // HUD
   if (state !== 'menu') { g.fillStyle = 'rgba(15,30,50,.35)'; KIT.rr(g, 14, 12, 150, 44, 22); g.fill(); KIT.rr(g, W - 164, 12, 150, 44, 22); g.fill();
     txt('Level ' + (L ? L.n : LV), 89, 42, 22); g.fillStyle = '#FFD34D'; g.beginPath(); g.arc(W - 140, 34, 12, 0, 7); g.fill(); txt(Math.round(coinShow), W - 82, 42, 22);
@@ -277,13 +323,13 @@ function render() {
       g.strokeStyle = locked ? 'rgba(255,255,255,.25)' : 'rgba(255,255,255,.8)'; g.setLineDash([8, 6]); g.lineWidth = 3; KIT.rr(g, x, y, 80, 64, 12); g.stroke(); g.setLineDash([]);
       if (locked && state === 'play') { button(x + 2, y + 10, 76, 44, '+1', '#2F9A8F', () => KIT.rewarded(ok => { if (ok) { extraBay = true; KIT.SFX.big(); KIT.popText(x + 40, y, 'Extra plek!', '#FFD34D', 24); } }), 'advertentie'); }
       const b = bays[i]; if (b) { const k = KIT.ease.back(b.arrive), lx = b.leave >= 0 ? KIT.ease.out(b.leave) * 400 : 0;
-        drawTuk(x - 20 + (1 - k) * 300 + lx, y + 4, 120, 56, b.car.col, 1, { seats: b.seats, sq: b.leave >= 0 ? -.05 : Math.sin(tm * 6) * .015 }); } }
+        if (!R3) drawTuk(x - 20 + (1 - k) * 300 + lx, y + 4, 120, 56, b.car.col, 1, { seats: b.seats, sq: b.leave >= 0 ? -.05 : Math.sin(tm * 6) * .015 }); } }
     // rij met reizigers
-    queue.forEach((p, i) => { if (p.board) { const t = KIT.ease.out(p.board.t), bx = BAYX(p.board.bi) + 40; const x = p.board.sx + (bx - p.board.sx) * t, y = 230 + (BAYY - 230) * t - Math.sin(t * Math.PI) * 50; drawPerson(x, y, p.c, tm); } else if (p.x < W + 20) drawPerson(p.x, 230, p.c, tm + i); });
+    if (!R3) queue.forEach((p, i) => { if (p.board) { const t = KIT.ease.out(p.board.t), bx = BAYX(p.board.bi) + 40; const x = p.board.sx + (bx - p.board.sx) * t, y = 230 + (BAYY - 230) * t - Math.sin(t * Math.PI) * 50; drawPerson(x, y, p.c, tm); } else if (p.x < W + 20) drawPerson(p.x, 230, p.c, tm + i); });
     // parkeerplaats
-    const G = lotGeom(); g.fillStyle = 'rgba(70,80,95,.92)'; KIT.rr(g, G.ox - 12, G.oy - 12, G.cs * L.GW + 24, G.cs * L.GH + 24, 22); g.fill();
-    g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 2; for (let x = 0; x <= L.GW; x++) { g.beginPath(); g.moveTo(G.ox + x * G.cs, G.oy); g.lineTo(G.ox + x * G.cs, G.oy + G.cs * L.GH); g.stroke(); } for (let y = 0; y <= L.GH; y++) { g.beginPath(); g.moveTo(G.ox, G.oy + y * G.cs); g.lineTo(G.ox + G.cs * L.GW, G.oy + y * G.cs); g.stroke(); }
-    for (const c of L.cars) { if (c.state === 'gone') continue; const w = (c.horiz ? 2 : 1) * G.cs, h = (c.horiz ? 1 : 2) * G.cs; let x = G.ox + c.x * G.cs, y = G.oy + c.y * G.cs;
+    const G = lotGeom(); if (!R3) { g.fillStyle = 'rgba(70,80,95,.92)'; KIT.rr(g, G.ox - 12, G.oy - 12, G.cs * L.GW + 24, G.cs * L.GH + 24, 22); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 2; for (let x = 0; x <= L.GW; x++) { g.beginPath(); g.moveTo(G.ox + x * G.cs, G.oy); g.lineTo(G.ox + x * G.cs, G.oy + G.cs * L.GH); g.stroke(); } for (let y = 0; y <= L.GH; y++) { g.beginPath(); g.moveTo(G.ox, G.oy + y * G.cs); g.lineTo(G.ox + G.cs * L.GW, G.oy + y * G.cs); g.stroke(); } }
+    if (!R3) for (const c of L.cars) { if (c.state === 'gone') continue; const w = (c.horiz ? 2 : 1) * G.cs, h = (c.horiz ? 1 : 2) * G.cs; let x = G.ox + c.x * G.cs, y = G.oy + c.y * G.cs;
       const dir = c.dx > 0 ? 0 : c.dx < 0 ? 1 : c.dy > 0 ? 2 : 3; let sq = Math.sin(tm * 3 + c.wob) * .012, alpha = 1;
       if (c.bump > 0) { const k = Math.sin(c.bump * 40) * c.bump * 14; x += c.dx * k; y += c.dy * k; }
       if (c.state === 'out') { const t = KIT.ease.out(c.t / .32) * 700; x += c.dx * t; y += c.dy * t; alpha = 1 - c.t / .32; sq = .06; }
@@ -299,7 +345,7 @@ function menu() {
   txt('Tuk-tuk', W / 2, 200, 74, '#fff'); txt('RUSH', W / 2, 270, 74, '#FFD34D');
   drawTuk(W / 2 - 110, 330 + Math.sin(tm * 3) * 6, 220, 100, (Math.floor(Math.abs(tm) / 1.2) % 7), 0, { seats: 3 });
   txt('Stuur de tuk-tuks naar de halte.', W / 2, 500, 22, '#fff', 700); txt('Laat iedereen instappen!', W / 2, 530, 22, '#fff', 700);
-  button(W / 2 - 130, 580, 260, 70, 'Spelen · level ' + LV, '#E5484D', () => { const d = KIT.dailyGift(save); if (d) { const c = 20 * d; coins += c; save.set('coins', coins); KIT.popText(W / 2, 560, `Dagcadeau +${c}`, '#FFD34D', 30); KIT.SFX.coin(2); } start(LV); });
+  button(W / 2 - 130, 580, 260, 70, 'Spelen · level ' + LV, '#E5484D', () => { start(LV); });
   const st = save.get('stamps', []); txt(`Paspoort: ${st.length} stempels`, W / 2, 700, 20, '#fff', 700);
   for (let i = 0; i < 10; i++) { const x = 70 + (i % 5) * 100, y = 730 + Math.floor(i / 5) * 70; const has = st.includes(i); g.globalAlpha = has ? 1 : .35; g.fillStyle = has ? KIT.PLACES[i][2] : '#fff'; g.beginPath(); g.arc(x + 30, y + 25, 24, 0, 7); g.fill(); g.globalAlpha = 1; if (has) { g.fillStyle = '#fff'; KIT.starPath(g, x + 30, y + 25, 12); g.fill(); } }
   txt('Een eerlijk spel: geen lootboxen, geen betaalmuren.', W / 2, 930, 14, 'rgba(255,255,255,.7)', 600);
@@ -310,15 +356,96 @@ function winScreen() {
   txt(`+${levelCoins} munten`, W / 2, 410, 26, '#B57F12');
   if (L.newStamp !== undefined) { const p = KIT.placeCard(L.newStamp); g.fillStyle = p.c; KIT.rr(g, 80, 440, W - 160, 110, 18); g.fill(); txt('Nieuwe stempel: ' + p.n, W / 2, 480, 22, '#fff'); txt(p.d, W / 2, 508, 17, '#fff', 600); txt('Binnenkort te bekijken in LubbyC', W / 2, 534, 14, 'rgba(255,255,255,.85)', 600); }
   button(W / 2 - 130, 580, 260, 66, 'Volgende level', '#3FBF6A', () => KIT.interstitialThen(() => start(LV)));
-  button(W / 2 - 130, 660, 260, 54, 'Munten x2', '#2F9A8F', () => KIT.rewarded(ok => { if (ok) { coins += levelCoins; levelCoins *= 2; save.set('coins', coins); KIT.SFX.big(); KIT.burst(W / 2, 410, '#FFD34D', 30, 320, 5); } }), 'advertentie');
+  if (!doubled) button(W / 2 - 130, 660, 260, 54, 'Munten x2', '#2F9A8F', () => KIT.rewarded(ok => { if (ok && !doubled) { doubled = true; coins += levelCoins; levelCoins *= 2; save.set('coins', coins); KIT.SFX.big(); KIT.burst(W / 2, 410, '#FFD34D', 30, 320, 5); } }), 'advertentie');
 }
 function loseScreen() {
   panel(380); txt('De halte zit vol!', W / 2, 280, 34, '#1F2A44'); txt('Probeer een andere volgorde.', W / 2, 320, 20, '#5A6478', 600);
   if (!adUsedRevive && !extraBay) button(W / 2 - 130, 370, 260, 66, 'Extra plek', '#2F9A8F', () => KIT.rewarded(ok => { if (ok) { adUsedRevive = true; extraBay = true; state = 'play'; KIT.SFX.big(); } }), 'advertentie');
   button(W / 2 - 130, 460, 260, 66, 'Opnieuw', '#E5484D', () => start(LV));
 }
+
+/* ---------- 3D-wereld (three.js), van bovenaf; spelcoördinaten blijven gelijk ---------- */
+const T3 = THREE, S3 = .01, FOV = 58, DIST = H / 2 * S3 / Math.tan(FOV / 2 * Math.PI / 180);
+const scene = new T3.Scene(), cam = new T3.PerspectiveCamera(FOV, W / H, .1, 100); cam.up.set(0, 0, -1); cam.position.set(0, DIST, 0); cam.lookAt(0, 0, 0);
+const gp = (x, y, h = 0) => new T3.Vector3((x - W / 2) * S3, h, (y - H / 2) * S3);
+function ctex(w, h, fn, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const tx = new T3.CanvasTexture(c); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; if (rep) { tx.wrapS = tx.wrapT = T3.RepeatWrapping; tx.repeat.set(rep[0], rep[1]); } return tx; }
+const M = (c, o = {}) => new T3.MeshStandardMaterial(Object.assign({ color: c, roughness: .75 }, o));
+const mesh = (geo, mat, p, par = scene) => { const m = new T3.Mesh(geo, mat); if (p) m.position.copy(p); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+scene.add(new T3.HemisphereLight(0xEAF8FF, 0xC9A76A, 1.15));
+const sun = new T3.DirectionalLight(0xFFF2DA, 2.2); sun.position.set(-2.5, 9, -3.5); scene.add(sun); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 6, bottom: -6, near: 1, far: 20 }); sun.shadow.bias = -.0006;
+// zand
+mesh(new T3.PlaneGeometry(14, 16), M(0xffffff, { map: ctex(256, 256, (c, w, h) => { c.fillStyle = '#EAD29A'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(160,120,60,${Math.random() * .18})`; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [8, 9]) }), gp(270, 600, 0)).rotation.x = -Math.PI / 2;
+// zee met golven
+const seaGeo = new T3.PlaneGeometry(9, 2.6, 60, 18), sea = mesh(seaGeo, M(0x2E9FC6, { roughness: .15, metalness: .15, flatShading: true }), gp(270, 70, .12)); sea.rotation.x = -Math.PI / 2; sea.receiveShadow = false;
+const foam = mesh(new T3.PlaneGeometry(9, .12), M(0xFFFFFF, { transparent: true, opacity: .75 }), gp(270, 158, .16)); foam.rotation.x = -Math.PI / 2;
+// stoep en weg
+mesh(new T3.BoxGeometry(9, .06, .5), M(0xD9C08A), gp(270, 230, .03));
+const road = mesh(new T3.PlaneGeometry(9, 1.2), M(0xffffff, { map: ctex(512, 64, (c, w, h) => { c.fillStyle = '#6E7784'; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(0,0,0,${Math.random() * .12})`; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } c.fillStyle = 'rgba(255,255,255,.75)'; for (let x = 0; x < w; x += 48) c.fillRect(x + 8, h * .48, 26, 3); }), roughness: .9 }), gp(270, 315, .015)); road.rotation.x = -Math.PI / 2;
+mesh(new T3.BoxGeometry(9, .08, .06), M(0xEFEFEF), gp(270, 256, .04)); mesh(new T3.BoxGeometry(9, .08, .06), M(0xEFEFEF), gp(270, 375, .04));
+// haltepaal
+mesh(new T3.CylinderGeometry(.025, .025, .9, 8), M(0x55606E, { metalness: .6 }), gp(506, 222, .45)); mesh(new T3.BoxGeometry(.3, .22, .03), M(0xffffff, { map: ctex(64, 48, (c, w, h) => { c.fillStyle = '#1F6E8C'; c.fillRect(0, 0, w, h); c.fillStyle = '#FFD34D'; c.font = '900 30px sans-serif'; c.textAlign = 'center'; c.fillText('TUK', w / 2, 34); }) }), gp(506, 222, .95)).rotation.x = -.9;
+// palmen
+function palm(x, y, s) { const grp = new T3.Group(); grp.position.copy(gp(x, y)); grp.scale.setScalar(s); scene.add(grp); let h = 0, px = 0;
+  for (let i = 0; i < 6; i++) { const seg = mesh(new T3.CylinderGeometry(.06 - i * .004, .075 - i * .004, .3, 7), M(i % 2 ? 0x7C5A36 : 0x8D6A42), null, grp); seg.position.set(px, h + .15, 0); seg.rotation.z = -.08 * i; h += .29; px += .03 * i; }
+  for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2, l = mesh(new T3.SphereGeometry(1, 10, 6), M(k % 2 ? 0x2F8A45 : 0x3FA055, { flatShading: true }), null, grp); l.position.set(px + Math.cos(a) * .4, h - .08, Math.sin(a) * .4); l.scale.set(.5, .03, .12); l.rotation.y = -a; l.rotation.z = -.35; }
+  return grp; }
+const palms = [palm(34, 190, 1), palm(506, 182, .95), palm(14, 520, 1.1), palm(528, 640, 1.05), palm(12, 880, 1)];
+// parkeerterrein
+let lotMesh = null, lotFor = null;
+function buildLot() { if (lotFor === L) return; lotFor = L; if (lotMesh) scene.remove(lotMesh); const G = lotGeom(), w = G.cs * L.GW + 24, h = G.cs * L.GH + 24;
+  lotMesh = mesh(new T3.BoxGeometry(w * S3, .08, h * S3), M(0xffffff, { map: ctex(512, Math.round(512 * h / w), (c, cw, ch) => { c.fillStyle = '#4A5260'; c.fillRect(0, 0, cw, ch); for (let i = 0; i < 1500; i++) { c.fillStyle = `rgba(255,255,255,${Math.random() * .05})`; c.fillRect(Math.random() * cw, Math.random() * ch, 2, 2); } const k = cw / w; c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 2; for (let x = 0; x <= L.GW; x++) { c.beginPath(); c.moveTo((12 + x * G.cs) * k, 12 * k); c.lineTo((12 + x * G.cs) * k, (12 + G.cs * L.GH) * k); c.stroke(); } for (let y = 0; y <= L.GH; y++) { c.beginPath(); c.moveTo(12 * k, (12 + y * G.cs) * k); c.lineTo((12 + G.cs * L.GW) * k, (12 + y * G.cs) * k); c.stroke(); } c.strokeStyle = '#F2C14E'; c.lineWidth = 6; c.strokeRect(3, 3, cw - 6, ch - 6); }), roughness: .95 }), gp(G.ox - 12 + w / 2, G.oy - 12 + h / 2, -.03)); }
+// tuk-tuk model: lengte 2 langs +x (wordt geschaald)
+const roofMats = {}; function roofMat(col) { return roofMats[col] || (roofMats[col] = M(0xffffff, { roughness: .5, map: ctex(128, 96, (c, w, h) => { c.fillStyle = COLORS[col][1]; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 6; i++) c.fillRect(i * 22, 0, 10, h); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(w * .78, h / 2); c.lineTo(w * .45, h * .18); c.lineTo(w * .45, h * .36); c.lineTo(w * .2, h * .36); c.lineTo(w * .2, h * .64); c.lineTo(w * .45, h * .64); c.lineTo(w * .45, h * .82); c.closePath(); c.fill(); }) })); }
+function tukObj(col) { const [c1, c2] = COLORS[col], grp = new T3.Group(), body = new T3.Group(); grp.add(body);
+  const paint = M(c1, { roughness: .35, metalness: .15 }), dark = M(0x1F2A44, { roughness: .6 });
+  mesh(new T3.BoxGeometry(1.5, .32, .78), paint, new T3.Vector3(-.12, .3, 0), body);
+  mesh(new T3.CylinderGeometry(.39, .39, .32, 16, 1, false, 0, Math.PI), paint, new T3.Vector3(.63, .3, 0), body);
+  mesh(new T3.BoxGeometry(1.05, .05, .74), roofMat(col), new T3.Vector3(-.25, .9, 0), body);
+  for (const [x, z] of [[-.78, .38], [-.78, -.38], [.36, .38], [.36, -.38]]) mesh(new T3.CylinderGeometry(.025, .025, .45, 6), M(0xDDDDDD, { metalness: .7 }), new T3.Vector3(x, .67, z), body);
+  mesh(new T3.BoxGeometry(.04, .3, .7), M(0xBFE8FF, { roughness: .05, transparent: true, opacity: .55 }), new T3.Vector3(.5, .62, 0), body);
+  mesh(new T3.BoxGeometry(.5, .2, .6), M(c2, { roughness: .6 }), new T3.Vector3(-.45, .52, 0), body);
+  for (const [x, z] of [[-.55, .42], [-.55, -.42], [.66, 0]]) { const wh = mesh(new T3.CylinderGeometry(.15, .15, .1, 14), dark, new T3.Vector3(x, .15, z), body); wh.rotation.x = Math.PI / 2; }
+  mesh(new T3.SphereGeometry(.07, 10, 8), M(0xFFF3B0, { emissive: 0xFFE080, emissiveIntensity: .6 }), new T3.Vector3(.98, .34, 0), body);
+  const seats = []; for (let i = 0; i < 3; i++) { const p = mesh(new T3.SphereGeometry(.1, 12, 10), M(0xFFD9B8), new T3.Vector3(-.55 + i * .26, .62, 0), body); p.visible = false; seats.push(p); }
+  grp.userData = { body, seats }; return grp; }
+// reiziger
+function personObj(col) { const grp = new T3.Group(), b = new T3.Group(); grp.add(b);
+  mesh(new T3.CylinderGeometry(.075, .085, .22, 10), M(COLORS[col][0], { roughness: .6 }), new T3.Vector3(0, .17, 0), b);
+  mesh(new T3.SphereGeometry(.07, 12, 10), M(0xFFD9B8), new T3.Vector3(0, .35, 0), b);
+  mesh(new T3.BoxGeometry(.1, .12, .06), M(COLORS[col][1]), new T3.Vector3(.12, .1, 0), b);
+  grp.userData.b = b; return grp; }
+const carObj = new Map(), bayObj = [], pplObj = new Map();
+function draw3D(shx, shy) {
+  if (!R3) return;
+  const pos = seaGeo.attributes.position; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i); pos.setZ(i, Math.sin(x * 3 + tm * 1.6) * .03 + Math.cos(y * 5 + tm * 1.2) * .025); } pos.needsUpdate = true; seaGeo.computeVertexNormals();
+  foam.material.opacity = .55 + Math.sin(tm * 1.5) * .2; palms.forEach((p, i) => p.rotation.y = Math.sin(tm * .7 + i) * .05);
+  if (L) { buildLot(); const G = lotGeom();
+    for (const [c, o] of carObj) if (!L.cars.includes(c)) { scene.remove(o); carObj.delete(c); }
+    for (const c of L.cars) { let o = carObj.get(c); if (!o) { o = tukObj(c.col); carObj.set(c, o); scene.add(o); }
+      const len = 2 * G.cs - 8, s = (G.cs - 8) * S3; o.visible = c.state !== 'gone';
+      let x = G.ox + c.x * G.cs + (c.horiz ? G.cs : G.cs / 2), y = G.oy + c.y * G.cs + (c.horiz ? G.cs / 2 : G.cs);
+      if (c.bump > 0) { const k = Math.sin(c.bump * 40) * c.bump * 14; x += c.dx * k; y += c.dy * k; }
+      let lift = 0; if (c.state === 'out') { const t = KIT.ease.out(c.t / .32) * 700; x += c.dx * t; y += c.dy * t; lift = Math.sin(c.t / .32 * Math.PI) * .1; }
+      o.position.copy(gp(x, y, lift)); o.rotation.y = Math.atan2(-c.dy, c.dx); o.scale.set(len * S3 / 2, s, s / .86);
+      const sq = c.state === 'out' ? .06 : Math.sin(tm * 3 + c.wob) * .02; o.userData.body.scale.set(1 + sq, 1 - sq, 1); }
+    for (let i = 0; i < 5; i++) { const b = bays[i]; let o = bayObj[i];
+      if (b && (!o || o.userData.car !== b.car)) { if (o) scene.remove(o); o = tukObj(b.car.col); o.userData.car = b.car; scene.add(o); bayObj[i] = o; }
+      if (!b) { if (o) { scene.remove(o); bayObj[i] = null; } continue; }
+      const k = KIT.ease.back(b.arrive), lx = b.leave >= 0 ? KIT.ease.out(b.leave) * 400 : 0, s = 54 * S3;
+      o.position.copy(gp(BAYX(i) + 40 + (1 - k) * 300 + lx, BAYY + 12, 0)); o.rotation.y = Math.PI; o.scale.set(110 * S3 / 2, s, s / .86);
+      o.userData.seats.forEach((p, j) => p.visible = j < b.seats); const sq = b.leave >= 0 ? -.05 : Math.sin(tm * 6) * .015; o.userData.body.scale.set(1 + sq, 1 - sq, 1); }
+    const live = new Set(queue);
+    for (const [p, o] of pplObj) if (!live.has(p)) { scene.remove(o); pplObj.delete(p); }
+    queue.forEach((p, i) => { let o = pplObj.get(p); if (!o) { o = personObj(p.c); pplObj.set(p, o); scene.add(o); }
+      if (p.board) { const t = KIT.ease.out(p.board.t), bx = BAYX(p.board.bi) + 40; o.visible = true; o.position.copy(gp(p.board.sx + (bx - p.board.sx) * t, 230 + (BAYY - 230) * t, Math.sin(t * Math.PI) * .45)); }
+      else { o.visible = p.x < W + 20; o.position.copy(gp(p.x, 232, Math.abs(Math.sin((tm + i) * 9)) * .03)); }
+      o.rotation.y = Math.PI / 2 + Math.sin(tm * 2 + i) * .2; o.scale.setScalar(1.25); });
+  }
+  cam.position.set(-shx * S3, DIST, -shy * S3); R3.render(scene, cam);
+}
 let last = performance.now();
 function loop(now) { const dt = Math.max(0, Math.min(.033, (now - last) / 1000)); last = now; update(dt); render(); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 window.__tt = { start, get state() { return state; }, get L() { return L; }, tapCar, get bays() { return bays; }, get queue() { return queue; }, makeLevel };
+setTimeout(() => KIT.daily(save, n => { coins += n; save.set('coins', coins); }), 700);   // dagcadeau, x2 met video
 </script></body></html>

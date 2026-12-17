@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Snack Squish is a cute drop-and-merge puzzle game for kids and grown-ups. Drop squishy snack buddies into a bento box; two the same squish together into a bigger snack, from pea to golden dumpling. Pastel kawaii style with a collection book, combos and a December snow theme. Similar to watermelon or Suika-style merge games.">
 <style>
 html,body{margin:0;height:100%;background:#FCE9DC;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-canvas{display:block;position:absolute;left:0;top:0}
+canvas{display:block;position:absolute;left:0;top:0}#c{z-index:2}
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(60,30,60,.45);z-index:20;font-family:"Trebuchet MS",system-ui,sans-serif}
 .ov.on{display:flex}
 .card{background:#FFF8F1;border-radius:26px;padding:22px 22px 18px;width:min(320px,86vw);text-align:center;color:#4A2C4F;box-shadow:0 12px 40px rgba(80,30,60,.35)}
@@ -24,6 +24,7 @@ select{font:700 20px "Trebuchet MS",system-ui;padding:10px 14px;border-radius:14
 .grid canvas{position:static;display:block;margin:0 auto;width:54px;height:54px}
 .small{font-size:12px;color:#9B7FA0;margin-top:8px}
 </style>
+<script src="lcads.js"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -58,8 +59,9 @@ select{font:700 20px "Trebuchet MS",system-ui;padding:10px 14px;border-radius:14
   <button class="btn ghost" id="bBreakGo">Nog even verder</button>
 </div></div>
 
-<script src="lcads.js"></script>
-<script>
+<script src="three.min.js"></script>
+<script>window.KIT_GAME = 'snacksquish';
+
 /* ===== Collens game-kit: geluid, juice, advertenties, opslag, LubbyC-kaarten =====
    Eerlijk ontwerp: geen lootboxen, geen nep-haast, geen betaalmuren.
    Advertenties: tussenadvertentie max 1 per 2 min tussen levels; beloningsadvertentie altijd vrijwillig en zo genoemd. */
@@ -77,24 +79,31 @@ const KIT = (() => {
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d);
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .03);
   }
+  function noise(d = .05, vol = .05, freq = 2000, q = 1, type = 'bandpass', delay = 0) {
+    const a = ac(); if (!a || muted) return; const t = a.currentTime + delay, n = Math.floor(a.sampleRate * d);
+    const b = a.createBuffer(1, n, a.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + d + .02);
+  }
   function chime(step, vol = .08) { const f = note(step); tone(f, .18, 'triangle', vol); tone(f * 2, .1, 'sine', vol * .35); tone(f * 3, .06, 'sine', vol * .15); }
   const SFX = {
-    tap: () => tone(880, .05, 'sine', .05),
-    pop: (combo = 0) => chime(combo),                                  // stijgt per combo
-    whoosh: () => tone(300, .22, 'sawtooth', .025, 900),
-    thud: () => tone(140, .12, 'square', .05, 70),
-    coin: (i = 0) => { tone(1318.5 * (1 + i * .02), .07, 'square', .035); tone(1975.5, .12, 'triangle', .04, 0, .05); },
-    merge: (lvl = 0) => { chime(lvl + 2, .09); tone(note(lvl + 4), .12, 'sine', .04, 0, .07); },
-    fail: () => { tone(330, .25, 'triangle', .07, 220); tone(262, .35, 'triangle', .06, 165, .2); },
+    tap: () => { noise(.025, .05, 3200, 2); tone(1250, .035, 'sine', .025); },                       // zacht klikje
+    pop: (combo = 0) => { const f = 480 * Math.pow(2, Math.min(combo, 12) / 12); tone(f, .09, 'sine', .07, f * 1.9); noise(.02, .035, 2600, 3); if (combo >= 2) chime(combo, .05); },   // belletje-plop, stijgt per combo
+    whoosh: () => { noise(.28, .03, 900, .7, 'bandpass'); tone(260, .22, 'sine', .02, 620); },
+    thud: () => { tone(130, .12, 'sine', .07, 70); noise(.05, .025, 300, 1, 'lowpass'); },             // zachte plof
+    coin: (i = 0) => { tone(1318.5 * (1 + i * .02), .08, 'triangle', .05); tone(1975.5, .14, 'sine', .04, 0, .05); },
+    merge: (lvl = 0) => { tone(170, .1, 'sine', .06, 95); noise(.06, .03, 450, 1, 'lowpass'); chime(lvl + 2, .08); tone(note(lvl + 4), .14, 'sine', .04, 0, .07); },   // squish + belletje
+    fail: () => { tone(392, .22, 'sine', .05, 330); tone(330, .3, 'sine', .045, 262, .16); },         // zacht 'oh-oh', niet straffend
     win: () => [0, 2, 4, 5, 7, 9].forEach((s, i) => setTimeout(() => chime(s, .1), i * 95)),
     big: () => { [0, 4, 7, 12].forEach((s, i) => setTimeout(() => chime(s + 2, .11), i * 60)); tone(110, .5, 'sine', .08, 55); },
-    star: (i) => chime(5 + i * 2, .11),
+    star: (i) => { chime(5 + i * 2, .11); tone(note(9 + i * 2), .2, 'sine', .03, 0, .05); },
   };
-  /* korte prijzende stem (browser-spraak; valt stil als die er niet is) */
-  const PRAISE = ['Lekker!', 'Top!', 'Mooi zo!', 'Wauw!', 'Sawasdee!'];
+  /* beloningsgeluid (geen spraak): stijgend belletje + sprankel, groter bij een hoger niveau */
   function praise(level = 0) {
-    if (muted || !window.speechSynthesis) return;
-    try { const u = new SpeechSynthesisUtterance(PRAISE[Math.min(level, PRAISE.length - 1)]); u.lang = 'nl-NL'; u.rate = 1.05; u.pitch = 1.25; u.volume = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+    if (muted) return; const n = 3 + Math.min(level, 4);
+    tone(220, .16, 'sine', .05, 440);
+    for (let i = 0; i < n; i++) setTimeout(() => chime([2, 4, 5, 7, 9, 10, 12][i], .075), 60 + i * 55);
+    tone(2093, .26, 'sine', .022, 3136, .08 + n * .05); tone(2637, .2, 'triangle', .016, 0, .14 + n * .05);
   }
   /* zachte achtergrondmuziek, uit te zetten */
   let mT = 0, mI = 0; const MEL = [0, 2, 4, 2, 5, 4, 2, 0, 3, 4, 5, 7, 5, 4, 2, null];
@@ -127,10 +136,12 @@ const KIT = (() => {
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
   /* ---------- advertenties (AdMob via de app; in de browser een testvenster) ---------- */
-  const AD_GAP = 120000; let lastAd = 0, adSeq = 0; const adCb = {};
+  const AD_GAP = 180000, SESSION_CALM = 120000, T0 = Date.now(); let lastAd = 0, adSeq = 0; const adCb = {};   // max 1 tussenadvertentie per 3 min, nooit in de eerste 2 min
   window.kvAdDone = (id, ok) => { const f = adCb[id]; delete adCb[id]; f && f(!!ok); };
+  let adBusy = false;
   function showAd(kind, cb) {                         // kind: 'i' tussen levels, 'r' beloning
-    const id = ++adSeq; adCb[id] = cb || (() => {});
+    if (adBusy) return; adBusy = true;               // één advertentie tegelijk
+    const id = ++adSeq, user = cb || (() => {}); adCb[id] = ok => { adBusy = false; user(ok); };
     if (window.ReactNativeWebView) { window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'ad', k: kind, id, child: !!window.KIT_CHILD })); return; }
     if (window.LCAds) {                                  // website: echte AdSense via lcads.js; kinderen/onbekende leeftijd: geen advertenties
       const done = adCb[id]; delete adCb[id];
@@ -141,7 +152,23 @@ const KIT = (() => {
     const o = document.createElement('div'); o.className = 'kit-ad'; o.innerHTML = `<div><b>Testadvertentie</b><br><small>${kind === 'r' ? 'Beloningsvideo' : 'Tussenadvertentie'} · in de app komt hier AdMob</small><div class="kit-bar"><i></i></div></div>`;
     document.body.appendChild(o); setTimeout(() => { o.remove(); window.kvAdDone(id, true); }, 1800);
   }
-  function interstitialThen(next) { const now = Date.now(); if (now - lastAd < (window.KIT_CHILD ? 180000 : AD_GAP) || (KIT.save.get('levelsDone', 0) < 2)) { next(); return; } lastAd = now; showAd('i', () => next()); }
+  /* ---------- aankopen (alleen in de app via Google Play; op de website niet zichtbaar) ----------
+     Eerlijk: prijs altijd in euro's zichtbaar (komt uit de Play Store), geen toeval, niets om te winnen.
+     De app zet window.KV_IAP = { prices: {sku: '€ 2,99'}, owned: [sku] } en roept kvIapUpdate() aan. */
+  let buySeq = 0; const buyCb = {};
+  window.kvBuyDone = (id, ok, sku) => { const f = buyCb[id]; delete buyCb[id]; if (ok && sku) markOwned(sku); f && f(!!ok); };
+  window.kvIapUpdate = () => { const o = (window.KV_IAP && window.KV_IAP.owned) || []; o.forEach(markOwned); };
+  function ownedList() { try { return JSON.parse(localStorage.getItem('cg_owned') || '[]'); } catch (e) { return []; } }
+  function markOwned(sku) { const l = ownedList(); if (!l.includes(sku)) { l.push(sku); try { localStorage.setItem('cg_owned', JSON.stringify(l)); } catch (e) {} } }
+  function owned(sku) { return ownedList().includes(sku); }
+  // website (LubbyC): alleen "Geen reclame" per spel, afrekenen via Mollie op de spelpagina (lcads.js)
+  function webBuy() { return !window.ReactNativeWebView && !window.KIT_CHILD && window.LCAds && typeof window.LCAds.buy === 'function' && !window.LCAds.off; }
+  function canBuy(sku) { if (sku === 'noads' && webBuy()) return true; return !window.KIT_CHILD_NOBUY && !!window.ReactNativeWebView && !!window.KV_IAP && !!window.KV_IAP.prices && !!window.KV_IAP.prices[sku]; }
+  function price(sku) { if (sku === 'noads' && webBuy()) return window.LCAds.price || '€2,99'; return (window.KV_IAP && window.KV_IAP.prices && window.KV_IAP.prices[sku]) || ''; }
+  function buy(sku, cb) { if (sku === 'noads' && webBuy()) { window.LCAds.buy(); cb && cb(false); return; } if (!canBuy(sku) || owned(sku)) { cb && cb(owned(sku)); return; } const id = ++buySeq; buyCb[id] = cb || (() => {}); window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'buy', sku, id })); }
+  function noAds() { return owned('noads') || owned('starter') || !!(window.LCAds && window.LCAds.off); }
+  function payer() { return ownedList().length > 0 || noAds(); }   // wie iets kocht, krijgt geen tussenadvertenties meer
+  function interstitialThen(next) { if (payer()) { next(); return; } const now = Date.now(); if (now - T0 < SESSION_CALM || now - lastAd < AD_GAP || (KIT.save && KIT.save.get('levelsDone', 0) < 2)) { next(); return; } lastAd = now; showAd('i', () => next()); }
   function rewarded(cb) { if (window.KIT_CHILD) { cb(false); return; } showAd('r', ok => cb(ok)); }   // nooit beloningsadvertenties voor kinderen
 
   /* ---------- opslag ---------- */
@@ -152,6 +179,18 @@ const KIT = (() => {
   function dailyGift(save) { const today = new Date().toISOString().slice(0, 10); if (save.get('lastGift') === today) return 0;
     const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); const streak = save.get('lastGift') === y ? Math.min(7, save.get('streak', 0) + 1) : 1;
     save.set('lastGift', today); save.set('streak', streak); return streak; }
+  /* dagcadeau-venster: 1x per dag, vrijwillig verdubbelen met een video (kinderen: geen video) */
+  function daily(save, give, unit = 20) {
+    const d = dailyGift(save); if (!d) return; const n = unit * d;
+    const o = document.createElement('div'); o.className = 'kit-ad kit-daily';
+    const vid = !window.KIT_CHILD && !(window.LCAds && window.LCAds.off);
+    o.innerHTML = `<div><div style="font-size:42px">🎁</div><b style="font-size:22px">Dagcadeau</b><br><small>Dag ${d} op rij · +${n} munten</small><br>
+      ${vid ? `<button class="kd-x2">x2 met video · +${n * 2}</button><br>` : ''}<button class="kd-ok">Pak ${n} munten</button></div>`;
+    document.body.appendChild(o); let done = false;
+    const fin = m => { if (done) return; done = true; o.remove(); give(n * m); try { SFX.coin(m > 1 ? 4 : 2); } catch (e) {} };
+    o.querySelector('.kd-ok').onclick = e => { e.stopPropagation(); fin(1); };
+    if (vid) o.querySelector('.kd-x2').onclick = e => { e.stopPropagation(); if (done) return; o.style.visibility = 'hidden'; setTimeout(() => fin(1), 70000); showAd('r', ok => fin(ok ? 2 : 1)); };   // vangnet: nooit vastlopen
+  }
 
   /* ---------- LubbyC-plekkaarten (echte plekken rond Krabi) ---------- */
   const PLACES = [
@@ -168,10 +207,12 @@ const KIT = (() => {
   .kit-ad>div{background:#1d2340;padding:22px 26px;border-radius:18px;border:1px solid rgba(255,255,255,.15)}
   .kit-bar{margin-top:12px;height:6px;width:220px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
   .kit-bar i{display:block;height:100%;width:0;background:#FFC93C;animation:kitbar 1.8s linear forwards}
-  @keyframes kitbar{to{width:100%}}`; document.head.appendChild(css);
+  @keyframes kitbar{to{width:100%}}
+  .kit-daily button{display:block;margin:12px auto 0;min-width:230px;padding:12px 18px;border:0;border-radius:14px;font:800 17px "Trebuchet MS",system-ui;cursor:pointer;color:#1d2340;background:#FFC93C}
+  .kit-daily .kd-ok{background:rgba(255,255,255,.14);color:#fff}`; document.head.appendChild(css);
 
-  return { ac, SFX, chime, tone, note, praise, music, setSound, get muted() { return muted; }, get musicOn() { return musicOn; },
-    burst, popText, shake, updateFx, drawFx, shakeOffset, ease, rr, starPath, showAd, interstitialThen, rewarded, store, dailyGift, placeCard, PLACES, save: null };
+  return { iap: { owned, canBuy, price, buy, noAds, payer }, ac, SFX, chime, tone, note, noise, praise, music, setSound, get muted() { return muted; }, get musicOn() { return musicOn; },
+    burst, popText, shake, updateFx, drawFx, shakeOffset, ease, rr, starPath, showAd, interstitialThen, rewarded, store, dailyGift, daily, placeCard, PLACES, save: null };
 })();
 
 </script>
@@ -189,6 +230,7 @@ const KIT = (() => {
    ===================================================================== */
 const W = 360, H = 640;
 const cv = document.getElementById('c'); let g = cv.getContext('2d');
+let R3 = null; try { R3 = new THREE.WebGLRenderer({ antialias: true }); R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.outputColorSpace = THREE.SRGBColorSpace; R3.toneMapping = THREE.ACESFilmicToneMapping; document.body.insertBefore(R3.domElement, cv); } catch (e) { R3 = null; }
 let DPR = 1, SC = 1, OX = 0, OY = 0;
 function fit() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);   // 2 is scherp genoeg en veel sneller op goedkope telefoons
@@ -196,6 +238,7 @@ function fit() {
   SC = Math.min(vw / W, vh / H); OX = (vw - W * SC) / 2; OY = (vh - H * SC) / 2;
   cv.width = Math.round(vw * DPR); cv.height = Math.round(vh * DPR); cv.style.width = vw + 'px'; cv.style.height = vh + 'px';
   bgCache = null; SPR.clear();
+  if (R3) { R3.setPixelRatio(Math.min(DPR, 1.75)); R3.setSize(Math.round(W * SC), Math.round(H * SC)); const st = R3.domElement.style; st.left = OX + 'px'; st.top = OY + 'px'; }
 }
 window.addEventListener('resize', fit);
 
@@ -334,10 +377,9 @@ function jingle() {
   KIT.tone(2093, .28, 'sine', .028, 3136, .36); KIT.tone(2637, .22, 'triangle', .02, 0, .42); KIT.tone(3520, .16, 'sine', .016, 0, .5);
   KIT.tone(880, .07, 'sine', .05, 1320, .62);
 }
-function sayPraise(i) {
-  if (i >= 4) { jingle(); return; }                     // grootste momenten: deuntje in plaats van een woord
-  if (KIT.muted || !window.speechSynthesis) return;
-  try { const u = new SpeechSynthesisUtterance(T.praise[Math.max(0, Math.min(3, i))]); u.lang = NL ? 'nl-NL' : 'en-US'; u.rate = 1.05; u.pitch = 1.3; u.volume = .8; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+function sayPraise(i) {                                 // geen spraak: alleen geluid
+  if (i >= 4) { jingle(); return; }
+  KIT.praise(Math.max(0, i));
 }
 
 function shakeJar() {
@@ -461,9 +503,11 @@ function drawBg() {
 function btn(x, y, r, icon, on = true) { g.fillStyle = on ? '#fff' : 'rgba(255,255,255,.5)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = '#F3C9D8'; g.lineWidth = 2; g.stroke(); g.font = `${r * 1.05}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#4A2C4F'; g.fillText(icon, x, y + 1); g.textBaseline = 'alphabetic'; }
 const UI = { book: [36, 40, 20], snd: [84, 40, 20], shake: [324, 112, 22] };
 function draw() {
-  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = DEC ? '#E8EEFF' : '#FCE9DC'; g.fillRect(0, 0, cv.width, cv.height);
-  const [sx, sy] = KIT.shakeOffset(); g.setTransform(SC * DPR, 0, 0, SC * DPR, (OX + sx * SC) * DPR, (OY + sy * SC) * DPR);
-  drawBg();
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = DEC ? '#E8EEFF' : '#FCE9DC';
+  if (R3) { g.clearRect(0, 0, cv.width, cv.height); g.fillRect(0, 0, cv.width / DPR, OY); g.fillRect(0, OY + H * SC, cv.width / DPR, cv.height); g.fillRect(0, 0, OX, cv.height); g.fillRect(OX + W * SC, 0, cv.width, cv.height); }
+  else g.fillRect(0, 0, cv.width, cv.height);
+  const [sx, sy] = KIT.shakeOffset(); if (R3) { R3.domElement.style.transform = `translate(${sx * SC}px,${sy * SC}px)`; draw3D(1 / 60); } g.setTransform(SC * DPR, 0, 0, SC * DPR, (OX + sx * SC) * DPR, (OY + sy * SC) * DPR);
+  if (!R3) drawBg();
   if (DEC) { g.fillStyle = 'rgba(255,255,255,.9)'; for (const f of flakes) { g.beginPath(); g.arc(f.x, f.y, f.r, 0, 7); g.fill(); } }
   // gevarenlijn
   const warn = dangerT > 0; g.setLineDash([8, 8]); g.lineWidth = 3; g.strokeStyle = warn ? `rgba(229,72,77,${.5 + .5 * Math.sin(t * 14)})` : 'rgba(229,72,77,.25)';
@@ -471,8 +515,8 @@ function draw() {
   // richtlijn + vasthouden
   if (state === 'play' && held) { const r = R[held.lv], x = Math.max(JAR.x + r, Math.min(JAR.x + JAR.w - r, aimX));
     g.strokeStyle = 'rgba(160,110,170,.35)'; g.lineWidth = 2; g.setLineDash([4, 8]); g.beginPath(); g.moveTo(x, JAR.y); g.lineTo(x, JAR.y + JAR.h); g.stroke(); g.setLineDash([]);
-    drawBody({ x, y: JAR.y - 26 + (26 - r) * .3 + Math.sin(t * 4) * 2, r, lv: held.lv, sq: Math.sin(t * 5) * .03, pop: 0 }); }
-  for (const b of bodies) drawBody(b);
+    if (!R3) drawBody({ x, y: JAR.y - 26 + (26 - r) * .3 + Math.sin(t * 4) * 2, r, lv: held.lv, sq: Math.sin(t * 5) * .03, pop: 0 }); }
+  if (!R3) for (const b of bodies) drawBody(b);
   KIT.drawFx(g);
   // bovenbalk
   g.font = '900 30px "Trebuchet MS",system-ui'; g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = '#fff'; g.strokeText(score, W / 2, 50); g.fillStyle = '#4A2C4F'; g.fillText(score, W / 2, 50);
@@ -555,6 +599,48 @@ document.getElementById('tBreakP').textContent = T.brk; document.getElementById(
 document.getElementById('bAgain').textContent = T.again; document.getElementById('bBook2').textContent = T.book; document.getElementById('bClean').textContent = T.clean; document.getElementById('bBookClose').textContent = T.go;
 
 /* ---------- lus ---------- */
+
+/* ---------- 3D-wereld (three.js): camera recht op het scherm, spelcoördinaten blijven gelijk ---------- */
+const T3 = THREE, S3 = .01, FOV = 38, DIST = H / 2 * S3 / Math.tan(FOV / 2 * Math.PI / 180);
+const scene = new T3.Scene(), cam = new T3.PerspectiveCamera(FOV, W / H, .1, 200); cam.position.set(0, 0, DIST); cam.lookAt(0, 0, 0);
+const WX = x => (x - W / 2) * S3, WY = y => (H / 2 - y) * S3;
+function W3(x, y, z) { const k = (DIST - z) / DIST; return new T3.Vector3(WX(x) * k, WY(y) * k, z); }
+function ctex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const tx = new T3.CanvasTexture(c); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; return tx; }
+const M = (c, o = {}) => new T3.MeshStandardMaterial(Object.assign({ color: c, roughness: .5 }, o));
+const mesh = (geo, mat, p, par = scene) => { const m = new T3.Mesh(geo, mat); if (p) m.position.copy(p); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+scene.add(new T3.HemisphereLight(0xFFFFFF, 0xF3C9D8, 1.25));
+const sun = new T3.DirectionalLight(0xFFF6EE, 1.7); sun.position.set(-2, 4, 6); scene.add(sun); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -2.5, right: 2.5, top: 3.5, bottom: -3.5, near: 1, far: 20 }); sun.shadow.bias = -.001; sun.shadow.radius = 4;
+// achtergrond
+{ const z = -6, k = (DIST - z) / DIST; const bg = mesh(new T3.PlaneGeometry(W * S3 * k * 1.6, H * S3 * k * 1.6), new T3.MeshBasicMaterial({ map: ctex(64, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, DEC ? '#DDEBFF' : '#FFE3EE'); gr.addColorStop(1, DEC ? '#FBE3EC' : '#FFF3E0'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }) }), new T3.Vector3(0, 0, z)); bg.castShadow = bg.receiveShadow = false; }
+const bubbles = []; for (let i = 0; i < 14; i++) { const b = mesh(new T3.SphereGeometry(.06 + (i % 4) * .05, 16, 12), M(['#FFFFFF', '#FFD1E0', '#E6DCFF', '#FFF0C2'][i % 4], { roughness: .2, transparent: true, opacity: .75 }), W3((i * 73) % W, (i * 131) % H, -2.5 - (i % 3))); b.castShadow = false; b.userData.p = i; bubbles.push(b); }
+// het bento-bakje
+const D = 1.05;                                   // diepte van het bakje
+{ const x0 = WX(JAR.x), x1 = WX(JAR.x + JAR.w), yT = WY(JAR.y - 4), yB = WY(JAR.y + JAR.h), cx = (x0 + x1) / 2, w = x1 - x0, h = yT - yB, cy = (yT + yB) / 2;
+  const shell = M(0xFFF4F7, { roughness: .35, emissive: 0xFFE3EC, emissiveIntensity: .45 }), rim = M(0xF3C9D8, { roughness: .4, emissive: 0xF3C9D8, emissiveIntensity: .2 });
+  mesh(new T3.BoxGeometry(w + .2, h + .2, .08), M(0xFFF6F0, { roughness: .7, emissive: 0xFFEFE6, emissiveIntensity: .45 }), new T3.Vector3(cx, cy, -D)).receiveShadow = true;           // achterwand
+  mesh(new T3.BoxGeometry(w + .2, .12, D * 2), shell, new T3.Vector3(cx, yB - .06, 0));                                                      // bodem
+  for (const sx of [-1, 1]) mesh(new T3.BoxGeometry(.1, h + .12, D * 2), shell, new T3.Vector3(cx + sx * (w / 2 + .05), cy - .02, 0));       // zijwanden
+  for (const sx of [-1, 1]) mesh(new T3.BoxGeometry(.14, h + .2, .1), rim, new T3.Vector3(cx + sx * (w / 2 + .05), cy - .02, D));            // voorrand
+  mesh(new T3.BoxGeometry(w + .24, .14, .1), rim, new T3.Vector3(cx, yB - .06, D));
+  const glass = mesh(new T3.PlaneGeometry(w, h), new T3.MeshStandardMaterial({ color: 0xFFFFFF, transparent: true, opacity: .07, roughness: .05, depthWrite: false }), new T3.Vector3(cx, cy, D)); glass.castShadow = false; }
+// hapjes: bol met de tekening van het hapje erop (vooraanzicht), echte 3D-belichting
+const TEX = []; function pieceTex(lv) { if (TEX[lv]) return TEX[lv]; const r = 120, c = document.createElement('canvas'); c.width = c.height = r * 2; const og = g; g = c.getContext('2d'); drawPiece(lv, r, r, r * .995); g = og; const tx = new T3.CanvasTexture(c); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; return TEX[lv] = tx; }
+const ballGeo = (() => { const s = new T3.SphereGeometry(1, 40, 28), p = s.attributes.position, uv = s.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 1) / 2, (p.getY(i) + 1) / 2); s.scale(1, 1, .9); return s; })();
+const MATS = []; function pieceMat(lv) { return MATS[lv] || (MATS[lv] = new T3.MeshStandardMaterial({ map: pieceTex(lv), roughness: .55, emissive: 0xFFFFFF, emissiveMap: pieceTex(lv), emissiveIntensity: .25 })); }
+const objOf = new Map(); let heldObj = null, heldLv = -1;
+function draw3D(dt) {
+  bubbles.forEach(b => { b.userData.p += dt; b.position.y += Math.sin(b.userData.p * .8) * .002; b.position.x += Math.cos(b.userData.p * .5) * .001; });
+  const seen = new Set();
+  for (const b of bodies) { seen.add(b); let m = objOf.get(b); if (m && m.userData.lv !== b.lv) { scene.remove(m); m = null; }
+    if (!m) { m = mesh(ballGeo, pieceMat(b.lv)); m.userData.lv = b.lv; objOf.set(b, m); }
+    const pk = b.pop > 0 ? 1 + Math.sin(b.pop * 9) * .12 * b.pop : 1, sx = (1 + b.sq) * pk, sy = (1 - b.sq) * pk, r = b.r * S3;
+    m.position.set(WX(b.x), WY(b.y + b.r * (1 - sy)), 0); m.scale.set(r * sx, r * sy, r * (sx + sy) / 2); m.rotation.set(0, 0, 0); }
+  for (const [b, m] of objOf) if (!seen.has(b)) { scene.remove(m); objOf.delete(b); }
+  const showHeld = state === 'play' && held;
+  if (showHeld && heldLv !== held.lv) { if (heldObj) scene.remove(heldObj); heldObj = mesh(ballGeo, pieceMat(held.lv)); heldObj.castShadow = false; heldLv = held.lv; }
+  if (heldObj) { heldObj.visible = !!showHeld; if (showHeld) { const r = R[held.lv], x = Math.max(JAR.x + r, Math.min(JAR.x + JAR.w - r, aimX)), sq = Math.sin(t * 5) * .03; heldObj.position.set(WX(x), WY(JAR.y - 26 + (26 - r) * .3 + Math.sin(t * 4) * 2), 0); heldObj.scale.set(r * S3 * (1 + sq), r * S3 * (1 - sq), r * S3); } }
+  R3.render(scene, cam);
+}
 function loop(ms) {
   const dt = Math.max(0, Math.min(.033, (ms - lastT) / 1000 || 0)); lastT = ms;
   menuSqV += (-menuSq * 160 - menuSqV * 7) * dt; menuSq += menuSqV * dt; menuSq = Math.max(-.4, Math.min(.4, menuSq));

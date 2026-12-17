@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Jungle Bolt</title>
+<link rel="canonical" href="https://lubbyc.collensgroup.com/spellen/jungle-bolt">
+<style>html,body{margin:0;height:100%;background:#10182B;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:absolute;left:0;top:0}#c{z-index:2}
+.kit-ad{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;color:#fff;font:600 20px system-ui;text-align:center;z-index:9}</style>
+<script src="lcads.js"></script>
+</head><body><canvas id="c"></canvas>
+<script src="three.min.js"></script>
+<script>window.KIT_GAME = 'crossbow';
+/* ===== Collens game-kit: geluid, juice, advertenties, opslag, LubbyC-kaarten =====
+   Eerlijk ontwerp: geen lootboxen, geen nep-haast, geen betaalmuren.
+   Advertenties: tussenadvertentie max 1 per 2 min tussen levels; beloningsadvertentie altijd vrijwillig en zo genoemd. */
+const KIT = (() => {
+  /* ---------- geluid (eigen synth, geen bestaande liedjes) ---------- */
+  let AC = null, muted = false, musicOn = true;
+  try { const s = JSON.parse(localStorage.getItem('kit_snd') || '{}'); muted = !!s.m; musicOn = s.mu !== false; } catch (e) {}
+  const ac = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+  const PENTA = [0, 2, 4, 7, 9];                       // Thais/vrolijk gevoel
+  const note = (step, base = 523.25) => base * Math.pow(2, (PENTA[((step % 5) + 5) % 5] + 12 * Math.floor(step / 5)) / 12);
+  function tone(f, d = .14, type = 'triangle', vol = .09, slide = 0, delay = 0) {
+    const a = ac(); if (!a || muted) return; const t = a.currentTime + delay;
+    const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .03);
+  }
+  function noise(d = .05, vol = .05, freq = 2000, q = 1, type = 'bandpass', delay = 0) {
+    const a = ac(); if (!a || muted) return; const t = a.currentTime + delay, n = Math.floor(a.sampleRate * d);
+    const b = a.createBuffer(1, n, a.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + d + .02);
+  }
+  function chime(step, vol = .08) { const f = note(step); tone(f, .18, 'triangle', vol); tone(f * 2, .1, 'sine', vol * .35); tone(f * 3, .06, 'sine', vol * .15); }
+  const SFX = {
+    tap: () => { noise(.025, .05, 3200, 2); tone(1250, .035, 'sine', .025); },                       // zacht klikje
+    pop: (combo = 0) => { const f = 480 * Math.pow(2, Math.min(combo, 12) / 12); tone(f, .09, 'sine', .07, f * 1.9); noise(.02, .035, 2600, 3); if (combo >= 2) chime(combo, .05); },   // belletje-plop, stijgt per combo
+    whoosh: () => { noise(.28, .03, 900, .7, 'bandpass'); tone(260, .22, 'sine', .02, 620); },
+    thud: () => { tone(130, .12, 'sine', .07, 70); noise(.05, .025, 300, 1, 'lowpass'); },             // zachte plof
+    coin: (i = 0) => { tone(1318.5 * (1 + i * .02), .08, 'triangle', .05); tone(1975.5, .14, 'sine', .04, 0, .05); },
+    merge: (lvl = 0) => { tone(170, .1, 'sine', .06, 95); noise(.06, .03, 450, 1, 'lowpass'); chime(lvl + 2, .08); tone(note(lvl + 4), .14, 'sine', .04, 0, .07); },   // squish + belletje
+    fail: () => { tone(392, .22, 'sine', .05, 330); tone(330, .3, 'sine', .045, 262, .16); },         // zacht 'oh-oh', niet straffend
+    win: () => [0, 2, 4, 5, 7, 9].forEach((s, i) => setTimeout(() => chime(s, .1), i * 95)),
+    big: () => { [0, 4, 7, 12].forEach((s, i) => setTimeout(() => chime(s + 2, .11), i * 60)); tone(110, .5, 'sine', .08, 55); },
+    star: (i) => { chime(5 + i * 2, .11); tone(note(9 + i * 2), .2, 'sine', .03, 0, .05); },
+  };
+  /* beloningsgeluid (geen spraak): stijgend belletje + sprankel, groter bij een hoger niveau */
+  function praise(level = 0) {
+    if (muted) return; const n = 3 + Math.min(level, 4);
+    tone(220, .16, 'sine', .05, 440);
+    for (let i = 0; i < n; i++) setTimeout(() => chime([2, 4, 5, 7, 9, 10, 12][i], .075), 60 + i * 55);
+    tone(2093, .26, 'sine', .022, 3136, .08 + n * .05); tone(2637, .2, 'triangle', .016, 0, .14 + n * .05);
+  }
+  /* zachte achtergrondmuziek, uit te zetten */
+  let mT = 0, mI = 0; const MEL = [0, 2, 4, 2, 5, 4, 2, 0, 3, 4, 5, 7, 5, 4, 2, null];
+  function music(dt, on) { if (!on || muted || !musicOn) return; mT -= dt; if (mT <= 0) { mT = .32; const n = MEL[mI++ % MEL.length]; if (n !== null) { tone(note(n, 392), .26, 'sine', .022); } if (mI % 4 === 1) tone(note([0, 3, 4, 2][(mI >> 2) % 4], 98), .5, 'sine', .03); } }
+  function setSound(m, mu) { muted = m; musicOn = mu; try { localStorage.setItem('kit_snd', JSON.stringify({ m, mu })); } catch (e) {} }
+
+  /* ---------- juice: deeltjes, tekst-popups, schermschok, tellers ---------- */
+  const parts = [], pops = []; let shakeT = 0, shakeA = 0;
+  function burst(x, y, col, n = 14, sp = 260, size = 5) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = sp * (.35 + Math.random() * .8); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * .35, l: .55 + Math.random() * .45, c: col, r: size * (.5 + Math.random()), star: Math.random() < .25 }); } }
+  function popText(x, y, t, col = '#fff', size = 30) { pops.push({ x, y, t, col, size, l: 1 }); }
+  function shake(a = 8, t = .25) { shakeA = Math.max(shakeA, a); shakeT = Math.max(shakeT, t); }
+  function updateFx(dt) {
+    for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.vx *= .985; p.l -= dt; }
+    for (let i = parts.length - 1; i >= 0; i--) if (parts[i].l <= 0) parts.splice(i, 1);
+    for (const p of pops) { p.y -= 60 * dt; p.l -= dt * .9; }
+    for (let i = pops.length - 1; i >= 0; i--) if (pops[i].l <= 0) pops.splice(i, 1);
+    if (shakeT > 0) shakeT -= dt;
+  }
+  function shakeOffset() { if (shakeT <= 0) return [0, 0]; const k = shakeA * (shakeT / .25); return [(Math.random() - .5) * k, (Math.random() - .5) * k]; }
+  function drawFx(g) {
+    for (const p of parts) { g.globalAlpha = Math.max(0, Math.min(1, p.l * 1.6)); g.fillStyle = p.c;
+      if (p.star) { starPath(g, p.x, p.y, p.r * 1.4); g.fill(); } else { g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); } }
+    g.globalAlpha = 1;
+    for (const p of pops) { g.globalAlpha = Math.max(0, Math.min(1, p.l * 1.5)); const s = p.size * (1 + Math.max(0, p.l - .8) * 1.5);
+      g.font = `900 ${s}px "Trebuchet MS",system-ui`; g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = 'rgba(20,20,50,.55)'; g.strokeText(p.t, p.x, p.y); g.fillStyle = p.col; g.fillText(p.t, p.x, p.y); }
+    g.globalAlpha = 1;
+  }
+  function starPath(g, x, y, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); }
+  const ease = { out: t => 1 - Math.pow(1 - t, 3), back: t => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }, elastic: t => t === 0 || t === 1 ? t : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * 2.094) + 1 };
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+  /* ---------- advertenties (AdMob via de app; in de browser een testvenster) ---------- */
+  const AD_GAP = 180000, SESSION_CALM = 120000, T0 = Date.now(); let lastAd = 0, adSeq = 0; const adCb = {};   // max 1 tussenadvertentie per 3 min, nooit in de eerste 2 min
+  window.kvAdDone = (id, ok) => { const f = adCb[id]; delete adCb[id]; f && f(!!ok); };
+  let adBusy = false;
+  function showAd(kind, cb) {                         // kind: 'i' tussen levels, 'r' beloning
+    if (adBusy) return; adBusy = true;               // één advertentie tegelijk
+    const id = ++adSeq, user = cb || (() => {}); adCb[id] = ok => { adBusy = false; user(ok); };
+    if (window.ReactNativeWebView) { window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'ad', k: kind, id, child: !!window.KIT_CHILD })); return; }
+    if (window.LCAds) {                                  // website: echte AdSense via lcads.js; kinderen/onbekende leeftijd: geen advertenties
+      const done = adCb[id]; delete adCb[id];
+      if (window.KIT_CHILD) { done(kind !== 'r'); return; }
+      if (kind === 'r') window.LCAds.reward(window.KIT_GAME || 'spel', ok => done(ok)); else window.LCAds.brk(window.KIT_GAME || 'spel', () => done(true));
+      return;
+    }
+    const o = document.createElement('div'); o.className = 'kit-ad'; o.innerHTML = `<div><b>Testadvertentie</b><br><small>${kind === 'r' ? 'Beloningsvideo' : 'Tussenadvertentie'} · in de app komt hier AdMob</small><div class="kit-bar"><i></i></div></div>`;
+    document.body.appendChild(o); setTimeout(() => { o.remove(); window.kvAdDone(id, true); }, 1800);
+  }
+  /* ---------- aankopen (alleen in de app via Google Play; op de website niet zichtbaar) ----------
+     Eerlijk: prijs altijd in euro's zichtbaar (komt uit de Play Store), geen toeval, niets om te winnen.
+     De app zet window.KV_IAP = { prices: {sku: '€ 2,99'}, owned: [sku] } en roept kvIapUpdate() aan. */
+  let buySeq = 0; const buyCb = {};
+  window.kvBuyDone = (id, ok, sku) => { const f = buyCb[id]; delete buyCb[id]; if (ok && sku) markOwned(sku); f && f(!!ok); };
+  window.kvIapUpdate = () => { const o = (window.KV_IAP && window.KV_IAP.owned) || []; o.forEach(markOwned); };
+  function ownedList() { try { return JSON.parse(localStorage.getItem('cg_owned') || '[]'); } catch (e) { return []; } }
+  function markOwned(sku) { const l = ownedList(); if (!l.includes(sku)) { l.push(sku); try { localStorage.setItem('cg_owned', JSON.stringify(l)); } catch (e) {} } }
+  function owned(sku) { return ownedList().includes(sku); }
+  // website (LubbyC): alleen "Geen reclame" per spel, afrekenen via Mollie op de spelpagina (lcads.js)
+  function webBuy() { return !window.ReactNativeWebView && !window.KIT_CHILD && window.LCAds && typeof window.LCAds.buy === 'function' && !window.LCAds.off; }
+  function canBuy(sku) { if (sku === 'noads' && webBuy()) return true; return !window.KIT_CHILD_NOBUY && !!window.ReactNativeWebView && !!window.KV_IAP && !!window.KV_IAP.prices && !!window.KV_IAP.prices[sku]; }
+  function price(sku) { if (sku === 'noads' && webBuy()) return window.LCAds.price || '€2,99'; return (window.KV_IAP && window.KV_IAP.prices && window.KV_IAP.prices[sku]) || ''; }
+  function buy(sku, cb) { if (sku === 'noads' && webBuy()) { window.LCAds.buy(); cb && cb(false); return; } if (!canBuy(sku) || owned(sku)) { cb && cb(owned(sku)); return; } const id = ++buySeq; buyCb[id] = cb || (() => {}); window.ReactNativeWebView.postMessage(JSON.stringify({ t: 'buy', sku, id })); }
+  function noAds() { return owned('noads') || owned('starter') || !!(window.LCAds && window.LCAds.off); }
+  function payer() { return ownedList().length > 0 || noAds(); }   // wie iets kocht, krijgt geen tussenadvertenties meer
+  function interstitialThen(next) { if (payer()) { next(); return; } const now = Date.now(); if (now - T0 < SESSION_CALM || now - lastAd < AD_GAP || (KIT.save && KIT.save.get('levelsDone', 0) < 2)) { next(); return; } lastAd = now; showAd('i', () => next()); }
+  function rewarded(cb) { if (window.KIT_CHILD) { cb(false); return; } showAd('r', ok => cb(ok)); }   // nooit beloningsadvertenties voor kinderen
+
+  /* ---------- opslag ---------- */
+  function store(ns) { let d = {}; try { d = JSON.parse(localStorage.getItem(ns) || '{}'); } catch (e) {}
+    return { get: (k, def) => (k in d ? d[k] : def), set: (k, v) => { d[k] = v; try { localStorage.setItem(ns, JSON.stringify(d)); } catch (e) {} }, all: d }; }
+
+  /* ---------- dagelijkse beloning (eerlijk: geen straf als je een dag mist) ---------- */
+  function dailyGift(save) { const today = new Date().toISOString().slice(0, 10); if (save.get('lastGift') === today) return 0;
+    const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); const streak = save.get('lastGift') === y ? Math.min(7, save.get('streak', 0) + 1) : 1;
+    save.set('lastGift', today); save.set('streak', streak); return streak; }
+  /* dagcadeau-venster: 1x per dag, vrijwillig verdubbelen met een video (kinderen: geen video) */
+  function daily(save, give, unit = 20) {
+    const d = dailyGift(save); if (!d) return; const n = unit * d;
+    const o = document.createElement('div'); o.className = 'kit-ad kit-daily';
+    const vid = !window.KIT_CHILD && !(window.LCAds && window.LCAds.off);
+    o.innerHTML = `<div><div style="font-size:42px">🎁</div><b style="font-size:22px">Dagcadeau</b><br><small>Dag ${d} op rij · +${n} munten</small><br>
+      ${vid ? `<button class="kd-x2">x2 met video · +${n * 2}</button><br>` : ''}<button class="kd-ok">Pak ${n} munten</button></div>`;
+    document.body.appendChild(o); let done = false;
+    const fin = m => { if (done) return; done = true; o.remove(); give(n * m); try { SFX.coin(m > 1 ? 4 : 2); } catch (e) {} };
+    o.querySelector('.kd-ok').onclick = e => { e.stopPropagation(); fin(1); };
+    if (vid) o.querySelector('.kd-x2').onclick = e => { e.stopPropagation(); if (done) return; o.style.visibility = 'hidden'; setTimeout(() => fin(1), 70000); showAd('r', ok => fin(ok ? 2 : 1)); };   // vangnet: nooit vastlopen
+  }
+
+  /* ---------- LubbyC-plekkaarten (echte plekken rond Krabi) ---------- */
+  const PLACES = [
+    ['Railay Beach', 'Kliffen, klimmen en zonsondergang', '#E9785B'], ['Ao Nang Beach', 'Longtailboten en strandbarretjes', '#F2B544'],
+    ['Phra Nang Cave', 'Grot aan zee met wit zand', '#4FB3BF'], ['Tiger Cave Temple', '1260 treden naar het uitzicht', '#B07CC6'],
+    ['Emerald Pool', 'Groen water midden in de jungle', '#3FBF6A'], ['Koh Poda', 'Eiland met witte stranden', '#5AA9E6'],
+    ['Four Islands', 'Snorkelen en eilandhoppen', '#2F9A8F'], ['Krabi Walking Street', 'Eten en markt op vrijdagavond', '#E5484D'],
+    ['Hong Islands', 'Lagune met kajaks', '#6C8CF5'], ['Phi Phi', 'Viewpoint en bounty-baaien', '#F07FA8']];
+  function placeCard(i) { const [n, d, c] = PLACES[i % PLACES.length]; return { n, d, c }; }
+
+  /* ---------- gedeelde CSS ---------- */
+  const css = document.createElement('style'); css.textContent = `
+  .kit-ad{position:fixed;inset:0;background:rgba(10,14,30,.88);display:flex;align-items:center;justify-content:center;z-index:99;color:#fff;font:16px "Trebuchet MS",system-ui;text-align:center}
+  .kit-ad>div{background:#1d2340;padding:22px 26px;border-radius:18px;border:1px solid rgba(255,255,255,.15)}
+  .kit-bar{margin-top:12px;height:6px;width:220px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+  .kit-bar i{display:block;height:100%;width:0;background:#FFC93C;animation:kitbar 1.8s linear forwards}
+  @keyframes kitbar{to{width:100%}}
+  .kit-daily button{display:block;margin:12px auto 0;min-width:230px;padding:12px 18px;border:0;border-radius:14px;font:800 17px "Trebuchet MS",system-ui;cursor:pointer;color:#1d2340;background:#FFC93C}
+  .kit-daily .kd-ok{background:rgba(255,255,255,.14);color:#fff}`; document.head.appendChild(css);
+
+  return { iap: { owned, canBuy, price, buy, noAds, payer }, ac, SFX, chime, tone, note, noise, praise, music, setSound, get muted() { return muted; }, get musicOn() { return musicOn; },
+    burst, popText, shake, updateFx, drawFx, shakeOffset, ease, rr, starPath, showAd, interstitialThen, rewarded, store, dailyGift, daily, placeCard, PLACES, save: null };
+})();
+</script>
+<script>
+'use strict';
+/* JUNGLE BOLT – kruisboog in de jungle (Collens Group)
+   Trek je vinger terug (zoals een katapult) om te mikken; hoe verder, hoe harder. Loslaten = schieten.
+   De pijl valt door de zwaartekracht en waait mee met de wind. Raak de schijven en het fruit.
+   Eerlijk: winkel alleen met verdiende munten, beloning per level 1 keer, advertenties max 1 per 2 min. */
+let R3 = null; try { R3 = new THREE.WebGLRenderer({ antialias: true }); window.R3 = R3; R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.outputColorSpace = THREE.SRGBColorSpace; R3.toneMapping = THREE.ACESFilmicToneMapping; document.body.insertBefore(R3.domElement, document.getElementById('c')); } catch (e) { R3 = null; window.R3 = null; }
+/* ===== Collens game-basis: scherm, invoer, knoppen, teksten, winkeltje (cosmetica) ===== */
+const W = 540, H = 960;
+const cv = document.getElementById('c'); let g = cv.getContext('2d');
+let DPR = 1, SC = 1, OX = 0, OY = 0;
+function fit() { DPR = Math.min(window.devicePixelRatio || 1, 2); const vw = innerWidth, vh = innerHeight; SC = Math.min(vw / W, vh / H); OX = (vw - W * SC) / 2; OY = (vh - H * SC) / 2;
+  cv.width = Math.round(vw * DPR); cv.height = Math.round(vh * DPR); cv.style.width = vw + 'px'; cv.style.height = vh + 'px';
+  if (window.R3) { R3.setPixelRatio(Math.min(DPR, 1.75)); R3.setSize(Math.round(W * SC), Math.round(H * SC)); const st = R3.domElement.style; st.position = 'absolute'; st.left = OX + 'px'; st.top = OY + 'px'; }
+  if (window.onFit) onFit(); }
+addEventListener('resize', fit);
+const FONT = '"Trebuchet MS",system-ui,sans-serif';
+function txt(s, x, y, size = 24, col = '#fff', weight = 800, align = 'center', stroke = 0) { g.font = `${weight} ${size}px ${FONT}`; g.textAlign = align; g.textBaseline = 'middle'; if (stroke) { g.lineWidth = stroke; g.strokeStyle = 'rgba(20,20,40,.55)'; g.strokeText(s, x, y); } g.fillStyle = col; g.fillText(s, x, y); }
+let BTN = [];
+function button(x, y, w, h, label, col, fn, sub) {
+  BTN.push({ x, y, w, h, fn }); g.fillStyle = 'rgba(0,0,0,.22)'; KIT.rr(g, x, y + 5, w, h, h / 2.4); g.fill();
+  g.fillStyle = col; KIT.rr(g, x, y, w, h, h / 2.4); g.fill(); g.fillStyle = 'rgba(255,255,255,.18)'; KIT.rr(g, x + 4, y + 3, w - 8, h * .42, h / 3); g.fill();
+  txt(label, x + w / 2, y + h / 2 + (sub ? -6 : 1), Math.min(26, h * .42), '#fff', 800);
+  if (sub) txt(sub, x + w / 2, y + h - 12, 13, 'rgba(255,255,255,.85)', 700);
+}
+function panel(h, col = '#FFF8EE') { g.fillStyle = 'rgba(10,15,30,.5)'; g.fillRect(0, 0, W, H); const y = (H - h) / 2 - 20; g.fillStyle = col; KIT.rr(g, 40, y, W - 80, h, 30); g.fill(); return y; }
+function toGame(e) { return [(e.clientX - OX) / SC, (e.clientY - OY) / SC]; }
+const IN = { down: null, move: null, up: null };
+cv.addEventListener('pointerdown', e => { KIT.ac(); const [x, y] = toGame(e); for (let i = BTN.length - 1; i >= 0; i--) { const b = BTN[i]; if (x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) { KIT.SFX.tap(); b.fn(); return; } } IN.down && IN.down(x, y, e); });
+cv.addEventListener('pointermove', e => { const [x, y] = toGame(e); IN.move && IN.move(x, y, e); });
+addEventListener('pointerup', e => { const [x, y] = toGame(e); IN.up && IN.up(x, y, e); });
+/* bovenbalk: munten + geluid */
+function topBar(coins, extra) {
+  g.fillStyle = 'rgba(0,0,0,.25)'; KIT.rr(g, 16, 16, 150, 48, 24); g.fill(); g.fillStyle = '#FFD34D'; g.beginPath(); g.arc(42, 40, 13, 0, 7); g.fill(); g.fillStyle = '#E0A912'; g.beginPath(); g.arc(42, 40, 8, 0, 7); g.fill();
+  txt(String(coins), 105, 41, 24, '#fff', 800);
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.arc(W - 42, 40, 24, 0, 7); g.fill(); txt(KIT.muted ? '×' : '♪', W - 42, 41, 26, '#fff', 800);
+  BTN.push({ x: W - 70, y: 12, w: 56, h: 56, fn: () => KIT.setSound(!KIT.muted, KIT.musicOn) });
+  if (extra) txt(extra, W / 2, 41, 24, '#fff', 800, 'center', 5);
+}
+/* winkeltje: alleen cosmetica, te kopen met verdiende munten (geen echt geld, geen gokken) */
+function shopScreen(items, save, coinsRef, onClose, drawItem, title = 'Winkel') {
+  const y0 = panel(760); txt(title, W / 2, y0 + 48, 34, '#1F2A44');
+  txt((items.some(it => KIT.iap.canBuy('skin_' + it.id)) ? 'Alleen voor de looks · met munten of direct kopen' : 'Alleen voor de looks · verdien munten door te spelen'), W / 2, y0 + 84, 15, '#6A7388', 600);
+  const own = save.get('own', [items[0].id]), sel = save.get('sel', items[0].id); items.forEach(it => { if (KIT.iap.owned('skin_' + it.id) && !own.includes(it.id)) { own.push(it.id); save.set('own', own); } });
+  items.forEach((it, i) => { const cx = 140 + (i % 3) * 130, cy = y0 + 190 + Math.floor(i / 3) * 200;
+    g.fillStyle = sel === it.id ? '#FFE7A8' : '#fff'; KIT.rr(g, cx - 58, cy - 70, 116, 170, 18); g.fill(); g.strokeStyle = sel === it.id ? '#E0A912' : '#E5E0D8'; g.lineWidth = 3; g.stroke();
+    drawItem(it, cx, cy - 10); txt(it.name, cx, cy + 58, 15, '#1F2A44', 800);
+    const has = own.includes(it.id);
+    BTN.push({ x: cx - 58, y: cy - 70, w: 116, h: 170, fn: () => {
+      if (has) { save.set('sel', it.id); KIT.SFX.pop(2); }
+      else if (coinsRef.get() >= it.price) { coinsRef.set(coinsRef.get() - it.price); own.push(it.id); save.set('own', own); save.set('sel', it.id); KIT.SFX.coin(3); KIT.praise(2); }
+      else KIT.SFX.fail(); } });
+    txt(has ? (sel === it.id ? 'Gekozen' : 'Kies') : `${it.price} munten`, cx, cy + 82, 14, has ? '#3FBF6A' : '#B57F12', 800);
+    const sku = 'skin_' + it.id; if (!has && it.price > 0 && KIT.iap.canBuy(sku)) { const bx = cx - 50, by = cy + 104; g.fillStyle = '#2F9A8F'; KIT.rr(g, bx, by, 100, 26, 13); g.fill(); txt(KIT.iap.price(sku), cx, by + 13, 13, '#fff', 800);
+      BTN.push({ x: bx, y: by, w: 100, h: 26, fn: () => KIT.iap.buy(sku, ok => { if (ok) { const o2 = save.get('own', [items[0].id]); if (!o2.includes(it.id)) o2.push(it.id); save.set('own', o2); save.set('sel', it.id); KIT.SFX.coin(4); KIT.praise(2); } }) }); }
+  });
+  button(W / 2 - 110, y0 + 680, 220, 58, 'Klaar', '#3FBF6A', onClose);
+}
+function startLoop(update, draw) { let last = 0; function f(ms) { const dt = Math.max(0, Math.min(.033, (ms - last) / 1000 || 0)); last = ms; update(dt); KIT.updateFx(dt);
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); const [sx, sy] = KIT.shakeOffset();
+  if (window.R3) { g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = '#10182B'; const gw = W * SC * DPR, gh = H * SC * DPR, ox = OX * DPR, oy = OY * DPR; g.fillRect(0, 0, cv.width, oy); g.fillRect(0, oy + gh, cv.width, cv.height); g.fillRect(0, 0, ox, cv.height); g.fillRect(ox + gw, 0, cv.width, cv.height); if (window.draw3D) draw3D(dt, sx, sy); }
+  else { g.fillStyle = '#10182B'; g.fillRect(0, 0, cv.width, cv.height); }
+  g.setTransform(SC * DPR, 0, 0, SC * DPR, (OX + sx * SC) * DPR, (OY + sy * SC) * DPR); g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); BTN = []; draw(); KIT.drawFx(g); g.restore(); requestAnimationFrame(f); } fit(); requestAnimationFrame(f); }
+
+/* knoppen voor "Geen advertenties" en "Startpakket" (alleen in de app, alleen als nog niet gekocht) */
+function iapButtons(y, onStarter) {
+  let yy = y;
+  if (!KIT.iap.noAds() && KIT.iap.canBuy('noads')) { button(W / 2 - 150, yy, 300, 54, `Zonder reclame · ${KIT.iap.price('noads')}`, '#1F2A44', () => KIT.iap.buy('noads', ok => { if (ok) { KIT.SFX.big(); KIT.praise(2); } })); yy += 66; }
+  if (!KIT.iap.owned('starter') && KIT.iap.canBuy('starter')) { button(W / 2 - 150, yy, 300, 54, `Startpakket · ${KIT.iap.price('starter')}`, '#B5562B', () => KIT.iap.buy('starter', ok => { if (ok) { KIT.SFX.big(); KIT.praise(3); onStarter && onStarter(); } }), 'geen advertenties + skin + 500 munten'); yy += 66; }
+  return yy;
+}
+
+window.KIT_GAME = 'crossbow';
+const save = KIT.store('crossbow'); KIT.save = save;
+let coins = save.get('coins', 0), LV = save.get('lv', 1);
+const coinsRef = { get: () => coins, set: v => { coins = v; save.set('coins', v); } };
+setTimeout(() => KIT.daily(save, n => coinsRef.set(coins + n)), 700);   // dagcadeau, x2 met video
+const GRAV = 900, BX = 90, BY = 760;                       // boog-positie
+let state = 'menu', t = 0, endT = 0, targets = [], bolts = [], flying = null, aim = null, ammo = 0, score = 0, need = 0, wind = 0;
+let doubled = false, extraUsed = false, levelCoins = 0, stars = 0, hitStop = 0, combo = 0, pops = [], shopOpen = false, won = false;
+
+function levelDef(n) {
+  const r = (s => () => (s = (s * 9301 + 49297) % 233280) / 233280)(n * 7919);
+  const count = Math.min(6, 2 + Math.floor(n / 2)), list = [];
+  for (let i = 0; i < count; i++) {
+    const fruit = n >= 3 && r() < .35;
+    let x = 300 + r() * 170, y = 260 + r() * 420; for (let tries = 0; tries < 12 && list.some(o => Math.hypot(o.x - x, o.y - y) < 110); tries++) { x = 300 + r() * 170; y = 260 + r() * 420; } const rad = fruit ? 26 : Math.max(30, 52 - n * 1.2);
+    const move = n >= 4 && r() < Math.min(.7, .15 + n * .05) ? { ax: 0, ay: 50 + r() * 70, sp: .8 + r() * .9, ph: r() * 6 } : null;
+    list.push({ x, y, x0: x, y0: y, r: rad, fruit, move, hit: false, kind: fruit ? ['ananas', 'kokos', 'mango'][i % 3] : 'schijf' });
+  }
+  const pts = list.length * 30;
+  return { list, ammo: count + Math.max(1, 3 - Math.floor(n / 6)), need: Math.round(pts * Math.min(.85, .5 + n * .025) / 5) * 5, wind: n >= 3 ? (r() - .5) * Math.min(160, 30 + n * 10) : 0 };
+}
+function start(n) {
+  const d = levelDef(n); targets = d.list; ammo = d.ammo; need = d.need; wind = d.wind; score = 0; bolts = []; flying = null; aim = null; combo = 0;
+  state = 'play'; doubled = false; extraUsed = false; won = false; pops = [];
+}
+
+/* ---------- winkel: kruisbogen (alleen uiterlijk) ---------- */
+const BOWS = [
+  { id: 'hout', name: 'Bamboe', price: 0, c: ['#8A5A2B', '#D9B07A'] }, { id: 'jade', name: 'Jade', price: 150, c: ['#2E8F6A', '#8FE3C0'] },
+  { id: 'koraal', name: 'Koraal', price: 300, c: ['#E0605A', '#FFC2A8'] }, { id: 'nacht', name: 'Nacht', price: 500, c: ['#2A2F55', '#8B9BFF'] },
+  { id: 'vuur', name: 'Vuur', price: 800, c: ['#B5321E', '#FFB13B'] }, { id: 'goud', name: 'Goud', price: 1200, c: ['#C99A12', '#FFF0B8'] },
+];
+function curBow() { return BOWS.find(b => b.id === save.get('sel', 'hout')) || BOWS[0]; }
+function drawBow(x, y, ang, pull, b = curBow(), sc = 1) {
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(sc, sc);
+  g.fillStyle = b.c[0]; KIT.rr(g, -50, -7, 90, 14, 6); g.fill();              // lade
+  g.strokeStyle = b.c[1]; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(20, -48); g.quadraticCurveTo(44, 0, 20, 48); g.stroke();   // boog
+  const px = 14 - pull; g.strokeStyle = '#F5F0E0'; g.lineWidth = 2; g.beginPath(); g.moveTo(20, -48); g.lineTo(px, 0); g.lineTo(20, 48); g.stroke();
+  if (pull > 0 || !flying) { g.fillStyle = '#5B3A1E'; g.fillRect(px, -2, 56, 4); g.fillStyle = '#E5484D'; g.beginPath(); g.moveTo(px + 56, -6); g.lineTo(px + 70, 0); g.lineTo(px + 56, 6); g.fill(); }
+  g.restore();
+}
+
+/* ---------- invoer ---------- */
+IN.down = (x, y) => { if (state !== 'play' || flying || shopOpen || ammo <= 0) return; aim = { sx: x, sy: y, x, y }; KIT.tone(180, .08, 'triangle', .03); };
+IN.move = (x, y) => { if (aim) { aim.x = x; aim.y = y; const p = aimPower(); if (p.pull > 0 && Math.random() < .25) KIT.tone(120 + p.pull * 2, .04, 'sine', .015); } };
+IN.up = () => { if (!aim) return; const p = aimPower(); aim = null; if (p.pull < 12) return; shoot(p.ang, p.speed); };
+function aimPower() { const dx = aim.sx - aim.x, dy = aim.sy - aim.y; const d = Math.min(170, Math.hypot(dx, dy)); const ang = Math.atan2(dy, dx); return { ang, pull: d / 170 * 40, speed: 380 + d / 170 * 720 }; }
+function shoot(ang, speed) {
+  if (state !== 'play' || flying || ammo <= 0) return; ammo--;
+  flying = { x: BX + Math.cos(ang) * 60, y: BY + Math.sin(ang) * 60, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, ang, trail: [], hits: 0 };
+  KIT.noise(.12, .09, 2600, 1.2); KIT.tone(220, .12, 'triangle', .07, 90);     // 'tsjoeng' van de pees
+}
+function trajectory(ang, speed, n = 26) { const pts = []; let x = BX + Math.cos(ang) * 60, y = BY + Math.sin(ang) * 60, vx = Math.cos(ang) * speed, vy = Math.sin(ang) * speed; for (let i = 0; i < n; i++) { const dt = .035; vx += wind * dt; vy += GRAV * dt; x += vx * dt; y += vy * dt; pts.push([x, y]); } return pts; }
+
+/* ---------- update ---------- */
+function update(dt) {
+  t += dt; KIT.music(dt, state === 'menu'); if (state === 'over') endT += dt;
+  pops = pops.filter(p => (p.l -= dt) > 0);
+  if (hitStop > 0) { hitStop -= dt; return; }
+  for (const tg of targets) if (tg.move && !tg.hit) { tg.y = tg.y0 + Math.sin(t * tg.move.sp + tg.move.ph) * tg.move.ay; }
+  if (state !== 'play' || !flying) return;
+  const f = flying, SUB = 3;
+  for (let s = 0; s < SUB; s++) {
+    const h = dt / SUB; f.vx += wind * h; f.vy += GRAV * h; f.x += f.vx * h; f.y += f.vy * h; f.ang = Math.atan2(f.vy, f.vx);
+    const tipX = f.x + Math.cos(f.ang) * 34, tipY = f.y + Math.sin(f.ang) * 34;
+    for (const tg of targets) {
+      if (tg.hit) continue; const d = Math.hypot(tipX - tg.x, tipY - tg.y);
+      if (d < tg.r) { hitTarget(tg, d, tipX, tipY); if (!tg.fruit) { bolts.push({ x: tipX, y: tipY, ang: f.ang, tg, ox: tipX - tg.x, oy: tipY - tg.y }); flying = null; afterShot(); return; } }
+    }
+    if (tipX > W + 40 || tipY > 880 || tipX < -40) { if (f.hits === 0) { combo = 0; KIT.noise(.15, .05, 500, 1, 'lowpass'); pops.push({ x: Math.min(W - 60, Math.max(60, tipX)), y: Math.min(840, tipY), s: 'Mis', c: '#ddd', l: .8 }); } if (tipY > 880) bolts.push({ x: tipX, y: 878, ang: f.ang, ground: true }); flying = null; afterShot(); return; }
+  }
+  f.trail.push([f.x, f.y]); if (f.trail.length > 12) f.trail.shift();
+}
+function hitTarget(tg, d, x, y) {
+  flying.hits++; combo++;
+  if (tg.fruit) { tg.hit = true; splat(tg); const p = 30 + (combo > 1 ? 10 * (combo - 1) : 0); score += p; KIT.SFX.pop(4); KIT.noise(.18, .1, 900, .8); KIT.burst(...P(tg.x, tg.y), tg.kind === 'kokos' ? '#F4EBDD' : tg.kind === 'mango' ? '#FFB13B' : '#FFD34D', 26, 340, 5); pops.push({ x: tg.x, y: tg.y - 30, s: `+${p}`, c: '#FFD34D', l: 1 }); hitStop = .05; return; }
+  tg.hit = true; tg.wob = 1; const ring = d / tg.r; let p, label;
+  if (ring < .2) { p = 50; label = 'ROOS!'; hitStop = .14; KIT.SFX.big(); KIT.praise(3); KIT.shake(8, .3); KIT.burst(...P(tg.x, tg.y), '#FFD34D', 34, 420, 6); }
+  else if (ring < .55) { p = 30; label = '+30'; hitStop = .06; KIT.SFX.star(2); KIT.burst(...P(tg.x, tg.y), '#FF6A5A', 18, 280, 4); }
+  else { p = 15; label = '+15'; hitStop = .03; KIT.SFX.pop(2); }
+  if (combo > 1) { p += 10 * (combo - 1); label += ` x${combo}`; }
+  score += p; KIT.noise(.08, .12, 1800, 2); KIT.tone(140, .12, 'sine', .08, 70);       // 'tok' in het hout
+  pops.push({ x: tg.x, y: tg.y - tg.r - 18, s: label, c: ring < .2 ? '#FFD34D' : '#fff', l: 1.1 });
+}
+function afterShot() {
+  const left = targets.filter(tg => !tg.hit).length;
+  if (score >= need && (left === 0 || ammo === 0)) return finish(true);
+  if (left === 0) return finish(true);
+  if (ammo === 0) return finish(score >= need);
+}
+function finish(ok) {
+  state = 'over'; endT = 0; won = ok;
+  if (ok) { const shotsLeft = ammo; stars = 1 + (score >= need * 1.4 ? 1 : 0) + (shotsLeft >= 2 || targets.every(tg => tg.hit) ? 1 : 0); stars = Math.min(3, stars); levelCoins = 10 + stars * 8 + Math.floor(score / 20);
+    coinsRef.set(coins + levelCoins); const bs = save.get('stars', {}); bs[LV] = Math.max(bs[LV] || 0, stars); save.set('stars', bs); LV++; save.set('lv', LV); save.set('levelsDone', save.get('levelsDone', 0) + 1); setTimeout(() => KIT.SFX.win(), 250); }
+  else { levelCoins = 0; setTimeout(() => KIT.SFX.fail(), 250); }
+}
+
+/* ---------- tekenen ---------- */
+function drawBolt(x, y, ang) { g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = '#5B3A1E'; g.fillRect(-58, -2, 56, 4); g.fillStyle = '#9AA3B5'; g.beginPath(); g.moveTo(-4, -5); g.lineTo(4, 0); g.lineTo(-4, 5); g.fill(); g.fillStyle = '#E5484D'; g.beginPath(); g.moveTo(-58, 0); g.lineTo(-66, -7); g.lineTo(-50, 0); g.lineTo(-66, 7); g.fill(); g.restore(); }
+function draw() {
+  let ang = -.35, pull = 0;
+  if (aim) { const p = aimPower(); ang = p.ang; pull = p.pull; if (p.pull >= 12) { const pts = trajectory(p.ang, p.speed, 8 + Math.round(p.pull / 3)); pts.forEach(([x, y], i) => { const [px, py] = P(x, y); g.fillStyle = `rgba(255,255,255,${.9 - i / pts.length * .8})`; g.beginPath(); g.arc(px, py, 5.5 - i / pts.length * 3, 0, 7); g.fill(); }); } }
+  bowAim = [ang, pull];
+  for (const p of pops) { const k = KIT.ease.back(Math.min(1, (1.1 - p.l) * 5)); const [qx, qy] = P(p.x, p.y); g.save(); g.translate(qx, qy - (1.1 - p.l) * 40); g.scale(k, k); g.globalAlpha = Math.min(1, p.l * 3); txt(p.s, 0, 0, p.s.startsWith('ROOS') ? 46 : 32, p.c, 900, 'center', 7); g.restore(); }
+  if (state === 'play') {
+    g.fillStyle = 'rgba(10,30,20,.55)'; KIT.rr(g, 20, 82, W - 40, 64, 16); g.fill();
+    txt(`${score} / ${need}`, 110, 114, 26, score >= need ? '#7CFFB2' : '#fff', 900);
+    for (let i = 0; i < ammo; i++) { g.save(); g.translate(230 + i * 22, 114); g.rotate(-Math.PI / 2); g.fillStyle = '#E8D3A8'; g.fillRect(-14, -2, 28, 4); g.fillStyle = '#E5484D'; g.beginPath(); g.moveTo(-14, 0); g.lineTo(-20, -5); g.lineTo(-20, 5); g.fill(); g.restore(); }
+    if (wind) { const wx = 455; txt('wind', wx, 100, 13, '#cfe', 700); g.strokeStyle = '#fff'; g.lineWidth = 4; const len = Math.min(48, Math.abs(wind) / 3.5), sgn = Math.sign(wind); g.beginPath(); g.moveTo(wx - len / 2 * sgn, 124); g.lineTo(wx + len / 2 * sgn, 124); g.lineTo(wx + len / 2 * sgn - 8 * sgn, 117); g.moveTo(wx + len / 2 * sgn, 124); g.lineTo(wx + len / 2 * sgn - 8 * sgn, 131); g.stroke(); }
+    if (!aim && !flying && ammo > 0 && bolts.length === 0) txt('Trek terug en laat los', W / 2, 925, 20, '#fff', 800, 'center', 5);
+  }
+  topBar(coins, state === 'play' ? `Level ${LV}` : '');
+  if (state === 'menu') drawMenu(); else if (state === 'over') drawOver();
+  if (shopOpen) shopScreen(BOWS, save, coinsRef, () => { shopOpen = false; }, (it, x, y) => drawBow(x - 10, y - 20, -.4, 0, it, .8));
+}
+function drawMenu() {
+  g.fillStyle = 'rgba(10,30,20,.15)'; g.fillRect(0, 0, W, H); const k = 1 + Math.sin(t * 3) * .03;
+  g.save(); g.translate(W / 2, 290); g.scale(k, k); txt('Jungle', 0, -40, 72, '#FFD34D', 900, 'center', 10); txt('Bolt', 0, 34, 76, '#fff', 900, 'center', 10); g.restore();
+  button(W / 2 - 140, 560, 280, 80, `Speel level ${LV}`, '#3FBF6A', () => { start(LV); KIT.SFX.pop(1); });
+  button(W / 2 - 110, 660, 220, 60, 'Kruisbogen', '#7B5CD6', () => { shopOpen = true; });
+  iapButtons(760);
+}
+function drawOver() {
+  const y = panel(560); const k = KIT.ease.back(Math.min(1, endT * 2.5));
+  g.save(); g.translate(W / 2, y + 66); g.scale(k, k); txt(won ? 'Level gehaald!' : 'Net niet!', 0, 0, 40, '#1F2A44'); g.restore();
+  if (won) { for (let i = 0; i < 3; i++) { const on = i < stars, kk = KIT.ease.back(Math.min(1, Math.max(0, endT * 3 - i * .4))); g.save(); g.translate(W / 2 + (i - 1) * 80, y + 150); g.scale(kk, kk); txt('★', 0, 0, 70, on ? '#FFC21A' : '#DDD6C8', 900); g.restore(); } txt(`+${levelCoins} munten`, W / 2, y + 225, 26, '#B57F12', 800); }
+  else txt(`${score} van ${need} punten`, W / 2, y + 160, 28, '#D8433B', 800);
+  if (won) {
+    button(W / 2 - 140, y + 270, 280, 72, 'Volgende level', '#3FBF6A', () => KIT.interstitialThen(() => start(LV)));
+    if (!doubled) button(W / 2 - 140, y + 360, 280, 60, 'Munten x2', '#2F9A8F', () => KIT.rewarded(ok => { if (ok && !doubled) { doubled = true; coinsRef.set(coins + levelCoins); levelCoins *= 2; KIT.SFX.coin(4); KIT.praise(1); } }), 'advertentie');
+  } else {
+    if (!extraUsed) button(W / 2 - 140, y + 230, 280, 66, '+3 pijlen', '#2F9A8F', () => KIT.rewarded(ok => { if (ok && !extraUsed) { extraUsed = true; ammo += 3; state = 'play'; } }), 'advertentie');
+    button(W / 2 - 140, y + 316, 280, 72, 'Opnieuw', '#3FBF6A', () => KIT.interstitialThen(() => start(LV)));
+  }
+  button(W / 2 - 80, y + 470, 160, 50, 'Menu', '#8A93A6', () => { state = 'menu'; });
+}
+
+/* ---------- 3D-wereld (three.js) ---------- */
+const T3 = THREE, S = .01, scene = new T3.Scene(), cam = new T3.PerspectiveCamera(40, W / H, .1, 200);
+const WX = x => (x - W / 2) * S, WY = y => (880 - y) * S;
+cam.position.set(-1.7, 4.3, 13.6); cam.lookAt(.15, 4.05, 0); cam.updateMatrixWorld();
+const _v = new T3.Vector3();
+function P(x, y) { _v.set(WX(x), WY(y), 0).project(cam); return [(_v.x + 1) / 2 * W, (1 - _v.y) / 2 * H]; }
+let bowAim = [-.35, 0];
+function ctex(w, h, fn, rep) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const tx = new T3.CanvasTexture(c); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; if (rep) { tx.wrapS = tx.wrapT = T3.RepeatWrapping; tx.repeat.set(rep[0], rep[1]); } return tx; }
+const M = (c, o = {}) => new T3.MeshStandardMaterial(Object.assign({ color: c, roughness: .8 }, o));
+const mesh = (geo, mat, x = 0, y = 0, z = 0, par = scene) => { const m = new T3.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+scene.background = ctex(4, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0F4D33'); gr.addColorStop(.5, '#3E9A62'); gr.addColorStop(1, '#A9D98E'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+scene.fog = new T3.Fog(0x5FAE74, 14, 46);
+scene.add(new T3.HemisphereLight(0xE6FFD8, 0x3A5A22, 1.1));
+const sun = new T3.DirectionalLight(0xFFF0C8, 2.2); sun.position.set(-4, 12, 8); sun.target.position.set(1, 3, 0); scene.add(sun, sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 8, bottom: -3, near: 1, far: 40 }); sun.shadow.bias = -.0005;
+// grond
+const grass = ctex(256, 256, (c, w, h) => { c.fillStyle = '#4C8F3A'; c.fillRect(0, 0, w, h); for (let i = 0; i < 1800; i++) { c.fillStyle = `hsl(${95 + Math.random() * 30},${40 + Math.random() * 25}%,${22 + Math.random() * 22}%)`; c.fillRect(Math.random() * w, Math.random() * h, 2, 5); } }, [30, 30]);
+const ground = mesh(new T3.PlaneGeometry(120, 120), M(0xffffff, { map: grass }), 0, 0, -30); ground.rotation.x = -Math.PI / 2;
+// bomen (achtergrond en zijkant)
+function tree(x, z, s) { const g0 = new T3.Group(); g0.position.set(x, 0, z); g0.scale.setScalar(s); scene.add(g0);
+  mesh(new T3.CylinderGeometry(.22, .38, 7, 9), M(0x5B3F26), 0, 3.5, 0, g0);
+  for (let k = 0; k < 6; k++) { const r = .9 + (k * 37 % 5) * .18; mesh(new T3.IcosahedronGeometry(r, 0), M([0x1F6B37, 0x2B8044, 0x24733D][k % 3], { flatShading: true }), Math.cos(k * 1.7) * 1.1, 6.6 + (k % 3) * .55, Math.sin(k * 1.7) * .9, g0); } }
+for (let i = 0; i < 12; i++) tree(-9 + i * 1.7 + (i % 3) * .4, -6 - (i % 4) * 3.2, .9 + (i % 3) * .25);
+for (let i = 0; i < 6; i++) tree(-12 + i * 5, -20 - (i % 2) * 4, 1.6);
+tree(-5.6, 1.5, .8); tree(6.4, -1.5, .9);
+// lianen
+for (let i = 0; i < 7; i++) { const pts = []; const x0 = -4 + i * 1.4; for (let k = 0; k <= 8; k++) pts.push(new T3.Vector3(x0 + Math.sin(k * .8 + i) * .15, 10.5 - k * (.45 + (i % 3) * .12), -1.5 - (i % 3))); mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts), 24, .035, 5), M(0x3F7A2E)); }
+// varens en rotsen vooraan
+for (let i = 0; i < 16; i++) { const f = mesh(new T3.ConeGeometry(.35, 1.1, 5), M(i % 2 ? 0x2F7A3A : 0x3C8E46, { flatShading: true }), -4.5 + i * .65, .45, 1.2 + (i % 3) * .5); f.rotation.z = (i % 2 ? .4 : -.4); }
+mesh(new T3.DodecahedronGeometry(.6, 0), M(0x7D8073, { flatShading: true }), 4.2, .25, .8); mesh(new T3.DodecahedronGeometry(.45, 0), M(0x6E7266, { flatShading: true }), -2.6, .2, 1.8);
+// lichtstralen
+const rayMat = new T3.MeshBasicMaterial({ color: 0xFFFBD0, transparent: true, opacity: .07, depthWrite: false, blending: T3.AdditiveBlending, side: T3.DoubleSide });
+for (let i = 0; i < 5; i++) { const r = new T3.Mesh(new T3.PlaneGeometry(.9, 16), rayMat); r.position.set(-3 + i * 1.8, 6, -2.5); r.rotation.z = -.35; scene.add(r); }
+// vuurvliegjes / pollen
+const motes = []; for (let i = 0; i < 26; i++) { const m = new T3.Mesh(new T3.SphereGeometry(.03, 6, 4), new T3.MeshBasicMaterial({ color: 0xFFF6B0, transparent: true, opacity: .8 })); m.position.set(-5 + Math.random() * 10, .5 + Math.random() * 8, -2 + Math.random() * 3); m.userData.p = Math.random() * 6; scene.add(m); motes.push(m); }
+// doelen
+const faceTex = ctex(256, 256, (c, w, h) => { const cols = ['#F4EBDD', '#E5484D', '#F4EBDD', '#E5484D', '#FFD34D']; [1, .8, .55, .35, .2].forEach((k, i) => { c.fillStyle = cols[i]; c.beginPath(); c.arc(w / 2, h / 2, w / 2 * k, 0, 7); c.fill(); }); c.strokeStyle = 'rgba(80,40,20,.35)'; c.lineWidth = 2; [.8, .55, .35, .2].forEach(k => { c.beginPath(); c.arc(w / 2, h / 2, w / 2 * k, 0, 7); c.stroke(); }); });
+const strawTex = ctex(64, 16, (c, w, h) => { c.fillStyle = '#C9A25E'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(110,70,30,${Math.random() * .4})`; c.fillRect(Math.random() * w, 0, 1, h); } }, [6, 1]);
+const tMat = [M(0xffffff, { map: strawTex }), M(0xffffff, { map: faceTex, roughness: .6 }), M(0x8A6A3A)];
+const fruitMat = { ananas: M(0xffffff, { map: ctex(64, 64, (c, w, h) => { c.fillStyle = '#E9A93A'; c.fillRect(0, 0, w, h); c.strokeStyle = '#9C6220'; c.lineWidth = 2; for (let i = -4; i < 8; i++) { c.beginPath(); c.moveTo(i * 10, 0); c.lineTo(i * 10 + 40, h); c.stroke(); c.beginPath(); c.moveTo(i * 10 + 40, 0); c.lineTo(i * 10, h); c.stroke(); } }), roughness: .7 }), kokos: M(0x6B4426, { roughness: 1 }), mango: M(0xF59A2E, { roughness: .45, emissive: 0x401000 }) };
+const T3obj = new Map(), stuck = [], chunks = [];
+function targetObj(tg) {
+  let o = T3obj.get(tg); if (o) return o; o = new T3.Group(); scene.add(o); T3obj.set(tg, o);
+  if (tg.fruit) { const r = tg.r * S, f = new T3.Group(); o.add(f); o.userData.f = f;
+    const body = mesh(new T3.SphereGeometry(r, 20, 14), fruitMat[tg.kind], 0, 0, 0, f); body.scale.set(tg.kind === 'mango' ? .85 : tg.kind === 'ananas' ? .8 : 1, tg.kind === 'ananas' ? 1.2 : 1, tg.kind === 'mango' ? .8 : .8);
+    if (tg.kind === 'ananas') for (let k = 0; k < 6; k++) { const l = mesh(new T3.ConeGeometry(.05, .3, 4), M(0x3E9E4F, { flatShading: true }), Math.cos(k) * .05, r * 1.25 + .1, Math.sin(k) * .05, f); l.rotation.set(Math.sin(k) * .5, 0, Math.cos(k) * .5); }
+    if (tg.kind === 'mango') { const l = mesh(new T3.SphereGeometry(.12, 8, 6), M(0x3E9E4F), .07, r + .04, 0, f); l.scale.set(1, .25, .5); }
+    const rope = mesh(new T3.CylinderGeometry(.008, .008, 1, 4), M(0x6B4A2B), 0, 0, 0, o); o.userData.rope = rope;
+  } else { const r = tg.r * S, d = mesh(new T3.CylinderGeometry(r, r, .16, 40), tMat, 0, 0, 0, o); d.rotation.x = Math.PI / 2; o.userData.d = d;
+    const pole = mesh(new T3.CylinderGeometry(.045, .06, 1, 8), M(0x6B4A2B), 0, 0, -.12, o); o.userData.pole = pole; }
+  return o; }
+// pijl (bolt)
+function boltObj() { const b = new T3.Group(); const shaft = mesh(new T3.CylinderGeometry(.018, .018, .56, 6), M(0x5B3A1E), -.28, 0, 0, b); shaft.rotation.z = Math.PI / 2;
+  const head = mesh(new T3.ConeGeometry(.04, .1, 6), M(0xAEB6C4, { metalness: .7, roughness: .3 }), .03, 0, 0, b); head.rotation.z = -Math.PI / 2;
+  for (const r of [0, Math.PI / 2]) { const fl = mesh(new T3.PlaneGeometry(.13, .07), M(0xE5484D, { side: T3.DoubleSide }), -.52, 0, 0, b); fl.rotation.x = r; }
+  scene.add(b); return b; }
+const flyBolt = boltObj();
+// kruisboog
+const bow = new T3.Group(); scene.add(bow); let bowSkin = '', bowParts = null, strL = null;
+function buildBow() { const b = curBow(); if (bowSkin === b.id) return; bowSkin = b.id; while (bow.children.length) bow.remove(bow.children[0]);
+  const c0 = new T3.Color(b.c[0]), c1 = new T3.Color(b.c[1]);
+  mesh(new T3.BoxGeometry(.95, .13, .14), M(c0, { roughness: .5 }), -.12, 0, 0, bow);
+  const grip = mesh(new T3.BoxGeometry(.13, .32, .12), M(c0.clone().multiplyScalar(.7)), -.42, -.18, 0, bow); grip.rotation.z = .35;
+  const curve = new T3.QuadraticBezierCurve3(new T3.Vector3(.2, 0, -.5), new T3.Vector3(.48, 0, 0), new T3.Vector3(.2, 0, .5));
+  mesh(new T3.TubeGeometry(curve, 20, .035, 8), M(c1, { roughness: .35, metalness: .2 }), 0, 0, 0, bow);
+  const sg = new T3.BufferGeometry().setFromPoints([new T3.Vector3(.2, 0, -.5), new T3.Vector3(.14, 0, 0), new T3.Vector3(.2, 0, .5)]); strL = new T3.Line(sg, new T3.LineBasicMaterial({ color: 0xF5F0E0 })); bow.add(strL);
+  bowParts = boltObj(); scene.remove(bowParts); bow.add(bowParts); }
+function splat(tg) { const o = targetObj(tg), col = { ananas: 0xF2C14E, kokos: 0xF4EBDD, mango: 0xFFA43A }[tg.kind];
+  for (let i = 0; i < 12; i++) { const m = mesh(new T3.TetrahedronGeometry(.04 + Math.random() * .06), M(i % 3 ? col : 0x3E9E4F, { flatShading: true }), o.position.x, o.position.y, o.position.z); m.userData.v = new T3.Vector3((Math.random() - .3) * 4, Math.random() * 4 + 1, (Math.random() - .5) * 3); m.userData.l = 1.6; chunks.push(m); } }
+let lastBolts = 0;
+function draw3D(dt, shx, shy) {
+  buildBow();
+  // doelen
+  for (const [tg, o] of T3obj) if (!targets.includes(tg)) { scene.remove(o); T3obj.delete(tg); }
+  for (const tg of targets) { const o = targetObj(tg), X = WX(tg.x), Y = WY(tg.y); o.position.set(X, Y, 0);
+    if (tg.fruit) { o.visible = !tg.hit; o.userData.f.rotation.z = Math.sin(t * 1.6 + tg.x) * .12; const top = 10.5 - Y; o.userData.rope.scale.y = top; o.userData.rope.position.y = top / 2 + tg.r * S; }
+    else { const len = Y - tg.r * S; o.userData.pole.scale.y = Math.max(.01, len); o.userData.pole.position.y = -tg.r * S - len / 2;
+      if (tg.wob) { tg.wob = Math.max(0, tg.wob - dt * 1.4); o.rotation.x = -Math.sin((1 - tg.wob) * 18) * .35 * tg.wob; } else o.rotation.x = 0;
+      o.userData.d.material = tMat; } }
+  // vastzittende pijlen
+  if (bolts.length < lastBolts) { stuck.forEach(s => s.parent && s.parent.remove(s)); stuck.length = 0; } lastBolts = bolts.length;
+  while (stuck.length < bolts.length) { const b = bolts[stuck.length], m = boltObj(); if (b.tg) { const o = targetObj(b.tg); scene.remove(m); o.add(m); m.position.set(b.ox * S, -b.oy * S, .1); } else m.position.set(WX(b.x), WY(b.y) + .02, 0); m.rotation.set(0, b.tg ? -.25 : 0, -b.ang); stuck.push(m); }
+  // vliegende pijl
+  flyBolt.visible = !!flying; if (flying) { const tx = flying.x + Math.cos(flying.ang) * 34, ty = flying.y + Math.sin(flying.ang) * 34; flyBolt.position.set(WX(tx), WY(ty), 0); flyBolt.rotation.set(t * 18, 0, -flying.ang); flyBolt.rotation.order = 'ZYX'; }
+  // boog
+  const [ang, pull] = bowAim; bow.position.set(WX(BX), WY(BY), 0); bow.rotation.set(0, 0, -ang); bow.scale.setScalar(1.55);
+  if (state === 'menu') { bow.position.set(WX(W / 2 - 30), WY(450), 1); bow.scale.setScalar(2.1); bow.rotation.set(.3, Math.sin(t * .8) * .4 - .3, .25); }
+  const px = .14 - pull * .006; strL.geometry.setFromPoints([new T3.Vector3(.2, 0, -.5), new T3.Vector3(px, 0, 0), new T3.Vector3(.2, 0, .5)]);
+  bowParts.visible = !flying && ammo > 0 || state === 'menu'; bowParts.position.set(px + .6, .085, 0);
+  // stukjes fruit
+  for (let i = chunks.length - 1; i >= 0; i--) { const m = chunks[i]; m.userData.v.y -= 9 * dt; m.position.addScaledVector(m.userData.v, dt); m.rotation.x += dt * 6; m.rotation.y += dt * 4; m.userData.l -= dt; if (m.position.y < .03) { m.position.y = .03; m.userData.v.set(0, 0, 0); } if (m.userData.l <= 0) { scene.remove(m); chunks.splice(i, 1); } }
+  motes.forEach(m => { m.userData.p += dt; m.position.x += (Math.sin(m.userData.p) * .1 + wind * .002) * dt; m.position.y += Math.cos(m.userData.p * .7) * .1 * dt; if (m.position.x > 6) m.position.x = -6; if (m.position.x < -6) m.position.x = 6; m.material.opacity = .5 + Math.sin(m.userData.p * 3) * .3; });
+  cam.position.set(-1.7 + shx * .006, 4.3 - shy * .006, 13.6); cam.lookAt(.15, 4.05, 0); R3.render(scene, cam);
+}
+startLoop(update, draw);
+window.__xb = { P, start, shoot, trajectory, levelDef, get state() { return state; }, get targets() { return targets; }, get ammo() { return ammo; }, get score() { return score; }, get need() { return need; }, get flying() { return flying; }, get wind() { return wind; }, get won() { return won; }, BX, BY,
+  step(n, dt = 1 / 60) { for (let i = 0; i < n; i++) update(dt); } };
+</script><script>(function(){try{var h=location.hostname,q=location.pathname,s=(h.indexOf('suismuis')>=0||q.indexOf('/concept/suismuis')===0)?'suismuis':(q.indexOf('/concept/')===0?'concept':(/(^|\.)collensgroup\.com$/.test(h)?'collensgroup':''));if(s)new Image().src='https://eyrfizayagcwaxbxyeuh.supabase.co/functions/v1/hit?site='+s+'&p='+encodeURIComponent(location.pathname);}catch(e){}})()</script></body></html>
