@@ -242,7 +242,7 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     else:
         head.append('</head><body><a class="skip" href="#inhoud">Naar de inhoud</a>')
         header = f'''<header class="top"><div class="wrap">
-<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="index.html">Home</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="reels-laten-maken.html">Reels laten maken</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a><a href="apps.html">Onze apps & games</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a></div>
+<div class="links"><details class="snel"><summary aria-label="Snelmenu"><span></span><span></span><span></span></summary><nav class="snel-paneel" aria-label="Snelmenu"><a href="index.html">Home</a><a href="website-laten-maken.html">Website laten maken</a><a href="webshop-laten-maken.html">Webshop laten maken</a><a href="app-laten-maken-kosten.html">App laten maken</a><a href="game-laten-maken.html">Game laten maken</a><a href="ai-automatisering.html">AI & automatisering</a><a href="chatbot-laten-maken.html">AI-chatbot</a><a href="reels-laten-maken.html">Reels laten maken</a><a href="snelle-klussen.html">Snelle klussen vanaf €95</a><a href="prijzen.html">Prijzen</a><a href="pakketkiezer.html">Pakketkiezer</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a><a href="apps.html">Onze apps & games</a><a href="boeken.html">Boeken by Collens</a><a href="spellen.html">Games by Collens</a><a href="artikelen.html">Collens Newspaper</a><a href="https://lubbyc.collensgroup.com/shop" rel="noopener">LubbyC Travel Shop</a></nav></details><a class="merk" href="index.html" aria-label="{CONFIG["naam"]}, naar de startpagina">{LOGO}{CONFIG["naam"]}</a></div>
 <nav class="menu" aria-label="Hoofdmenu"><a href="website-laten-maken.html">Websites</a><a href="webshop-laten-maken.html">Webshops</a><a href="app-laten-maken-kosten.html">Apps</a><a href="prijzen.html">Prijzen</a><a href="over-ons.html">Over ons</a>{taal_menu}<a class="knop" href="index.html#contact"><span class="lang">Vraag een offerte</span><span class="kort">Offerte</span></a></nav>
 </div></header>'''
     bc = ""
@@ -259,8 +259,8 @@ def page(path, title, desc, body, crumbs=None, extra_ld=None, extra_head="", lan
     header = header.replace(f'<a href="{path}">', f'<a href="{path}" aria-current="page">', 1) if 'class="snel-paneel"' in header else header
     vast = ""
     if lang == "nl" and "noindex" not in extra_head:
-        wa = f'<a class="knop" href="https://wa.me/{CONFIG["whatsapp"]}">WhatsApp</a>' if CONFIG["whatsapp"] else ""
-        vast = f'<div class="vastecta" id="vastecta" hidden>{wa}<a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></div><script>(()=>{{const b=document.getElementById("vastecta");if(!b)return;const c=document.getElementById("contact");const t=()=>{{const h=c&&c.getBoundingClientRect().top<innerHeight;b.hidden=window.scrollY<400||h}};addEventListener("scroll",t,{{passive:true}});t()}})();</script>'
+        wa = f'<a class="vc-wa" href="https://wa.me/{CONFIG["whatsapp"]}" aria-label="WhatsApp">WhatsApp</a>' if CONFIG["whatsapp"] else ""
+        vast = f'<div class="vastecta" id="vastecta" hidden>{wa}<a class="vc-cta" href="index.html#contact">Gratis concept</a></div><script>(()=>{{const b=document.getElementById("vastecta");if(!b)return;const c=document.getElementById("contact");const t=()=>{{const h=c&&c.getBoundingClientRect().top<innerHeight;b.hidden=window.scrollY<400||h}};addEventListener("scroll",t,{{passive:true}});t()}})();</script>'
     out = "".join(head) + header + bc + f'<main id="inhoud">{body}</main>' + footer + vast + SNEL_JS + "</body></html>"
     with open(os.path.join(DIST, path), "w", encoding="utf-8") as f: f.write(out)
     return path
@@ -408,6 +408,28 @@ document.getElementById("aanvraag").addEventListener("submit", async e => {
 
 # ---------- extra diensten: websites, games, AI ----------
 DIENSTEN = [
+    {
+        "slug": "snelle-klussen", "kort": "Snelle klussen", "kleur": "#0E8A6A",
+        "titel": "Snelle websiteklussen vanaf €95 | Collens Group",
+        "desc": "Website-APK €95, WordPress bijwerken €195, snellere website €295, Google-bedrijfsprofiel €195, landingspagina €395. Vaste prijs, snel klaar.",
+        "h1": "Snelle klussen voor je website", "intro": "Geen nieuwe website nodig, wel iets dat beter moet? Kies een vaste klus. Je weet vooraf wat het kost en het is binnen een paar dagen klaar.",
+        "markt": ("Een webdesigner rekent volgens Trustoo gemiddeld €65 tot €105 per uur, en losse klussen worden vaak per uur gerekend, zodat je vooraf niet weet wat het kost. Bij ons betaal je een vaste prijs per klus.",
+                  "https://trustoo.nl/kosten/webdesign-kosten/", "Trustoo, Website laten maken kosten"),
+        "pakketten": [
+            ("Website-APK", 95, "2 dagen", ["Check op snelheid, mobiel, beveiliging en fouten", "Kort rapport in gewone taal", "Lijst met wat er moet gebeuren, op volgorde van belang", "Het bedrag telt mee als je daarna een klus bij ons laat doen"]),
+            ("WordPress bijwerken en beveiligen", 195, "2 dagen", ["Eerst een volledige back-up", "WordPress, thema en plug-ins bijgewerkt", "Oude en onveilige plug-ins opgeruimd", "Controle of alles daarna nog werkt"]),
+            ("Snellere website", 295, "3 dagen", ["Meting vooraf en achteraf", "Afbeeldingen kleiner zonder kwaliteitsverlies", "Overbodige scripts weg", "Gericht op Google en mobiel"]),
+        ],
+        "extra": [("Kleine fix", "€95 per klus", "Een tekst, knop, formulier of foto aanpassen"),
+                  ("Google-bedrijfsprofiel inrichten", "€195", "Foto's, diensten, openingstijden en teksten, zodat je lokaal gevonden wordt"),
+                  ("Landingspagina", "€395", "Eén pagina voor een advertentie of actie, met formulier, klaar in 3–5 dagen"),
+                  ("Zorgeloos-onderhoud", "€29 / maand", "Updates, back-ups en kleine wijzigingen tot 30 min per maand")],
+        "faq": [("Wat is een Website-APK?", "Een check van je bestaande website op snelheid, mobiel gebruik, beveiliging en fouten. Je krijgt een kort rapport in gewone taal met wat er moet gebeuren, op volgorde van belang. Het kost €95. Laat je daarna een klus bij ons doen, dan trekken we die €95 ervan af."),
+                ("Moet mijn website door jullie gebouwd zijn?", "Nee. We werken ook aan websites die iemand anders heeft gemaakt, zoals WordPress-sites. Voor sommige klussen hebben we tijdelijk toegang nodig; die regel je zelf en trek je na afloop weer in."),
+                ("Wat als de klus groter blijkt dan gedacht?", "Dan hoor je dat vooraf, met een vaste prijs voor het extra werk. We beginnen niet aan meer werk zonder jouw akkoord."),
+                ("Staat de btw erbij?", "De prijzen zijn exclusief 21% btw. Externe kosten, zoals een betaalde plug-in, staan vooraf in de offerte.")],
+        "rel": [("website-laten-maken.html", "Nieuwe website laten maken"), ("google-bedrijfsprofiel-lokaal-gevonden-worden.html", "Lokaal gevonden worden met Google"), ("prijzen.html", "Alle prijzen")],
+    },
     {
         "slug": "website-laten-maken", "kort": "Websites", "kleur": "#2457D6",
         "titel": "Website laten maken op maat vanaf €795 | Collens Group",
