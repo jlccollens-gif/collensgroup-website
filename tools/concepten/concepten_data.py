@@ -1456,3 +1456,33 @@ SITES_W16 = {"hartog-installatietechniek": "https://installatietechniekhartog.nl
 C += C_W16
 EXTRA.update(EXTRA_W16); SITES.update(SITES_W16)
 for c in C_W16: c.update(EXTRA[c["slug"]]); c.setdefault("site", SITES.get(c["slug"], ""))
+
+# ---- W17: HP bouw- en aannemersbedrijf (17-12-2026) ----
+C_W17 = [
+ dict(slug="hp-bouwers", taal="nl", naam="HP bouw- en aannemersbedrijf", kort="HP Bouw", juridisch="HP Bouw- en Aannemersbedrijf B.V.", init="H", font="Sora",
+      kleur=dict(bg="#1b2a52", ink="#141d36", acc="#d98c2b", licht="#f3f4f7", held="#1b2a52"),
+      titel="bouw- en aannemersbedrijf in Woerden", eyebrow="Bouw- en aannemersbedrijf uit Woerden · maatwerk is onze specialiteit",
+      h1="Nieuwbouw, verbouw en renovatie. Op maat, uit Woerden.", lead="Van een vrijstaande villa in Waterrijk tot een gerenoveerde hooiberg en een nieuwe dakopbouw. Samen met een vast netwerk van elektricien, loodgieter, stukadoor, tegelzetter, interieurbouwer en hovenier.",
+      feiten=[("Maatwerk", "elk project op maat"), ("Woerden", "Daggeldersweg 16a"), ("Particulier", "én zakelijk"), ("Eén aanspreekpunt", "met vast netwerk van vakmensen")],
+      diensten=[("dak", "Nieuwbouw", "Woningen en bedrijfspanden, van ontwerp tot oplevering."), ("kraan", "Verbouw en uitbouw", "Uitbouwen, dakkapellen en dakopbouwen."),
+                ("tandwiel", "Renovatie", "Gevelrenovatie, nieuwe kozijnen en het opknappen van bijzondere panden."), ("isolatie", "Isoleren", "Woningen isoleren voor meer comfort en een lagere energierekening."),
+                ("druppel", "Keuken en badkamer", "Samen met onze vaste loodgieter, tegelzetter en interieurbouwer."), ("schild", "Garages, schuren en carports", "Ook tuinmuren en buitenverblijven.")],
+      waarom_intro="U heeft één aanspreekpunt, wij regelen de vakmensen.",
+      waarom=["Maatwerk in nieuwbouw, verbouw en renovatie", "Vast netwerk van vakmensen", "Projecten in Woerden, Oudewater en omgeving", "Altijd op de hoogte van nieuwe producten en technieken"],
+      tel="0348 420 777", mail="info@hpbouwers.nl", adres="Daggeldersweg 16a, 3449 JD Woerden"),
+]
+EXTRA_W17 = {
+ "hp-bouwers": dict(logo="dak", velden=[["Wat wilt u laten doen?", "Nieuwbouw", "Verbouw of uitbouw", "Renovatie", "Dakkapel of dakopbouw", "Keuken of badkamer", "Anders"], "Plaats", "Wanneer wilt u starten?"],
+   certs=["Maatwerk", "Gevestigd in Woerden"],
+   faq=[("Doen jullie ook kleinere verbouwingen?", "Ja. Naast nieuwbouw doen we uitbouwen, dakkapellen, kozijnen, keukens en badkamers."),
+        ("Werken jullie voor bedrijven?", "Ja, bijvoorbeeld een nieuwe entree voor een autodealer en een bedrijfspand aan de Barwoutswaarder."),
+        ("Hoe vraag ik een offerte aan?", "Bel 0348 420 777 of vul het formulier in, dan komen we langs.")],
+   verbeterd=["Uw homepage zegt nu alleen \"uw partner\"; bezoekers zien niet direct wat u bouwt",
+              "Telefoonnummer en offerteknop bovenaan, niet alleen op de contactpagina",
+              "Uw mooie projecten als grote foto's met een korte uitleg",
+              "De slider draait op een plug-inversie uit 2018; dit concept heeft geen verouderde plug-ins"]),
+}
+SITES_W17 = {"hp-bouwers": "https://hpbouwers.nl"}
+C += C_W17
+EXTRA.update(EXTRA_W17); SITES.update(SITES_W17)
+for c in C_W17: c.update(EXTRA[c["slug"]]); c.setdefault("site", SITES.get(c["slug"], ""))
