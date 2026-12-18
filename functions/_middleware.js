@@ -202,6 +202,8 @@ export async function onRequest(ctx) {
     .on('meta[property="og:image"]', new Inhoud("https://collensgroup.com" + BRON, url.origin + basis))
     .on("head", new Kop(`<link rel="canonical" href="${canon.replace(/"/g, "&quot;")}"><meta property="og:url" content="${canon.replace(/"/g, "&quot;")}">`));
   if (live) rw = rw.on('meta[name="robots"]', new Weg());
+  // Pinterest-websiteclaim voor Kims eigen Pinterest-account (suismuishome), alleen op haar eigen domein
+  if (live) rw = rw.on("head", new Kop('<meta name="p:domain_verify" content="f9528feb76d8d67aa2c41f147a7c1358">'));
   const abs = (pad2) => url.origin + basis + "/" + pad2;
   if (prod) {
     const titel = prod.n + " – " + eur(prod.p) + " | Suismuis Home";
