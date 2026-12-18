@@ -1586,3 +1586,33 @@ SITES_W19 = {"evident-bouw": "https://www.evidentbouw.nl", "kalkhoven-elektrotec
 C += C_W19
 EXTRA.update(EXTRA_W19); SITES.update(SITES_W19)
 for c in C_W19: c.update(EXTRA[c["slug"]]); c.setdefault("site", SITES.get(c["slug"], ""))
+
+# ---- W20: NL BV Zoetermeer (18-12-2026) ----
+C_W20 = [
+ dict(slug="j-de-haan", taal="nl", naam="J. de Haan", kort="De Haan", juridisch="J. de Haan B.V.", init="H", font="Sora",
+      kleur=dict(bg="#0b6fa8", ink="#0a2d45", acc="#e8603c", licht="#f3f6f9", held="#0b6fa8"),
+      titel="loodgieter en dakdekker in Zoetermeer", eyebrow="Loodgieters- en dakdekkersbedrijf in Zoetermeer · sinds 1972",
+      h1="Loodgieters- en dakwerk voor corporaties, VvE's en aannemers.", lead="Lekkages, sanitair, riolering, dakbedekking, dakgoten en zinkwerk in Zoetermeer en omstreken. Met eigen monteurs, een eigen zinkwerkplaats en een erkenning als gas- en watertechnisch installateur.",
+      feiten=[("Sinds 1972", "een begrip in Zoetermeer"), ("18 medewerkers", "grotendeels zelf opgeleid"), ("Sterkin/SEI", "erkend gas- en watertechnisch installateur"), ("VCA", "gecertificeerd bedrijf")],
+      diensten=[("druppel", "Lekkages", "Snel opsporen en verhelpen, van leiding tot dak."), ("tandwiel", "Sanitair en leidingen", "Gas, water en afvoer: aanleggen, herstellen en onderhouden."),
+                ("weg", "Riolering", "Rioleringen aanleggen, herstellen en vervangen."), ("dak", "Dakbedekking", "Platte daken vernieuwen en onderhouden."),
+                ("goot", "Dakgoten, zinkwerk en HWA's", "Uit onze eigen zinkwerkplaats."), ("klok", "Onderhoud en renovatie", "Toiletten, badkamers en daken, ook niet-planmatig onderhoud (NPO).")],
+      waarom_intro="Alle voorkomende gas-, water-, afvoer-, dak- en zinkwerk onder één dak.",
+      waarom=["Al sinds 1972 actief in Zoetermeer en omstreken", "Lid van Techniek Nederland", "Eigen zinkwerkplaats, magazijn en opslag", "Werkgebied van Den Haag en Delft tot Leiden en Gouda"],
+      tel="079 – 331 03 81", mail="info@jdehaanbv.nl", adres="Philipstraat 23, 2722 NA Zoetermeer"),
+]
+EXTRA_W20 = {
+ "j-de-haan": dict(logo="druppel", velden=[["Waarmee kunnen we helpen?", "Lekkage", "Sanitair of leidingen", "Riolering", "Dakbedekking", "Dakgoot of zinkwerk", "Anders"], "Bedrijfsnaam of VvE", "Plaats"],
+   certs=["Sterkin/SEI-erkend", "VCA-gecertificeerd"],
+   faq=[("Voor wie werken jullie?", "Vooral voor woningcorporaties, verenigingen van eigenaren en aannemers, met veel niet-planmatig onderhoud (NPO)."),
+        ("In welke regio werken jullie?", "Zoetermeer, Pijnacker, Nootdorp, Delft, Den Haag, Leidschendam, Voorburg, Rijswijk, Leiden, Alphen a/d Rijn, Waddinxveen en Gouda."),
+        ("Hoe vraag ik een offerte aan?", "Bel 079 – 331 03 81 of vul het formulier in, dan nemen we zo snel mogelijk contact op.")],
+   verbeterd=["Op mobiel breekt uw hoofdkop nu midden in woorden af (\"LOODGIETER S-\", \"W ERKZAAMHEDE N\"); hier staat hij netjes",
+              "Een belknop die op mobiel altijd in beeld blijft",
+              "Uw erkenningen en ruim 50 jaar ervaring direct zichtbaar bovenaan",
+              "Een frisse, moderne uitstraling"]),
+}
+SITES_W20 = {"j-de-haan": "https://jdehaanbv.nl"}
+C += C_W20
+EXTRA.update(EXTRA_W20); SITES.update(SITES_W20)
+for c in C_W20: c.update(EXTRA[c["slug"]]); c.setdefault("site", SITES.get(c["slug"], ""))
