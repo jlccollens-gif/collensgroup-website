@@ -558,5 +558,21 @@
   "token": "cgc-bol-vermeulen-9253db15",
   "h1": "Storing aan uw cv of een lekkage? Eén telefoontje.",
   "lead": "Cv-ketels, onderhoud, riolering, loodgieterswerk en dakwerk in Gouda en omgeving. Twee familiebedrijven onder één dak aan de Nijverheidsstraat, voor particulieren, VvE's en woningcorporaties."
+ },
+ "evident-bouw": {
+  "bedrijf": "Evident Bouw B.V.",
+  "site": "https://www.evidentbouw.nl",
+  "mail": "info@evidentbouw.nl",
+  "token": "cgc-evident-bouw-feda4c4e",
+  "h1": "Uw woning groter, mooier en duurzamer. Gebouwd vanuit Zeist.",
+  "lead": "Woningvergroting, renovatie en restauratie en duurzaam bouwen met biobased materialen. Voor particulieren en bedrijven in de regio Utrecht, met een vaste projectmanager en eenduidige afspraken."
+ },
+ "kalkhoven-elektrotechniek": {
+  "bedrijf": "Kalkhoven Elektrotechniek B.V.",
+  "site": "https://kalkhoven.nl",
+  "mail": "website@kalkhoven.nl",
+  "token": "cgc-kalkhoven-elektrotechniek-89575f5b",
+  "h1": "Elektra, data en beveiliging. Met 33 vakmensen uit Zeist.",
+  "lead": "Van een nieuwe meterkast en laadpaal tot complete installaties voor kantoorpanden: ontwerp, aanleg en onderhoud. Bij een storing is onze storingsdienst 24/7 bereikbaar."
  }
 }
