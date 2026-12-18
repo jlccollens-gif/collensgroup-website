@@ -105,8 +105,13 @@ APPS = [
     },
 ]
 
+# Lettertypen niet-blokkerend laden (E-003, Lighthouse 18-12: render-blocking ~0,8–2 s op mobiel). display=swap toont
+# eerst de systeemletter; noscript houdt de gewone link voor bezoekers zonder JavaScript.
+FONTS_URL = "https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">')
+         f'<link rel="preload" as="style" href="{FONTS_URL}">'
+         f'<link rel="stylesheet" href="{FONTS_URL}" media="print" onload="this.media=\'all\'">'
+         f'<noscript><link rel="stylesheet" href="{FONTS_URL}"></noscript>')
 LOGO = '<img src="img/logo-icon-96.png" width="32" height="32" alt="" style="border-radius:50%;display:block">'
 
 def e(s): return html.escape(s, quote=True)
