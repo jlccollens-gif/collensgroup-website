@@ -1536,3 +1536,53 @@ SITES_W18 = {"etb-hogenes": "https://etbhogenes.nl", "bol-vermeulen": "https://w
 C += C_W18
 EXTRA.update(EXTRA_W18); SITES.update(SITES_W18)
 for c in C_W18: c.update(EXTRA[c["slug"]]); c.setdefault("site", SITES.get(c["slug"], ""))
+
+# ---- W19: NL BV's Zeist (18-12-2026) ----
+C_W19 = [
+ dict(slug="evident-bouw", taal="nl", naam="EvidentBouw", kort="EvidentBouw", juridisch="Evident Bouw B.V.", init="E", font="Sora",
+      kleur=dict(bg="#2f3b2c", ink="#1f271d", acc="#e8892c", licht="#f4f5f0", held="#2f3b2c"),
+      titel="duurzame aannemer in Zeist", eyebrow="Aannemer uit Zeist · specialist in verduurzamen",
+      h1="Uw woning groter, mooier en duurzamer. Gebouwd vanuit Zeist.", lead="Woningvergroting, renovatie en restauratie en duurzaam bouwen met biobased materialen. Voor particulieren en bedrijven in de regio Utrecht, met een vaste projectmanager en eenduidige afspraken.",
+      feiten=[("Biobased", "materialen die CO₂ opslaan"), ("Regio Utrecht", "gevestigd in Zeist"), ("Nooit vooruit", "factuur pas na start werk"), ("Eén team", "van ontwerp tot oplevering")],
+      diensten=[("dak", "Woning vergroten", "Aanbouw, uitbouw, extra garage of dakkapel."), ("tandwiel", "Renovatie en restauratie", "Bestaande en bijzondere panden met respect voor het origineel."),
+                ("isolatie", "Duurzaam bouwen", "Biobased materialen en energiezuinige oplossingen."), ("kraan", "Nieuwbouw", "Uw eigen woning op maat, binnen budget."),
+                ("pakket", "Zakelijk", "Bouwprojecten voor bedrijven en organisaties."), ("klok", "Tijdens de verbouwing", "Vaste planning en begeleiding bij elke keuze.")],
+      waarom_intro="Duurzaamheid is de norm, innovatie de standaard.",
+      waarom=["Directeur bespreekt zelf uw wensen", "Heldere kostenraming door onze calculator", "U betaalt nooit vooruit", "Vaste projectmanager tijdens de bouw"],
+      tel="030 30 30 014", mail="info@evidentbouw.nl", adres="De La Reylaan 34-52, 3707 TM Zeist"),
+ dict(slug="kalkhoven-elektrotechniek", taal="nl", naam="Kalkhoven Elektrotechniek", kort="Kalkhoven", juridisch="Kalkhoven Elektrotechniek B.V.", init="K", font="Manrope",
+      kleur=dict(bg="#a3122a", ink="#3a0a12", acc="#f6b21a", licht="#f7f4f4", held="#a3122a"),
+      titel="elektrotechnisch bedrijf in Zeist", eyebrow="Elektrotechniek op maat · familiebedrijf uit Zeist",
+      h1="Elektra, data en beveiliging. Met 33 vakmensen uit Zeist.", lead="Van een nieuwe meterkast en laadpaal tot complete installaties voor kantoorpanden: ontwerp, aanleg en onderhoud. Bij een storing is onze storingsdienst 24/7 bereikbaar.",
+      feiten=[("24/7", "storingsdienst"), ("33 collega's", "in eigen dienst"), ("Familiebedrijf", "tweede generatie Maarse"), ("Zeist", "Dijnselburgerlaan 1-13")],
+      diensten=[("tandwiel", "Elektra", "Ontwerp, aanleg en onderhoud van elektrische installaties."), ("rail", "Data-installaties", "Moderne netwerk- en data-infrastructuur."),
+                ("schild", "Beveiliging", "Inbraak-, brand- en alarminstallaties en intercoms."), ("isolatie", "Zonnepanelen en laadpalen", "Duurzame oplossingen voor woning en bedrijf."),
+                ("klok", "Storingen", "24/7 bereikbaar, buiten kantoortijd doorgeschakeld."), ("kraan", "Verbouw kantoorpanden", "Complete elektrotechniek bij verbouw en renovatie.")],
+      waarom_intro="Jarenlange relaties, want wij kennen uw gebouw.",
+      waarom=["Familiebedrijf met 33 vakmensen", "Storingsdienst 24/7 bereikbaar", "Van ontwerp tot onderhoud in eigen hand", "Snel schakelen omdat we uw installatie kennen"],
+      tel="030 - 699 0539", mail="website@kalkhoven.nl", adres="Dijnselburgerlaan 1-13, 3705 LP Zeist"),
+]
+EXTRA_W19 = {
+ "evident-bouw": dict(logo="dak", velden=[["Wat wilt u laten doen?", "Woning vergroten", "Renovatie of restauratie", "Duurzaam bouwen", "Nieuwbouw", "Zakelijk project", "Anders"], "Plaats", "Wanneer wilt u starten?"],
+   certs=["Biobased bouwen", "Regio Utrecht"],
+   faq=[("Moet ik vooruitbetalen?", "Nee. We factureren pas na de start van de werkzaamheden."),
+        ("Doen jullie ook kleine projecten?", "Ja, van een dakkapel of extra garage tot een complete woning."),
+        ("In welke regio werken jullie?", "Vanuit Zeist vooral in de regio Utrecht.")],
+   verbeterd=["Sneller: uw homepage toont op mobiel ruim 10 seconden alleen een laadscherm; dit concept staat er direct",
+              "Een cookiemelding die voldoet aan de regels (doorklikken telt niet als toestemming)",
+              "Woningvergroting, renovatie en duurzaam bouwen direct zichtbaar bovenaan",
+              "Telefoon- en offerteknop die op mobiel altijd in beeld blijven"]),
+ "kalkhoven-elektrotechniek": dict(logo="tandwiel", velden=[["Waarmee kunnen we helpen?", "Storing", "Elektra", "Data-installatie", "Beveiliging", "Zonnepanelen of laadpaal", "Anders"], "Bedrijfsnaam of plaats", "Toelichting"],
+   certs=["Storingsdienst 24/7", "Familiebedrijf"],
+   faq=[("Zijn jullie buiten kantoortijden bereikbaar?", "Ja. Onze storingsdienst is 24/7 bereikbaar; buiten kantoortijden wordt u doorgeschakeld."),
+        ("Werken jullie voor bedrijven én particulieren?", "Ja, van kantoorpanden tot een nieuwe meterkast thuis."),
+        ("Kunnen jullie ook zonnepanelen en laadpalen plaatsen?", "Ja, dat valt onder onze duurzame oplossingen.")],
+   verbeterd=["Op mobiel valt uw ondertitel nu half buiten beeld; hier staat alles netjes in het scherm",
+              "De 24/7 storingsdienst als knop bovenaan, met een nummer dat u met één tik belt",
+              "Uw vier specialismen direct zichtbaar, zonder slider",
+              "Sneller laden op mobiel"]),
+}
+SITES_W19 = {"evident-bouw": "https://www.evidentbouw.nl", "kalkhoven-elektrotechniek": "https://kalkhoven.nl"}
+C += C_W19
+EXTRA.update(EXTRA_W19); SITES.update(SITES_W19)
+for c in C_W19: c.update(EXTRA[c["slug"]]); c.setdefault("site", SITES.get(c["slug"], ""))
