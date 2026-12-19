@@ -136,7 +136,7 @@
   try { gesprek = JSON.parse(sessionStorage.getItem("suis-chat") || "[]"); } catch (e) { gesprek = []; }
   var bewaarGesprek = function () { try { sessionStorage.setItem("suis-chat", JSON.stringify(gesprek.slice(-20))); } catch (e) { /* geen opslag */ } };
   var knopC = document.createElement("button");
-  knopC.type = "button"; knopC.className = "advies-knop"; knopC.setAttribute("aria-haspopup", "dialog"); knopC.setAttribute("aria-expanded", "false");
+  knopC.type = "button"; knopC.className = "advies-knop"; knopC.setAttribute("aria-haspopup", "dialog"); knopC.setAttribute("aria-expanded", "false"); knopC.setAttribute("aria-label", "Vraag de stylist");
   knopC.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Vraag de stylist</span>';
   var paneel = document.createElement("section");
   paneel.className = "advies"; paneel.hidden = true; paneel.setAttribute("role", "dialog"); paneel.setAttribute("aria-label", "Interieurstyliste Suus");
