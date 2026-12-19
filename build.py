@@ -113,6 +113,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          f'<link rel="stylesheet" href="{FONTS_URL}" media="print" onload="this.media=\'all\'">'
          f'<noscript><link rel="stylesheet" href="{FONTS_URL}"></noscript>')
 LOGO = '<img src="img/logo-icon-96.png" width="32" height="32" alt="" style="border-radius:50%;display:block">'
+LOGO_VOET = LOGO.replace('<img ', '<img loading="lazy" decoding="async" ', 1)
 
 def e(s): return html.escape(s, quote=True)
 
@@ -173,7 +174,7 @@ def footer_html(lang, kvk=""):
     else:
         F = FOOT[lang]; home = "en.html" if lang == "en" else "index.html"
     kols = "".join(f'<div class="voet-kol"><h2>{e(k)}</h2><ul>' + "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in links) + '</ul></div>' for k, links in F["kol"])
-    return (f'<footer class="voet"><div class="wrap voet-grid"><div class="voet-merk"><a class="merk merk-licht" href="{home}">{LOGO}{CONFIG["naam"]}</a><p>{e(F["tag"])}</p></div>{kols}</div>'
+    return (f'<footer class="voet"><div class="wrap voet-grid"><div class="voet-merk"><a class="merk merk-licht" href="{home}">{LOGO_VOET}{CONFIG["naam"]}</a><p>{e(F["tag"])}</p></div>{kols}</div>'
             f'<div class="wrap voet-onder"><span>© {datetime.date.today().year} {CONFIG["naam"]}{kvk}</span>{footer_social(lang)}<span>{e(F["copy"])}</span></div></footer>')
 
 SNEL_JS = """<script>(()=>{const t=document.querySelector('[data-terug]');if(t){t.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){e.preventDefault();history.back()}}catch(_){}})}document.querySelectorAll('details.snel,details.taalkeuze').forEach(d=>{document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});d.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{d.open=false}))})})();</script>"""
@@ -663,7 +664,7 @@ def app_rijen(zonder_games=False):
     for a in APPS:
         if not a.get("publiceer"): continue
         if zonder_games and a.get("soort") == "Game": continue
-        ico = f'<img src="{a["icoon"]}" alt="" width="76" height="76" style="border-radius:20px">' if a.get("icoon") else f'<div class="app-ico" style="background:{a["kleur"]};color:#fff" aria-hidden="true">{a["letter"]}</div>'
+        ico = f'<img src="{a["icoon"]}" alt="" width="76" height="76" loading="lazy" decoding="async" style="border-radius:20px">' if a.get("icoon") else f'<div class="app-ico" style="background:{a["kleur"]};color:#fff" aria-hidden="true">{a["letter"]}</div>'
         rows += f'''<div class="app-rij">{ico}
 <div><span class="soort">{e(a["soort"])} · {e(a["status"])}</span><h3>{e(a["naam"])}</h3><p style="margin:6px 0 0;color:var(--zacht)">{e(a["kort"])}</p></div>
 <a class="knop" href="app-{a["slug"]}.html">Bekijk {e(a["naam"])}</a></div>'''
