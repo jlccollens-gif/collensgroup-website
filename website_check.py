@@ -25,7 +25,7 @@ FORMULIER = """<article class="tekst breed"><h1>Gratis website-check</h1>
 <p><button class="knop geel" type="submit">Stuur mij een gratis concept</button></p>
 <p class="noot">We gebruiken je gegevens alleen voor dit concept en de prijs. <a href="privacy.html">Privacyverklaring</a>.</p>
 <p id="wc-lead-melding" class="melding" role="status" aria-live="polite"></p></form>
-<style>.wc-score{font-size:3rem;font-weight:800;line-height:1;margin:.2em 0}.wc-balk{display:grid;grid-template-columns:7.5em 1fr 2.5em;gap:10px;align-items:center;margin:6px 0}.wc-balk span.b{height:10px;border-radius:6px;background:#e6e2da;overflow:hidden}.wc-balk span.b i{display:block;height:100%;background:#1f6f5c}.wc-balk span.b i.laag{background:#b4442f}.wc-balk span.b i.mid{background:#c58b1c}.wc-punten li{margin:.35em 0}</style>
+<style>.wc-score{font-size:3rem;font-weight:800;line-height:1;margin:.2em 0}.wc-balk{display:grid;grid-template-columns:7.5em 1fr 2.5em;gap:10px;align-items:center;margin:6px 0}.wc-balk span.b{height:10px;border-radius:6px;background:#e6e2da;overflow:hidden}.wc-balk span.b i{display:block;height:100%;background:#1f6f5c}.wc-balk span.b i.laag{background:#b4442f}.wc-balk span.b i.mid{background:#c58b1c}.wc-punten li{margin:.35em 0}#wc-uitslag h3,#wc-uitslag h2{color:inherit}</style>
 <script>
 const SBK={url:"https://eyrfizayagcwaxbxyeuh.supabase.co",key:"sb_publishable_OXoe3_8uenkdDoeuCq4G9A_MXOTuWjb"};
 const wf=document.getElementById("wc"),wm=document.getElementById("wc-melding"),wu=document.getElementById("wc-uitslag"),lf=document.getElementById("wc-lead"),lm=document.getElementById("wc-lead-melding");
