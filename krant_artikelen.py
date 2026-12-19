@@ -355,6 +355,39 @@ ARTIKELEN.insert(0, {
  "rel": [("animatie-laten-maken.html", "Animatiefilm laten maken"), ("app-manu-en-khanun.html", "Manu en Khanun"), ("reels-laten-maken.html", "Reels laten maken")],
 })
 
+ARTIKELEN.insert(0, {
+ "slug": "website-check-gratis",
+ "datum": "2026-12-19",
+ "seo": "Gratis website-check: 7 punten die je zelf kunt testen",
+ "titel": "Gratis website-check: zo test je in 5 minuten of je website klanten kost",
+ "desc": "Doe een gratis website-check: snelheid, mobiel, Google-basis, veiligheid en contact. Met de grenswaarden die Google zelf noemt en wat je eraan doet.",
+ "h1": "Gratis website-check: test in 5 minuten of je website klanten kost",
+ "lead": "Een website kan er prima uitzien en toch bezoekers kosten: omdat hij traag laadt op een telefoon, omdat Google niet goed snapt waar hij over gaat, of omdat een bezoeker nergens met één tik kan bellen. Met deze zeven punten zie je snel waar het misgaat. Liever direct een uitslag? Doe de gratis website-check.",
+ "hero": ("website-check-hero", "Uitslag van de gratis website-check van Collens Group met scores voor snelheid, mobiel, Google, contact en veiligheid"),
+ "secties": [
+  ("1. Snelheid: hoe lang wacht een bezoeker?", "<p>Google meet de ervaring van bezoekers met de Core Web Vitals. Voor een goede score moet het grootste element op de pagina (meestal de hoofdfoto of kop) binnen 2,5 seconden in beeld staan, moet de pagina binnen 200 milliseconden reageren op een tik of klik, en mag de indeling tijdens het laden nauwelijks verspringen (een CLS van 0,1 of lager). Dat zijn de grenswaarden die Google zelf hanteert.</p><p>Je eerste aanwijzing is de reactietijd van de server: duurt het al langer dan een seconde voordat er iets terugkomt, dan haal je die 2,5 seconden op een telefoon zelden. Veelvoorkomende oorzaken zijn goedkope gedeelde hosting, zware plug-ins en foto's die veel groter zijn dan nodig.</p>"),
+  ("2. Mobiel: werkt de site op een telefoon?", "<p>Google kijkt voor de beoordeling van je site vooral naar de mobiele versie. Open je site op je eigen telefoon en let op drie dingen: valt er tekst of een logo buiten het scherm, moet je inzoomen om iets te lezen, en zijn knoppen groot genoeg om met je duim te raken? Technisch hoort er in de broncode een zogenoemde viewport-instelling te staan; zonder die regel toont een telefoon de pagina als een verkleinde desktopsite.</p>"),
+  ("3. De basis voor Google: titel, omschrijving en kop", "<p>Elke pagina heeft een titel nodig die in de zoekresultaten verschijnt. Houd hem kort genoeg om niet afgekapt te worden en zet je belangrijkste dienst en plaats vooraan. Daarnaast helpt een omschrijving (meta description) van een à twee zinnen: Google gebruikt die vaak als tekstje onder je titel. Op de pagina zelf werkt één duidelijke hoofdkop (H1) het best, met tussenkoppen eronder.</p>"),
+  ("4. Afbeeldingen met een beschrijving", "<p>Geef elke inhoudelijke afbeelding een korte beschrijving (alt-tekst). Die lezen zoekmachines en schermlezers voor blinde en slechtziende bezoekers. Ontbreekt die, dan weet Google niet wat er op de foto staat en mis je vindbaarheid in Google Afbeeldingen.</p>"),
+  ("5. Gestructureerde gegevens", "<p>Met gestructureerde gegevens vertel je Google in een vaste vorm wie je bent: bedrijfsnaam, adres, telefoonnummer en openingstijden. Het is geen garantie op een opvallende weergave in de zoekresultaten, maar het maakt je bedrijfsgegevens wel eenduidig leesbaar voor zoekmachines en AI-assistenten.</p>"),
+  ("6. Veiligheid: opent je site via https?", "<p>Typ je adres in zonder https en kijk wat er gebeurt. Krijg je een melding als 'Niet veilig', of opent de site alleen via http, dan schrikt dat bezoekers af. Een gratis certificaat regelt dit bij vrijwel elke hostingpartij.</p>"),
+  ("7. Contact: kan een bezoeker je meteen bereiken?", "<p>Een bezoeker die klaar is om te kiezen, wil niet zoeken. Zet je telefoonnummer zo neer dat je er op een telefoon met één tik mee belt, en zorg voor een kort contact- of offerteformulier dat op mobiel goed werkt. Een WhatsApp-knop werkt voor veel kleine bedrijven goed als extra route.</p>"),
+  ("Liever direct een uitslag?", "<p>Met de <a href='website-check.html'>gratis website-check</a> vul je je webadres in en zie je binnen een halve minuut hoe je homepage scoort op snelheid, mobiel, Google, contact en veiligheid, met de punten die je bezoekers of vindbaarheid kosten. Wil je zien hoe het er opgelost uitziet, dan maken we binnen 48 uur gratis een concept van je nieuwe homepage. Bekijk ook <a href='website-laten-maken.html'>website laten maken</a> en <a href='website-snelheid-core-web-vitals.html'>website-snelheid en Core Web Vitals</a>.</p>"),
+ ],
+ "faq": [
+  ("Wat is een goede laadtijd voor een website?", "Google noemt een Largest Contentful Paint van 2,5 seconden of sneller als goed. Dat is het moment waarop het grootste element van de pagina in beeld staat. Daarnaast moet de pagina binnen 200 milliseconden reageren op een tik of klik en mag de indeling nauwelijks verspringen."),
+  ("Is een website-check hetzelfde als een SEO-audit?", "Nee. Een website-check is een snelle eerste meting van de basis, meestal van je homepage. Een volledige audit kijkt naar alle pagina's, zoekwoorden, concurrentie en links. De check laat wel snel zien of er grote problemen zijn die je bezoekers of vindbaarheid kosten."),
+  ("Wat kost het om de punten uit de check op te lossen?", "Dat hangt af van de oorzaak. Een ontbrekende titel of omschrijving is snel aangepast; een trage site op zware hosting vraagt soms om een nieuwe opbouw. Bij Collens Group begint een nieuwe one-page website bij €795 excl. btw, en je krijgt eerst een gratis concept en een vaste prijs."),
+ ],
+ "bronnen": [
+  ("web.dev (Google): Web Vitals", "https://web.dev/articles/vitals"),
+  ("Google Search Central: Mobile-first indexing", "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"),
+  ("Google Search Central: Titellinks in zoekresultaten", "https://developers.google.com/search/docs/appearance/title-link"),
+  ("Google Search Central: Fragmenten en meta descriptions", "https://developers.google.com/search/docs/appearance/snippet"),
+ ],
+ "rel": [("website-check.html", "Gratis website-check"), ("website-laten-maken.html", "Website laten maken"), ("website-snelheid-core-web-vitals.html", "Website-snelheid en Core Web Vitals"), ("wat-kost-een-website.html", "Wat kost een website?")],
+})
+
 KRANT_SLUGS = {a["slug"] + ".html" for a in ARTIKELEN}
 
 

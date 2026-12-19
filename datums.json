@@ -82,7 +82,7 @@
  "artikelen.html": {
   "bijgewerkt": "2026-12-19",
   "gepubliceerd": "2026-11-30",
-  "hash2": "2fa46e5972a329a5"
+  "hash2": "564b4a019c193c20"
  },
  "bedankt.html": {
   "bijgewerkt": "2026-12-19",
@@ -449,6 +449,11 @@
   "gepubliceerd": "2026-11-30",
   "hash2": "cabf2b1857e04cba"
  },
+ "website-check-gratis.html": {
+  "bijgewerkt": "2026-12-19",
+  "gepubliceerd": "2026-12-19",
+  "hash2": "70fe929d46f16da4"
+ },
  "website-check.html": {
   "bijgewerkt": "2026-12-19",
   "gepubliceerd": "2026-12-19",
@@ -512,7 +517,7 @@
  "website-laten-maken.html": {
   "bijgewerkt": "2026-12-19",
   "gepubliceerd": "2026-11-30",
-  "hash2": "8173d05fdc4c50b6"
+  "hash2": "1ff5ecf931981fb8"
  },
  "website-snelheid-core-web-vitals.html": {
   "bijgewerkt": "2026-12-19",

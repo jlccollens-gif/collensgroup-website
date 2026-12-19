@@ -601,6 +601,7 @@ def dienst_pagina(d):
 <h2>Vergeleken met de markt</h2><p>{e(tekst)} <span class="bron">Bron: <a href="{url}" rel="nofollow noopener">{e(bron)}</a>.</span></p>
 <h2>Onze pakketten</h2><div class="pakketten">{kaarten}</div>
 <p style="margin-top:20px"><a class="knop geel" href="index.html#contact">Vraag je gratis concept aan</a></p>
+{'<p class="noot" style="margin-top:10px">Heb je al een website? <a href="website-check.html">Doe de gratis website-check</a> en zie binnen een halve minuut hoe hij scoort op snelheid, mobiel en Google.</p>' if ("website" in d["slug"] or "webshop" in d["slug"]) else ""}
 <h2>Extra&rsquo;s en onderhoud</h2><table class="lijst">{extra}</table>
 <p class="noot">Alle prijzen zijn exclusief 21% btw. Bij &ldquo;vanaf&rdquo; hoort het pakket zoals hierboven beschreven; wijkt jouw project daarvan af, dan krijg je vooraf een vaste prijs op maat. Externe kosten (zoals domein, tools of store-accounts) staan vooraf in de offerte.</p>
 {"".join(f"<h2>{e(h)}</h2>{x}" for h, x in d.get("secties", []))}
