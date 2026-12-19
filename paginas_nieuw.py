@@ -210,6 +210,9 @@ u.addEventListener("click",e=>{if(e.target.closest("a.knop.geel")&&window.cgEven
 <p>Hosting kan voor de meeste kleine sites gratis. Onderhoud is een keuze, geen verplichting. Wil je weten hoe dit zich verhoudt tot de markt, lees dan <a href="wat-kost-een-website.html">wat een website kost</a>.</p></article>''',
         crumbs=[("Home", "index.html"), ("Kostencalculator", "kostencalculator.html")]))
 
+    import website_check
+    pages.append(website_check.pagina(page, faq_html, faq_ld))
+
     # ---------- VERGELIJK: APP OF WEBSITE ----------
     faq_aw = [("Wat is goedkoper: een app of een website?", "Een website. Bij ons begint een website bij €795 en een app bij €4.950, allemaal exclusief 21% btw. Een website heeft ook lagere vaste kosten: geen store-accounts, en hosting kan voor kleine sites gratis. Een app is pas de investering waard als gebruikers vaak terugkomen, een account nodig hebben of meldingen moeten krijgen. Twijfel je? Dan adviseren we je eerlijk welke van de twee bij je doel past."),
               ("Kan een website ook op een telefoon werken?", "Ja. Elke website die wij bouwen is mobielvriendelijk en ontwerpen we eerst voor de telefoon, omdat de meeste bezoekers daar binnenkomen. Bezoekers hoeven niets te installeren: ze openen gewoon een link. Je kunt een website zelfs als icoon op het beginscherm laten zetten. Alleen voor pushmeldingen, offline gebruik of functies als de camera is een echte app meestal beter."),
