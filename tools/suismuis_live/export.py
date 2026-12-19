@@ -96,7 +96,9 @@ fn = re.sub(r'env\("SUISMUIS_AFZENDER", "[^"]*"\)', 'env("SUISMUIS_AFZENDER", en
 fn = fn.replace('"https://collensgroup.com/concept/suismuis"', 'env("SUISMUIS_SITE").replace(/\\/$/, "")')
 assert "collens" not in fn.lower(), [l for l in fn.splitlines() if "collens" in l.lower()]
 open(os.path.join(UIT, "server", "2-functie-suismuis.ts"), "w", encoding="utf-8").write(fn)
-sql = open(os.path.join(ROOT, "tools", "suismuis_live", "database.sql"), encoding="utf-8").read().rstrip() + "\n\n" + open(os.path.join(ROOT, "tools", "suismuis_live", "leveranciers.sql"), encoding="utf-8").read()
+# leveranciers.sql staat niet meer in git (bedrijfsgeheim Kim, 19-12-2026); kopie in projectdocs claude/klanten/suismuis/.
+_lev = os.path.join(ROOT, "tools", "suismuis_live", "leveranciers.sql")
+sql = open(os.path.join(ROOT, "tools", "suismuis_live", "database.sql"), encoding="utf-8").read().rstrip() + "\n\n" + (open(_lev, encoding="utf-8").read() if os.path.exists(_lev) else "-- leverancierslinks: zet ze via de bestelbalie of uit de projectkopie\n")
 assert "collens" not in sql.lower()
 open(os.path.join(UIT, "server", "1-database.sql"), "w", encoding="utf-8").write(sql)
 ci = open(os.path.join(ROOT, "tools", "suismuis_live", "CLAUDE-INSTRUCTIES.md"), encoding="utf-8").read()
