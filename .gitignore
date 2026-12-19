@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 groei.db
 *.db
+
+# Nooit in git (openbare repo): leveranciers, prospectregister, backendcode
+tools/suismuis_live/leveranciers.sql
+tools/concepten/concepten_register.json
+tools/suismuis_live/functie*/
+supabase/functions/
