@@ -664,7 +664,8 @@ def app_rijen(zonder_games=False):
     for a in APPS:
         if not a.get("publiceer"): continue
         if zonder_games and a.get("soort") == "Game": continue
-        ico = f'<img src="{a["icoon"]}" alt="" width="76" height="76" loading="lazy" decoding="async" style="border-radius:20px">' if a.get("icoon") else f'<div class="app-ico" style="background:{a["kleur"]};color:#fff" aria-hidden="true">{a["letter"]}</div>'
+        lazy = ' loading="lazy" decoding="async"' if rows else ''  # eerste icoon eager (boven de vouw op apps.html)
+        ico = f'<img src="{a["icoon"]}" alt="" width="76" height="76"{lazy} style="border-radius:20px">' if a.get("icoon") else f'<div class="app-ico" style="background:{a["kleur"]};color:#fff" aria-hidden="true">{a["letter"]}</div>'
         rows += f'''<div class="app-rij">{ico}
 <div><span class="soort">{e(a["soort"])} · {e(a["status"])}</span><h3>{e(a["naam"])}</h3><p style="margin:6px 0 0;color:var(--zacht)">{e(a["kort"])}</p></div>
 <a class="knop" href="app-{a["slug"]}.html">Bekijk {e(a["naam"])}</a></div>'''
